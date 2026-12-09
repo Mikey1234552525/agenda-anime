@@ -335,7 +335,10 @@ function renderList() {
     li.style.animationDelay = Math.min(i, 12) * 40 + 'ms';
     const img = a.images && a.images.jpg ? a.images.jpg.image_url : '';
     const title = a.title_english || a.title || 'Sans titre';
-    const time = a.broadcast && a.broadcast.time ? a.broadcast.time + ' JST' : 'Heure non indiquée';
+    const timeRaw = a.broadcast && a.broadcast.time ? a.broadcast.time : '';
+    const epPill = (a.episodes && timeRaw)
+      ? 'Ép. ' + a.episodes + ' • ' + timeRaw
+      : (timeRaw || 'Heure non indiquée');
     const score = a.score ? '⭐ ' + a.score : 'Score : —';
     const eps = a.episodes ? a.episodes + ' ép.' : 'Épisodes : —';
     const genres = (a.genres || []).map((g) => g.name).join(' · ');
@@ -363,7 +366,7 @@ function renderList() {
       cover +
       '<div class="card-body">' +
         '<h3>' + esc(title) + '</h3>' +
-        '<p class="meta">🕐 ' + esc(time) + ' · ' + esc(score) + ' · ' + esc(eps) + '</p>' +
+        '<p class="meta">' + esc(epPill) + '</p>' +
         (genres ? '<p class="genres">' + esc(genres) + '</p>' : '') +
         (a.synopsis ? '<p class="synopsis">' + esc(shortSynopsis(a.synopsis)) + '</p>' : '') +
         '<div class="card-actions">' +
