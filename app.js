@@ -467,15 +467,8 @@ function renderDays() {
     btn.setAttribute('aria-label', d.full);
     btn.addEventListener('click', () => {
       currentDay = d.key;
-      // Changer de jour réinitialise le filtre de langue : sinon un filtre
-      // VF/Multi resté actif peut vider la liste du nouveau jour et donner
-      // l'impression que les boutons ne marchent pas.
-      langFilter = 'all';
-      document.querySelectorAll('.lang-chip').forEach((b) => {
-        const active = b.dataset.lang === 'all';
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
+      // Le filtre de langue reste tel quel quand on change de jour : si
+      // VF est choisi, il reste sur VF (pareil pour VOSTFR et Multi).
       renderDays();
       loadDay();
     });
