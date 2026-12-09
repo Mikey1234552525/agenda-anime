@@ -227,7 +227,6 @@ function renderList() {
 
   items.forEach((a) => {
     const li = document.createElement('li');
-    li.className = 'card';
     const img = a.images && a.images.jpg ? a.images.jpg.image_url : '';
     const title = a.title_english || a.title || 'Sans titre';
     const time = a.broadcast && a.broadcast.time ? a.broadcast.time + ' JST' : 'Heure non indiquée';
@@ -236,8 +235,22 @@ function renderList() {
     const genres = (a.genres || []).map((g) => g.name).join(' · ');
     const following = isFollowed(a.mal_id);
 
+    // Grille avec covers : la cover (image quand elle existe, sinon
+    // dégradé + première lettre du titre) est en haut de la carte.
+    // Taper sur la carte bascule le suivi — pas d'image inventée.
+    li.className = 'card' + (following ? ' followed' : '');
+    li.tabIndex = 0;
+    li.setAttribute('role', 'button');
+    li.setAttribute('aria-pressed', String(following));
+    li.setAttribute('aria-label', title + (following ? ' (suivi)' : ' (pas suivi)') + ' — taper pour ' + (following ? 'ne plus suivre' : 'suivre'));
+    const firstLetter = title.trim().charAt(0).toUpperCase() || 'A';
+    const cover = img
+      ? '<img class="cover" src="' + esc(img) + '" alt="" loading="lazy">'
+      : '<div class="cover cover-fallback" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>';
+
     li.innerHTML =
-      (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '') +
+      '<span class="follow-badge" aria-hidden="true">★ Suivi</span>' +
+      cover +
       '<div class="card-body">' +
         '<h3>' + esc(title) + '</h3>' +
         '<p class="meta">🕐 ' + esc(time) + ' · ' + esc(score) + ' · ' + esc(eps) + '</p>' +
@@ -252,7 +265,22 @@ function renderList() {
         '</div>' +
       '</div>';
 
-    li.querySelector('.follow-btn').addEventListener('click', () => toggleFollow(a));
+    // Taper n'importe où sur la carte (cover comprise) bascule le suivi,
+    // sauf sur les liens (MyAnimeList / Adkami) qui gardent leur action.
+    li.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      toggleFollow(a);
+    });
+    li.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleFollow(a);
+      }
+    });
+    li.querySelector('.follow-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleFollow(a);
+    });
     animeListEl.appendChild(li);
   });
 }

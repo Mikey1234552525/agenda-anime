@@ -41,7 +41,9 @@ body {
   cursor: pointer;
 }
 
-main { max-width: 760px; margin: 0 auto; padding: 12px 12px 32px; }
+.install-hint { margin: 8px 0 0; color: var(--muted); font-size: 0.85rem; }
+
+main { max-width: 900px; margin: 0 auto; padding: 12px 12px 32px; }
 
 .days {
   display: flex;
@@ -106,7 +108,20 @@ main { max-width: 760px; margin: 0 auto; padding: 12px 12px 32px; }
 
 .day-title { font-size: 1.2rem; margin: 8px 0 10px; }
 
-.anime-list, .followed-list {
+.anime-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .anime-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.followed-list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -115,25 +130,59 @@ main { max-width: 760px; margin: 0 auto; padding: 12px 12px 32px; }
 }
 
 .card {
+  position: relative;
   display: flex;
-  gap: 12px;
-  padding: 12px;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  cursor: pointer;
 }
 
-.card img {
-  width: 72px;
-  height: 102px;
+.card.followed { border-color: var(--accent2); }
+
+.card:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+
+/* Pastille visible sur les cartes suivies */
+.follow-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: none;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent2);
+  color: #1a1a1a;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.card.followed .follow-badge { display: block; }
+
+/* Cover en haut de la carte : image quand elle existe, sinon dégradé + lettre */
+.cover {
+  width: 100%;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
-  border-radius: 8px;
+  display: block;
   background: var(--bg-card2);
-  flex-shrink: 0;
 }
 
-.card-body { flex: 1; min-width: 0; }
-.card-body h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.cover-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #2b1055, #3d0c3d 60%, #ff5c8a);
+  color: #fff;
+  font-size: 3.2rem;
+  font-weight: 800;
+}
+
+.card-body { flex: 1; min-width: 0; padding: 10px 12px 12px; }
+.card-body h3 { margin: 0 0 4px; font-size: 0.95rem; }
 .meta { margin: 0 0 6px; color: var(--muted); font-size: 0.85rem; }
 .genres { margin: 0 0 6px; font-size: 0.82rem; color: var(--accent2); }
 .synopsis { margin: 0 0 8px; font-size: 0.9rem; color: #d8d8e8; }
