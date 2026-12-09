@@ -44,10 +44,6 @@ const todayView = document.getElementById('todayView');
 const todayListEl = document.getElementById('todayList');
 const todayEmptyEl = document.getElementById('todayEmpty');
 const todayTitleEl = document.getElementById('todayTitle');
-const nextBannerEl = document.getElementById('nextBanner');
-const nextTitleEl = document.getElementById('nextTitle');
-const nextMetaEl = document.getElementById('nextMeta');
-const nextCountdownEl = document.getElementById('nextCountdown');
 const suivisCountEl = document.getElementById('suivisCount');
 const suivisEmptyEl = document.getElementById('suivisEmpty');
 const navHome = document.getElementById('navHome');
@@ -92,6 +88,11 @@ function episodeDate(dayKey, timeStr) {
 }
 function formatDuration(ms, withSeconds) {
   if (ms <= 0) return '';
+  if (ms >= 86400000) {
+    const d = Math.floor(ms / 86400000);
+    const h = Math.floor((ms % 86400000) / 3600000);
+    return d + ' j' + (h ? ' ' + h + ' h' : '');
+  }
   const s = Math.floor(ms / 1000);
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
@@ -104,33 +105,6 @@ function formatDuration(ms, withSeconds) {
     : m + ' min';
   return withSeconds ? sec + ' s' : sec + ' s';
 }
-function nextEpisode() {
-  const now = new Date();
-  let best = null;
-  DAYS.forEach((d) => {
-    const items = weekData.days[d.key] || [];
-    items.forEach((a) => {
-      const time = a.broadcast && a.broadcast.time ? a.broadcast.time : '';
-      if (!time) return;
-      const date = episodeDate(d.key, time);
-      if (date > now && (!best || date < best.date)) best = { date, item: a, day: d.key };
-    });
-  });
-  return best;
-}
-function updateNextBanner() {
-  if (!nextBannerEl) return;
-  const next = nextEpisode();
-  if (!next) { nextBannerEl.hidden = true; return; }
-  nextBannerEl.hidden = false;
-  const a = next.item;
-  const title = a.title_english || a.title || 'Sans titre';
-  nextTitleEl.textContent = title;
-  nextMetaEl.textContent = 'Ép. ' + (a.episodes || '—') + ' • ' + (a.broadcast && a.broadcast.time ? a.broadcast.time : '') +
-    (next.day !== todayKey() ? ' • ' + dayLabel(next.day) : '');
-  const left = formatDuration(next.date - Date.now(), true);
-  nextCountdownEl.textContent = left ? '⏳ ' + left : "C'est maintenant !";
-}
 function refreshCountdowns() {
   document.querySelectorAll('[data-target]').forEach((el) => {
     const diff = +el.dataset.target - Date.now();
@@ -142,7 +116,6 @@ function refreshCountdowns() {
       el.classList.add('done');
     }
   });
-  updateNextBanner();
 }
 setInterval(refreshCountdowns, 1000);
 refreshCountdowns();
@@ -353,6 +326,7 @@ function toggleFollow(anime, dayKey) {
       image: anime.images && anime.images.jpg ? anime.images.jpg.image_url : '',
       day: dayKey || currentDay,
       url: anime.url || '',
+      time: anime.broadcast && anime.broadcast.time ? anime.broadcast.time : '',
     };
   }
   saveFollowed(ids, snapshots);
@@ -493,7 +467,6 @@ function renderList() {
       '<div class="card-body">' +
         '<h3>' + esc(title) + '</h3>' +
         '<p class="meta">' + esc(epPill) + '</p>' +
-        ((currentDay === todayKey() && timeRaw) ? '<p class="countdown" data-target="' + episodeDate(currentDay, timeRaw).getTime() + '">⏳…</p>' : '') +
         (genres ? '<p class="genres">' + esc(genres) + '</p>' : '') +
         (a.synopsis ? '<p class="synopsis">' + esc(shortSynopsis(a.synopsis)) + '</p>' : '') +
         '<div class="card-actions">' +
@@ -526,6 +499,15 @@ function renderList() {
   updateStatus(items.length);
 }
 
+// Heure de diffusion d'un anime suivi : celle enregistrée quand on l'a
+// suivi, sinon on la retrouve dans les données de la semaine par son titre.
+function findAirTime(info) {
+  if (info.time) return info.time;
+  const items = (weekData.days[info.day] || []);
+  const hit = items.find((a) => (a.title_english || a.title) === info.title || a.title === info.title);
+  return hit && hit.broadcast && hit.broadcast.time ? hit.broadcast.time : '';
+}
+
 function renderFollowedSection() {
   const snapshots = getSnapshots();
   const ids = getFollowed();
@@ -538,6 +520,11 @@ function renderFollowedSection() {
     const info = snapshots[id] || { title: 'Anime #' + id };
     const li = document.createElement('li');
     const firstLetter = String(info.title || 'A').trim().charAt(0).toUpperCase() || 'A';
+    // Petit compte à rebours sous le titre : prochaine diffusion de l'anime.
+    const airTime = info.day ? findAirTime(info) : '';
+    const countdownLine = airTime
+      ? '<br><span class="followed-countdown" data-target="' + episodeDate(info.day, airTime).getTime() + '">⏳…</span>'
+      : '';
     // Mini-affiche à côté du titre ; repli dégradé + initiale si pas d'image.
     // Taille en style inline aussi, pour que l'image reste petite même si
     // le téléphone a encore une vieille feuille de style en cache.
@@ -551,7 +538,8 @@ function renderFollowedSection() {
       '<span class="followed-title-wrap" style="flex:1;min-width:0"><strong class="followed-title" title="' + esc(info.title) + '">' + esc(info.title) + '</strong>' +
       (info.day ? ' <small>· ' + esc(dayLabel(info.day)) + '</small>' : '') +
       (info.manual ? ' <small>· ajouté manuellement</small>' : '') +
-      (notifsOn && info.day === today ? ' <small class="today-badge">🔔 Sort aujourd\'hui</small>' : '') + '</span>' +
+      (notifsOn && info.day === today ? ' <small class="today-badge">🔔 Sort aujourd\'hui</small>' : '') +
+      countdownLine + '</span>' +
       '<span class="followed-actions"><a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami ↗</a>' +
       (info.url ? ' · <a href="' + esc(info.url) + '" target="_blank" rel="noopener">MAL ↗</a>' : '') +
       ' · <button class="unfollow-btn" type="button">✕ Retirer</button></span>';
@@ -604,6 +592,7 @@ async function loadDay() {
     }
   }
   renderList();
+  renderFollowedSection();
   refreshCountdowns();
 }
 

@@ -521,20 +521,9 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 }
 .top-btn.show { opacity: 1; pointer-events: auto; }
 
-/* Compte à rebours : bandeau « Prochain épisode » + compteurs sur les cartes. */
-.next-banner {
-  margin-bottom: 12px;
-  padding: 14px;
-  border-radius: 18px;
-  background: linear-gradient(160deg, #2b1055, #3d0c3d 60%, #ff5c8a);
-  text-align: center;
-}
-.next-banner-label { font-size: 0.85rem; font-weight: 700; color: #ffd9e2; text-transform: uppercase; letter-spacing: 1px; }
-.next-title { font-size: 1.15rem; font-weight: 800; margin: 4px 0 2px; }
-.next-meta { color: #ffd9e2; font-size: 0.9rem; }
-.next-countdown { font-size: 1.6rem; font-weight: 800; margin-top: 4px; }
-.countdown { margin: 0 0 8px; font-size: 0.85rem; font-weight: 700; color: var(--accent2); }
-.countdown.done { color: var(--muted); font-weight: 600; }
+/* Petit compte à rebours sous chaque anime suivi. */
+.followed-countdown { font-size: 0.8rem; font-weight: 700; color: var(--accent2); }
+.followed-countdown.done { color: var(--muted); }
 .today-countdown { color: var(--accent2); font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
 .today-countdown.done { color: var(--muted); }
 
