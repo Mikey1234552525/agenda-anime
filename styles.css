@@ -37,7 +37,8 @@ body {
 }
 
 .header h1 { margin: 0 0 4px; font-size: 1.7rem; }
-.site-title { cursor: pointer; }
+.site-title { cursor: pointer; display: flex; align-items: center; gap: 10px; }
+.site-logo { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
 .subtitle { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
 .install-btn {

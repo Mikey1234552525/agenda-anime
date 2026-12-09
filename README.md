@@ -1,4 +1,4 @@
-# Agenda anime 🎌
+# YumeCal 🌙
 
 Les sorties anime de chaque jour, tes anime suivis, et une alerte quand un épisode sort.
 

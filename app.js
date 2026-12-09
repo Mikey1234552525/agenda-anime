@@ -1,4 +1,4 @@
-// Agenda anime — données côté client via l'API publique Jikan (MyAnimeList).
+// YumeCal — données côté client via l'API publique Jikan (MyAnimeList).
 // Adkami n'a pas d'API et bloque les appels serveur (Cloudflare) : on ne
 // prétend donc pas scraper Adkami. Les fiches renvoient vers Adkami et MAL.
 
