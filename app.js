@@ -372,6 +372,8 @@ function renderList() {
       return hay.includes(q);
     });
   }
+  // Cartes triées par heure de sortie, comme dans « Sort aujourd'hui ».
+  items = items.slice().sort((a, b) => timeMinutes(a) - timeMinutes(b));
 
   dayTitleEl.textContent = 'Sorties — ' + dayLabel(currentDay) + (onlyFollowed ? ' · Mes suivis' : '') + (langFilter !== 'all' ? ' · ' + langFilter : '');
   animeListEl.innerHTML = '';
