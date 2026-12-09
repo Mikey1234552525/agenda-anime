@@ -541,6 +541,9 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
   margin-bottom: 10px;
 }
 .setting-text { flex: 1; min-width: 0; }
+.setting-row-wrap { flex-wrap: wrap; }
+.setting-row-wrap .setting-text { flex: 1 1 100%; }
+.setting-row-wrap .theme-swatches { flex-wrap: wrap; }
 .setting-text h3 { margin: 0 0 2px; font-size: 1rem; }
 .setting-text p { margin: 0; color: var(--muted); font-size: 0.85rem; }
 .switch { position: relative; width: 52px; height: 30px; flex-shrink: 0; }
