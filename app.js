@@ -347,10 +347,13 @@ function renderFollowedSection() {
     const li = document.createElement('li');
     const firstLetter = String(info.title || 'A').trim().charAt(0).toUpperCase() || 'A';
     // Mini-affiche à côté du titre ; repli dégradé + initiale si pas d'image.
+    // Taille en style inline aussi, pour que l'image reste petite même si
+    // le téléphone a encore une vieille feuille de style en cache.
+    const thumbStyle = 'width:48px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0;';
     const thumb = info.image
-      ? '<img class="followed-thumb" src="' + esc(info.image) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f){f.style.display=\'flex\';}">' +
-        '<div class="followed-thumb followed-thumb-fallback" style="display:none" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>'
-      : '<div class="followed-thumb followed-thumb-fallback" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>';
+      ? '<img class="followed-thumb" style="' + thumbStyle + '" src="' + esc(info.image) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f){f.style.display=\'flex\';}">' +
+        '<div class="followed-thumb followed-thumb-fallback" style="' + thumbStyle + 'display:none" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>'
+      : '<div class="followed-thumb followed-thumb-fallback" style="' + thumbStyle + '" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>';
     li.innerHTML =
       thumb +
       '<span style="flex:1;min-width:0"><strong>' + esc(info.title) + '</strong>' +
