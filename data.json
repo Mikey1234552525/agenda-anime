@@ -187,8 +187,8 @@
         "mal_id": "adkami-tsuihou-sareta-cheat-fuyo-majutsushi-wa-kimama-na-second-life-wo-ouka-suru-ore-wa-buki-dake-ja-naku-ep10-vostfr",
         "score": null,
         "synopsis": "Épisode 10 — VOSTFR — Crunchyroll",
-        "title": "Tsuihou sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka suru. Ore wa Buki dake ja Naku",
-        "title_english": "Tsuihou sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka suru. Ore wa Buki dake ja Naku",
+        "title": "Tsuihou sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka suru. Ore wa Buki dake ja Naku, Arayuru Mono ni Fukyou suru Hito da",
+        "title_english": "Tsuihou sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka suru. Ore wa Buki dake ja Naku, Arayuru Mono ni Fukyou suru Hito da",
         "url": ""
       },
       {
@@ -525,8 +525,1094 @@
         "title_english": "Kikansha no Mahou wa Tokubetsu desu",
         "url": ""
       }
+    ],
+    "monday": [
+      {
+        "mal_id": "adkami-doumo-suki-na-hito-ni-horegusuri-wo-irai-sareta-majo-desu-ep10-vostfr",
+        "title": "Doumo, Suki na Hito ni Horegusuri wo Irai sareta Majo desu.",
+        "title_english": "Doumo, Suki na Hito ni Horegusuri wo Irai sareta Majo desu.",
+        "episodes": 10,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 10 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6209.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "13:30"
+        }
+      },
+      {
+        "mal_id": "adkami-tensei-goblin-dakedo-shitsumon-aru-ep10-vostfr",
+        "title": "Tensei Goblin dakedo Shitsumon Aru?",
+        "title_english": "Tensei Goblin dakedo Shitsumon Aru?",
+        "episodes": 10,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 10 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6211.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "14:00"
+        }
+      },
+      {
+        "mal_id": "adkami-psyren-ep7-vostfr",
+        "title": "Psyren",
+        "title_english": "Psyren",
+        "episodes": 7,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 7 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6210.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "15:30"
+        }
+      },
+      {
+        "mal_id": "adkami-psyren-ep6-vf",
+        "title": "Psyren",
+        "title_english": "Psyren",
+        "episodes": 6,
+        "score": null,
+        "genres": [
+          {
+            "name": "VF"
+          }
+        ],
+        "synopsis": "Épisode 6 — VF",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6210.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "15:30"
+        }
+      }
+    ],
+    "friday": [
+      {
+        "mal_id": "adkami-demons-crest-ep7-multi",
+        "title": "Demons' Crest",
+        "title_english": "Demons' Crest",
+        "episodes": 7,
+        "score": null,
+        "genres": [
+          {
+            "name": "MULTI"
+          }
+        ],
+        "synopsis": "Épisode 7 — MULTI",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6253.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "13:00"
+        }
+      },
+      {
+        "mal_id": "adkami-kusuriya-no-hitorigoto-s3-ep59-vostfr",
+        "title": "Kusuriya no Hitorigoto S3",
+        "title_english": "Kusuriya no Hitorigoto S3",
+        "episodes": 59,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 59 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/5024.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "16:00"
+        }
+      },
+      {
+        "mal_id": "adkami-kusuriya-no-hitorigoto-s3-ep56-vf",
+        "title": "Kusuriya no Hitorigoto S3",
+        "title_english": "Kusuriya no Hitorigoto S3",
+        "episodes": 56,
+        "score": null,
+        "genres": [
+          {
+            "name": "VF"
+          }
+        ],
+        "synopsis": "Épisode 56 — VF",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/5024.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "16:00"
+        }
+      },
+      {
+        "mal_id": "adkami-toaru-anbu-no-item-ep10-vostfr",
+        "title": "Toaru Anbu no Item",
+        "title_english": "Toaru Anbu no Item",
+        "episodes": 10,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 10 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6220.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "16:30"
+        }
+      },
+      {
+        "mal_id": "adkami-tougen-anki-s2-ep11-vostfr",
+        "title": "Tougen Anki S2",
+        "title_english": "Tougen Anki S2",
+        "episodes": 11,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 11 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/5770.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "17:00"
+        }
+      },
+      {
+        "mal_id": "adkami-hotaru-no-yomeiri-ep10-vostfr",
+        "title": "Hotaru no Yomeiri",
+        "title_english": "Hotaru no Yomeiri",
+        "episodes": 10,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 10 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6221.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "17:00"
+        }
+      },
+      {
+        "mal_id": "adkami-uchi-no-otouto-domo-ga-sumimasen-ep23-vostfr",
+        "title": "Uchi no Otouto-domo ga Sumimasen",
+        "title_english": "Uchi no Otouto-domo ga Sumimasen",
+        "episodes": 23,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 23 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6096.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "17:30"
+        }
+      },
+      {
+        "mal_id": "adkami-tokyo-revengers-s4-ep61-multi",
+        "title": "Tokyo Revengers S4",
+        "title_english": "Tokyo Revengers S4",
+        "episodes": 61,
+        "score": null,
+        "genres": [
+          {
+            "name": "MULTI"
+          }
+        ],
+        "synopsis": "Épisode 61 — MULTI",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/4160.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "18:00"
+        }
+      },
+      {
+        "mal_id": "adkami-hotaru-no-yomeiri-ep7-vf",
+        "title": "Hotaru no Yomeiri",
+        "title_english": "Hotaru no Yomeiri",
+        "episodes": 7,
+        "score": null,
+        "genres": [
+          {
+            "name": "VF"
+          }
+        ],
+        "synopsis": "Épisode 7 — VF",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6221.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "18:00"
+        }
+      }
+    ],
+    "saturday": [
+      {
+        "mal_id": "adkami-keroro-gunsou-ep11-vostfr",
+        "title": "Keroro Gunsou☆",
+        "title_english": "Keroro Gunsou☆",
+        "episodes": 11,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 11 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6198.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "02:00"
+        }
+      },
+      {
+        "mal_id": "adkami-rilakkuma-ep36-vostfr",
+        "title": "Rilakkuma",
+        "title_english": "Rilakkuma",
+        "episodes": 36,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 36 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6018.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "02:00"
+        }
+      },
+      {
+        "mal_id": "adkami-shuiro-no-kamen-ep10-vostfr",
+        "title": "Shuiro no Kamen",
+        "title_english": "Shuiro no Kamen",
+        "episodes": 10,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 10 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6225.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "10:30"
+        }
+      },
+      {
+        "mal_id": "adkami-shuiro-no-kamen-ep7-vf",
+        "title": "Shuiro no Kamen",
+        "title_english": "Shuiro no Kamen",
+        "episodes": 7,
+        "score": null,
+        "genres": [
+          {
+            "name": "VF"
+          }
+        ],
+        "synopsis": "Épisode 7 — VF",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6225.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "10:30"
+        }
+      },
+      {
+        "mal_id": "adkami-tensei-shita-daiseijo-wa-seijo-de-aru-koto-wo-hitakakusu-ep12-vostfr",
+        "title": "Tensei shita Daiseijo wa, Seijo de Aru Koto wo Hitakakusu",
+        "title_english": "Tensei shita Daiseijo wa, Seijo de Aru Koto wo Hitakakusu",
+        "episodes": 12,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 12 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6197.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "14:00"
+        }
+      },
+      {
+        "mal_id": "adkami-romelia-senki-ep11-vostfr",
+        "title": "Romelia Senki",
+        "title_english": "Romelia Senki",
+        "episodes": 11,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 11 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6195.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "14:00"
+        }
+      },
+      {
+        "mal_id": "adkami-yasei-no-last-boss-ga-arawareta-s2-ep24-vostfr",
+        "title": "Yasei no Last Boss ga Arawareta! S2",
+        "title_english": "Yasei no Last Boss ga Arawareta! S2",
+        "episodes": 24,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 24 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/5807.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "14:30"
+        }
+      },
+      {
+        "mal_id": "adkami-marronnier-oukoku-no-shichinin-no-kishi-ep11-multi",
+        "title": "Marronnier Oukoku no Shichinin no Kishi",
+        "title_english": "Marronnier Oukoku no Shichinin no Kishi",
+        "episodes": 11,
+        "score": null,
+        "genres": [
+          {
+            "name": "MULTI"
+          }
+        ],
+        "synopsis": "Épisode 11 — MULTI",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6193.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "16:00"
+        }
+      },
+      {
+        "mal_id": "adkami-zombie-sagashitemasu-ep10-vostfr",
+        "title": "#Zombie Sagashitemasu",
+        "title_english": "#Zombie Sagashitemasu",
+        "episodes": 10,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 10 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6200.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "16:00"
+        }
+      },
+      {
+        "mal_id": "adkami-black-clover-s2-ep181-vostfr",
+        "title": "Black Clover S2",
+        "title_english": "Black Clover S2",
+        "episodes": 181,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 181 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/2279.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "16:00"
+        }
+      },
+      {
+        "mal_id": "adkami-black-clover-s2-ep178-vf",
+        "title": "Black Clover S2",
+        "title_english": "Black Clover S2",
+        "episodes": 178,
+        "score": null,
+        "genres": [
+          {
+            "name": "VF"
+          }
+        ],
+        "synopsis": "Épisode 178 — VF",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/2279.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "16:00"
+        }
+      },
+      {
+        "mal_id": "adkami-vertex-force-ep11-vostfr",
+        "title": "Vertex Force",
+        "title_english": "Vertex Force",
+        "episodes": 11,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 11 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6201.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "17:00"
+        }
+      },
+      {
+        "mal_id": "adkami-magical-explorer-ep12-vostfr",
+        "title": "Magical★Explorer",
+        "title_english": "Magical★Explorer",
+        "episodes": 12,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 12 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6196.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "17:30"
+        }
+      },
+      {
+        "mal_id": "adkami-seitokai-ni-mo-ana-wa-aru-ep10-vostfr",
+        "title": "Seitokai ni mo Ana wa Aru!",
+        "title_english": "Seitokai ni mo Ana wa Aru!",
+        "episodes": 10,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 10 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6194.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "18:00"
+        }
+      },
+      {
+        "mal_id": "adkami-dreamland-ep9-multi",
+        "title": "Dreamland",
+        "title_english": "Dreamland",
+        "episodes": 9,
+        "score": null,
+        "genres": [
+          {
+            "name": "MULTI"
+          }
+        ],
+        "synopsis": "Épisode 9 — MULTI",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6229.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "18:00"
+        }
+      },
+      {
+        "mal_id": "adkami-kyoufu-collector-ep10-vostfr",
+        "title": "Kyoufu Collector",
+        "title_english": "Kyoufu Collector",
+        "episodes": 10,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 10 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6223.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "18:15"
+        }
+      },
+      {
+        "mal_id": "adkami-ranma-1-2-2024-s3-ep35-multi",
+        "title": "Ranma ½ (2024) S3",
+        "title_english": "Ranma ½ (2024) S3",
+        "episodes": 35,
+        "score": null,
+        "genres": [
+          {
+            "name": "MULTI"
+          }
+        ],
+        "synopsis": "Épisode 35 — MULTI",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/5299.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "18:30"
+        }
+      },
+      {
+        "mal_id": "adkami-kashita-maryoku-wa-revo-barai-de-kyousei-choushuu-ep11-vostfr",
+        "title": "Kashita Maryoku wa \"Revo Barai\" de Kyousei Choushuu",
+        "title_english": "Kashita Maryoku wa \"Revo Barai\" de Kyousei Choushuu",
+        "episodes": 11,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 11 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6199.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "19:00"
+        }
+      }
+    ],
+    "sunday": [
+      {
+        "mal_id": "adkami-meitantei-precure-ep45-vostfr",
+        "title": "Meitantei Precure!",
+        "title_english": "Meitantei Precure!",
+        "episodes": 45,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 45 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/5976.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "02:30"
+        }
+      },
+      {
+        "mal_id": "adkami-ao-no-hako-s2-ep35-multi",
+        "title": "Ao no Hako S2",
+        "title_english": "Ao no Hako S2",
+        "episodes": 35,
+        "score": null,
+        "genres": [
+          {
+            "name": "MULTI"
+          }
+        ],
+        "synopsis": "Épisode 35 — MULTI",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/5288.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "09:00"
+        }
+      },
+      {
+        "mal_id": "adkami-yozakura-san-chi-no-daisakusen-s2-ep49-vostfr",
+        "title": "Yozakura-san Chi no Daisakusen S2",
+        "title_english": "Yozakura-san Chi no Daisakusen S2",
+        "episodes": 49,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 49 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/5157.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "09:30"
+        }
+      },
+      {
+        "mal_id": "adkami-ao-ashi-s2-ep11-vostfr",
+        "title": "Ao Ashi S2",
+        "title_english": "Ao Ashi S2",
+        "episodes": 11,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 11 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/4617.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "10:00"
+        }
+      },
+      {
+        "mal_id": "adkami-diamond-no-ace-s4-ep23-vostfr",
+        "title": "Diamond no Ace S4",
+        "title_english": "Diamond no Ace S4",
+        "episodes": 23,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 23 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/921.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "10:00"
+        }
+      },
+      {
+        "mal_id": "adkami-ao-ashi-s2-ep8-vf",
+        "title": "Ao Ashi S2",
+        "title_english": "Ao Ashi S2",
+        "episodes": 8,
+        "score": null,
+        "genres": [
+          {
+            "name": "VF"
+          }
+        ],
+        "synopsis": "Épisode 8 — VF",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/4617.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "10:00"
+        }
+      },
+      {
+        "mal_id": "adkami-mezametara-saikyou-soubi-to-uchuusenmochi-datta-node-ikkodat-ep11-multi",
+        "title": "Mezametara Saikyou Soubi to Uchuusenmochi Datta node, Ikkodate Mezashite Youhei toshite Jiyuu ni Ikitai",
+        "title_english": "Mezametara Saikyou Soubi to Uchuusenmochi Datta node, Ikkodate Mezashite Youhei toshite Jiyuu ni Ikitai",
+        "episodes": 11,
+        "score": null,
+        "genres": [
+          {
+            "name": "MULTI"
+          }
+        ],
+        "synopsis": "Épisode 11 — MULTI",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6205.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "15:00"
+        }
+      },
+      {
+        "mal_id": "adkami-ojisan-wa-kawaii-mono-ga-osuki-ep11-vostfr",
+        "title": "Ojisan wa Kawaii Mono ga Osuki.",
+        "title_english": "Ojisan wa Kawaii Mono ga Osuki.",
+        "episodes": 11,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 11 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6207.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "15:00"
+        }
+      },
+      {
+        "mal_id": "adkami-tempal-item-no-chikara-ep12-multi",
+        "title": "Tempal: Item no Chikara",
+        "title_english": "Tempal: Item no Chikara",
+        "episodes": 12,
+        "score": null,
+        "genres": [
+          {
+            "name": "MULTI"
+          }
+        ],
+        "synopsis": "Épisode 12 — MULTI",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6188.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "15:30"
+        }
+      },
+      {
+        "mal_id": "adkami-yowaki-max-reijou-nanoni-ratsuwan-konyakusha-sama-no-kake-ni-ep11-vostfr",
+        "title": "Yowaki Max Reijou nanoni, Ratsuwan Konyakusha-sama no Kake ni Notte Shimatta",
+        "title_english": "Yowaki Max Reijou nanoni, Ratsuwan Konyakusha-sama no Kake ni Notte Shimatta",
+        "episodes": 11,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 11 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6206.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "15:30"
+        }
+      },
+      {
+        "mal_id": "adkami-tank-chair-ep11-multi",
+        "title": "Tank Chair",
+        "title_english": "Tank Chair",
+        "episodes": 11,
+        "score": null,
+        "genres": [
+          {
+            "name": "MULTI"
+          }
+        ],
+        "synopsis": "Épisode 11 — MULTI",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6208.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "15:30"
+        }
+      },
+      {
+        "mal_id": "adkami-shinja-zero-no-megami-sama-to-hajimeru-isekai-kouryaku-ep10-vostfr",
+        "title": "Shinja Zero no Megami-sama to Hajimeru Isekai Kouryaku",
+        "title_english": "Shinja Zero no Megami-sama to Hajimeru Isekai Kouryaku",
+        "episodes": 10,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 10 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6227.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "15:30"
+        }
+      },
+      {
+        "mal_id": "adkami-tensei-kizoku-kantei-skill-de-nariagaru-s3-ep36-vostfr",
+        "title": "Tensei Kizoku, Kantei Skill de Nariagaru S3",
+        "title_english": "Tensei Kizoku, Kantei Skill de Nariagaru S3",
+        "episodes": 36,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 36 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/5156.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "16:00"
+        }
+      },
+      {
+        "mal_id": "adkami-hotel-inhumans-s2-ep24-vostfr",
+        "title": "Hotel Inhumans S2",
+        "title_english": "Hotel Inhumans S2",
+        "episodes": 24,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 24 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/5757.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "16:15"
+        }
+      },
+      {
+        "mal_id": "adkami-shinja-zero-no-megami-sama-to-hajimeru-isekai-kouryaku-ep7-vf",
+        "title": "Shinja Zero no Megami-sama to Hajimeru Isekai Kouryaku",
+        "title_english": "Shinja Zero no Megami-sama to Hajimeru Isekai Kouryaku",
+        "episodes": 7,
+        "score": null,
+        "genres": [
+          {
+            "name": "VF"
+          }
+        ],
+        "synopsis": "Épisode 7 — VF",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6227.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "16:30"
+        }
+      },
+      {
+        "mal_id": "adkami-kanata-kara-ep11-vostfr",
+        "title": "Kanata kara",
+        "title_english": "Kanata kara",
+        "episodes": 11,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 11 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6204.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "17:00"
+        }
+      },
+      {
+        "mal_id": "adkami-kanojo-no-tomodachi-ep11-vostfr",
+        "title": "Kanojo no Tomodachi",
+        "title_english": "Kanojo no Tomodachi",
+        "episodes": 11,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 11 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6203.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "17:05"
+        }
+      },
+      {
+        "mal_id": "adkami-dragon-ball-super-beerus-ep10-vostfr",
+        "title": "Dragon Ball Super: Beerus",
+        "title_english": "Dragon Ball Super: Beerus",
+        "episodes": 10,
+        "score": null,
+        "genres": [
+          {
+            "name": "VOSTFR"
+          }
+        ],
+        "synopsis": "Épisode 10 — VOSTFR",
+        "url": "",
+        "images": {
+          "jpg": {
+            "image_url": "https://image.adkami.com/mini/6226.jpg"
+          }
+        },
+        "broadcast": {
+          "time": "18:00"
+        }
+      }
     ]
   },
   "generated_at": "2026-12-09",
-  "source": "Adkami (relevé le 9 déc. 2026) — covers : posters officiels / TMDB / TVDB / Kitsu / Shikimori — Jikan indisponible"
+  "source": "Adkami (relevé le 9 déc. 2026) — semaine complète lun-dim"
 }
