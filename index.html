@@ -31,6 +31,17 @@
     <ul id="followedList" class="followed-list"></ul>
   </section>
 
+  <section class="manual-section" aria-label="Ajouter un anime à mes suivis">
+    <h2>➕ Ajouter un anime à mes suivis</h2>
+    <p class="manual-hint">La liste ne s'affiche pas ? Ajoute quand même tes anime ici : ils seront enregistrés sur ton téléphone et apparaîtront dans « Mes anime suivis ».</p>
+    <form id="manualForm" class="manual-form">
+      <input type="text" id="manualTitle" placeholder="Titre de l'anime (ex. One Piece)" aria-label="Titre de l'anime" required maxlength="120">
+      <select id="manualDay" aria-label="Jour de diffusion"></select>
+      <button type="submit" class="follow-btn following">★ Ajouter à mes suivis</button>
+    </form>
+    <p id="manualMsg" class="status" role="status"></p>
+  </section>
+
   <section>
     <h2 id="dayTitle" class="day-title">Sorties du jour</h2>
     <ul id="animeList" class="anime-list"></ul>

@@ -29,6 +29,10 @@ const emptyMsgEl = document.getElementById('emptyMsg');
 const followedSection = document.getElementById('followedSection');
 const followedListEl = document.getElementById('followedList');
 const installBtn = document.getElementById('installBtn');
+const manualForm = document.getElementById('manualForm');
+const manualTitleInput = document.getElementById('manualTitle');
+const manualDaySelect = document.getElementById('manualDay');
+const manualMsgEl = document.getElementById('manualMsg');
 
 let currentDay = DAYS[JS_DAY_TO_INDEX[new Date().getDay()]].key;
 let currentItems = [];
@@ -51,6 +55,73 @@ function saveFollowed(ids, snapshots) {
 
 function isFollowed(malId) {
   return getFollowed().includes(malId);
+}
+
+function removeFollow(malId) {
+  const ids = getFollowed();
+  const snapshots = getSnapshots();
+  const i = ids.indexOf(malId);
+  if (i >= 0) ids.splice(i, 1);
+  delete snapshots[malId];
+  saveFollowed(ids, snapshots);
+  renderList();
+  renderFollowedSection();
+}
+
+function slugify(text) {
+  return String(text || '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+    .slice(0, 60) || 'anime';
+}
+
+// Ajout manuel d'un anime à suivre : fonctionne même sans aucune donnée
+// de sorties (liste vide, API indisponible). L'anime est enregistré en
+// localStorage avec un id "manual-<slug>".
+function addManualFollow(title, dayKey) {
+  const cleanTitle = String(title || '').trim();
+  if (!cleanTitle) return { ok: false, message: 'Écris le titre de l\u2019anime.' };
+  const malId = 'manual-' + slugify(cleanTitle);
+  const ids = getFollowed();
+  const snapshots = getSnapshots();
+  if (!ids.includes(malId)) ids.push(malId);
+  snapshots[malId] = {
+    title: cleanTitle,
+    image: '',
+    day: dayKey,
+    url: '',
+    manual: true,
+  };
+  saveFollowed(ids, snapshots);
+  renderList();
+  renderFollowedSection();
+  return { ok: true, message: '« ' + cleanTitle + ' » ajouté à tes suivis (' + dayLabel(dayKey) + ').' };
+}
+
+// Anime suivis manuellement pour un jour donné, présentés comme des fiches
+// (même format que Jikan) pour qu'ils apparaissent aussi dans la liste du jour.
+function manualItemsForDay(dayKey) {
+  const snapshots = getSnapshots();
+  return getFollowed()
+    .filter((id) => String(id).startsWith('manual-') && snapshots[id] && snapshots[id].day === dayKey)
+    .map((id) => ({
+      mal_id: id,
+      title: snapshots[id].title,
+      title_english: snapshots[id].title,
+      images: { jpg: { image_url: '' } },
+      broadcast: { time: '' },
+      score: null,
+      episodes: null,
+      genres: [],
+      synopsis: 'Ajouté manuellement à tes suivis.',
+      url: '',
+      manual: true,
+    }));
+}
+
+function mergeItems(baseItems, extraItems) {
+  const seen = new Set(baseItems.map((a) => String(a.mal_id)));
+  return baseItems.concat(extraItems.filter((a) => !seen.has(String(a.mal_id))));
 }
 
 function toggleFollow(anime) {
@@ -111,14 +182,15 @@ async function fetchFromJikan(dayKey) {
   return { items, fromCache: false };
 }
 
-async function fetchFallback() {
+// data.json est la source de secours, chargée D'ABORD : l'appli affiche
+// ses données immédiatement, même si l'API Jikan ne répond pas.
+async function fetchDataJson() {
   try {
     const res = await fetch('data.json');
-    if (!res.ok) return [];
+    if (!res.ok) return { days: {} };
     const json = await res.json();
-    const days = json.days || {};
-    return days[currentDay] || [];
-  } catch { return []; }
+    return { days: json.days || {}, generated_at: json.generated_at || '' };
+  } catch { return { days: {} }; }
 }
 
 function renderDays() {
@@ -200,31 +272,49 @@ function renderFollowedSection() {
     const li = document.createElement('li');
     li.innerHTML =
       '<span><strong>' + esc(info.title) + '</strong>' +
-      (info.day ? ' <small>· ' + esc(dayLabel(info.day)) + '</small>' : '') + '</span>' +
+      (info.day ? ' <small>· ' + esc(dayLabel(info.day)) + '</small>' : '') +
+      (info.manual ? ' <small>· ajouté manuellement</small>' : '') + '</span>' +
       '<span><a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami ↗</a>' +
-      (info.url ? ' · <a href="' + esc(info.url) + '" target="_blank" rel="noopener">MAL ↗</a>' : '') + '</span>';
+      (info.url ? ' · <a href="' + esc(info.url) + '" target="_blank" rel="noopener">MAL ↗</a>' : '') +
+      ' · <button class="unfollow-btn" type="button">✕ Retirer</button></span>';
+    li.querySelector('.unfollow-btn').addEventListener('click', () => removeFollow(id));
     followedListEl.appendChild(li);
   });
 }
 
 async function loadDay() {
+  const dayKey = currentDay;
   statusEl.classList.remove('error');
-  statusEl.textContent = 'Chargement des sorties de ' + dayLabel(currentDay).toLowerCase() + '…';
+
+  // 1) data.json D'ABORD : affichage immédiat, même sans réseau / sans Jikan.
+  const dataJson = await fetchDataJson();
+  if (dayKey !== currentDay) return;
+  const localItems = Array.isArray(dataJson.days[dayKey]) ? dataJson.days[dayKey] : [];
+  currentItems = mergeItems(localItems, manualItemsForDay(dayKey));
   renderList();
+  if (currentItems.length > 0) {
+    statusEl.textContent = currentItems.length + ' anime ce jour-là (données enregistrées' +
+      (dataJson.generated_at ? ' du ' + dataJson.generated_at : '') + '). Mise à jour en cours…';
+  } else {
+    statusEl.textContent = 'Aucune sortie enregistrée pour ce jour pour le moment. Tu peux ajouter tes anime à suivre avec le formulaire ci-dessous.';
+  }
+
+  // 2) Jikan en arrière-plan : si l'API répond, on remplace par ses données fraîches.
   try {
-    const { items, fromCache } = await fetchFromJikan(currentDay);
-    currentItems = items;
+    const { items, fromCache } = await fetchFromJikan(dayKey);
+    if (dayKey !== currentDay) return;
+    currentItems = mergeItems(items, manualItemsForDay(dayKey));
     statusEl.textContent = items.length
-      ? items.length + ' anime ce jour-là' + (fromCache ? ' (données en cache, moins de 6 h)' : '') + '.'
-      : 'Aucun anime trouvé pour ce jour-là.';
+      ? items.length + ' anime ce jour-là' + (fromCache ? ' (données en cache, moins de 6 h)' : ' (données du jour, via MyAnimeList)') + '.'
+      : 'Aucun anime trouvé pour ce jour-là dans l\u2019API. Tes suivis manuels sont toujours dans « Mes anime suivis ».';
   } catch (err) {
-    const fallback = await fetchFallback();
-    currentItems = fallback;
-    if (fallback.length > 0) {
-      statusEl.textContent = 'L\'API des sorties ne répond pas pour le moment, voici les dernières données enregistrées.';
+    if (dayKey !== currentDay) return;
+    // Jikan ne répond pas : on garde les données de data.json (déjà affichées).
+    if (currentItems.length > 0) {
+      statusEl.textContent = 'L\u2019API des sorties (Jikan) ne répond pas pour le moment — voici les dernières données enregistrées. Tes suivis sont toujours là.';
     } else {
       statusEl.classList.add('error');
-      statusEl.textContent = 'Impossible de récupérer les sorties du jour : vérifie ta connexion puis réessaie (bouton Actualiser du navigateur). Aucune donnée en cache pour ce jour.';
+      statusEl.textContent = 'Impossible de récupérer les sorties du jour (l\u2019API Jikan ne répond pas) et aucune donnée enregistrée pour ce jour. Ajoute tes anime à suivre avec le formulaire ci-dessous — ils apparaîtront dans « Mes anime suivis ».';
     }
   }
   renderList();
@@ -238,6 +328,29 @@ followedFilterBtn.addEventListener('click', () => {
   renderList();
 });
 searchInput.addEventListener('input', renderList);
+
+// Formulaire "Ajouter un anime à mes suivis" (fonctionne même liste vide)
+if (manualDaySelect) {
+  DAYS.forEach((d) => {
+    const opt = document.createElement('option');
+    opt.value = d.key;
+    opt.textContent = d.full;
+    if (d.key === currentDay) opt.selected = true;
+    manualDaySelect.appendChild(opt);
+  });
+}
+if (manualForm) {
+  manualForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const result = addManualFollow(manualTitleInput.value, manualDaySelect.value);
+    manualMsgEl.textContent = result.message;
+    manualMsgEl.classList.toggle('error', !result.ok);
+    if (result.ok) {
+      manualTitleInput.value = '';
+      followedSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+}
 
 // Installation PWA
 let deferredPrompt = null;

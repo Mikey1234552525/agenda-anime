@@ -9,6 +9,7 @@ Les sorties anime de chaque jour, tes anime suivis, et une alerte quand un épis
 3. Recherche un anime avec la barre de recherche.
 4. Appuie sur **⭐ Suivre** sur un anime pour l'ajouter à « Mes suivis ».
 5. Le filtre **⭐ Mes suivis** n'affiche que les anime que tu suis ce jour-là.
+6. **Si la liste ne s'affiche pas** : utilise le formulaire **« ➕ Ajouter un anime à mes suivis »** (titre + jour). L'anime est enregistré sur ton téléphone et apparaît dans « Mes anime suivis », même sans aucune donnée de sorties. Chaque suivi peut être retiré avec le bouton **✕ Retirer**.
 
 Tes suivis sont enregistrés sur ton téléphone (localStorage), rien n'est envoyé à un serveur.
 
@@ -18,9 +19,10 @@ Ouvre le site dans Chrome, puis « Installer l'appli » (bouton dans l'appli si 
 
 ## Source des données
 
-- **Jikan** (API publique de MyAnimeList, sans clé) : `https://api.jikan.moe/v4/schedules` — jour de diffusion, titre, image, heure, score, nombre d'épisodes, genres, synopsis.
+- **Ordre de chargement (corrigé le 9 déc. 2026)** : l'appli charge **d'abord `data.json`** (données enregistrées dans le dépôt) et les affiche immédiatement, **puis** essaie l'API Jikan en arrière-plan. Si Jikan répond, ses données fraîches remplacent celles de `data.json`. Si Jikan ne répond pas, l'appli garde les données de `data.json` et l'explique clairement — plus jamais une liste vide sans explication.
+- **Jikan actuellement indisponible (testé le 9 déc. 2026)** : l'API publique de MyAnimeList (`https://api.jikan.moe/v4/schedules`) ne répond pas depuis cet environnement (curl sans réponse, navigateurs en timeout / connexion fermée, plusieurs tentatives). AniList testé le même jour : bloqué (403). `data.json` est donc mis à jour quotidiennement avec les vraies sorties relevées sur l'agenda Adkami, et l'ajout manuel d'anime suivis fonctionne même sans aucune donnée.
 - **Adkami n'a pas d'API** : l'appli ne peut donc pas scraper Adkami en direct (le site est en plus protégé par Cloudflare). Chaque fiche renvoie vers Adkami et vers MyAnimeList.
-- Les données sont mises en cache 6 h dans le navigateur. Si l'API ne répond pas, l'appli affiche un message clair et utilise `data.json` en repli.
+- Les données Jikan sont mises en cache 6 h dans le navigateur.
 
 ## Notifications
 

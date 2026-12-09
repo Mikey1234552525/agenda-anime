@@ -159,6 +159,36 @@ main { max-width: 760px; margin: 0 auto; padding: 12px 12px 32px; }
 
 .followed-section { margin-bottom: 20px; }
 .followed-section h2 { font-size: 1.1rem; }
+
+.manual-section {
+  margin-bottom: 20px;
+  padding: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.manual-section h2 { font-size: 1.1rem; margin: 0 0 4px; }
+.manual-hint { margin: 0 0 10px; color: var(--muted); font-size: 0.9rem; }
+.manual-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.manual-form input, .manual-form select {
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card2);
+  color: var(--text);
+  font-size: 1rem;
+}
+.manual-form input { flex: 1 1 200px; min-width: 0; }
+
+.unfollow-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
 .followed-list li {
   padding: 10px 12px;
   background: var(--bg-card);
