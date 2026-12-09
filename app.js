@@ -40,7 +40,6 @@ const suivisView = document.getElementById('suivisView');
 const tabAgenda = document.getElementById('tabAgenda');
 const tabToday = document.getElementById('tabToday');
 const tabSuivis = document.getElementById('tabSuivis');
-const tabSettings = document.getElementById('tabSettings');
 const todayView = document.getElementById('todayView');
 const settingsView = document.getElementById('settingsView');
 const settingsBtn = document.getElementById('settingsBtn');
@@ -72,8 +71,6 @@ function showView(view) {
   tabToday.setAttribute('aria-pressed', String(view === 'today'));
   tabSuivis.classList.toggle('active', view === 'suivis');
   tabSuivis.setAttribute('aria-pressed', String(view === 'suivis'));
-  tabSettings.classList.toggle('active', view === 'settings');
-  tabSettings.setAttribute('aria-pressed', String(view === 'settings'));
   if (settingsBtn) settingsBtn.classList.toggle('active', view === 'settings');
   navHome.classList.toggle('active', view === 'agenda');
   navSuivis.classList.toggle('active', view === 'suivis');
@@ -693,7 +690,6 @@ notifBtn.addEventListener('click', () => {
 tabAgenda.addEventListener('click', () => showView('agenda'));
 tabToday.addEventListener('click', () => showView('today'));
 tabSuivis.addEventListener('click', () => showView('suivis'));
-tabSettings.addEventListener('click', () => showView('settings'));
 if (settingsBtn) settingsBtn.addEventListener('click', () => showView('settings'));
 
 // Interrupteurs de l'onglet Paramètres.
