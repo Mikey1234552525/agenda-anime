@@ -8,17 +8,28 @@
 <title>Agenda anime</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=15">
+<link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
 <header class="header">
-  <h1>🎌 Agenda anime</h1>
+  <div class="header-top">
+    <h1>🎌 Agenda anime</h1>
+    <button id="notifBtn" class="notif-btn on" type="button" aria-pressed="true" aria-label="Activer ou couper les notifications">🔔</button>
+  </div>
   <p class="subtitle">Les sorties anime de chaque jour, tes suivis, et une alerte quand un épisode sort.</p>
   <button id="installBtn" class="install-btn" hidden>📲 Installer l'appli</button>
   <p class="install-hint">Astuce : dans Chrome, Menu ⋮ → « Ajouter à l'écran d'accueil » et l'appli apparaît sur ton téléphone comme une vraie appli.</p>
 </header>
 
+<div id="notifToast" class="toast" role="status" hidden></div>
+
 <main>
+  <nav class="view-tabs" aria-label="Vues de l'appli">
+    <button id="tabAgenda" class="view-tab active" type="button" aria-pressed="true">📅 Agenda</button>
+    <button id="tabSuivis" class="view-tab" type="button" aria-pressed="false">⭐ Suivis <span id="suivisCount"></span></button>
+  </nav>
+
+  <div id="agendaView">
   <nav class="days" id="days" aria-label="Jours de la semaine"></nav>
 
   <div class="controls">
@@ -34,11 +45,6 @@
   </div>
 
   <p id="status" class="status" role="status">Chargement des sorties du jour…</p>
-
-  <section id="followedSection" class="followed-section" hidden>
-    <h2>⭐ Mes anime suivis</h2>
-    <ul id="followedList" class="followed-list"></ul>
-  </section>
 
   <section class="manual-section" aria-label="Ajouter un anime à mes suivis">
     <h2>➕ Ajouter un anime à mes suivis</h2>
@@ -57,13 +63,28 @@
   </section>
 
   <p id="emptyMsg" class="empty" hidden>Aucun anime trouvé pour ce jour / ce filtre.</p>
+  </div>
+
+  <div id="suivisView" hidden>
+  <section id="followedSection" class="followed-section">
+    <h2>⭐ Mes anime suivis</h2>
+    <ul id="followedList" class="followed-list"></ul>
+    <p id="suivisEmpty" class="empty" hidden>Tu ne suis encore aucun anime. Dans l'onglet Agenda, tape sur une cover ou sur « ☆ Suivre » pour en suivre un : tu reviendras ici automatiquement.</p>
+  </section>
+  </div>
 </main>
+
+<nav class="bottom-nav" aria-label="Navigation principale">
+  <button id="navHome" type="button" class="active" aria-label="Agenda">🏠</button>
+  <button id="navSuivis" type="button" aria-label="Mes suivis">⭐</button>
+  <button id="navSearch" type="button" aria-label="Rechercher">🔍</button>
+</nav>
 
 <footer class="footer">
   <p>Source des données : <a href="https://myanimelist.net/" target="_blank" rel="noopener">MyAnimeList</a> via l'API publique Jikan (Adkami n'a pas d'API, les données viennent donc de Jikan — mêmes infos : jour, titre, heure, épisodes). Voir aussi <a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami</a>.</p>
-  <p>🔔 Les notifications push natives ne sont pas possibles sur GitHub Pages seul : Muse te prévient dans le chat quand un épisode d'un anime suivi sort.</p>
+  <p>🔔 La cloche en haut active ou coupe les alertes dans l'appli (quand c'est activé, tes suivis qui sortent aujourd'hui sont signalés). Les notifications push natives ne sont pas possibles sur GitHub Pages seul : Muse te prévient dans le chat quand un épisode d'un anime suivi sort.</p>
 </footer>
 
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>

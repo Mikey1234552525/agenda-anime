@@ -18,6 +18,7 @@ const JS_DAY_TO_INDEX = [6, 0, 1, 2, 3, 4, 5];
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 h
 const FOLLOWED_KEY = 'agenda-anime-followed';
 const SNAPSHOT_KEY = 'agenda-anime-followed-info';
+const NOTIF_KEY = 'agenda-anime-notifs'; // 'on' (défaut) ou 'off'
 
 const daysNav = document.getElementById('days');
 const searchInput = document.getElementById('search');
@@ -33,6 +34,65 @@ const manualForm = document.getElementById('manualForm');
 const manualTitleInput = document.getElementById('manualTitle');
 const manualDaySelect = document.getElementById('manualDay');
 const manualMsgEl = document.getElementById('manualMsg');
+const notifBtn = document.getElementById('notifBtn');
+const notifToast = document.getElementById('notifToast');
+const agendaView = document.getElementById('agendaView');
+const suivisView = document.getElementById('suivisView');
+const tabAgenda = document.getElementById('tabAgenda');
+const tabSuivis = document.getElementById('tabSuivis');
+const suivisCountEl = document.getElementById('suivisCount');
+const suivisEmptyEl = document.getElementById('suivisEmpty');
+const navHome = document.getElementById('navHome');
+const navSuivis = document.getElementById('navSuivis');
+const navSearch = document.getElementById('navSearch');
+
+let currentView = 'agenda'; // 'agenda' | 'suivis'
+
+// --- Vues Agenda / Suivis ---
+function showView(view) {
+  currentView = view;
+  agendaView.hidden = view !== 'agenda';
+  suivisView.hidden = view !== 'suivis';
+  tabAgenda.classList.toggle('active', view === 'agenda');
+  tabAgenda.setAttribute('aria-pressed', String(view === 'agenda'));
+  tabSuivis.classList.toggle('active', view === 'suivis');
+  tabSuivis.setAttribute('aria-pressed', String(view === 'suivis'));
+  navHome.classList.toggle('active', view === 'agenda');
+  navSuivis.classList.toggle('active', view === 'suivis');
+  if (view === 'suivis') renderFollowedSection();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// --- Notifications (bouton cloche) ---
+function getNotifs() {
+  try { return localStorage.getItem(NOTIF_KEY) !== 'off'; }
+  catch { return true; }
+}
+let toastTimer = null;
+function showToast(message) {
+  notifToast.textContent = message;
+  notifToast.hidden = false;
+  requestAnimationFrame(() => notifToast.classList.add('show'));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    notifToast.classList.remove('show');
+    setTimeout(() => { notifToast.hidden = true; }, 300);
+  }, 2500);
+}
+function applyNotifs(showFeedback) {
+  const on = getNotifs();
+  notifBtn.classList.toggle('on', on);
+  notifBtn.classList.toggle('off', !on);
+  notifBtn.textContent = on ? '🔔' : '🔕';
+  notifBtn.setAttribute('aria-pressed', String(on));
+  if (showFeedback) {
+    notifBtn.classList.remove('ring');
+    void notifBtn.offsetWidth; // relance l'animation
+    notifBtn.classList.add('ring');
+    showToast(on ? '🔔 Notifications activées' : '🔕 Notifications désactivées');
+  }
+  renderFollowedSection();
+}
 
 let currentDay = DAYS[JS_DAY_TO_INDEX[new Date().getDay()]].key;
 let currentItems = [];
@@ -160,7 +220,8 @@ function toggleFollow(anime) {
   const ids = getFollowed();
   const snapshots = getSnapshots();
   const i = ids.indexOf(anime.mal_id);
-  if (i >= 0) {
+  const wasFollowing = i >= 0;
+  if (wasFollowing) {
     ids.splice(i, 1);
     delete snapshots[anime.mal_id];
   } else {
@@ -175,6 +236,8 @@ function toggleFollow(anime) {
   saveFollowed(ids, snapshots);
   renderList();
   renderFollowedSection();
+  // Quand on suit un anime, on bascule sur l'onglet spécial Suivis.
+  if (!wasFollowing) showView('suivis');
 }
 
 function esc(s) {
@@ -267,8 +330,9 @@ function renderList() {
   animeListEl.innerHTML = '';
   emptyMsgEl.hidden = items.length > 0;
 
-  items.forEach((a) => {
+  items.forEach((a, i) => {
     const li = document.createElement('li');
+    li.style.animationDelay = Math.min(i, 12) * 40 + 'ms';
     const img = a.images && a.images.jpg ? a.images.jpg.image_url : '';
     const title = a.title_english || a.title || 'Sans titre';
     const time = a.broadcast && a.broadcast.time ? a.broadcast.time + ' JST' : 'Heure non indiquée';
@@ -335,13 +399,11 @@ function renderList() {
 function renderFollowedSection() {
   const snapshots = getSnapshots();
   const ids = getFollowed();
-  if (ids.length === 0) {
-    followedSection.hidden = true;
-    followedListEl.innerHTML = '';
-    return;
-  }
-  followedSection.hidden = false;
+  if (suivisCountEl) suivisCountEl.textContent = ids.length ? '(' + ids.length + ')' : '';
+  if (suivisEmptyEl) suivisEmptyEl.hidden = ids.length > 0;
   followedListEl.innerHTML = '';
+  const notifsOn = getNotifs();
+  const today = todayKey();
   ids.forEach((id) => {
     const info = snapshots[id] || { title: 'Anime #' + id };
     const li = document.createElement('li');
@@ -358,7 +420,8 @@ function renderFollowedSection() {
       thumb +
       '<span class="followed-title-wrap" style="flex:1;min-width:0"><strong class="followed-title" title="' + esc(info.title) + '">' + esc(info.title) + '</strong>' +
       (info.day ? ' <small>· ' + esc(dayLabel(info.day)) + '</small>' : '') +
-      (info.manual ? ' <small>· ajouté manuellement</small>' : '') + '</span>' +
+      (info.manual ? ' <small>· ajouté manuellement</small>' : '') +
+      (notifsOn && info.day === today ? ' <small class="today-badge">🔔 Sort aujourd\'hui</small>' : '') + '</span>' +
       '<span class="followed-actions"><a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami ↗</a>' +
       (info.url ? ' · <a href="' + esc(info.url) + '" target="_blank" rel="noopener">MAL ↗</a>' : '') +
       ' · <button class="unfollow-btn" type="button">✕ Retirer</button></span>';
@@ -471,10 +534,26 @@ if (manualForm) {
     manualMsgEl.classList.toggle('error', !result.ok);
     if (result.ok) {
       manualTitleInput.value = '';
-      followedSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showView('suivis');
     }
   });
 }
+
+// Bouton cloche : active / coupe les notifications dans l'appli.
+notifBtn.addEventListener('click', () => {
+  try { localStorage.setItem(NOTIF_KEY, getNotifs() ? 'off' : 'on'); } catch { /* stockage indisponible */ }
+  applyNotifs(true);
+});
+
+// Onglets Agenda / Suivis + barre de navigation du bas
+tabAgenda.addEventListener('click', () => showView('agenda'));
+tabSuivis.addEventListener('click', () => showView('suivis'));
+navHome.addEventListener('click', () => showView('agenda'));
+navSuivis.addEventListener('click', () => showView('suivis'));
+navSearch.addEventListener('click', () => {
+  showView('agenda');
+  searchInput.focus();
+});
 
 // Installation PWA
 let deferredPrompt = null;
@@ -499,5 +578,6 @@ if ('serviceWorker' in navigator) {
 }
 
 renderDays();
+applyNotifs(false);
 renderFollowedSection();
 loadDay();
