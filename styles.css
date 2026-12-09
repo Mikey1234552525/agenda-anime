@@ -481,6 +481,9 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
   align-items: center;
   margin-top: 8px;
 }
+/* L'attribut hidden doit gagner sur display:flex, sinon le sélecteur
+   reste visible en permanence sous la barre. */
+.manual-options[hidden] { display: none; }
 .manual-options select {
   padding: 10px 12px;
   border: 1px solid var(--border);
