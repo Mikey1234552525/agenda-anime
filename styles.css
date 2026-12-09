@@ -550,6 +550,9 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 .switch input:checked + .slider { background: var(--accent); }
 .switch input:checked + .slider::before { transform: translateX(22px); }
 .danger-btn { background: transparent; border: 1px solid #ff5c8a; color: #ff5c8a; border-radius: 999px; padding: 8px 14px; font-weight: 700; flex-shrink: 0; cursor: pointer; }
+.theme-swatches { display: flex; gap: 10px; flex-shrink: 0; }
+.theme-swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; transition: transform 0.15s ease; }
+.theme-swatch.active { border-color: #fff; transform: scale(1.15); }
 
 /* Petit compte à rebours sous chaque anime suivi. */
 .followed-countdown { font-size: 0.8rem; font-weight: 700; color: var(--accent2); }

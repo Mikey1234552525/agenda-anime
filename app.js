@@ -189,6 +189,19 @@ function showToast(message) {
     setTimeout(() => { notifToast.hidden = true; }, 300);
   }, 2500);
 }
+// --- Couleur de l'appli ---
+const THEME_KEY = 'agenda-anime-accent';
+const DEFAULT_ACCENT = '#ef8fa3';
+function getAccent() {
+  try { return localStorage.getItem(THEME_KEY) || DEFAULT_ACCENT; }
+  catch { return DEFAULT_ACCENT; }
+}
+function applyAccent(color) {
+  document.documentElement.style.setProperty('--accent', color);
+  document.querySelectorAll('.theme-swatch').forEach((b) => b.classList.toggle('active', b.dataset.color === color));
+}
+applyAccent(getAccent());
+
 // --- Paramètres ---
 const COUNTDOWN_KEY = 'agenda-anime-countdowns';
 function getCountdowns() {
@@ -711,6 +724,13 @@ if (resetFollowedBtn) resetFollowedBtn.addEventListener('click', () => {
     showToast('Suivis réinitialisés.');
   }
 });
+
+// Pastilles de couleur : changent la couleur principale de l'appli.
+document.querySelectorAll('.theme-swatch').forEach((b) => b.addEventListener('click', () => {
+  const color = b.dataset.color;
+  try { localStorage.setItem(THEME_KEY, color); } catch { /* stockage indisponible */ }
+  applyAccent(color);
+}));
 
 // Petite flèche « remonter en haut » : apparaît quand on a défilé.
 if (topBtn) {
