@@ -243,6 +243,7 @@ function getCountdowns() {
 function renderSettings() {
   if (setNotifs) setNotifs.checked = getNotifs();
   if (setCountdowns) setCountdowns.checked = getCountdowns();
+  renderAccount();
 }
 
 function applyNotifs(showFeedback) {
@@ -260,6 +261,235 @@ function applyNotifs(showFeedback) {
   }
   renderFollowedSection();
 }
+
+// --- Compte Firebase : suivis et réglages synchronisés en ligne ---
+// La config est une clé cliente publique par conception ; la sécurité
+// vient des règles Firestore (chaque utilisateur ne voit que son doc).
+// Si le SDK ne charge pas (hors ligne), tout continue en localStorage.
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyBvZtn4JSUIc8qrsbhh94O9BwzF--BQ6nE',
+  authDomain: 'agenda-anime-edae1.firebaseapp.com',
+  projectId: 'agenda-anime-edae1',
+  storageBucket: 'agenda-anime-edae1.firebasestorage.app',
+  messagingSenderId: '596936783008',
+  appId: '1:596936783008:web:9093883dbda47332c005c5',
+};
+const accountStatusEl = document.getElementById('accountStatus');
+const googleSignInBtn = document.getElementById('googleSignInBtn');
+const emailAuthForm = document.getElementById('emailAuthForm');
+const accountEmailInput = document.getElementById('accountEmail');
+const accountPasswordInput = document.getElementById('accountPassword');
+const emailSignUpBtn = document.getElementById('emailSignUpBtn');
+const accountMsgEl = document.getElementById('accountMsg');
+const signOutBtn = document.getElementById('signOutBtn');
+let firebaseApp = null;
+let firebaseAuth = null;
+let firebaseDb = null;
+let cloudUser = null; // utilisateur Firebase connecté (null sinon)
+let cloudSyncTimer = null;
+
+try {
+  if (typeof firebase !== 'undefined' && firebase.apps) {
+    firebaseApp = firebase.apps.length ? firebase.apps[0] : firebase.initializeApp(FIREBASE_CONFIG);
+    firebaseAuth = firebase.auth();
+    firebaseDb = firebase.firestore();
+  }
+} catch { /* SDK indisponible : localStorage seul */ }
+
+function firebaseReady() {
+  return !!(firebaseApp && firebaseAuth && firebaseDb);
+}
+
+function accountMsg(text) {
+  if (accountMsgEl) accountMsgEl.textContent = text || '';
+}
+
+function friendlyAuthError(err) {
+  const messages = {
+    'auth/invalid-email': 'Adresse e-mail invalide.',
+    'auth/user-disabled': 'Ce compte est désactivé.',
+    'auth/user-not-found': 'Aucun compte avec cette adresse e-mail.',
+    'auth/wrong-password': 'Mot de passe incorrect.',
+    'auth/email-already-in-use': 'Un compte existe déjà avec cette adresse e-mail.',
+    'auth/weak-password': 'Mot de passe trop faible (6 caractères minimum).',
+    'auth/network-request-failed': 'Pas de connexion réseau.',
+    'auth/too-many-requests': 'Trop de tentatives, réessaie plus tard.',
+    'auth/popup-closed-by-user': 'Connexion annulée.',
+    'auth/cancelled-popup-request': 'Une autre connexion était déjà en cours.',
+    'auth/unauthorized-domain': 'Ce site n\u2019est pas encore autorisé pour la connexion Google (réglage à faire dans la console Firebase).',
+  };
+  if (err && err.code && messages[err.code]) return messages[err.code];
+  return 'Réessaie plus tard.';
+}
+
+function renderAccount() {
+  if (!accountStatusEl) return;
+  if (!firebaseReady()) {
+    accountStatusEl.textContent = 'Compte indisponible pour le moment (vérifie ta connexion). Tes suivis restent enregistrés sur ce téléphone.';
+    if (googleSignInBtn) googleSignInBtn.hidden = true;
+    if (emailAuthForm) emailAuthForm.hidden = true;
+    if (signOutBtn) signOutBtn.hidden = true;
+    return;
+  }
+  if (cloudUser) {
+    accountStatusEl.textContent = 'Connecté en tant que ' + (cloudUser.email || 'compte Google') + '. Tes suivis et tes réglages sont synchronisés sur tous tes appareils.';
+    if (googleSignInBtn) googleSignInBtn.hidden = true;
+    if (emailAuthForm) emailAuthForm.hidden = true;
+    if (signOutBtn) signOutBtn.hidden = false;
+  } else {
+    accountStatusEl.textContent = 'Non connecté. Connecte-toi pour garder tes suivis et tes réglages sur tous tes appareils.';
+    if (googleSignInBtn) googleSignInBtn.hidden = false;
+    if (emailAuthForm) emailAuthForm.hidden = false;
+    if (signOutBtn) signOutBtn.hidden = true;
+  }
+}
+
+// Données locales complètes, telles qu'on les enregistre dans le cloud.
+function collectLocalData() {
+  return {
+    followed: getFollowed(),
+    snapshots: getSnapshots(),
+    prefs: {
+      notifs: getNotifs() ? 'on' : 'off',
+      countdowns: getCountdowns(),
+      accent: getAccent(),
+    },
+  };
+}
+
+// Écrit les données locales dans le cloud, avec un petit délai
+// anti-rebond (on ne réécrit pas à chaque appui).
+function scheduleCloudSave() {
+  if (!firebaseReady() || !cloudUser) return;
+  clearTimeout(cloudSyncTimer);
+  cloudSyncTimer = setTimeout(() => { saveToCloud(); }, 800);
+}
+
+async function saveToCloud() {
+  if (!firebaseReady() || !cloudUser) return;
+  try {
+    await firebaseDb.collection('users').doc(cloudUser.uid).set(collectLocalData(), { merge: true });
+  } catch { /* hors ligne : on reste en local, on réessaiera au prochain changement */ }
+}
+
+// À la connexion : si le document cloud n'existe pas, on l'envoie depuis
+// le local ; sinon on fusionne (union des suivis, préférences cloud
+// prioritaires sauf si absentes), puis on renvoie le résultat.
+async function syncFromCloud(user) {
+  if (!firebaseReady()) return;
+  try {
+    const ref = firebaseDb.collection('users').doc(user.uid);
+    const snap = await ref.get();
+    if (!snap.exists) {
+      await ref.set(collectLocalData());
+      return;
+    }
+    const cloud = snap.data() || {};
+    const local = collectLocalData();
+    const mergedIds = Array.from(new Set([
+      ...local.followed,
+      ...(Array.isArray(cloud.followed) ? cloud.followed : []),
+    ]));
+    const mergedSnaps = Object.assign({}, cloud.snapshots || {}, local.snapshots || {});
+    saveFollowed(mergedIds, mergedSnaps);
+    const prefs = cloud.prefs || {};
+    if (prefs.notifs === 'on' || prefs.notifs === 'off') {
+      try { localStorage.setItem(NOTIF_KEY, prefs.notifs); } catch { /* stockage indisponible */ }
+    }
+    if (typeof prefs.countdowns === 'boolean') {
+      try { localStorage.setItem(COUNTDOWN_KEY, prefs.countdowns ? 'on' : 'off'); } catch { /* stockage indisponible */ }
+    }
+    if (typeof prefs.accent === 'string' && prefs.accent) {
+      try { localStorage.setItem(THEME_KEY, prefs.accent); } catch { /* stockage indisponible */ }
+    }
+    applyAccent(getAccent());
+    applyNotifs(false);
+    renderList();
+    renderFollowedSection();
+    renderToday();
+    refreshCountdowns();
+    await ref.set(collectLocalData(), { merge: true });
+  } catch { /* cloud indisponible : on reste en local */ }
+}
+
+async function signInWithGoogle() {
+  if (!firebaseReady()) { accountMsg('La connexion est indisponible pour le moment (vérifie ta connexion).'); return; }
+  const provider = new firebase.auth.GoogleAuthProvider();
+  try {
+    await firebaseAuth.signInWithPopup(provider);
+  } catch (err) {
+    // Sur téléphone, la fenêtre surgissante est souvent bloquée : on
+    // passe par une redirection vers Google, qui revient ensuite ici.
+    if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+      try { await firebaseAuth.signInWithRedirect(provider); }
+      catch (e2) { accountMsg('Connexion Google impossible : ' + friendlyAuthError(e2)); }
+      return;
+    }
+    accountMsg('Connexion Google impossible : ' + friendlyAuthError(err));
+  }
+}
+
+async function signInWithEmail() {
+  if (!firebaseReady()) { accountMsg('La connexion est indisponible pour le moment (vérifie ta connexion).'); return; }
+  const email = accountEmailInput ? accountEmailInput.value.trim() : '';
+  const password = accountPasswordInput ? accountPasswordInput.value : '';
+  if (!email || password.length < 6) {
+    accountMsg('Écris ton adresse e-mail et un mot de passe d\u2019au moins 6 caractères.');
+    return;
+  }
+  try {
+    await firebaseAuth.signInWithEmailAndPassword(email, password);
+    accountMsg('');
+  } catch (err) {
+    accountMsg('Connexion impossible : ' + friendlyAuthError(err));
+  }
+}
+
+async function signUpWithEmail() {
+  if (!firebaseReady()) { accountMsg('La connexion est indisponible pour le moment (vérifie ta connexion).'); return; }
+  const email = accountEmailInput ? accountEmailInput.value.trim() : '';
+  const password = accountPasswordInput ? accountPasswordInput.value : '';
+  if (!email || password.length < 6) {
+    accountMsg('Écris ton adresse e-mail et un mot de passe d\u2019au moins 6 caractères.');
+    return;
+  }
+  try {
+    await firebaseAuth.createUserWithEmailAndPassword(email, password);
+    accountMsg('');
+  } catch (err) {
+    accountMsg('Création du compte impossible : ' + friendlyAuthError(err));
+  }
+}
+
+async function signOutAccount() {
+  if (!firebaseReady()) return;
+  try { await firebaseAuth.signOut(); } catch { /* déjà déconnecté */ }
+  // Les données locales restent sur le téléphone : rien n'est effacé.
+  showToast('Déconnecté. Tes suivis restent sur ce téléphone.');
+}
+
+if (firebaseAuth) {
+  firebaseAuth.getRedirectResult().catch((err) => {
+    accountMsg('Connexion Google impossible : ' + friendlyAuthError(err));
+  });
+  firebaseAuth.onAuthStateChanged((user) => {
+    const wasConnected = !!cloudUser;
+    cloudUser = user || null;
+    renderAccount();
+    if (user && !wasConnected) {
+      syncFromCloud(user);
+      showToast('Connecté : tes suivis sont synchronisés.');
+    }
+  });
+}
+
+if (googleSignInBtn) googleSignInBtn.addEventListener('click', signInWithGoogle);
+if (emailAuthForm) emailAuthForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  signInWithEmail();
+});
+if (emailSignUpBtn) emailSignUpBtn.addEventListener('click', signUpWithEmail);
+if (signOutBtn) signOutBtn.addEventListener('click', signOutAccount);
 
 let currentDay = DAYS[JS_DAY_TO_INDEX[new Date().getDay()]].key;
 let currentItems = [];
@@ -310,6 +540,7 @@ function getSnapshots() {
 function saveFollowed(ids, snapshots) {
   localStorage.setItem(FOLLOWED_KEY, JSON.stringify(ids));
   localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(snapshots));
+  scheduleCloudSave();
 }
 
 function isFollowed(malId) {
@@ -735,6 +966,7 @@ if (manualForm) {
 notifBtn.addEventListener('click', () => {
   try { localStorage.setItem(NOTIF_KEY, getNotifs() ? 'off' : 'on'); } catch { /* stockage indisponible */ }
   applyNotifs(true);
+  scheduleCloudSave();
 });
 
 // Onglets Agenda / Aujourd'hui / Suivis / Paramètres + barre du bas
@@ -754,10 +986,12 @@ if (settingsBtn) settingsBtn.addEventListener('click', () => showView('settings'
 if (setNotifs) setNotifs.addEventListener('change', () => {
   try { localStorage.setItem(NOTIF_KEY, setNotifs.checked ? 'on' : 'off'); } catch { /* stockage indisponible */ }
   applyNotifs(true);
+  scheduleCloudSave();
 });
 if (setCountdowns) setCountdowns.addEventListener('change', () => {
   try { localStorage.setItem(COUNTDOWN_KEY, setCountdowns.checked ? 'on' : 'off'); } catch { /* stockage indisponible */ }
   renderFollowedSection();
+  scheduleCloudSave();
 });
 if (resetFollowedBtn) resetFollowedBtn.addEventListener('click', () => {
   if (!getFollowed().length) { showToast('Tu ne suis aucun anime.'); return; }
@@ -775,6 +1009,7 @@ document.querySelectorAll('.theme-swatch').forEach((b) => b.addEventListener('cl
   const color = b.dataset.color;
   try { localStorage.setItem(THEME_KEY, color); } catch { /* stockage indisponible */ }
   applyAccent(color);
+  scheduleCloudSave();
 }));
 
 // Petite flèche « remonter en haut » : apparaît quand on a défilé.
@@ -815,5 +1050,6 @@ if ('serviceWorker' in navigator) {
 
 renderDays();
 applyNotifs(false);
+renderAccount();
 renderFollowedSection();
 loadDay();

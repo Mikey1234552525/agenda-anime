@@ -8,7 +8,7 @@
 <title>Agenda anime</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=43">
+<link rel="stylesheet" href="styles.css?v=44">
 </head>
 <body>
 <header class="header">
@@ -102,12 +102,28 @@
         <button type="button" class="theme-swatch" data-color="#ff6b6b" style="background:#ff6b6b" aria-label="Rouge"></button>
       </div>
     </div>
+    <div class="setting-row setting-row-wrap">
+      <div class="setting-text"><h3>👤 Compte</h3><p id="accountStatus">Non connecté. Connecte-toi pour garder tes suivis et tes réglages sur tous tes appareils.</p></div>
+      <div class="account-box">
+        <button id="googleSignInBtn" class="account-btn" type="button">Se connecter avec Google</button>
+        <form id="emailAuthForm" class="account-form">
+          <input type="email" id="accountEmail" placeholder="Adresse e-mail" aria-label="Adresse e-mail" autocomplete="email" required>
+          <input type="password" id="accountPassword" placeholder="Mot de passe (6 caractères min.)" aria-label="Mot de passe" autocomplete="current-password" required minlength="6">
+          <div class="account-form-btns">
+            <button type="submit" class="account-btn" id="emailSignInBtn">Se connecter</button>
+            <button type="button" class="account-btn account-btn-ghost" id="emailSignUpBtn">Créer un compte</button>
+          </div>
+        </form>
+        <p id="accountMsg" class="status account-msg" role="status"></p>
+        <button id="signOutBtn" class="danger-btn" type="button" hidden>Se déconnecter</button>
+      </div>
+    </div>
     <div class="setting-row">
       <div class="setting-text"><h3>🗑️ Réinitialiser mes suivis</h3><p>Retirer tous les anime suivis d'un coup.</p></div>
       <button id="resetFollowedBtn" class="danger-btn" type="button">Tout retirer</button>
     </div>
     <div class="setting-row">
-      <div class="setting-text"><h3>ℹ️ À propos</h3><p>Agenda anime v43 — sorties de la semaine du 7 au 13 déc. 2026, données Adkami. <a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami ↗</a> · <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+      <div class="setting-text"><h3>ℹ️ À propos</h3><p>Agenda anime v44 — sorties de la semaine du 7 au 13 déc. 2026, données Adkami. <a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami ↗</a> · <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
     </div>
   </section>
   </div>
@@ -127,6 +143,9 @@
   <p>🔔 La cloche en haut active ou coupe les alertes dans l'appli (quand c'est activé, tes suivis qui sortent aujourd'hui sont signalés). Les notifications push natives ne sont pas possibles sur GitHub Pages seul : Muse te prévient dans le chat quand un épisode d'un anime suivi sort.</p>
 </footer>
 
-<script src="app.js?v=39"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="app.js?v=40"></script>
 </body>
 </html>
