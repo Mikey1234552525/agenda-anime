@@ -38,28 +38,74 @@ const notifToast = document.getElementById('notifToast');
 const agendaView = document.getElementById('agendaView');
 const suivisView = document.getElementById('suivisView');
 const tabAgenda = document.getElementById('tabAgenda');
+const tabToday = document.getElementById('tabToday');
 const tabSuivis = document.getElementById('tabSuivis');
+const todayView = document.getElementById('todayView');
+const todayListEl = document.getElementById('todayList');
+const todayEmptyEl = document.getElementById('todayEmpty');
+const todayTitleEl = document.getElementById('todayTitle');
 const suivisCountEl = document.getElementById('suivisCount');
 const suivisEmptyEl = document.getElementById('suivisEmpty');
 const navHome = document.getElementById('navHome');
 const navSuivis = document.getElementById('navSuivis');
 const navSearch = document.getElementById('navSearch');
 
-let currentView = 'agenda'; // 'agenda' | 'suivis'
+let currentView = 'agenda'; // 'agenda' | 'today' | 'suivis'
 
-// --- Vues Agenda / Suivis ---
+// --- Vues Agenda / Sort aujourd'hui / Suivis ---
 function showView(view) {
   currentView = view;
   agendaView.hidden = view !== 'agenda';
+  todayView.hidden = view !== 'today';
   suivisView.hidden = view !== 'suivis';
   tabAgenda.classList.toggle('active', view === 'agenda');
   tabAgenda.setAttribute('aria-pressed', String(view === 'agenda'));
+  tabToday.classList.toggle('active', view === 'today');
+  tabToday.setAttribute('aria-pressed', String(view === 'today'));
   tabSuivis.classList.toggle('active', view === 'suivis');
   tabSuivis.setAttribute('aria-pressed', String(view === 'suivis'));
   navHome.classList.toggle('active', view === 'agenda');
   navSuivis.classList.toggle('active', view === 'suivis');
+  if (view === 'today') renderToday();
   if (view === 'suivis') renderFollowedSection();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// --- Onglet « Sort aujourd'hui » : les sorties du jour, triées par heure,
+// avec l'heure à côté du titre. ---
+function timeMinutes(a) {
+  const t = a.broadcast && a.broadcast.time ? a.broadcast.time : '';
+  const m = /^(\d{1,2}):(\d{2})/.exec(t);
+  return m ? (+m[1]) * 60 + (+m[2]) : 24 * 60;
+}
+async function renderToday() {
+  if (!todayListEl) return;
+  const today = todayKey();
+  const found = DAYS.find((d) => d.key === today);
+  if (todayTitleEl) todayTitleEl.textContent = 'Sort aujourd\'hui' + (found ? ' · ' + found.full : '');
+  const dataJson = await fetchDataJson();
+  const localItems = Array.isArray(dataJson.days[today]) ? dataJson.days[today] : [];
+  const items = mergeItems(localItems, manualItemsForDay(today))
+    .slice()
+    .sort((a, b) => timeMinutes(a) - timeMinutes(b));
+  todayListEl.innerHTML = '';
+  if (todayEmptyEl) todayEmptyEl.hidden = items.length > 0;
+  items.forEach((a) => {
+    const title = a.title_english || a.title || 'Sans titre';
+    const time = a.broadcast && a.broadcast.time ? a.broadcast.time : '—';
+    const following = isFollowed(a.mal_id);
+    const li = document.createElement('li');
+    li.className = 'today-row';
+    li.innerHTML =
+      '<span class="today-time">' + esc(time) + '</span>' +
+      '<span class="today-title">' + esc(title) + '</span>' +
+      '<span class="today-ep">' + (a.episodes ? 'Ép. ' + a.episodes : '') + '</span>' +
+      '<button class="follow-btn' + (following ? ' following' : '') + '" type="button" aria-label="Suivre ou ne plus suivre">' +
+        (following ? '★' : '☆') +
+      '</button>';
+    li.querySelector('.follow-btn').addEventListener('click', () => toggleFollow(a, today));
+    todayListEl.appendChild(li);
+  });
 }
 
 // --- Notifications (bouton cloche) ---
@@ -215,7 +261,7 @@ function mergeItems(baseItems, extraItems) {
   return baseItems.concat(extraItems.filter((a) => !seen.has(String(a.mal_id))));
 }
 
-function toggleFollow(anime) {
+function toggleFollow(anime, dayKey) {
   const ids = getFollowed();
   const snapshots = getSnapshots();
   const i = ids.indexOf(anime.mal_id);
@@ -228,15 +274,17 @@ function toggleFollow(anime) {
     snapshots[anime.mal_id] = {
       title: anime.title_english || anime.title,
       image: anime.images && anime.images.jpg ? anime.images.jpg.image_url : '',
-      day: currentDay,
+      day: dayKey || currentDay,
       url: anime.url || '',
     };
   }
   saveFollowed(ids, snapshots);
   renderList();
   renderFollowedSection();
-  // Quand on suit un anime, on bascule sur l'onglet spécial Suivis.
-  if (!wasFollowing) showView('suivis');
+  renderToday();
+  // Quand on suit un anime depuis l'Agenda, on bascule sur l'onglet
+  // spécial Suivis. Depuis « Sort aujourd'hui », on reste sur place.
+  if (!wasFollowing && currentView === 'agenda') showView('suivis');
 }
 
 function esc(s) {
@@ -542,6 +590,7 @@ notifBtn.addEventListener('click', () => {
 
 // Onglets Agenda / Suivis + barre de navigation du bas
 tabAgenda.addEventListener('click', () => showView('agenda'));
+tabToday.addEventListener('click', () => showView('today'));
 tabSuivis.addEventListener('click', () => showView('suivis'));
 navHome.addEventListener('click', () => showView('agenda'));
 navSuivis.addEventListener('click', () => showView('suivis'));

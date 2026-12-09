@@ -8,7 +8,7 @@
 <title>Agenda anime</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=21">
+<link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body>
 <header class="header">
@@ -24,6 +24,7 @@
 <main>
   <nav class="view-tabs" aria-label="Vues de l'appli">
     <button id="tabAgenda" class="view-tab active" type="button" aria-pressed="true">📅 Agenda</button>
+    <button id="tabToday" class="view-tab" type="button" aria-pressed="false">🕐 Sort aujourd'hui</button>
     <button id="tabSuivis" class="view-tab" type="button" aria-pressed="false">⭐ Suivis <span id="suivisCount"></span></button>
   </nav>
 
@@ -60,6 +61,14 @@
   <p id="emptyMsg" class="empty" hidden>Aucun anime trouvé pour ce jour / ce filtre.</p>
   </div>
 
+  <div id="todayView" hidden>
+  <section>
+    <h2 id="todayTitle" class="day-title">Sort aujourd'hui</h2>
+    <ul id="todayList" class="today-list"></ul>
+    <p id="todayEmpty" class="empty" hidden>Aucun épisode ne sort aujourd'hui.</p>
+  </section>
+  </div>
+
   <div id="suivisView" hidden>
   <section id="followedSection" class="followed-section">
     <h2>⭐ Mes anime suivis</h2>
@@ -80,6 +89,6 @@
   <p>🔔 La cloche en haut active ou coupe les alertes dans l'appli (quand c'est activé, tes suivis qui sortent aujourd'hui sont signalés). Les notifications push natives ne sont pas possibles sur GitHub Pages seul : Muse te prévient dans le chat quand un épisode d'un anime suivi sort.</p>
 </footer>
 
-<script src="app.js?v=21"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>
