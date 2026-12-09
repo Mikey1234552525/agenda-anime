@@ -9,6 +9,7 @@
   --border: #2e2e4a;
   --header-mid: #2b1055;
   --header-end: #3d0c3d;
+  --glow: rgba(239, 143, 163, 0.14);
   --radius: 14px;
 }
 
@@ -16,7 +17,11 @@
 
 body {
   margin: 0;
-  background: var(--bg);
+  /* Fond : halo lumineux de la couleur du thème en haut, qui se fond
+     dans le fond sombre — pour que le fond soit beau quand on change. */
+  background:
+    radial-gradient(900px 320px at 50% 0%, var(--glow), transparent 70%),
+    var(--bg);
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;

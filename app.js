@@ -217,7 +217,7 @@ function applyAccent(color) {
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   if (color === DEFAULT_ACCENT) {
     // Couleurs d'origine : on retire les surcharges.
-    ['--bg', '--bg-card', '--bg-card2', '--border', '--header-mid', '--header-end'].forEach((v) => root.style.removeProperty(v));
+    ['--bg', '--bg-card', '--bg-card2', '--border', '--header-mid', '--header-end', '--glow'].forEach((v) => root.style.removeProperty(v));
     if (themeMeta) themeMeta.setAttribute('content', '#0f0f1a');
   } else {
     const h = hexToHue(color);
@@ -227,6 +227,7 @@ function applyAccent(color) {
     root.style.setProperty('--border', 'hsl(' + h + ', 25%, 20%)');
     root.style.setProperty('--header-mid', 'hsl(' + h + ', 50%, 16%)');
     root.style.setProperty('--header-end', 'hsl(' + h + ', 55%, 12%)');
+    root.style.setProperty('--glow', 'hsla(' + h + ', 70%, 60%, 0.18)');
     if (themeMeta) themeMeta.setAttribute('content', 'hsl(' + h + ', 40%, 6%)');
   }
   document.querySelectorAll('.theme-swatch').forEach((b) => b.classList.toggle('active', b.dataset.color === color));
