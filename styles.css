@@ -498,6 +498,29 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 .today-ep { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
 .today-row .follow-btn { flex-shrink: 0; padding: 6px 10px; }
 
+/* Petite flèche pour remonter en haut : visible seulement quand on a
+   défilé, en bas à droite au-dessus de la barre de navigation. */
+.top-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 96px;
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-card2);
+  color: var(--text);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.top-btn.show { opacity: 1; pointer-events: auto; }
+
 .unfollow-btn {
   padding: 4px 10px;
   border: 1px solid var(--border);
