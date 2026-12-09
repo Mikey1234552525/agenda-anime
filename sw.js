@@ -1,4 +1,4 @@
-const CACHE_NAME = 'agenda-anime-v1';
+const CACHE_NAME = 'agenda-anime-v2';
 const APP_SHELL = ['.', 'index.html', 'styles.css', 'app.js', 'manifest.json', 'data.json'];
 
 self.addEventListener('install', (event) => {
@@ -21,6 +21,20 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   // Ne jamais mettre en cache les données Jikan : elles doivent rester fraîches.
   if (url.hostname === 'api.jikan.moe') return;
+  // data.json et app.js : réseau d'abord, sinon cache — sinon le téléphone
+  // garde indéfiniment l'ancienne version vide.
+  if (url.pathname.endsWith('data.json') || url.pathname.endsWith('app.js')) {
+    event.respondWith(
+      fetch(event.request)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then(
       (cached) => cached || fetch(event.request).catch(() => caches.match('index.html'))
