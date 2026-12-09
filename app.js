@@ -44,6 +44,10 @@ const todayView = document.getElementById('todayView');
 const todayListEl = document.getElementById('todayList');
 const todayEmptyEl = document.getElementById('todayEmpty');
 const todayTitleEl = document.getElementById('todayTitle');
+const nextBannerEl = document.getElementById('nextBanner');
+const nextTitleEl = document.getElementById('nextTitle');
+const nextMetaEl = document.getElementById('nextMeta');
+const nextCountdownEl = document.getElementById('nextCountdown');
 const suivisCountEl = document.getElementById('suivisCount');
 const suivisEmptyEl = document.getElementById('suivisEmpty');
 const navHome = document.getElementById('navHome');
@@ -71,6 +75,77 @@ function showView(view) {
   if (view === 'suivis') renderFollowedSection();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+// --- Compte à rebours ---
+// Les heures de data.json sont celles affichées dans l'appli : on les
+// interprète dans le fuseau du téléphone.
+let weekData = { days: {} };
+function episodeDate(dayKey, timeStr) {
+  const today = new Date();
+  const todayIdx = JS_DAY_TO_INDEX[today.getDay()];
+  const dayIdx = DAYS.findIndex((d) => d.key === dayKey);
+  const offset = (dayIdx - todayIdx + 7) % 7;
+  const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
+  const m = /^(\d{1,2}):(\d{2})/.exec(timeStr || '');
+  if (m) date.setHours(+m[1], +m[2], 0, 0);
+  return date;
+}
+function formatDuration(ms, withSeconds) {
+  if (ms <= 0) return '';
+  const s = Math.floor(ms / 1000);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  if (h > 0) return withSeconds
+    ? h + ' h ' + String(m).padStart(2, '0') + ' min ' + String(sec).padStart(2, '0') + ' s'
+    : h + ' h ' + String(m).padStart(2, '0');
+  if (m > 0) return withSeconds
+    ? m + ' min ' + String(sec).padStart(2, '0') + ' s'
+    : m + ' min';
+  return withSeconds ? sec + ' s' : sec + ' s';
+}
+function nextEpisode() {
+  const now = new Date();
+  let best = null;
+  DAYS.forEach((d) => {
+    const items = weekData.days[d.key] || [];
+    items.forEach((a) => {
+      const time = a.broadcast && a.broadcast.time ? a.broadcast.time : '';
+      if (!time) return;
+      const date = episodeDate(d.key, time);
+      if (date > now && (!best || date < best.date)) best = { date, item: a, day: d.key };
+    });
+  });
+  return best;
+}
+function updateNextBanner() {
+  if (!nextBannerEl) return;
+  const next = nextEpisode();
+  if (!next) { nextBannerEl.hidden = true; return; }
+  nextBannerEl.hidden = false;
+  const a = next.item;
+  const title = a.title_english || a.title || 'Sans titre';
+  nextTitleEl.textContent = title;
+  nextMetaEl.textContent = 'Ép. ' + (a.episodes || '—') + ' • ' + (a.broadcast && a.broadcast.time ? a.broadcast.time : '') +
+    (next.day !== todayKey() ? ' • ' + dayLabel(next.day) : '');
+  const left = formatDuration(next.date - Date.now(), true);
+  nextCountdownEl.textContent = left ? '⏳ ' + left : "C'est maintenant !";
+}
+function refreshCountdowns() {
+  document.querySelectorAll('[data-target]').forEach((el) => {
+    const diff = +el.dataset.target - Date.now();
+    if (diff > 0) {
+      el.textContent = '⏳ Dans ' + formatDuration(diff, false);
+      el.classList.remove('done');
+    } else {
+      el.textContent = '✅ Sorti';
+      el.classList.add('done');
+    }
+  });
+  updateNextBanner();
+}
+setInterval(refreshCountdowns, 1000);
+refreshCountdowns();
 
 // --- Onglet « Aujourd'hui » : les sorties du jour, triées par heure,
 // avec l'heure à côté du titre. ---
@@ -101,6 +176,7 @@ async function renderToday() {
       '<span class="today-time">' + esc(time) + '</span>' +
       '<span class="today-title">' + esc(title) + '</span>' +
       '<span class="today-ep">' + (a.episodes ? 'Ép. ' + a.episodes : '') + '</span>' +
+      (time !== '—' ? '<span class="today-countdown" data-target="' + episodeDate(today, time).getTime() + '">⏳…</span>' : '') +
       '<button class="follow-btn' + (following ? ' following' : '') + '" type="button" aria-label="Suivre ou ne plus suivre">' +
         (following ? '★' : '☆') +
       '</button>';
@@ -417,6 +493,7 @@ function renderList() {
       '<div class="card-body">' +
         '<h3>' + esc(title) + '</h3>' +
         '<p class="meta">' + esc(epPill) + '</p>' +
+        ((currentDay === todayKey() && timeRaw) ? '<p class="countdown" data-target="' + episodeDate(currentDay, timeRaw).getTime() + '">⏳…</p>' : '') +
         (genres ? '<p class="genres">' + esc(genres) + '</p>' : '') +
         (a.synopsis ? '<p class="synopsis">' + esc(shortSynopsis(a.synopsis)) + '</p>' : '') +
         '<div class="card-actions">' +
@@ -489,6 +566,7 @@ async function loadDay() {
 
   // 1) data.json D'ABORD : affichage immédiat, même sans réseau / sans Jikan.
   const dataJson = await fetchDataJson();
+  weekData = dataJson;
   if (dayKey !== currentDay) return;
   const localItems = Array.isArray(dataJson.days[dayKey]) ? dataJson.days[dayKey] : [];
   currentItems = mergeItems(localItems, manualItemsForDay(dayKey));
@@ -526,6 +604,7 @@ async function loadDay() {
     }
   }
   renderList();
+  refreshCountdowns();
 }
 
 // Filtre "Mes suivis" + recherche
