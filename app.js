@@ -37,6 +37,22 @@ const manualMsgEl = document.getElementById('manualMsg');
 let currentDay = DAYS[JS_DAY_TO_INDEX[new Date().getDay()]].key;
 let currentItems = [];
 let onlyFollowed = false;
+let langFilter = 'all'; // all | VOSTFR | VF | MULTI
+
+// Langue d'un épisode : lue dans les genres (données Adkami) ou le synopsis.
+// Les fiches venues de Jikan n'ont pas de langue : elles ne s'affichent
+// que sous le filtre « Toutes ».
+function itemLang(a) {
+  const names = (a.genres || []).map((g) => String(g.name || '').toUpperCase());
+  if (names.includes('MULTI')) return 'MULTI';
+  if (names.includes('VF')) return 'VF';
+  if (names.includes('VOSTFR')) return 'VOSTFR';
+  const syn = (a.synopsis || '').toUpperCase();
+  if (syn.includes('MULTI')) return 'MULTI';
+  if (/\bVF\b/.test(syn)) return 'VF';
+  if (syn.includes('VOSTFR')) return 'VOSTFR';
+  return '';
+}
 
 function getFollowed() {
   try { return JSON.parse(localStorage.getItem(FOLLOWED_KEY) || '[]'); }
@@ -214,6 +230,7 @@ function renderList() {
   const followed = getFollowed();
   let items = currentItems;
   if (onlyFollowed) items = items.filter((a) => followed.includes(a.mal_id));
+  if (langFilter !== 'all') items = items.filter((a) => itemLang(a) === langFilter);
   if (q) {
     items = items.filter((a) => {
       const hay = ((a.title || '') + ' ' + (a.title_english || '') + ' ' + (a.title_japanese || '')).toLowerCase();
@@ -221,7 +238,7 @@ function renderList() {
     });
   }
 
-  dayTitleEl.textContent = 'Sorties — ' + dayLabel(currentDay) + (onlyFollowed ? ' · Mes suivis' : '');
+  dayTitleEl.textContent = 'Sorties — ' + dayLabel(currentDay) + (onlyFollowed ? ' · Mes suivis' : '') + (langFilter !== 'all' ? ' · ' + langFilter : '');
   animeListEl.innerHTML = '';
   emptyMsgEl.hidden = items.length > 0;
 
@@ -360,6 +377,38 @@ followedFilterBtn.addEventListener('click', () => {
   renderList();
 });
 searchInput.addEventListener('input', renderList);
+
+// Filtre VF / VOSTFR / Multi
+document.querySelectorAll('.lang-chip').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    langFilter = btn.dataset.lang || 'all';
+    document.querySelectorAll('.lang-chip').forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    renderList();
+  });
+});
+
+// Jour du jour : l'appli s'ouvre toujours sur l'onglet du jour actuel, et
+// si elle reste ouverte d'un jour sur l'autre, elle bascule toute seule
+// sur le nouveau jour quand on la rouvre / quand on y revient.
+function todayKey() {
+  return DAYS[JS_DAY_TO_INDEX[new Date().getDay()]].key;
+}
+function goToTodayIfChanged() {
+  const today = todayKey();
+  if (today !== currentDay) {
+    currentDay = today;
+    renderDays();
+    loadDay();
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) goToTodayIfChanged();
+});
+window.addEventListener('pageshow', goToTodayIfChanged);
 
 // Formulaire "Ajouter un anime à mes suivis" (fonctionne même liste vide)
 if (manualDaySelect) {

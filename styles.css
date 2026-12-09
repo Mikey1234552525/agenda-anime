@@ -48,19 +48,19 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 32px; }
 .days {
   display: flex;
   gap: 6px;
-  overflow-x: auto;
   padding: 4px 0 10px;
 }
 
 .day-btn {
-  flex: 1 0 auto;
-  min-width: 52px;
-  padding: 10px 8px;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 2px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--bg-card);
   color: var(--text);
   font-weight: 600;
+  font-size: 0.9rem;
   cursor: pointer;
 }
 
@@ -101,6 +101,19 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 32px; }
   border-color: var(--accent2);
   color: #1a1a1a;
   font-weight: 700;
+}
+
+.lang-filter {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.lang-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
 }
 
 .status { color: var(--muted); font-size: 0.9rem; min-height: 1.2em; }
