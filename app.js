@@ -40,7 +40,13 @@ const suivisView = document.getElementById('suivisView');
 const tabAgenda = document.getElementById('tabAgenda');
 const tabToday = document.getElementById('tabToday');
 const tabSuivis = document.getElementById('tabSuivis');
+const tabSettings = document.getElementById('tabSettings');
 const todayView = document.getElementById('todayView');
+const settingsView = document.getElementById('settingsView');
+const settingsBtn = document.getElementById('settingsBtn');
+const setNotifs = document.getElementById('setNotifs');
+const setCountdowns = document.getElementById('setCountdowns');
+const resetFollowedBtn = document.getElementById('resetFollowedBtn');
 const todayListEl = document.getElementById('todayList');
 const todayEmptyEl = document.getElementById('todayEmpty');
 const todayTitleEl = document.getElementById('todayTitle');
@@ -59,16 +65,21 @@ function showView(view) {
   agendaView.hidden = view !== 'agenda';
   todayView.hidden = view !== 'today';
   suivisView.hidden = view !== 'suivis';
+  settingsView.hidden = view !== 'settings';
   tabAgenda.classList.toggle('active', view === 'agenda');
   tabAgenda.setAttribute('aria-pressed', String(view === 'agenda'));
   tabToday.classList.toggle('active', view === 'today');
   tabToday.setAttribute('aria-pressed', String(view === 'today'));
   tabSuivis.classList.toggle('active', view === 'suivis');
   tabSuivis.setAttribute('aria-pressed', String(view === 'suivis'));
+  tabSettings.classList.toggle('active', view === 'settings');
+  tabSettings.setAttribute('aria-pressed', String(view === 'settings'));
+  if (settingsBtn) settingsBtn.classList.toggle('active', view === 'settings');
   navHome.classList.toggle('active', view === 'agenda');
   navSuivis.classList.toggle('active', view === 'suivis');
   if (view === 'today') renderToday();
   if (view === 'suivis') renderFollowedSection();
+  if (view === 'settings') renderSettings();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -104,6 +115,13 @@ function formatDuration(ms, withSeconds) {
     ? m + ' min ' + String(sec).padStart(2, '0') + ' s'
     : m + ' min';
   return withSeconds ? sec + ' s' : sec + ' s';
+}
+// Date de la PROCHAINE diffusion d'un anime : si l'heure d'aujourd'hui
+// est déjà passée, c'est celle de la semaine prochaine (jamais « Sorti »).
+function nextAirDate(dayKey, timeStr) {
+  const date = episodeDate(dayKey, timeStr);
+  if (date <= new Date()) date.setDate(date.getDate() + 7);
+  return date;
 }
 function refreshCountdowns() {
   document.querySelectorAll('[data-target]').forEach((el) => {
@@ -174,12 +192,24 @@ function showToast(message) {
     setTimeout(() => { notifToast.hidden = true; }, 300);
   }, 2500);
 }
+// --- Paramètres ---
+const COUNTDOWN_KEY = 'agenda-anime-countdowns';
+function getCountdowns() {
+  try { return localStorage.getItem(COUNTDOWN_KEY) !== 'off'; }
+  catch { return true; }
+}
+function renderSettings() {
+  if (setNotifs) setNotifs.checked = getNotifs();
+  if (setCountdowns) setCountdowns.checked = getCountdowns();
+}
+
 function applyNotifs(showFeedback) {
   const on = getNotifs();
   notifBtn.classList.toggle('on', on);
   notifBtn.classList.toggle('off', !on);
   notifBtn.textContent = on ? '🔔' : '🔕';
   notifBtn.setAttribute('aria-pressed', String(on));
+  if (setNotifs) setNotifs.checked = on;
   if (showFeedback) {
     notifBtn.classList.remove('ring');
     void notifBtn.offsetWidth; // relance l'animation
@@ -522,8 +552,8 @@ function renderFollowedSection() {
     const firstLetter = String(info.title || 'A').trim().charAt(0).toUpperCase() || 'A';
     // Petit compte à rebours sous le titre : prochaine diffusion de l'anime.
     const airTime = info.day ? findAirTime(info) : '';
-    const countdownLine = airTime
-      ? '<br><span class="followed-countdown" data-target="' + episodeDate(info.day, airTime).getTime() + '">⏳…</span>'
+    const countdownLine = (getCountdowns() && airTime)
+      ? '<br><span class="followed-countdown" data-target="' + nextAirDate(info.day, airTime).getTime() + '">⏳…</span>'
       : '';
     // Mini-affiche à côté du titre ; repli dégradé + initiale si pas d'image.
     // Taille en style inline aussi, pour que l'image reste petite même si
@@ -659,10 +689,32 @@ notifBtn.addEventListener('click', () => {
   applyNotifs(true);
 });
 
-// Onglets Agenda / Suivis + barre de navigation du bas
+// Onglets Agenda / Aujourd'hui / Suivis / Paramètres + barre du bas
 tabAgenda.addEventListener('click', () => showView('agenda'));
 tabToday.addEventListener('click', () => showView('today'));
 tabSuivis.addEventListener('click', () => showView('suivis'));
+tabSettings.addEventListener('click', () => showView('settings'));
+if (settingsBtn) settingsBtn.addEventListener('click', () => showView('settings'));
+
+// Interrupteurs de l'onglet Paramètres.
+if (setNotifs) setNotifs.addEventListener('change', () => {
+  try { localStorage.setItem(NOTIF_KEY, setNotifs.checked ? 'on' : 'off'); } catch { /* stockage indisponible */ }
+  applyNotifs(true);
+});
+if (setCountdowns) setCountdowns.addEventListener('change', () => {
+  try { localStorage.setItem(COUNTDOWN_KEY, setCountdowns.checked ? 'on' : 'off'); } catch { /* stockage indisponible */ }
+  renderFollowedSection();
+});
+if (resetFollowedBtn) resetFollowedBtn.addEventListener('click', () => {
+  if (!getFollowed().length) { showToast('Tu ne suis aucun anime.'); return; }
+  if (window.confirm('Retirer tous tes anime suivis ?')) {
+    saveFollowed([], {});
+    renderList();
+    renderFollowedSection();
+    renderToday();
+    showToast('Suivis réinitialisés.');
+  }
+});
 
 // Petite flèche « remonter en haut » : apparaît quand on a défilé.
 if (topBtn) {

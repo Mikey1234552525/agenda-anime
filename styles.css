@@ -521,6 +521,33 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 }
 .top-btn.show { opacity: 1; pointer-events: auto; }
 
+/* Onglet Paramètres : engrenage dans le même style que la cloche. */
+.header-actions { display: flex; gap: 8px; align-items: center; }
+.notif-btn svg { display: block; }
+.settings-btn { background: var(--bg-card2); color: var(--text); }
+.settings-btn.active { background: var(--accent); color: #fff; }
+.settings-section h2 { margin: 4px 0 14px; }
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--bg-card);
+  border-radius: 16px;
+  margin-bottom: 10px;
+}
+.setting-text { flex: 1; min-width: 0; }
+.setting-text h3 { margin: 0 0 2px; font-size: 1rem; }
+.setting-text p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.switch { position: relative; width: 52px; height: 30px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch .slider { position: absolute; inset: 0; background: var(--bg-card2); border-radius: 999px; transition: 0.2s; cursor: pointer; }
+.switch .slider::before { content: ''; position: absolute; width: 24px; height: 24px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+.switch input:checked + .slider { background: var(--accent); }
+.switch input:checked + .slider::before { transform: translateX(22px); }
+.danger-btn { background: transparent; border: 1px solid #ff5c8a; color: #ff5c8a; border-radius: 999px; padding: 8px 14px; font-weight: 700; flex-shrink: 0; cursor: pointer; }
+
 /* Petit compte à rebours sous chaque anime suivi. */
 .followed-countdown { font-size: 0.8rem; font-weight: 700; color: var(--accent2); }
 .followed-countdown.done { color: var(--muted); }

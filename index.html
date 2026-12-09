@@ -8,13 +8,16 @@
 <title>Agenda anime</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=30">
+<link rel="stylesheet" href="styles.css?v=31">
 </head>
 <body>
 <header class="header">
   <div class="header-top">
     <h1>🇯🇵 Agenda anime</h1>
-    <button id="notifBtn" class="notif-btn on" type="button" aria-pressed="true" aria-label="Activer ou couper les notifications">🔔</button>
+    <div class="header-actions">
+      <button id="settingsBtn" class="notif-btn settings-btn" type="button" aria-label="Paramètres"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94L14.4 2.81c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41L9.25 5.35c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.3-.06.61-.06.94s.02.64.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button>
+      <button id="notifBtn" class="notif-btn on" type="button" aria-pressed="true" aria-label="Activer ou couper les notifications">🔔</button>
+    </div>
   </div>
   <button id="installBtn" class="install-btn" hidden>📲 Installer l'appli</button>
 </header>
@@ -26,6 +29,7 @@
     <button id="tabAgenda" class="view-tab active" type="button" aria-pressed="true">📅 Agenda</button>
     <button id="tabToday" class="view-tab" type="button" aria-pressed="false">🕐 Aujourd'hui</button>
     <button id="tabSuivis" class="view-tab" type="button" aria-pressed="false">⭐ Suivis <span id="suivisCount"></span></button>
+    <button id="tabSettings" class="view-tab" type="button" aria-pressed="false">⚙️ Paramètres</button>
   </nav>
 
   <div id="agendaView">
@@ -76,6 +80,27 @@
     <p id="suivisEmpty" class="empty" hidden>Tu ne suis encore aucun anime. Dans l'onglet Agenda, tape sur une cover ou sur « ☆ Suivre » pour en suivre un : tu reviendras ici automatiquement.</p>
   </section>
   </div>
+
+  <div id="settingsView" hidden>
+  <section class="settings-section">
+    <h2>⚙️ Paramètres</h2>
+    <div class="setting-row">
+      <div class="setting-text"><h3>🔔 Notifications</h3><p>Signaler tes suivis qui sortent aujourd'hui (badge 🔔).</p></div>
+      <label class="switch"><input type="checkbox" id="setNotifs" aria-label="Notifications"><span class="slider"></span></label>
+    </div>
+    <div class="setting-row">
+      <div class="setting-text"><h3>⏳ Compte à rebours dans Suivis</h3><p>Petit compteur sous chaque anime suivi (« Dans 2 h 15 »).</p></div>
+      <label class="switch"><input type="checkbox" id="setCountdowns" aria-label="Compte à rebours dans Suivis" checked><span class="slider"></span></label>
+    </div>
+    <div class="setting-row">
+      <div class="setting-text"><h3>🗑️ Réinitialiser mes suivis</h3><p>Retirer tous les anime suivis d'un coup.</p></div>
+      <button id="resetFollowedBtn" class="danger-btn" type="button">Tout retirer</button>
+    </div>
+    <div class="setting-row">
+      <div class="setting-text"><h3>ℹ️ À propos</h3><p>Agenda anime v31 — sorties de la semaine du 7 au 13 déc. 2026, données Adkami. <a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami ↗</a> · <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+    </div>
+  </section>
+  </div>
 </main>
 
 <nav class="bottom-nav" aria-label="Navigation principale">
@@ -92,6 +117,6 @@
   <p>🔔 La cloche en haut active ou coupe les alertes dans l'appli (quand c'est activé, tes suivis qui sortent aujourd'hui sont signalés). Les notifications push natives ne sont pas possibles sur GitHub Pages seul : Muse te prévient dans le chat quand un épisode d'un anime suivi sort.</p>
 </footer>
 
-<script src="app.js?v=29"></script>
+<script src="app.js?v=30"></script>
 </body>
 </html>
