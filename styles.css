@@ -434,8 +434,9 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 .followed-section { margin-bottom: 20px; }
 .followed-section h2 { font-size: 1.1rem; }
 
-/* Ajout manuel réduit à une seule barre : champ titre + jour + bouton ＋.
-   Le choix du jour reste disponible en appuyant sur la pastille du jour. */
+/* Ajout manuel réduit à une seule barre : champ titre + bouton ＋.
+   Le jour est celui de l'onglet ouvert (les pastilles Lun–Dim) :
+   pas de deuxième bouton pour choisir le jour. */
 .manual-section {
   margin-bottom: 16px;
 }
@@ -450,18 +451,6 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
   color: var(--text);
   font-size: 1rem;
 }
-.manual-day-btn {
-  padding: 11px 12px;
-  border: none;
-  border-radius: 999px;
-  background: var(--bg-card2);
-  color: var(--text);
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
 .manual-add-btn {
   width: 44px;
   height: 44px;
@@ -475,24 +464,6 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
   line-height: 1;
   cursor: pointer;
 }
-.manual-options {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  margin-top: 8px;
-}
-/* L'attribut hidden doit gagner sur display:flex, sinon le sélecteur
-   reste visible en permanence sous la barre. */
-.manual-options[hidden] { display: none; }
-.manual-options select {
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg-card2);
-  color: var(--text);
-  font-size: 1rem;
-}
-.manual-hint { color: var(--muted); font-size: 0.9rem; }
 
 .unfollow-btn {
   padding: 4px 10px;

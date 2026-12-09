@@ -32,9 +32,6 @@ const followedListEl = document.getElementById('followedList');
 const installBtn = document.getElementById('installBtn');
 const manualForm = document.getElementById('manualForm');
 const manualTitleInput = document.getElementById('manualTitle');
-const manualDaySelect = document.getElementById('manualDay');
-const manualDayBtn = document.getElementById('manualDayBtn');
-const manualOptions = document.getElementById('manualOptions');
 const manualMsgEl = document.getElementById('manualMsg');
 const notifBtn = document.getElementById('notifBtn');
 const notifToast = document.getElementById('notifToast');
@@ -521,35 +518,13 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pageshow', goToTodayIfChanged);
 
-// Formulaire "Ajouter un anime à mes suivis" (fonctionne même liste vide)
-function syncManualDayBtn() {
-  if (!manualDayBtn || !manualDaySelect) return;
-  const found = DAYS.find((d) => d.key === manualDaySelect.value);
-  manualDayBtn.textContent = (found ? found.full : 'Jour') + ' ▾';
-}
-if (manualDaySelect) {
-  DAYS.forEach((d) => {
-    const opt = document.createElement('option');
-    opt.value = d.key;
-    opt.textContent = d.full;
-    if (d.key === currentDay) opt.selected = true;
-    manualDaySelect.appendChild(opt);
-  });
-  syncManualDayBtn();
-  manualDaySelect.addEventListener('change', () => {
-    syncManualDayBtn();
-    if (manualOptions) manualOptions.hidden = true;
-  });
-}
-if (manualDayBtn) {
-  manualDayBtn.addEventListener('click', () => {
-    if (manualOptions) manualOptions.hidden = !manualOptions.hidden;
-  });
-}
+// Formulaire "Ajouter un anime à mes suivis" (fonctionne même liste vide).
+// Le jour de l'anime ajouté est celui de l'onglet ouvert (currentDay) :
+// les pastilles Lun–Dim sont le seul choix de jour.
 if (manualForm) {
   manualForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const result = addManualFollow(manualTitleInput.value, manualDaySelect.value);
+    const result = addManualFollow(manualTitleInput.value, currentDay);
     manualMsgEl.textContent = result.message;
     manualMsgEl.classList.toggle('error', !result.ok);
     if (result.ok) {
