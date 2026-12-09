@@ -310,6 +310,8 @@ function friendlyAuthError(err) {
     'auth/user-disabled': 'Ce compte est désactivé.',
     'auth/user-not-found': 'Aucun compte avec cette adresse e-mail.',
     'auth/wrong-password': 'Mot de passe incorrect.',
+    'auth/invalid-credential': 'Adresse e-mail ou mot de passe incorrect.',
+    'auth/invalid-login-credentials': 'Adresse e-mail ou mot de passe incorrect.',
     'auth/email-already-in-use': 'Un compte existe déjà avec cette adresse e-mail.',
     'auth/weak-password': 'Mot de passe trop faible (6 caractères minimum).',
     'auth/network-request-failed': 'Pas de connexion réseau.',
