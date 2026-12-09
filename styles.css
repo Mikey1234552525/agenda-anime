@@ -465,7 +465,7 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
   cursor: pointer;
 }
 
-/* Onglet « Sort aujourd'hui » : liste compacte, heure à côté du titre. */
+/* Onglet « Aujourd'hui » : liste compacte, heure à côté du titre. */
 .today-list {
   list-style: none;
   margin: 0;

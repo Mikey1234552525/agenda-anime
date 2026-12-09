@@ -71,7 +71,7 @@ function showView(view) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// --- Onglet « Sort aujourd'hui » : les sorties du jour, triées par heure,
+// --- Onglet « Aujourd'hui » : les sorties du jour, triées par heure,
 // avec l'heure à côté du titre. ---
 function timeMinutes(a) {
   const t = a.broadcast && a.broadcast.time ? a.broadcast.time : '';
@@ -82,7 +82,7 @@ async function renderToday() {
   if (!todayListEl) return;
   const today = todayKey();
   const found = DAYS.find((d) => d.key === today);
-  if (todayTitleEl) todayTitleEl.textContent = 'Sort aujourd\'hui' + (found ? ' · ' + found.full : '');
+  if (todayTitleEl) todayTitleEl.textContent = 'Aujourd\'hui' + (found ? ' · ' + found.full : '');
   const dataJson = await fetchDataJson();
   const localItems = Array.isArray(dataJson.days[today]) ? dataJson.days[today] : [];
   const items = mergeItems(localItems, manualItemsForDay(today))
@@ -283,7 +283,7 @@ function toggleFollow(anime, dayKey) {
   renderFollowedSection();
   renderToday();
   // Quand on suit un anime depuis l'Agenda, on bascule sur l'onglet
-  // spécial Suivis. Depuis « Sort aujourd'hui », on reste sur place.
+  // spécial Suivis. Depuis « Aujourd'hui », on reste sur place.
   if (!wasFollowing && currentView === 'agenda') showView('suivis');
 }
 
