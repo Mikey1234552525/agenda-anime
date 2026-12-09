@@ -170,6 +170,15 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 32px; }
   font-weight: 800;
 }
 
+/* Titre d'un suivi trop long : coupé après 2 lignes avec « … » */
+.followed-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
 .card {
   position: relative;
   display: flex;

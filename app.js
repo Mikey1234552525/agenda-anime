@@ -356,7 +356,7 @@ function renderFollowedSection() {
       : '<div class="followed-thumb followed-thumb-fallback" style="' + thumbStyle + '" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>';
     li.innerHTML =
       thumb +
-      '<span style="flex:1;min-width:0"><strong>' + esc(info.title) + '</strong>' +
+      '<span style="flex:1;min-width:0"><strong class="followed-title" title="' + esc(info.title) + '">' + esc(info.title) + '</strong>' +
       (info.day ? ' <small>· ' + esc(dayLabel(info.day)) + '</small>' : '') +
       (info.manual ? ' <small>· ajouté manuellement</small>' : '') + '</span>' +
       '<span><a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami ↗</a>' +
