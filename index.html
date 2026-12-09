@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f0f1a">
+<meta name="description" content="Agenda anime : les sorties anime de chaque jour, tes anime suivis, et une alerte quand un épisode sort.">
+<title>Agenda anime</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <h1>🎌 Agenda anime</h1>
+  <p class="subtitle">Les sorties anime de chaque jour, tes suivis, et une alerte quand un épisode sort.</p>
+  <button id="installBtn" class="install-btn" hidden>📲 Installer l'appli</button>
+</header>
+
+<main>
+  <nav class="days" id="days" aria-label="Jours de la semaine"></nav>
+
+  <div class="controls">
+    <input type="search" id="search" placeholder="🔍 Rechercher un anime…" aria-label="Rechercher un anime">
+    <button id="followedFilter" class="chip" aria-pressed="false">⭐ Mes suivis</button>
+  </div>
+
+  <p id="status" class="status" role="status">Chargement des sorties du jour…</p>
+
+  <section id="followedSection" class="followed-section" hidden>
+    <h2>⭐ Mes anime suivis</h2>
+    <ul id="followedList" class="followed-list"></ul>
+  </section>
+
+  <section>
+    <h2 id="dayTitle" class="day-title">Sorties du jour</h2>
+    <ul id="animeList" class="anime-list"></ul>
+  </section>
+
+  <p id="emptyMsg" class="empty" hidden>Aucun anime trouvé pour ce jour / ce filtre.</p>
+</main>
+
+<footer class="footer">
+  <p>Source des données : <a href="https://myanimelist.net/" target="_blank" rel="noopener">MyAnimeList</a> via l'API publique Jikan (Adkami n'a pas d'API, les données viennent donc de Jikan — mêmes infos : jour, titre, heure, épisodes). Voir aussi <a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami</a>.</p>
+  <p>🔔 Les notifications push natives ne sont pas possibles sur GitHub Pages seul : Muse te prévient dans le chat quand un épisode d'un anime suivi sort.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
