@@ -218,7 +218,7 @@ async function fetchFromJikan(dayKey) {
 // ses données immédiatement, même si l'API Jikan ne répond pas.
 async function fetchDataJson() {
   try {
-    const res = await fetch('data.json?v=5');
+    const res = await fetch('data.json?v=6');
     if (!res.ok) return { days: {} };
     const json = await res.json();
     return { days: json.days || {}, generated_at: json.generated_at || '' };
