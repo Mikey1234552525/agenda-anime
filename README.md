@@ -11,7 +11,7 @@ Les sorties anime de chaque jour, tes anime suivis, et une alerte quand un épis
 5. Le filtre **⭐ Mes suivis** n'affiche que les anime que tu suis ce jour-là.
 6. **Si la liste ne s'affiche pas** : utilise le formulaire **« ➕ Ajouter un anime à mes suivis »** (titre + jour). L'anime est enregistré sur ton téléphone et apparaît dans « Mes anime suivis », même sans aucune donnée de sorties. Chaque suivi peut être retiré avec le bouton **✕ Retirer**.
 
-Les covers viennent de `data.json` (URLs Adkami, ajoutées lors du relevé hebdomadaire) ou de l'API Jikan quand elle répond. Si un anime n'a pas de cover, la carte affiche un dégradé sombre avec la première lettre du titre — aucune image n'est inventée.
+Les covers viennent d'AniList (quand l'appli récupère la semaine en cours automatiquement), de `data.json` (relevé hebdomadaire Adkami) ou de l'API Jikan quand elle répond. Si un anime n'a pas de cover, la carte affiche un dégradé sombre avec la première lettre du titre — aucune image n'est inventée.
 
 Tes suivis sont enregistrés sur ton téléphone (localStorage), rien n'est envoyé à un serveur.
 
@@ -21,14 +21,15 @@ Ouvre le site dans Chrome, puis « Installer l'appli » (bouton dans l'appli si 
 
 ## Rythme hebdomadaire
 
-**Tous les dimanches soir (vers 20 h)**, Muse relève l'agenda Adkami du lundi au dimanche suivant, met à jour `data.json` (sorties + covers) et envoie un récap de la semaine dans le chat, avec les anime suivis en premier. En plus, Muse prévient le jour même quand un épisode d'un anime suivi sort.
+Depuis la v48, l'appli récupère toute seule la semaine en cours via l'API AniList quand `data.json` est périmé : plus besoin du relevé manuel pour que les sorties restent à jour. **Tous les dimanches soir (vers 20 h)**, Muse relève quand même l'agenda Adkami du lundi au dimanche suivant et met à jour `data.json` (sorties + covers) : ces données restent la référence quand elles sont fraîches, car elles seules donnent la langue (VF / VOSTFR / Multi) et les titres Adkami. Un récap de la semaine est envoyé dans le chat, avec les anime suivis en premier. En plus, Muse prévient le jour même quand un épisode d'un anime suivi sort.
 
 ## Source des données
 
-- **Ordre de chargement (corrigé le 9 déc. 2026)** : l'appli charge **d'abord `data.json`** (données enregistrées dans le dépôt) et les affiche immédiatement, **puis** essaie l'API Jikan en arrière-plan. Si Jikan répond, ses données fraîches remplacent celles de `data.json`. Si Jikan ne répond pas, l'appli garde les données de `data.json` et l'explique clairement — plus jamais une liste vide sans explication.
-- **Jikan actuellement indisponible (testé le 9 déc. 2026)** : l'API publique de MyAnimeList (`https://api.jikan.moe/v4/schedules`) ne répond pas depuis cet environnement (curl sans réponse, navigateurs en timeout / connexion fermée, plusieurs tentatives). AniList testé le même jour : bloqué (403). `data.json` est donc mis à jour quotidiennement avec les vraies sorties relevées sur l'agenda Adkami, et l'ajout manuel d'anime suivis fonctionne même sans aucune donnée.
-- **Adkami n'a pas d'API** : l'appli ne peut donc pas scraper Adkami en direct (le site est en plus protégé par Cloudflare). Chaque fiche renvoie vers Adkami et vers MyAnimeList.
-- Les données Jikan sont mises en cache 6 h dans le navigateur.
+- **Ordre de chargement (v48, 9 déc. 2026)** : l'appli charge **d'abord `data.json`** (données enregistrées dans le dépôt) et l'affiche immédiatement. Si `data.json` est frais (généré dans la semaine en cours ou le dimanche juste avant), ce sont ces données qui restent affichées : elles seules donnent la langue (VF / VOSTFR / Multi) et les titres Adkami. Si `data.json` est périmé (autre semaine), l'appli récupère la semaine en cours via **l'API AniList** (GraphQL, gratuite, sans clé, CORS autorisé) : épisodes, heures et covers arrivent automatiquement, sans relevé manuel. Si AniList ne répond pas, l'appli garde les données enregistrées et l'explique clairement — plus jamais une liste vide sans explication.
+- **AniList (choisie le 9 déc. 2026)** : testée depuis cet environnement, elle est bloquée en 403 par le filtrage réseau local (comme Jikan, injoignable en timeout) — mais plusieurs tests indépendants d'octobre-novembre 2026 confirment qu'elle répond depuis un navigateur normal (CORS `Access-Control-Allow-Origin: *`, limite 90 requêtes/min, 30 en ce moment car l'API est en état dégradé). Les données AniList et Jikan sont mises en cache 6 h dans le navigateur.
+- **Jikan (dernier recours)** : l'API publique de MyAnimeList (`https://api.jikan.moe/v4/schedules`) ne sert plus que quand il n'y a aucune donnée pour le jour, ni dans `data.json` ni via AniList. Elle ne répond pas depuis cet environnement (testé le 9 déc. 2026 : timeouts, connexion fermée).
+- **Adkami n'a pas d'API** : l'appli ne peut donc pas scraper Adkami en direct (le site est en plus protégé par Cloudflare). Chaque fiche renvoie vers Adkami, vers MyAnimeList ou vers AniList selon sa source.
+- **Limites connues** : AniList ne donne pas la langue (VF / VOSTFR / Multi) — quand la semaine vient d'AniList, le filtre de langue n'affiche les résultats que sous « Toutes ». Les titres AniList (romaji) peuvent différer légèrement des titres Adkami : un anime suivi sous un titre peut ne pas retrouver son heure exacte dans la semaine AniList (le compte à rebours ne s'affiche pas dans ce cas, mais le suivi et le badge « Sort aujourd'hui » restent).
 
 ## Notifications
 
@@ -42,7 +43,7 @@ Les notifications push natives ne sont pas possibles avec GitHub Pages seul (il 
 - `manifest.json` — PWA, avec icônes PNG 192 et 512 (`assets/icons/`)
 - `assets/icons/icon-192.png`, `assets/icons/icon-512.png` — icône de l'appli (lune + calendrier)
 - `sw.js` — service worker (cache de l'appli, pas des données)
-- `data.json` — cache initial / repli si l'API ne répond pas
+- `data.json` — données enregistrées (référence quand elles sont fraîches, repli si l'API ne répond pas)
 
 ## Activer le site (GitHub Pages)
 

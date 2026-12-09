@@ -1,5 +1,5 @@
-const CACHE_NAME = 'agenda-anime-v47';
-const APP_SHELL = ['.', 'index.html', 'styles.css?v=47', 'app.js?v=42', 'manifest.json', 'data.json', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png'];
+const CACHE_NAME = 'agenda-anime-v48';
+const APP_SHELL = ['.', 'index.html', 'styles.css?v=48', 'app.js?v=43', 'manifest.json', 'data.json', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -19,8 +19,9 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  // Ne jamais mettre en cache les données Jikan : elles doivent rester fraîches.
-  if (url.hostname === 'api.jikan.moe') return;
+  // Ne jamais mettre en cache les données des API (Jikan, AniList) : elles
+  // doivent rester fraîches.
+  if (url.hostname === 'api.jikan.moe' || url.hostname === 'graphql.anilist.co') return;
   // data.json et app.js : réseau d'abord, sinon cache — sinon le téléphone
   // garde indéfiniment l'ancienne version vide.
   if (url.pathname.endsWith('data.json') || url.pathname.endsWith('app.js')) {

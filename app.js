@@ -1,6 +1,11 @@
-// YumeCal — données côté client via l'API publique Jikan (MyAnimeList).
+// YumeCal — sorties de la semaine via l'API publique AniList (GraphQL,
+// gratuite, sans clé, CORS autorisé : elle marche directement depuis le
+// navigateur du téléphone). data.json reste la référence quand il est
+// frais (titres Adkami, langue VF/VOSTFR/Multi) et le repli hors ligne.
+// Jikan (MyAnimeList) ne sert plus qu'en dernier recours.
 // Adkami n'a pas d'API et bloque les appels serveur (Cloudflare) : on ne
-// prétend donc pas scraper Adkami. Les fiches renvoient vers Adkami et MAL.
+// prétend donc pas scraper Adkami. Les fiches renvoient vers Adkami, MAL
+// ou AniList selon leur source.
 
 const DAYS = [
   { key: 'monday', label: 'Lun', full: 'Lundi' },
@@ -147,7 +152,9 @@ async function renderToday() {
   const today = todayKey();
   const found = DAYS.find((d) => d.key === today);
   if (todayTitleEl) todayTitleEl.textContent = 'Aujourd\'hui' + (found ? ' · ' + found.full : '');
-  const dataJson = await fetchDataJson();
+  const dataJson = (weekData && weekData.days && Object.keys(weekData.days).length)
+    ? weekData // semaine déjà chargée par loadDay (AniList si data.json périmé)
+    : await fetchDataJson();
   const localItems = Array.isArray(dataJson.days[today]) ? dataJson.days[today] : [];
   const items = mergeItems(localItems, manualItemsForDay(today))
     .slice()
@@ -157,7 +164,7 @@ async function renderToday() {
   items.forEach((a) => {
     const title = a.title_english || a.title || 'Sans titre';
     const time = a.broadcast && a.broadcast.time ? a.broadcast.time : '—';
-    const following = isFollowed(a.mal_id);
+    const following = isFollowedItem(a);
     const li = document.createElement('li');
     li.className = 'today-row';
     li.innerHTML =
@@ -549,6 +556,27 @@ function isFollowed(malId) {
   return getFollowed().includes(malId);
 }
 
+// Id sous lequel un anime est suivi, même s'il s'affiche sous l'id d'une
+// autre source (AniList, Jikan ou Adkami) : on compare aussi les titres
+// normalisés, pour ne pas afficher « Suivre » sur un anime déjà suivi et
+// ne pas créer de doublon dans « Mes anime suivis ».
+function storedFollowIdFor(anime) {
+  const ids = getFollowed();
+  if (ids.includes(anime.mal_id)) return anime.mal_id;
+  const snapshots = getSnapshots();
+  const slug = slugify(anime.title_english || anime.title);
+  if (!slug || slug === 'anime') return null;
+  for (const id of ids) {
+    const snap = snapshots[id];
+    if (snap && slugify(snap.title) === slug) return id;
+  }
+  return null;
+}
+
+function isFollowedItem(anime) {
+  return storedFollowIdFor(anime) !== null;
+}
+
 function removeFollow(malId) {
   const ids = getFollowed();
   const snapshots = getSnapshots();
@@ -619,11 +647,15 @@ function mergeItems(baseItems, extraItems) {
 function toggleFollow(anime, dayKey) {
   const ids = getFollowed();
   const snapshots = getSnapshots();
-  const i = ids.indexOf(anime.mal_id);
-  const wasFollowing = i >= 0;
+  // Un anime peut être suivi sous l'id d'une autre source (ex. suivi sur
+  // une fiche AniList puis affiché avec l'id Adkami) : on retrouve l'id
+  // enregistré par le titre avant de retirer, et on n'ajoute pas de doublon.
+  const existingId = storedFollowIdFor(anime);
+  const wasFollowing = existingId !== null;
   if (wasFollowing) {
-    ids.splice(i, 1);
-    delete snapshots[anime.mal_id];
+    const i = ids.indexOf(existingId);
+    if (i >= 0) ids.splice(i, 1);
+    delete snapshots[existingId];
   } else {
     ids.push(anime.mal_id);
     snapshots[anime.mal_id] = {
@@ -680,6 +712,131 @@ async function fetchFromJikan(dayKey) {
   return { items, fromCache: false };
 }
 
+// --- AniList : sorties de la semaine en cours, sans relevé manuel ---
+// API GraphQL publique, gratuite, sans clé, CORS autorisé (elle marche
+// directement depuis le navigateur du téléphone). On demande les
+// diffusions de la semaine en cours (lundi-dimanche, fuseau du téléphone)
+// avec le numéro d'épisode, l'heure exacte et la cover. Les titres sont
+// ceux d'AniList (romaji) : pas de langue VF/VOSTFR/Multi — le filtre de
+// langue ne s'applique qu'aux données de data.json (voir itemLang).
+const ANILIST_URL = 'https://graphql.anilist.co';
+const ANILIST_CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 h, comme Jikan
+const ANILIST_QUERY = 'query ($start: Int, $end: Int, $page: Int) { Page(page: $page, perPage: 50) { pageInfo { hasNextPage } airingSchedules(airingAt_greater: $start, airingAt_lesser: $end, sort: TIME) { airingAt episode media { id idMal isAdult title { romaji english native } coverImage { large extraLarge } averageScore description siteUrl } } } }';
+
+function currentWeekBounds() {
+  const now = new Date();
+  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7), 0, 0, 0, 0);
+  const start = Math.floor(monday.getTime() / 1000);
+  const mondayKey = monday.getFullYear() + '-' + String(monday.getMonth() + 1).padStart(2, '0') + '-' + String(monday.getDate()).padStart(2, '0');
+  return { start, end: start + 7 * 86400, monday, mondayKey };
+}
+
+// data.json est frais si sa date de génération est dans la semaine en
+// cours (ou le dimanche juste avant, quand le relevé est fait le dimanche
+// soir pour la semaine qui commence le lundi). Sinon, c'est la semaine
+// précédente : on passe à AniList.
+function isDataJsonFresh(dataJson) {
+  const g = dataJson && dataJson.generated_at ? String(dataJson.generated_at) : '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(g);
+  if (!m) return false;
+  const gen = new Date(+m[1], +m[2] - 1, +m[3]);
+  const earliest = new Date(currentWeekBounds().monday);
+  earliest.setDate(earliest.getDate() - 1);
+  return gen >= earliest;
+}
+
+function stripHtml(text) {
+  return String(text || '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/&apos;/g, "'")
+    .replace(/&mdash;/g, '—').replace(/&ndash;/g, '–').replace(/&hellip;/g, '…')
+    .replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+// Une diffusion AniList → une fiche au format de l'appli (même format que
+// Jikan / data.json : mal_id, titres, images.jpg.image_url, broadcast.time,
+// episodes, genres, synopsis, url). Les heures sont celles du téléphone.
+function anilistItemToAppItem(s) {
+  const m = s.media || {};
+  const titles = m.title || {};
+  const title = titles.romaji || titles.english || titles.native || 'Sans titre';
+  const d = new Date(s.airingAt * 1000);
+  const time = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  const img = (m.coverImage && (m.coverImage.extraLarge || m.coverImage.large)) || '';
+  return {
+    mal_id: 'anilist-' + m.id,
+    title,
+    title_english: titles.english || titles.romaji || title,
+    title_japanese: titles.native || '',
+    images: { jpg: { image_url: img } },
+    broadcast: { time },
+    score: m.averageScore ? +(m.averageScore / 10).toFixed(1) : null,
+    episodes: s.episode || null,
+    genres: [],
+    synopsis: stripHtml(m.description || ''),
+    url: m.siteUrl || '',
+    source: 'anilist',
+  };
+}
+
+let anilistWeekMem = null; // { key, days } : semaine déjà récupérée en mémoire
+
+// Semaine en cours via AniList : { days: { monday: [...], ... } }.
+// En cache 6 h (localStorage + mémoire) pour ne pas refaire 4-5 requêtes
+// à chaque changement de jour. Lève une exception si AniList ne répond pas.
+async function fetchAnilistWeek() {
+  const bounds = currentWeekBounds();
+  if (anilistWeekMem && anilistWeekMem.key === bounds.mondayKey) return { days: anilistWeekMem.days };
+  const cacheKey = 'agenda-anime-anilist-week-' + bounds.mondayKey;
+  try {
+    const raw = localStorage.getItem(cacheKey);
+    if (raw) {
+      const cached = JSON.parse(raw);
+      if (cached.ts && Date.now() - cached.ts < ANILIST_CACHE_TTL_MS && cached.days) {
+        anilistWeekMem = { key: bounds.mondayKey, days: cached.days };
+        return { days: cached.days };
+      }
+    }
+  } catch { /* cache illisible : on refait l'appel */ }
+
+  const days = { monday: [], tuesday: [], wednesday: [], thursday: [], friday: [], saturday: [], sunday: [] };
+  let page = 1;
+  let hasNext = true;
+  while (hasNext && page <= 8) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    let res;
+    try {
+      res = await fetch(ANILIST_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ query: ANILIST_QUERY, variables: { start: bounds.start, end: bounds.end, page } }),
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+    if (!res.ok) throw new Error('AniList indisponible (HTTP ' + res.status + ')');
+    const json = await res.json();
+    if (json.errors) throw new Error('AniList : ' + ((json.errors[0] && json.errors[0].message) || 'erreur inconnue'));
+    const pageData = (json.data && json.data.Page) || {};
+    const list = Array.isArray(pageData.airingSchedules) ? pageData.airingSchedules : [];
+    list.forEach((s) => {
+      const m = s.media;
+      if (!m || m.isAdult) return; // on garde l'appli tout public, comme le filtre sfw de Jikan
+      const d = new Date(s.airingAt * 1000);
+      const dayKey = DAYS[JS_DAY_TO_INDEX[d.getDay()]].key;
+      days[dayKey].push(anilistItemToAppItem(s));
+    });
+    hasNext = !!(pageData.pageInfo && pageData.pageInfo.hasNextPage);
+    page += 1;
+  }
+  try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), days })); } catch { /* stockage plein */ }
+  anilistWeekMem = { key: bounds.mondayKey, days };
+  return { days };
+}
+
 // data.json est la source de secours, chargée D'ABORD : l'appli affiche
 // ses données immédiatement, même si l'API Jikan ne répond pas.
 async function fetchDataJson() {
@@ -711,9 +868,8 @@ function renderDays() {
 
 function renderList() {
   const q = searchInput.value.trim().toLowerCase();
-  const followed = getFollowed();
   let items = currentItems;
-  if (onlyFollowed) items = items.filter((a) => followed.includes(a.mal_id));
+  if (onlyFollowed) items = items.filter((a) => storedFollowIdFor(a) !== null);
   if (langFilter !== 'all') items = items.filter((a) => itemLang(a) === langFilter);
   if (q) {
     items = items.filter((a) => {
@@ -740,7 +896,7 @@ function renderList() {
     const score = a.score ? '⭐ ' + a.score : 'Score : —';
     const eps = a.episodes ? a.episodes + ' ép.' : 'Épisodes : —';
     const genres = (a.genres || []).map((g) => g.name).join(' · ');
-    const following = isFollowed(a.mal_id);
+    const following = isFollowedItem(a);
 
     // Grille avec covers : la cover (image quand elle existe, sinon
     // dégradé + première lettre du titre) est en haut de la carte.
@@ -771,7 +927,7 @@ function renderList() {
           '<button class="follow-btn' + (following ? ' following' : '') + '" data-mal="' + a.mal_id + '">' +
             (following ? '★ Suivi' : '☆ Suivre') +
           '</button>' +
-          (a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">MyAnimeList ↗</a>' : '') +
+          (a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + (a.source === 'anilist' ? 'AniList ↗' : 'MyAnimeList ↗') + '</a>' : '') +
           '<a href="https://www.adkami.com/" target="_blank" rel="noopener">Voir sur Adkami ↗</a>' +
         '</div>' +
       '</div>';
@@ -802,7 +958,15 @@ function renderList() {
 function findAirTime(info) {
   if (info.time) return info.time;
   const items = (weekData.days[info.day] || []);
-  const hit = items.find((a) => (a.title_english || a.title) === info.title || a.title === info.title);
+  // Titre exact d'abord, puis titre normalisé (les titres AniList en romaji
+  // peuvent différer légèrement des titres Adkami).
+  const slug = slugify(info.title);
+  const hit = items.find((a) => (a.title_english || a.title) === info.title || a.title === info.title)
+    || items.find((a) => slugify(a.title_english || a.title) === slug && slug !== 'anime')
+    || items.find((a) => {
+      const s = slugify(a.title_english || a.title);
+      return s !== 'anime' && slug !== 'anime' && (s.includes(slug) || slug.includes(s));
+    });
   return hit && hit.broadcast && hit.broadcast.time ? hit.broadcast.time : '';
 }
 
@@ -851,38 +1015,17 @@ function renderFollowedSection() {
 // statut quand on vient de changer de jour, avant la fin du chargement.
 function countShown() {
   let items = currentItems.slice();
-  const followed = getFollowed();
-  if (onlyFollowed) items = items.filter((a) => followed.includes(a.mal_id));
+  if (onlyFollowed) items = items.filter((a) => storedFollowIdFor(a) !== null);
   if (langFilter !== 'all') items = items.filter((a) => itemLang(a) === langFilter);
   const q = searchInput.value.trim().toLowerCase();
   if (q) items = items.filter((a) => ((a.title || '') + ' ' + (a.title_english || '') + ' ' + (a.title_japanese || '')).toLowerCase().includes(q));
   return items.length;
 }
 
-async function loadDay() {
-  const dayKey = currentDay;
-  statusEl.classList.remove('error');
-
-  // 1) data.json D'ABORD : affichage immédiat, même sans réseau / sans Jikan.
-  const dataJson = await fetchDataJson();
-  weekData = dataJson;
-  if (dayKey !== currentDay) return;
-  const localItems = Array.isArray(dataJson.days[dayKey]) ? dataJson.days[dayKey] : [];
-  currentItems = mergeItems(localItems, manualItemsForDay(dayKey));
-  renderList();
-  if (currentItems.length > 0) {
-    baseStatus = currentItems.length + ' anime ce jour-là (données enregistrées' +
-      (dataJson.generated_at ? ' du ' + dataJson.generated_at : '') + '). Mise à jour en cours…';
-  } else {
-    baseStatus = 'Aucune sortie enregistrée pour ce jour pour le moment. Tu peux ajouter tes anime à suivre avec le formulaire ci-dessous.';
-  }
-  updateStatus(countShown());
-
-  // 2) Jikan en arrière-plan : il ne sert que de complément. Les données
-  // enregistrées (Adkami) sont la référence : si elles existent pour ce
-  // jour, on les garde — Jikan programme les anime par jour de diffusion
-  // japonais, ses listes ne correspondent pas toujours à celles d'Adkami
-  // et les remplacer mélangeait les titres d'un jour à l'autre.
+// Jikan en dernier recours : ne sert que quand il n'y a aucune donnée
+// enregistrée pour le jour (ou qu'AniList n'a rien donné). Les données
+// enregistrées (Adkami) restent la référence quand elles existent.
+async function tryJikanForDay(dayKey, localItems) {
   try {
     const { items, fromCache } = await fetchFromJikan(dayKey);
     if (dayKey !== currentDay) return;
@@ -890,16 +1033,77 @@ async function loadDay() {
       currentItems = mergeItems(items, manualItemsForDay(dayKey));
       baseStatus = items.length
         ? items.length + ' anime ce jour-là' + (fromCache ? ' (données en cache, moins de 6 h)' : ' (données du jour, via MyAnimeList)') + '.'
-        : 'Aucun anime trouvé pour ce jour-là dans l\u2019API. Tes suivis manuels sont toujours dans « Mes anime suivis ».';
+        : 'Aucun anime trouvé pour ce jour-là dans l’API. Tes suivis manuels sont toujours dans « Mes anime suivis ».';
     }
   } catch (err) {
     if (dayKey !== currentDay) return;
-    // Jikan ne répond pas : on garde les données de data.json (déjà affichées).
+    // Jikan ne répond pas : on garde ce qui est déjà affiché.
     if (currentItems.length > 0) {
-      baseStatus = 'L\u2019API des sorties (Jikan) ne répond pas pour le moment — voici les dernières données enregistrées. Tes suivis sont toujours là.';
+      baseStatus = 'L’API des sorties (Jikan) ne répond pas pour le moment — voici les dernières données enregistrées. Tes suivis sont toujours là.';
     } else {
       statusEl.classList.add('error');
-      baseStatus = 'Impossible de récupérer les sorties du jour (l\u2019API Jikan ne répond pas) et aucune donnée enregistrée pour ce jour. Ajoute tes anime à suivre avec le formulaire ci-dessous — ils apparaîtront dans « Mes anime suivis ».';
+      baseStatus = 'Impossible de récupérer les sorties du jour (ni AniList ni Jikan ne répondent) et aucune donnée enregistrée pour ce jour. Ajoute tes anime à suivre avec le formulaire ci-dessous — ils apparaîtront dans « Mes anime suivis ».';
+    }
+  }
+}
+
+async function loadDay() {
+  const dayKey = currentDay;
+  statusEl.classList.remove('error');
+
+  // 1) data.json D'ABORD : affichage immédiat, même sans réseau.
+  const dataJson = await fetchDataJson();
+  if (dayKey !== currentDay) return;
+  const localItems = Array.isArray(dataJson.days[dayKey]) ? dataJson.days[dayKey] : [];
+  const fresh = isDataJsonFresh(dataJson);
+
+  if (fresh) {
+    // Données enregistrées à jour : ce sont elles la référence (titres
+    // Adkami, langue VF/VOSTFR/Multi). AniList n'est pas nécessaire.
+    weekData = dataJson;
+    currentItems = mergeItems(localItems, manualItemsForDay(dayKey));
+    renderList();
+    if (currentItems.length > 0) {
+      baseStatus = currentItems.length + ' anime ce jour-là (données enregistrées' +
+        (dataJson.generated_at ? ' du ' + dataJson.generated_at : '') + '). Mise à jour en cours…';
+    } else {
+      baseStatus = 'Aucune sortie enregistrée pour ce jour pour le moment. Tu peux ajouter tes anime à suivre avec le formulaire ci-dessous.';
+    }
+    updateStatus(countShown());
+    // Jikan en arrière-plan, seulement s'il n'y a rien pour ce jour.
+    if (localItems.length === 0) await tryJikanForDay(dayKey, localItems);
+  } else {
+    // Données enregistrées périmées (autre semaine) : on récupère la
+    // semaine en cours via AniList, pour ne plus dépendre du relevé manuel.
+    baseStatus = 'Récupération des sorties de la semaine…';
+    currentItems = manualItemsForDay(dayKey);
+    renderList();
+    try {
+      const week = await fetchAnilistWeek();
+      if (dayKey !== currentDay) return;
+      weekData = week;
+      const apiItems = Array.isArray(week.days[dayKey]) ? week.days[dayKey] : [];
+      currentItems = mergeItems(apiItems, manualItemsForDay(dayKey));
+      renderList();
+      baseStatus = apiItems.length
+        ? apiItems.length + ' anime ce jour-là (sorties de la semaine, via AniList — mise à jour automatique).'
+        : 'Aucun anime trouvé pour ce jour-là via AniList.';
+      updateStatus(countShown());
+    } catch (err) {
+      if (dayKey !== currentDay) return;
+      // AniList ne répond pas : repli sur les données enregistrées, même
+      // périmées, puis Jikan en dernier recours s'il n'y a vraiment rien.
+      weekData = dataJson;
+      currentItems = mergeItems(localItems, manualItemsForDay(dayKey));
+      renderList();
+      if (currentItems.length > 0) {
+        baseStatus = 'AniList ne répond pas pour le moment — voici les dernières données enregistrées (semaine précédente). Tes suivis sont toujours là.';
+        updateStatus(countShown());
+      } else {
+        baseStatus = 'AniList ne répond pas pour le moment. Recherche d’une autre source…';
+        updateStatus(countShown());
+        await tryJikanForDay(dayKey, localItems);
+      }
     }
   }
   renderList();
