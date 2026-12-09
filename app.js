@@ -218,6 +218,15 @@ function renderDays() {
     btn.setAttribute('aria-label', d.full);
     btn.addEventListener('click', () => {
       currentDay = d.key;
+      // Changer de jour réinitialise le filtre de langue : sinon un filtre
+      // VF/Multi resté actif peut vider la liste du nouveau jour et donner
+      // l'impression que les boutons ne marchent pas.
+      langFilter = 'all';
+      document.querySelectorAll('.lang-chip').forEach((b) => {
+        const active = b.dataset.lang === 'all';
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
       renderDays();
       loadDay();
     });
@@ -241,6 +250,11 @@ function renderList() {
   dayTitleEl.textContent = 'Sorties — ' + dayLabel(currentDay) + (onlyFollowed ? ' · Mes suivis' : '') + (langFilter !== 'all' ? ' · ' + langFilter : '');
   animeListEl.innerHTML = '';
   emptyMsgEl.hidden = items.length > 0;
+  // Compteur affiché : nombre d'anime après filtres, pas le total du jour.
+  if (langFilter !== 'all' || q || onlyFollowed) {
+    statusEl.textContent = items.length + ' anime affichés sur ' + currentItems.length + ' ce jour-là' +
+      (langFilter !== 'all' ? ' (' + langFilter + ')' : '') + '.';
+  }
 
   items.forEach((a) => {
     const li = document.createElement('li');
@@ -348,14 +362,20 @@ async function loadDay() {
     statusEl.textContent = 'Aucune sortie enregistrée pour ce jour pour le moment. Tu peux ajouter tes anime à suivre avec le formulaire ci-dessous.';
   }
 
-  // 2) Jikan en arrière-plan : si l'API répond, on remplace par ses données fraîches.
+  // 2) Jikan en arrière-plan : il ne sert que de complément. Les données
+  // enregistrées (Adkami) sont la référence : si elles existent pour ce
+  // jour, on les garde — Jikan programme les anime par jour de diffusion
+  // japonais, ses listes ne correspondent pas toujours à celles d'Adkami
+  // et les remplacer mélangeait les titres d'un jour à l'autre.
   try {
     const { items, fromCache } = await fetchFromJikan(dayKey);
     if (dayKey !== currentDay) return;
-    currentItems = mergeItems(items, manualItemsForDay(dayKey));
-    statusEl.textContent = items.length
-      ? items.length + ' anime ce jour-là' + (fromCache ? ' (données en cache, moins de 6 h)' : ' (données du jour, via MyAnimeList)') + '.'
-      : 'Aucun anime trouvé pour ce jour-là dans l\u2019API. Tes suivis manuels sont toujours dans « Mes anime suivis ».';
+    if (localItems.length === 0) {
+      currentItems = mergeItems(items, manualItemsForDay(dayKey));
+      statusEl.textContent = items.length
+        ? items.length + ' anime ce jour-là' + (fromCache ? ' (données en cache, moins de 6 h)' : ' (données du jour, via MyAnimeList)') + '.'
+        : 'Aucun anime trouvé pour ce jour-là dans l\u2019API. Tes suivis manuels sont toujours dans « Mes anime suivis ».';
+    }
   } catch (err) {
     if (dayKey !== currentDay) return;
     // Jikan ne répond pas : on garde les données de data.json (déjà affichées).
