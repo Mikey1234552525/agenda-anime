@@ -189,15 +189,46 @@ function showToast(message) {
     setTimeout(() => { notifToast.hidden = true; }, 300);
   }, 2500);
 }
-// --- Couleur de l'appli ---
+// --- Couleur de l'appli : tout le site suit la couleur choisie ---
+// La couleur principale recolore les boutons, mais aussi les fonds, les
+// cartes, les bordures et le dégradé de l'en-tête, calculés à partir de
+// sa teinte. Le rose par défaut garde les couleurs d'origine.
 const THEME_KEY = 'agenda-anime-accent';
 const DEFAULT_ACCENT = '#ef8fa3';
 function getAccent() {
   try { return localStorage.getItem(THEME_KEY) || DEFAULT_ACCENT; }
   catch { return DEFAULT_ACCENT; }
 }
+function hexToHue(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  if (max === min) return 0;
+  const d = max - min;
+  let h;
+  if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+  else if (max === g) h = (b - r) / d + 2;
+  else h = (r - g) / d + 4;
+  return Math.round(h * 60);
+}
 function applyAccent(color) {
-  document.documentElement.style.setProperty('--accent', color);
+  const root = document.documentElement;
+  root.style.setProperty('--accent', color);
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (color === DEFAULT_ACCENT) {
+    // Couleurs d'origine : on retire les surcharges.
+    ['--bg', '--bg-card', '--bg-card2', '--border', '--header-mid', '--header-end'].forEach((v) => root.style.removeProperty(v));
+    if (themeMeta) themeMeta.setAttribute('content', '#0f0f1a');
+  } else {
+    const h = hexToHue(color);
+    root.style.setProperty('--bg', 'hsl(' + h + ', 40%, 6%)');
+    root.style.setProperty('--bg-card', 'hsl(' + h + ', 35%, 10%)');
+    root.style.setProperty('--bg-card2', 'hsl(' + h + ', 30%, 14%)');
+    root.style.setProperty('--border', 'hsl(' + h + ', 25%, 20%)');
+    root.style.setProperty('--header-mid', 'hsl(' + h + ', 50%, 16%)');
+    root.style.setProperty('--header-end', 'hsl(' + h + ', 55%, 12%)');
+    if (themeMeta) themeMeta.setAttribute('content', 'hsl(' + h + ', 40%, 6%)');
+  }
   document.querySelectorAll('.theme-swatch').forEach((b) => b.classList.toggle('active', b.dataset.color === color));
 }
 applyAccent(getAccent());

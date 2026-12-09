@@ -7,6 +7,8 @@
   --accent: #ef8fa3;
   --accent2: #ffb703;
   --border: #2e2e4a;
+  --header-mid: #2b1055;
+  --header-end: #3d0c3d;
   --radius: 14px;
 }
 
@@ -25,7 +27,7 @@ body {
 .header {
   padding: 20px 16px 12px;
   text-align: center;
-  background: linear-gradient(160deg, #1a1a2e, #2b1055 70%, #3d0c3d);
+  background: linear-gradient(160deg, var(--bg-card), var(--header-mid) 70%, var(--header-end));
   border-bottom: 1px solid var(--border);
 }
 
@@ -333,7 +335,7 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(160deg, #2b1055, #3d0c3d 60%, #ff5c8a);
+  background: linear-gradient(160deg, var(--header-mid), var(--header-end) 60%, var(--accent));
   color: #fff;
   font-size: 1.5rem;
   font-weight: 800;
@@ -395,7 +397,7 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(160deg, #2b1055, #3d0c3d 60%, #ff5c8a);
+  background: linear-gradient(160deg, var(--header-mid), var(--header-end) 60%, var(--accent));
   color: #fff;
   font-size: 3.2rem;
   font-weight: 800;
