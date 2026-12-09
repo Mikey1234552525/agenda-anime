@@ -1,5 +1,5 @@
-const CACHE_NAME = 'agenda-anime-v26';
-const APP_SHELL = ['.', 'index.html', 'styles.css?v=26', 'app.js?v=25', 'manifest.json', 'data.json', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png'];
+const CACHE_NAME = 'agenda-anime-v27';
+const APP_SHELL = ['.', 'index.html', 'styles.css?v=27', 'app.js?v=26', 'manifest.json', 'data.json', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
