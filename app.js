@@ -613,6 +613,19 @@ function renderFollowedSection() {
   });
 }
 
+// Nombre d'anime affichés avec les filtres actuels (langue, recherche,
+// « Mes suivis ») — même logique que renderList(). Sert à la ligne de
+// statut quand on vient de changer de jour, avant la fin du chargement.
+function countShown() {
+  let items = currentItems.slice();
+  const followed = getFollowed();
+  if (onlyFollowed) items = items.filter((a) => followed.includes(a.mal_id));
+  if (langFilter !== 'all') items = items.filter((a) => itemLang(a) === langFilter);
+  const q = searchInput.value.trim().toLowerCase();
+  if (q) items = items.filter((a) => ((a.title || '') + ' ' + (a.title_english || '') + ' ' + (a.title_japanese || '')).toLowerCase().includes(q));
+  return items.length;
+}
+
 async function loadDay() {
   const dayKey = currentDay;
   statusEl.classList.remove('error');
@@ -630,7 +643,7 @@ async function loadDay() {
   } else {
     baseStatus = 'Aucune sortie enregistrée pour ce jour pour le moment. Tu peux ajouter tes anime à suivre avec le formulaire ci-dessous.';
   }
-  updateStatus(currentItems.length);
+  updateStatus(countShown());
 
   // 2) Jikan en arrière-plan : il ne sert que de complément. Les données
   // enregistrées (Adkami) sont la référence : si elles existent pour ce
