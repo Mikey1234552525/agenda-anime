@@ -38,6 +38,22 @@ let currentDay = DAYS[JS_DAY_TO_INDEX[new Date().getDay()]].key;
 let currentItems = [];
 let onlyFollowed = false;
 let langFilter = 'all'; // all | VOSTFR | VF | MULTI
+let baseStatus = ''; // Message de fond (total du jour / erreur API) : la ligne
+// de statut n'est écrite que par updateStatus(), jamais directement,
+// sinon une réponse Jikan tardive écrase le compteur filtré.
+
+// Affiche la ligne de statut : le compteur filtré quand un filtre est actif,
+// sinon le message de fond. Appelée à la fin de chaque renderList().
+function updateStatus(shownCount) {
+  const q = searchInput.value.trim();
+  if (langFilter !== 'all' || q || onlyFollowed) {
+    statusEl.textContent = shownCount + (shownCount > 1 ? ' anime affichés sur ' : ' anime affiché sur ') +
+      currentItems.length + ' ce jour-là' +
+      (langFilter !== 'all' ? ' (' + langFilter + ')' : '') + '.';
+  } else {
+    statusEl.textContent = baseStatus;
+  }
+}
 
 // Langue d'un épisode : lue dans les genres (données Adkami) ou le synopsis.
 // Les fiches venues de Jikan n'ont pas de langue : elles ne s'affichent
@@ -250,11 +266,6 @@ function renderList() {
   dayTitleEl.textContent = 'Sorties — ' + dayLabel(currentDay) + (onlyFollowed ? ' · Mes suivis' : '') + (langFilter !== 'all' ? ' · ' + langFilter : '');
   animeListEl.innerHTML = '';
   emptyMsgEl.hidden = items.length > 0;
-  // Compteur affiché : nombre d'anime après filtres, pas le total du jour.
-  if (langFilter !== 'all' || q || onlyFollowed) {
-    statusEl.textContent = items.length + ' anime affichés sur ' + currentItems.length + ' ce jour-là' +
-      (langFilter !== 'all' ? ' (' + langFilter + ')' : '') + '.';
-  }
 
   items.forEach((a) => {
     const li = document.createElement('li');
@@ -318,6 +329,7 @@ function renderList() {
     });
     animeListEl.appendChild(li);
   });
+  updateStatus(items.length);
 }
 
 function renderFollowedSection() {
@@ -356,11 +368,12 @@ async function loadDay() {
   currentItems = mergeItems(localItems, manualItemsForDay(dayKey));
   renderList();
   if (currentItems.length > 0) {
-    statusEl.textContent = currentItems.length + ' anime ce jour-là (données enregistrées' +
+    baseStatus = currentItems.length + ' anime ce jour-là (données enregistrées' +
       (dataJson.generated_at ? ' du ' + dataJson.generated_at : '') + '). Mise à jour en cours…';
   } else {
-    statusEl.textContent = 'Aucune sortie enregistrée pour ce jour pour le moment. Tu peux ajouter tes anime à suivre avec le formulaire ci-dessous.';
+    baseStatus = 'Aucune sortie enregistrée pour ce jour pour le moment. Tu peux ajouter tes anime à suivre avec le formulaire ci-dessous.';
   }
+  updateStatus(currentItems.length);
 
   // 2) Jikan en arrière-plan : il ne sert que de complément. Les données
   // enregistrées (Adkami) sont la référence : si elles existent pour ce
@@ -372,7 +385,7 @@ async function loadDay() {
     if (dayKey !== currentDay) return;
     if (localItems.length === 0) {
       currentItems = mergeItems(items, manualItemsForDay(dayKey));
-      statusEl.textContent = items.length
+      baseStatus = items.length
         ? items.length + ' anime ce jour-là' + (fromCache ? ' (données en cache, moins de 6 h)' : ' (données du jour, via MyAnimeList)') + '.'
         : 'Aucun anime trouvé pour ce jour-là dans l\u2019API. Tes suivis manuels sont toujours dans « Mes anime suivis ».';
     }
@@ -380,10 +393,10 @@ async function loadDay() {
     if (dayKey !== currentDay) return;
     // Jikan ne répond pas : on garde les données de data.json (déjà affichées).
     if (currentItems.length > 0) {
-      statusEl.textContent = 'L\u2019API des sorties (Jikan) ne répond pas pour le moment — voici les dernières données enregistrées. Tes suivis sont toujours là.';
+      baseStatus = 'L\u2019API des sorties (Jikan) ne répond pas pour le moment — voici les dernières données enregistrées. Tes suivis sont toujours là.';
     } else {
       statusEl.classList.add('error');
-      statusEl.textContent = 'Impossible de récupérer les sorties du jour (l\u2019API Jikan ne répond pas) et aucune donnée enregistrée pour ce jour. Ajoute tes anime à suivre avec le formulaire ci-dessous — ils apparaîtront dans « Mes anime suivis ».';
+      baseStatus = 'Impossible de récupérer les sorties du jour (l\u2019API Jikan ne répond pas) et aucune donnée enregistrée pour ce jour. Ajoute tes anime à suivre avec le formulaire ci-dessous — ils apparaîtront dans « Mes anime suivis ».';
     }
   }
   renderList();
