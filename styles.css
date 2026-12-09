@@ -140,6 +140,31 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 32px; }
   padding: 0;
   display: grid;
   gap: 12px;
+  /* Case fixe : 5 suivis visibles max, le reste défile dedans sans
+     pousser le reste de la page. */
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Mini-affiche à côté du titre dans « Mes anime suivis » */
+.followed-thumb {
+  width: 48px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+  background: var(--bg-card2);
+}
+
+.followed-thumb-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #2b1055, #3d0c3d 60%, #ff5c8a);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 800;
 }
 
 .card {

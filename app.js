@@ -345,8 +345,15 @@ function renderFollowedSection() {
   ids.forEach((id) => {
     const info = snapshots[id] || { title: 'Anime #' + id };
     const li = document.createElement('li');
+    const firstLetter = String(info.title || 'A').trim().charAt(0).toUpperCase() || 'A';
+    // Mini-affiche à côté du titre ; repli dégradé + initiale si pas d'image.
+    const thumb = info.image
+      ? '<img class="followed-thumb" src="' + esc(info.image) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f){f.style.display=\'flex\';}">' +
+        '<div class="followed-thumb followed-thumb-fallback" style="display:none" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>'
+      : '<div class="followed-thumb followed-thumb-fallback" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>';
     li.innerHTML =
-      '<span><strong>' + esc(info.title) + '</strong>' +
+      thumb +
+      '<span style="flex:1;min-width:0"><strong>' + esc(info.title) + '</strong>' +
       (info.day ? ' <small>· ' + esc(dayLabel(info.day)) + '</small>' : '') +
       (info.manual ? ' <small>· ajouté manuellement</small>' : '') + '</span>' +
       '<span><a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami ↗</a>' +
