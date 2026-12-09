@@ -165,7 +165,10 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
   color: var(--muted);
   border-radius: 999px;
   transition: color .2s ease, transform .15s ease;
+  -webkit-tap-highlight-color: transparent;
 }
+
+.bottom-nav button svg { display: block; }
 
 .bottom-nav button.active { color: var(--accent2); }
 .bottom-nav button:active { transform: scale(.9); }
