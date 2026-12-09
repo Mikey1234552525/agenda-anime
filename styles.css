@@ -18,6 +18,8 @@ body {
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
+  /* Pas de défilement horizontal : rien ne doit dépasser à droite. */
+  overflow-x: hidden;
 }
 
 .header {
@@ -288,14 +290,36 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 32px; }
   cursor: pointer;
   white-space: nowrap;
 }
+/* Suivi : affiche à gauche sur 2 lignes, titre en haut (toute la largeur,
+   coupé après 2 lignes), liens et Retirer en dessous. Plus de colonne
+   étroite, plus rien qui dépasse à droite. */
 .followed-list li {
   padding: 10px 12px;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 10px;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 6px;
+  align-items: start;
+}
+
+.followed-list li > :first-child {
+  grid-row: 1 / span 2;
+}
+
+.followed-title-wrap {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.followed-actions {
+  grid-column: 2;
+  min-width: 0;
   display: flex;
-  justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 6px;
   align-items: center;
 }
 

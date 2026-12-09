@@ -356,10 +356,10 @@ function renderFollowedSection() {
       : '<div class="followed-thumb followed-thumb-fallback" style="' + thumbStyle + '" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>';
     li.innerHTML =
       thumb +
-      '<span style="flex:1;min-width:0"><strong class="followed-title" title="' + esc(info.title) + '">' + esc(info.title) + '</strong>' +
+      '<span class="followed-title-wrap" style="flex:1;min-width:0"><strong class="followed-title" title="' + esc(info.title) + '">' + esc(info.title) + '</strong>' +
       (info.day ? ' <small>· ' + esc(dayLabel(info.day)) + '</small>' : '') +
       (info.manual ? ' <small>· ajouté manuellement</small>' : '') + '</span>' +
-      '<span><a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami ↗</a>' +
+      '<span class="followed-actions"><a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami ↗</a>' +
       (info.url ? ' · <a href="' + esc(info.url) + '" target="_blank" rel="noopener">MAL ↗</a>' : '') +
       ' · <button class="unfollow-btn" type="button">✕ Retirer</button></span>';
     li.querySelector('.unfollow-btn').addEventListener('click', () => removeFollow(id));
