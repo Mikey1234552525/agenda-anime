@@ -738,6 +738,13 @@ notifBtn.addEventListener('click', () => {
 });
 
 // Onglets Agenda / Aujourd'hui / Suivis / Paramètres + barre du bas
+// Le nom du site ramène à l'accueil : vue Agenda, jour actuel, haut de page.
+const siteTitle = document.getElementById('siteTitle');
+if (siteTitle) siteTitle.addEventListener('click', () => {
+  goToTodayIfChanged();
+  showView('agenda');
+});
+
 tabAgenda.addEventListener('click', () => showView('agenda'));
 tabToday.addEventListener('click', () => showView('today'));
 tabSuivis.addEventListener('click', () => showView('suivis'));
