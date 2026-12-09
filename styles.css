@@ -80,12 +80,17 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 32px; }
 
 .controls input {
   flex: 1;
+  min-width: 0;
   padding: 11px 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--bg-card);
   color: var(--text);
   font-size: 1rem;
+}
+
+.controls .chip {
+  flex-shrink: 0;
 }
 
 .chip {
@@ -146,7 +151,6 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 32px; }
      pousser le reste de la page. */
   max-height: 360px;
   overflow-y: auto;
-  padding-right: 4px;
 }
 
 /* Mini-affiche à côté du titre dans « Mes anime suivis » */
