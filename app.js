@@ -49,6 +49,7 @@ const suivisEmptyEl = document.getElementById('suivisEmpty');
 const navHome = document.getElementById('navHome');
 const navSuivis = document.getElementById('navSuivis');
 const navSearch = document.getElementById('navSearch');
+const topBtn = document.getElementById('topBtn');
 
 let currentView = 'agenda'; // 'agenda' | 'today' | 'suivis'
 
@@ -594,6 +595,14 @@ notifBtn.addEventListener('click', () => {
 tabAgenda.addEventListener('click', () => showView('agenda'));
 tabToday.addEventListener('click', () => showView('today'));
 tabSuivis.addEventListener('click', () => showView('suivis'));
+
+// Petite flèche « remonter en haut » : apparaît quand on a défilé.
+if (topBtn) {
+  const updateTopBtn = () => topBtn.classList.toggle('show', window.scrollY > 300);
+  window.addEventListener('scroll', updateTopBtn, { passive: true });
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  updateTopBtn();
+}
 navHome.addEventListener('click', () => showView('agenda'));
 navSuivis.addEventListener('click', () => showView('suivis'));
 navSearch.addEventListener('click', () => {
