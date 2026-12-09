@@ -244,9 +244,13 @@ function renderList() {
     li.setAttribute('aria-pressed', String(following));
     li.setAttribute('aria-label', title + (following ? ' (suivi)' : ' (pas suivi)') + ' — taper pour ' + (following ? 'ne plus suivre' : 'suivre'));
     const firstLetter = title.trim().charAt(0).toUpperCase() || 'A';
+    // Fallback onerror : si la cover ne charge pas (ex. image.adkami.com
+    // protégé par Cloudflare côté navigateur), on masque l'image cassée et
+    // on affiche le dégradé + initiale — jamais de carte vide.
+    const fallbackDiv = '<div class="cover cover-fallback" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>';
     const cover = img
-      ? '<img class="cover" src="' + esc(img) + '" alt="" loading="lazy">'
-      : '<div class="cover cover-fallback" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>';
+      ? '<img class="cover" src="' + esc(img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f){f.style.display=\'flex\';}">' + fallbackDiv.replace('class="cover cover-fallback"', 'class="cover cover-fallback" style="display:none"')
+      : fallbackDiv;
 
     li.innerHTML =
       '<span class="follow-badge" aria-hidden="true">★ Suivi</span>' +
