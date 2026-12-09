@@ -405,9 +405,9 @@ function toggleFollow(anime, dayKey) {
   renderList();
   renderFollowedSection();
   renderToday();
-  // Quand on suit un anime depuis l'Agenda, on bascule sur l'onglet
-  // spécial Suivis. Depuis « Aujourd'hui », on reste sur place.
-  if (!wasFollowing && currentView === 'agenda') showView('suivis');
+  // On reste sur la page où on est : plus de bascule automatique vers
+  // Suivis quand on suit un anime, juste un petit message de confirmation.
+  if (!wasFollowing) showToast('« ' + (anime.title_english || anime.title) + ' » ajouté à tes suivis');
 }
 
 function esc(s) {
@@ -726,7 +726,7 @@ if (manualForm) {
     manualMsgEl.classList.toggle('error', !result.ok);
     if (result.ok) {
       manualTitleInput.value = '';
-      showView('suivis');
+      // On reste sur l'Agenda : le message sous la barre confirme l'ajout.
     }
   });
 }
