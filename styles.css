@@ -434,25 +434,62 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 .followed-section { margin-bottom: 20px; }
 .followed-section h2 { font-size: 1.1rem; }
 
+/* Ajout manuel réduit à une seule barre : champ titre + jour + bouton ＋.
+   Le choix du jour reste disponible en appuyant sur la pastille du jour. */
 .manual-section {
-  margin-bottom: 20px;
-  padding: 12px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  margin-bottom: 16px;
 }
-.manual-section h2 { font-size: 1.1rem; margin: 0 0 4px; }
-.manual-hint { margin: 0 0 10px; color: var(--muted); font-size: 0.9rem; }
-.manual-form { display: flex; gap: 8px; flex-wrap: wrap; }
-.manual-form input, .manual-form select {
-  padding: 11px 12px;
+.manual-form { display: flex; gap: 8px; align-items: center; }
+.manual-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 16px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 1rem;
+}
+.manual-day-btn {
+  padding: 11px 12px;
+  border: none;
+  border-radius: 999px;
+  background: var(--bg-card2);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.manual-add-btn {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent2);
+  color: #1a1a1a;
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.manual-options {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+.manual-options select {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
   background: var(--bg-card2);
   color: var(--text);
   font-size: 1rem;
 }
-.manual-form input { flex: 1 1 200px; min-width: 0; }
+.manual-hint { color: var(--muted); font-size: 0.9rem; }
 
 .unfollow-btn {
   padding: 4px 10px;

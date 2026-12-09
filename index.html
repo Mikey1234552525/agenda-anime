@@ -8,7 +8,7 @@
 <title>Agenda anime</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
 <header class="header">
@@ -45,13 +45,15 @@
   <p id="status" class="status" role="status">Chargement des sorties du jour…</p>
 
   <section class="manual-section" aria-label="Ajouter un anime à mes suivis">
-    <h2>➕ Ajouter un anime à mes suivis</h2>
-    <p class="manual-hint">La liste ne s'affiche pas ? Ajoute quand même tes anime ici : ils seront enregistrés sur ton téléphone et apparaîtront dans « Mes anime suivis ».</p>
     <form id="manualForm" class="manual-form">
-      <input type="text" id="manualTitle" placeholder="Titre de l'anime (ex. One Piece)" aria-label="Titre de l'anime" required maxlength="120">
-      <select id="manualDay" aria-label="Jour de diffusion"></select>
-      <button type="submit" class="follow-btn following">★ Ajouter à mes suivis</button>
+      <input type="text" id="manualTitle" placeholder="➕ Ajouter un anime à mes suivis…" aria-label="Titre de l'anime" required maxlength="120">
+      <button type="button" id="manualDayBtn" class="manual-day-btn" aria-label="Choisir le jour de diffusion">Mercredi ▾</button>
+      <button type="submit" class="manual-add-btn" aria-label="Ajouter à mes suivis">＋</button>
     </form>
+    <div id="manualOptions" class="manual-options" hidden>
+      <select id="manualDay" aria-label="Jour de diffusion"></select>
+      <span class="manual-hint">Jour de diffusion de l'anime.</span>
+    </div>
     <p id="manualMsg" class="status" role="status"></p>
   </section>
 
@@ -83,6 +85,6 @@
   <p>🔔 La cloche en haut active ou coupe les alertes dans l'appli (quand c'est activé, tes suivis qui sortent aujourd'hui sont signalés). Les notifications push natives ne sont pas possibles sur GitHub Pages seul : Muse te prévient dans le chat quand un épisode d'un anime suivi sort.</p>
 </footer>
 
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

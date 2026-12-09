@@ -33,6 +33,8 @@ const installBtn = document.getElementById('installBtn');
 const manualForm = document.getElementById('manualForm');
 const manualTitleInput = document.getElementById('manualTitle');
 const manualDaySelect = document.getElementById('manualDay');
+const manualDayBtn = document.getElementById('manualDayBtn');
+const manualOptions = document.getElementById('manualOptions');
 const manualMsgEl = document.getElementById('manualMsg');
 const notifBtn = document.getElementById('notifBtn');
 const notifToast = document.getElementById('notifToast');
@@ -520,6 +522,11 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('pageshow', goToTodayIfChanged);
 
 // Formulaire "Ajouter un anime à mes suivis" (fonctionne même liste vide)
+function syncManualDayBtn() {
+  if (!manualDayBtn || !manualDaySelect) return;
+  const found = DAYS.find((d) => d.key === manualDaySelect.value);
+  manualDayBtn.textContent = (found ? found.full : 'Jour') + ' ▾';
+}
 if (manualDaySelect) {
   DAYS.forEach((d) => {
     const opt = document.createElement('option');
@@ -527,6 +534,16 @@ if (manualDaySelect) {
     opt.textContent = d.full;
     if (d.key === currentDay) opt.selected = true;
     manualDaySelect.appendChild(opt);
+  });
+  syncManualDayBtn();
+  manualDaySelect.addEventListener('change', () => {
+    syncManualDayBtn();
+    if (manualOptions) manualOptions.hidden = true;
+  });
+}
+if (manualDayBtn) {
+  manualDayBtn.addEventListener('click', () => {
+    if (manualOptions) manualOptions.hidden = !manualOptions.hidden;
   });
 }
 if (manualForm) {
