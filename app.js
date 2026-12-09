@@ -1065,7 +1065,7 @@ async function loadDay() {
     renderList();
     if (currentItems.length > 0) {
       baseStatus = currentItems.length + ' anime ce jour-là (données enregistrées' +
-        (dataJson.generated_at ? ' du ' + dataJson.generated_at : '') + '). Mise à jour en cours…';
+        (dataJson.generated_at ? ' du ' + dataJson.generated_at : '') + ').';
     } else {
       baseStatus = 'Aucune sortie enregistrée pour ce jour pour le moment. Tu peux ajouter tes anime à suivre avec le formulaire ci-dessous.';
     }
