@@ -13,7 +13,7 @@ Les sorties anime de chaque jour, tes anime suivis, et une alerte quand un épis
 
 Les covers viennent d'AniList (quand l'appli récupère la semaine en cours automatiquement), de `data.json` (relevé hebdomadaire Adkami) ou de l'API Jikan quand elle répond. Si un anime n'a pas de cover, la carte affiche un dégradé sombre avec la première lettre du titre — aucune image n'est inventée.
 
-Tes suivis sont enregistrés sur ton téléphone (localStorage), rien n'est envoyé à un serveur.
+Tes suivis sont enregistrés sur ton téléphone (localStorage) et, si tu es connecté à ton compte YumeCal, synchronisés sur ton compte (Firebase) pour les retrouver sur tous tes appareils.
 
 ## Installer sur téléphone (Android)
 
