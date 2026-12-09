@@ -103,8 +103,12 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 .toast {
   position: fixed;
   top: 14px;
-  left: 50%;
-  transform: translateX(-50%) translateY(-10px);
+  left: 16px;
+  right: 16px;
+  margin: 0 auto;
+  max-width: 480px;
+  transform: translateY(-10px);
+  text-align: center;
   background: var(--bg-card2);
   border: 1px solid var(--border);
   color: var(--text);
@@ -116,12 +120,11 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
   transition: opacity .3s ease, transform .3s ease;
   z-index: 60;
   pointer-events: none;
-  white-space: nowrap;
 }
 
 .toast.show {
   opacity: 1;
-  transform: translateX(-50%) translateY(0);
+  transform: translateY(0);
 }
 
 .view-tabs {
