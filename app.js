@@ -44,7 +44,7 @@ const STRINGS = {
     signInBtn: "Se connecter", signUpBtn: "Créer un compte", signOutBtn: "Se déconnecter",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v65 — toute l'appli en français ou en anglais (sauf les titres des anime), résumé pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v66 — toute l'appli en français ou en anglais (sauf les titres des anime), résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Source des données : sorties de la semaine récupérées automatiquement via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a> (données Adkami enregistrées en repli, Jikan en dernier recours).",
     footerP2: "🔔 La cloche en haut active ou coupe les notifications : quand c'est activé et autorisé sur ton téléphone, YumeCal t'envoie une notification push quand un épisode suivi sort, même appli fermée.",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
@@ -122,7 +122,7 @@ const STRINGS = {
     signInBtn: "Sign in", signUpBtn: "Create an account", signOutBtn: "Sign out",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v65 — the whole app in French or English (except anime titles), a summary for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v66 — the whole app in French or English (except anime titles), official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Data source: this week's releases fetched automatically via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a> (saved Adkami data as fallback, Jikan as last resort).",
     footerP2: "🔔 The bell at the top turns notifications on or off: when on and allowed on your phone, YumeCal sends you a push notification when a followed episode airs, even with the app closed.",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
@@ -618,16 +618,40 @@ async function fetchKitsuSynopsis(title) {
 }
 
 // --- Résumés officiels via TMDB (The Movie Database) ---
-// Clé API gratuite (v3) : une fois créée sur themoviedb.org, elle va dans
-// TMDB_API_KEY ci-dessous. Tant qu'elle est vide, TMDB est ignoré et la
-// chaîne habituelle (Wikipédia, AniList, MyAnimeList, Kitsu) s'applique.
-// C'est une clé cliente publique (comme celle de Firebase) : elle est
-// visible dans le code, TMDB la limite en débit par clé.
+// Deux chemins : tmdb.json (résumés préparés côté Muse avec la clé gardée
+// dans le coffre sécurisé, jamais dans le code) d'abord, puis appel direct
+// à TMDB si TMDB_API_KEY est renseignée (clé cliente publique, comme celle
+// de Firebase : visible dans le code, TMDB la limite en débit par clé).
+// Sans tmdb.json ni clé, la chaîne habituelle (Wikipédia, AniList,
+// MyAnimeList, Kitsu) s'applique.
 // Résumé officiel d'un anime via TMDB : recherche de la série, puis détails
 // en français si possible, sinon en anglais. Renvoie { text, lang } ou null.
 const TMDB_API_KEY = '';
 const tmdbCache = new Map();
+// Résumés TMDB préparés côté Muse (tmdb.json, généré avec la clé API
+// gardée dans le coffre sécurisé, jamais dans le code) : une entrée par
+// titre de la semaine, en français quand TMDB l'a. Consulté avant tout
+// appel direct à TMDB, donc gratuit et instantané.
+let bakedTmdbPromise = null;
+async function fetchBakedTmdb(searchTitle) {
+  try {
+    if (!bakedTmdbPromise) {
+      bakedTmdbPromise = fetch('tmdb.json', { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null);
+    }
+    const baked = await bakedTmdbPromise;
+    if (!baked || !baked.items) return null;
+    const entry = baked.items[slugify(searchTitle || '')];
+    if (!entry || !entry.text) return null;
+    return { text: entry.text, lang: entry.lang || getSummaryLang() };
+  } catch (_) {
+    return null;
+  }
+}
 async function fetchTmdbSynopsis(searchTitle) {
+  const baked = await fetchBakedTmdb(searchTitle);
+  if (baked) return baked;
   if (!TMDB_API_KEY) return null;
   const lang = getSummaryLang();
   const key = slugify(searchTitle || '') + '|' + lang;
