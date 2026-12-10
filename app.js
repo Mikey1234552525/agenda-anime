@@ -47,13 +47,13 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v84 — toute l'appli en français ou en anglais (sauf les titres des anime), page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v85 — toute l'appli en français ou en anglais (sauf les titres des anime), liens Plex directs sur la page de l'anime quand Plex le connaît, photo de profil bien ronde en haut à droite, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Source des données : sorties de la semaine récupérées automatiquement via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
     footerP2: "🔔 La cloche en haut active ou coupe les notifications push.",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
-    colorOrange: "Orange", colorRed: "Rouge", bottomNavAria: "Navigation principale", navHomeAria: "Agenda", navSuivisAria: "Mes suivis",
+    colorOrange: "Orange", colorRed: "Rouge", colorWhite: "Blanc", colorBlack: "Noir", bottomNavAria: "Navigation principale", navHomeAria: "Agenda", navSuivisAria: "Mes suivis",
     topBtnAria: "Remonter en haut",
     todayWord: "Aujourd'hui", untitled: "Sans titre", timeNotGiven: "Heure non indiquée", scoreDash: "Score : —",
     episodesDash: "Épisodes : —", episodesCount: "{n} ép.", followBtn: "☆ Suivre", followingBtn: "★ Suivi",
@@ -128,13 +128,13 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v84 — the whole app in French or English (except anime titles), separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v85 — the whole app in French or English (except anime titles), direct Plex links to the show page when Plex knows it, profile photo properly round at the top right, White and Black colors in Personalization, separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Data source: this week's releases fetched automatically via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
     footerP2: "🔔 The bell at the top turns push notifications on or off.",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
-    colorOrange: "Orange", colorRed: "Red", bottomNavAria: "Main navigation", navHomeAria: "Schedule", navSuivisAria: "My follows",
+    colorOrange: "Orange", colorRed: "Red", colorWhite: "White", colorBlack: "Black", bottomNavAria: "Main navigation", navHomeAria: "Schedule", navSuivisAria: "My follows",
     topBtnAria: "Back to top",
     todayWord: "Today", untitled: "Untitled", timeNotGiven: "Time not given", scoreDash: "Score: —",
     episodesDash: "Episodes: —", episodesCount: "{n} ep.", followBtn: "☆ Follow", followingBtn: "★ Following",
@@ -529,21 +529,30 @@ function hexToHue(hex) {
 function applyAccent(color) {
   const root = document.documentElement;
   root.style.setProperty('--accent', color);
+  // Texte sur la couleur : sombre sur une couleur claire (blanc),
+  // blanc sur une couleur sombre (toutes les autres).
+  const n = parseInt(String(color || '').slice(1), 16) || 0;
+  const ar = (n >> 16 & 255) / 255, ag = (n >> 8 & 255) / 255, ab = (n & 255) / 255;
+  const lum = 0.2126 * ar + 0.7152 * ag + 0.0722 * ab;
+  root.style.setProperty('--on-accent', lum > 0.7 ? '#1a1a1a' : '#fff');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   if (color === DEFAULT_ACCENT) {
     // Couleurs d'origine : on retire les surcharges.
-    ['--bg', '--bg-card', '--bg-card2', '--border', '--header-mid', '--header-end', '--glow'].forEach((v) => root.style.removeProperty(v));
+    ['--bg', '--bg-card', '--bg-card2', '--border', '--header-mid', '--header-end', '--glow', '--on-accent'].forEach((v) => root.style.removeProperty(v));
     if (themeMeta) themeMeta.setAttribute('content', '#0f0f1a');
   } else {
     const h = hexToHue(color);
-    root.style.setProperty('--bg', 'hsl(' + h + ', 40%, 6%)');
-    root.style.setProperty('--bg-card', 'hsl(' + h + ', 35%, 10%)');
-    root.style.setProperty('--bg-card2', 'hsl(' + h + ', 30%, 14%)');
-    root.style.setProperty('--border', 'hsl(' + h + ', 25%, 20%)');
-    root.style.setProperty('--header-mid', 'hsl(' + h + ', 50%, 16%)');
-    root.style.setProperty('--header-end', 'hsl(' + h + ', 55%, 12%)');
-    root.style.setProperty('--glow', 'hsla(' + h + ', 70%, 60%, 0.18)');
-    if (themeMeta) themeMeta.setAttribute('content', 'hsl(' + h + ', 40%, 6%)');
+    // Couleur grise (blanc, noir) : palette neutre, sans teinte.
+    const gray = Math.max(ar, ag, ab) - Math.min(ar, ag, ab) < 0.08;
+    const sat = (v) => (gray ? 0 : v);
+    root.style.setProperty('--bg', 'hsl(' + h + ', ' + sat(40) + '%, 6%)');
+    root.style.setProperty('--bg-card', 'hsl(' + h + ', ' + sat(35) + '%, 10%)');
+    root.style.setProperty('--bg-card2', 'hsl(' + h + ', ' + sat(30) + '%, 14%)');
+    root.style.setProperty('--border', 'hsl(' + h + ', ' + sat(25) + '%, 20%)');
+    root.style.setProperty('--header-mid', 'hsl(' + h + ', ' + sat(50) + '%, 16%)');
+    root.style.setProperty('--header-end', 'hsl(' + h + ', ' + sat(55) + '%, 12%)');
+    root.style.setProperty('--glow', 'hsla(' + h + ', ' + sat(70) + '%, 60%, 0.18)');
+    if (themeMeta) themeMeta.setAttribute('content', 'hsl(' + h + ', ' + sat(40) + '%, 6%)');
   }
   document.querySelectorAll('.theme-swatch').forEach((b) => b.classList.toggle('active', b.dataset.color === color));
 }
@@ -712,6 +721,31 @@ async function fetchBakedTmdb(searchTitle) {
     return null;
   }
 }
+// Pages Plex directes préparées côté Muse (plex.json, généré sans clé
+// via l'API publique de recherche Plex) : quand Plex connaît la série,
+// le lien Plex mène directement sur sa page (watch.plex.tv/show/<slug>),
+// sinon il reste la recherche Plex. Même principe que tmdb.json.
+let bakedPlexMap = null;
+let bakedPlexPromise = null;
+function fetchBakedPlex() {
+  if (!bakedPlexPromise) {
+    bakedPlexPromise = fetch('plex.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .then((baked) => {
+        bakedPlexMap = (baked && baked.items) || {};
+        return bakedPlexMap;
+      });
+  }
+  return bakedPlexPromise;
+}
+function plexDirectUrl(title) {
+  if (!bakedPlexMap) return null;
+  const entry = bakedPlexMap[slugify(cleanTitleForSearch(title || ''))];
+  return (entry && entry.plex_slug) ? 'https://watch.plex.tv/show/' + entry.plex_slug : null;
+}
+fetchBakedPlex().then(() => { if (currentView === 'suivis') renderFollowedSection(); });
+
 async function fetchTmdbSynopsis(searchTitle) {
   const baked = await fetchBakedTmdb(searchTitle);
   if (baked) return baked;
@@ -769,14 +803,16 @@ async function ensureExtraDescription(anime, searchTitle) {
 // Les liens des cartes et des suivis — et le clic sur une notification —
 // renvoient vers la recherche de l'anime sur cette plateforme (la page de
 // la série : le lien direct vers un épisode précis n'existe pas sans
-// l'identifiant interne de la plateforme). URLs de recherche vérifiées :
+// l'identifiant interne de la plateforme). Exception : Plex, dont la page
+// directe de la série est connue via plex.json quand Plex la référence.
+// URLs de recherche vérifiées :
 // Crunchyroll et ADN testées, Netflix et Prime Video en 200.
 const PLATFORMS = {
   crunchyroll: { name: 'Crunchyroll', search: (q) => 'https://www.crunchyroll.com/fr/search?q=' + encodeURIComponent(q) },
   adn: { name: 'ADN', search: (q) => 'https://animationdigitalnetwork.com/video?search=' + encodeURIComponent(q) },
   netflix: { name: 'Netflix', search: (q) => 'https://www.netflix.com/search?q=' + encodeURIComponent(q) },
   prime: { name: 'Prime Video', search: (q) => 'https://www.primevideo.com/search/?phrase=' + encodeURIComponent(q) },
-  plex: { name: 'Plex', search: (q) => 'https://watch.plex.tv/search?query=' + encodeURIComponent(q) },
+  plex: { name: 'Plex', search: (q) => plexDirectUrl(q) || 'https://watch.plex.tv/search?query=' + encodeURIComponent(q) },
 };
 const PLATFORM_KEY = 'agenda-anime-platforms';
 function getPlatforms() {
@@ -1130,7 +1166,7 @@ function renderProfileButton() {
   if (!profileBtn) return;
   if (cloudUser) {
     profileBtn.classList.remove('login-pill');
-    if (profileBtnContent) profileBtnContent.innerHTML = avatarInnerHtml();
+    if (profileBtnContent) profileBtnContent.innerHTML = '<span class="profile-avatar">' + avatarInnerHtml() + '</span>';
     profileBtn.setAttribute('aria-label', getDisplayName() || t('profileAria'));
   } else {
     profileBtn.classList.add('login-pill');

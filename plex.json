@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-10",
+  "source": "Plex Discover (discover.provider.plex.tv)",
+  "items": {
+    "black-clover-s2": {
+      "title": "Black Clover S2",
+      "plex_slug": "black-clover",
+      "plex_title": "Black Clover",
+      "year": 2017
+    },
+    "dark-machine-the-animation": {
+      "title": "Dark Machine: The Animation",
+      "plex_slug": "dark-machine-the-animation-1",
+      "plex_title": "DARK MACHINE THE ANIMATION",
+      "year": 2026
+    },
+    "dragon-ball-super-beerus": {
+      "title": "Dragon Ball Super: Beerus",
+      "plex_slug": "dragon-ball-super-beerus",
+      "plex_title": "Dragon Ball Super: Beerus",
+      "year": 2026
+    },
+    "dreamland": {
+      "title": "Dreamland",
+      "plex_slug": "dreamland-4",
+      "plex_title": "Dreamland",
+      "year": 2026
+    },
+    "hotel-inhumans-s2": {
+      "title": "Hotel Inhumans S2",
+      "plex_slug": "hotel-inhumans",
+      "plex_title": "Hotel Inhumans",
+      "year": 2025
+    },
+    "magic-knight-rayearth": {
+      "title": "Magic Knight Rayearth",
+      "plex_slug": "magic-knight-rayearth",
+      "plex_title": "Magic Knight Rayearth",
+      "year": 1994
+    },
+    "magical-explorer": {
+      "title": "Magical★Explorer",
+      "plex_slug": "magical-explorer-1",
+      "plex_title": "Magical Explorer",
+      "year": 2026
+    },
+    "psyren": {
+      "title": "Psyren",
+      "plex_slug": "psyren",
+      "plex_title": "PSYREN",
+      "year": 2026
+    },
+    "rilakkuma": {
+      "title": "Rilakkuma",
+      "plex_slug": "rilakkuma",
+      "plex_title": "Rilakkuma",
+      "year": 2026
+    },
+    "tank-chair": {
+      "title": "Tank Chair",
+      "plex_slug": "tank-chair",
+      "plex_title": "TANK CHAIR",
+      "year": 2026
+    },
+    "tokyo-revengers-s4": {
+      "title": "Tokyo Revengers S4",
+      "plex_slug": "tokyo-revengers",
+      "plex_title": "Tokyo Revengers",
+      "year": 2021
+    },
+    "tougen-anki-s2": {
+      "title": "Tougen Anki S2",
+      "plex_slug": "tougen-anki",
+      "plex_title": "Tougen Anki",
+      "year": 2025
+    },
+    "vertex-force": {
+      "title": "Vertex Force",
+      "plex_slug": "vertex-force",
+      "plex_title": "VERTEX FORCE",
+      "year": 2026
+    }
+  }
+}
