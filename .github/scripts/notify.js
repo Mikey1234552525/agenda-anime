@@ -1,4 +1,6 @@
 'use strict';
+const fs = require('fs');
+const path = require('path');
 // YumeCal — robot d'envoi des notifications push (GitHub Actions).
 // Toutes les 15 min : récupère les sorties du jour (AniList, data.json en
 // repli), compare avec les anime suivis de chaque utilisateur (Firestore),
@@ -167,6 +169,16 @@ function decideNotificationsForUser(user, releases, nowMs) {
   return out;
 }
 
+// Même nettoyage que cleanTitleForSearch dans app.js (suffixes de saison).
+function cleanTitleForSearch(title) {
+  return String(title || '')
+    .replace(/\s*\(\s*saison\s+\d+\s*\)\s*$/i, '')
+    .replace(/\s*\(\s*season\s+\d+\s*\)\s*$/i, '')
+    .replace(/\s+saison\s+\d+\s*$/i, '')
+    .replace(/\s+season\s+\d+\s*$/i, '')
+    .trim();
+}
+
 // --- Plateforme de streaming (même liste que dans app.js) ---
 // Le clic sur une notification ouvre la page de l'anime sur la plateforme
 // choisie par l'utilisateur (recherche vérifiée pour chaque plateforme).
@@ -175,8 +187,16 @@ const PLATFORMS = {
   adn: { name: 'ADN', search: (q) => 'https://animationdigitalnetwork.com/video?search=' + encodeURIComponent(q) },
   netflix: { name: 'Netflix', search: (q) => 'https://www.netflix.com/search?q=' + encodeURIComponent(q) },
   prime: { name: 'Prime Video', search: (q) => 'https://www.primevideo.com/search/?phrase=' + encodeURIComponent(q) },
-  plex: { name: 'Plex', search: (q) => 'https://watch.plex.tv/search?query=' + encodeURIComponent(q) },
+  plex: { name: 'Plex', search: (q) => { const e = plexDirect[slugify(cleanTitleForSearch(q))]; return (e && e.plex_slug) ? 'https://watch.plex.tv/show/' + e.plex_slug : 'https://watch.plex.tv/search?query=' + encodeURIComponent(q); } },
 };
+// Pages Plex directes (plex.json, préparé côté Muse) : quand Plex
+// connaît la série, le clic ouvre directement sa page.
+let plexDirect = {};
+try {
+  const rawPlex = fs.readFileSync(path.join(__dirname, '..', '..', 'plex.json'), 'utf8');
+  const parsedPlex = JSON.parse(rawPlex);
+  if (parsedPlex && parsedPlex.items) plexDirect = parsedPlex.items;
+} catch (_) { /* plex.json absent : recherche Plex en repli */ }
 function platformUrlFor(title, platform) {
   const p = PLATFORMS[platform] || PLATFORMS.crunchyroll;
   return p.search(title || '');
@@ -349,6 +369,7 @@ function selfTest() {
   check('Netflix : recherche de l’anime', platformUrlFor('Naruto', 'netflix') === 'https://www.netflix.com/search?q=Naruto');
   check('Prime Video : recherche de l’anime', platformUrlFor('Naruto', 'prime') === 'https://www.primevideo.com/search/?phrase=Naruto');
   check('Plex : recherche de l’anime', platformUrlFor('Naruto', 'plex') === 'https://watch.plex.tv/search?query=Naruto');
+  check('Plex : page directe quand Plex connaît la série', platformUrlFor('Tokyo Revengers S4', 'plex') === 'https://watch.plex.tv/show/tokyo-revengers');
   check('plateforme inconnue → Crunchyroll', platformUrlFor('Naruto', 'inconnue').indexOf('crunchyroll.com') > 0);
   check('message : url = page Crunchyroll de l’anime', msg.url === 'https://www.crunchyroll.com/fr/search?q=Juuou%20Mujin%20Dandivine');
   check('message ADN : url = page ADN de l’anime', buildMessageData({ title: 'Naruto', episode: 1, timeStr: '18:00', key: 'y|2' }, 'adn').url === 'https://animationdigitalnetwork.com/video?search=Naruto');

@@ -5,6 +5,7 @@
   --text: #f2f2f7;
   --muted: #a8a8c0;
   --accent: #ef8fa3;
+  --on-accent: #fff;
   --accent2: #ffb703;
   --ok: #3fbf7f;
   --border: #2e2e4a;
@@ -103,7 +104,7 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 .notif-btn.on {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .notif-btn:active { transform: scale(.9); }
@@ -167,7 +168,7 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 .view-tab.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .bottom-nav {
@@ -272,7 +273,7 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 .day-btn.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .chip {
@@ -302,7 +303,7 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 .lang-chip.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .status { color: var(--muted); font-size: 0.9rem; min-height: 1.2em; }
@@ -568,7 +569,7 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 .header-actions { display: flex; gap: 8px; align-items: center; }
 .notif-btn svg { display: block; }
 .settings-btn { background: var(--bg-card2); color: var(--text); }
-.settings-btn.active { background: var(--accent); color: #fff; }
+.settings-btn.active { background: var(--accent); color: var(--on-accent); }
 .settings-section h2 { margin: 4px 0 14px; }
 .setting-row {
   display: flex;
@@ -617,7 +618,7 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 .detail-meta { margin: 8px 0 0; font-size: 0.9rem; }
 .detail-genres { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .detail-cover { width: 108px; height: 152px; object-fit: cover; border-radius: 12px; flex-shrink: 0; }
-.detail-cover-fallback { background: linear-gradient(160deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 3rem; font-weight: 800; }
+.detail-cover-fallback { background: linear-gradient(160deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; color: var(--on-accent); font-size: 3rem; font-weight: 800; }
 .detail-info { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
 .detail-info span { display: block; color: var(--muted); font-size: 0.8rem; }
 .detail-info b { font-size: 0.95rem; }
@@ -713,6 +714,7 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 /* Bouton profil en haut à droite (téléphone et ordinateur) */
 .profile-btn {
   height: 44px;
+  overflow: hidden;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -735,7 +737,7 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
   padding: 0 14px;
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-weight: 700;
   font-size: 0.95rem;
 }
@@ -747,7 +749,7 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
   height: 40px;
   border-radius: 50%;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
