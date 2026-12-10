@@ -39,6 +39,7 @@ Quand un épisode d'un anime suivi sort, YumeCal envoie une notification push su
 - **Secrets nécessaires** : la clé publique VAPID est dans `app.js` (`FCM_VAPID_KEY`, publique par conception, comme la clé API web Firebase). Le compte de service Firebase (lecture Firestore + envoi Cloud Messaging) est dans le secret GitHub `FIREBASE_SERVICE_ACCOUNT` — jamais dans le dépôt, jamais dans le chat.
 - **v51 (10 déc. 2026)** : clé VAPID branchée, notifications push actives.
 - **v52 (10 déc. 2026)** : suivis triés par prochaine sortie (le plus proche d'abord, sans horaire connu en fin de liste).
+- **v53 (10 déc. 2026)** : boutons de tri des suivis — par prochaine sortie ou par nom (choix conservé dans le téléphone).
 
 ## Fichiers
 

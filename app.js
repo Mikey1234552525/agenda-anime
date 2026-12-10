@@ -34,6 +34,9 @@ const dayTitleEl = document.getElementById('dayTitle');
 const emptyMsgEl = document.getElementById('emptyMsg');
 const followedSection = document.getElementById('followedSection');
 const followedListEl = document.getElementById('followedList');
+const sortByTimeBtn = document.getElementById('sortByTime');
+const sortByNameBtn = document.getElementById('sortByName');
+const followedSortNoteEl = document.getElementById('followedSortNote');
 const installBtn = document.getElementById('installBtn');
 const manualForm = document.getElementById('manualForm');
 const manualTitleInput = document.getElementById('manualTitle');
@@ -1131,6 +1134,18 @@ function findAirTime(info) {
   return hit && hit.broadcast && hit.broadcast.time ? hit.broadcast.time : '';
 }
 
+// Tri des suivis : 'time' (prochaine sortie, défaut) ou 'name' (A → Z).
+// Choix conservé dans le téléphone, comme le filtre de langue.
+const FOLLOWED_SORT_KEY = 'agenda-anime-followed-sort';
+function getFollowedSort() {
+  try { return localStorage.getItem(FOLLOWED_SORT_KEY) === 'name' ? 'name' : 'time'; }
+  catch { return 'time'; }
+}
+function setFollowedSort(mode) {
+  try { localStorage.setItem(FOLLOWED_SORT_KEY, mode === 'name' ? 'name' : 'time'); } catch { /* stockage indisponible */ }
+  renderFollowedSection();
+}
+
 // Heure de la PROCHAINE sortie d'un suivi (en ms), ou Infinity si on ne
 // la connaît pas (anime ajouté manuellement sans horaire) : ces derniers
 // vont en fin de liste.
@@ -1149,16 +1164,39 @@ function renderFollowedSection() {
   followedListEl.innerHTML = '';
   const notifsOn = getNotifs();
   const today = todayKey();
-  // Tri par prochaine sortie : le plus proche d'abord ; sans horaire
-  // connu, en fin de liste (ordre alphabétique en cas d'égalité).
+  // Tri des suivis : par prochaine sortie (le plus proche d'abord ; sans
+  // horaire connu, en fin de liste) ou par nom (A → Z). Égalité : l'autre
+  // critère départage.
+  const sortMode = getFollowedSort();
   const sortedIds = ids.slice().sort((a, b) => {
-    const nextA = nextAirTimeFor(snapshots[a] || {});
-    const nextB = nextAirTimeFor(snapshots[b] || {});
+    const infoA = snapshots[a] || {};
+    const infoB = snapshots[b] || {};
+    const tA = String(infoA.title || '');
+    const tB = String(infoB.title || '');
+    if (sortMode === 'name') {
+      const byName = tA.localeCompare(tB, 'fr');
+      if (byName !== 0) return byName;
+      return nextAirTimeFor(infoA) - nextAirTimeFor(infoB);
+    }
+    const nextA = nextAirTimeFor(infoA);
+    const nextB = nextAirTimeFor(infoB);
     if (nextA !== nextB) return nextA - nextB;
-    const tA = String((snapshots[a] || {}).title || '');
-    const tB = String((snapshots[b] || {}).title || '');
     return tA.localeCompare(tB, 'fr');
   });
+  // État des boutons de tri + note selon le tri choisi.
+  if (sortByTimeBtn) {
+    sortByTimeBtn.classList.toggle('active', sortMode === 'time');
+    sortByTimeBtn.setAttribute('aria-pressed', String(sortMode === 'time'));
+  }
+  if (sortByNameBtn) {
+    sortByNameBtn.classList.toggle('active', sortMode === 'name');
+    sortByNameBtn.setAttribute('aria-pressed', String(sortMode === 'name'));
+  }
+  if (followedSortNoteEl) {
+    followedSortNoteEl.textContent = sortMode === 'name'
+      ? 'Triés par nom (A → Z).'
+      : 'Triés par prochaine sortie : le plus proche d\'abord.';
+  }
   sortedIds.forEach((id) => {
     const info = snapshots[id] || { title: 'Anime #' + id };
     const li = document.createElement('li');
@@ -1299,6 +1337,10 @@ followedFilterBtn.addEventListener('click', () => {
   followedFilterBtn.setAttribute('aria-pressed', String(onlyFollowed));
   renderList();
 });
+
+// Boutons de tri des suivis : par prochaine sortie ou par nom.
+if (sortByTimeBtn) sortByTimeBtn.addEventListener('click', () => setFollowedSort('time'));
+if (sortByNameBtn) sortByNameBtn.addEventListener('click', () => setFollowedSort('name'));
 searchInput.addEventListener('input', renderList);
 
 // Filtre VF / VOSTFR / Multi
