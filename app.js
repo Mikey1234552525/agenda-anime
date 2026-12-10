@@ -132,7 +132,11 @@ function refreshCountdowns() {
   document.querySelectorAll('[data-target]').forEach((el) => {
     const diff = +el.dataset.target - Date.now();
     if (diff > 0) {
-      el.textContent = '⏳ Dans ' + formatDuration(diff, false);
+      // Compte à rebours court (« ⏳ 2 h 37 ») dans « Aujourd'hui » où la
+      // place est comptée ; « Dans … » ailleurs.
+      el.textContent = el.hasAttribute('data-short')
+        ? '⏳ ' + formatDuration(diff, false)
+        : '⏳ Dans ' + formatDuration(diff, false);
       el.classList.remove('done');
     } else {
       el.textContent = '✅ Sorti';
@@ -173,7 +177,7 @@ async function renderToday() {
     // Mini-affiche à côté de l'heure ; repli dégradé + initiale si pas d'image.
     const img = a.images && a.images.jpg ? a.images.jpg.image_url : '';
     const firstLetter = String(title).trim().charAt(0).toUpperCase() || 'A';
-    const thumbStyle = 'width:36px;height:48px;object-fit:cover;border-radius:6px;flex-shrink:0;';
+    const thumbStyle = 'width:32px;height:42px;object-fit:cover;border-radius:6px;flex-shrink:0;';
     const thumb = img
       ? '<img class="today-thumb" style="' + thumbStyle + '" src="' + esc(img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f){f.style.display=\'flex\';}">' +
         '<div class="today-thumb today-thumb-fallback" style="' + thumbStyle + 'display:none" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>'
@@ -183,7 +187,7 @@ async function renderToday() {
       thumb +
       '<span class="today-title" title="' + esc(title) + '">' + esc(title) + '</span>' +
       '<span class="today-ep">' + (a.episodes ? 'Ép. ' + a.episodes : '') + '</span>' +
-      (time !== '—' ? '<span class="today-countdown" data-target="' + episodeDate(today, time).getTime() + '">⏳…</span>' : '') +
+      (time !== '—' ? '<span class="today-countdown" data-short data-target="' + episodeDate(today, time).getTime() + '">⏳…</span>' : '') +
       '<button class="follow-btn' + (following ? ' following' : '') + '" type="button" aria-label="Suivre ou ne plus suivre">' +
         (following ? '★' : '☆') +
       '</button>';

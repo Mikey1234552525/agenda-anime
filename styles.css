@@ -496,14 +496,14 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 .today-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 8px;
+  padding: 8px 10px;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 14px;
 }
 .today-time {
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 999px;
   background: var(--bg-card2);
   color: var(--accent2);
@@ -513,11 +513,11 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 }
 .today-title { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .today-thumb {
-  width: 36px;
-  height: 48px;
-  flex: 0 0 36px;
-  max-width: 36px;
-  min-width: 36px;
+  width: 32px;
+  height: 42px;
+  flex: 0 0 32px;
+  max-width: 32px;
+  min-width: 32px;
   object-fit: cover;
   border-radius: 6px;
 }
@@ -602,6 +602,13 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 .followed-countdown.done { color: var(--muted); }
 .today-countdown { color: var(--accent2); font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
 .today-countdown.done { color: var(--muted); }
+
+/* Écrans très étroits : la ligne du jour doit tenir sans déborder — on
+   masque le numéro d'épisode (visible dans l'onglet Agenda) et on resserre. */
+@media (max-width: 360px) {
+  .today-row { gap: 6px; }
+  .today-ep { display: none; }
+}
 
 .unfollow-btn {
   padding: 4px 10px;

@@ -42,6 +42,7 @@ Quand un épisode d'un anime suivi sort, YumeCal envoie une notification push su
 - **v53 (10 déc. 2026)** : boutons de tri des suivis — par prochaine sortie ou par nom (choix conservé dans le téléphone).
 - **v54 (10 déc. 2026)** : mini-affiches (36×48) à côté de chaque sortie dans l'onglet « Aujourd'hui ».
 - **v55 (10 déc. 2026)** : titres raccourcis avec « … » dans « Aujourd'hui » (titre complet en infobulle), pour des lignes propres sur une seule ligne.
+- **v56 (10 déc. 2026)** : lignes « Aujourd'hui » compactées pour tenir sur une seule ligne même sur petit écran — mini-affiches 32×42, compte à rebours court (« ⏳ 2 h 37 »), marges réduites, numéro d'épisode masqué sous 360 px de large.
 
 ## Fichiers
 
