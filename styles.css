@@ -216,6 +216,7 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 .detail-chars { display: flex; gap: 12px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: thin; }
 .detail-char { flex: 0 0 auto; width: 64px; text-align: center; }
 .detail-char img { width: 56px; height: 56px; object-fit: cover; border-radius: 50%; display: block; margin: 0 auto 4px; }
+.detail-char-fallback { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--bg-card2), var(--header-mid)); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 700; color: var(--accent2); margin: 0 auto 4px; }
 .detail-char span { font-size: 0.7rem; line-height: 1.2; display: block; }
 
 /* Animations douces : cartes qui apparaissent en fondu, vues qui glissent. */
