@@ -476,8 +476,7 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 
 .followed-section { margin-bottom: 20px; }
 .followed-section h2 { font-size: 1.1rem; }
-.followed-sort { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 4px; }
-.followed-sort-note { margin: 2px 0 10px; color: var(--muted); font-size: 0.85rem; }
+.followed-sort { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 12px; }
 
 /* Ajout manuel réduit à une seule barre : champ titre + bouton ＋.
    Le jour est celui de l'onglet ouvert (les pastilles Lun–Dim) :
