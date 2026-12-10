@@ -167,11 +167,28 @@ function decideNotificationsForUser(user, releases, nowMs) {
   return out;
 }
 
-function buildMessageData(n) {
+// --- Plateforme de streaming (même liste que dans app.js) ---
+// Le clic sur une notification ouvre la page de l'anime sur la plateforme
+// choisie par l'utilisateur (recherche vérifiée pour chaque plateforme).
+const PLATFORMS = {
+  crunchyroll: { name: 'Crunchyroll', search: (q) => 'https://www.crunchyroll.com/fr/search?q=' + encodeURIComponent(q) },
+  adn: { name: 'ADN', search: (q) => 'https://animationdigitalnetwork.com/video?search=' + encodeURIComponent(q) },
+  netflix: { name: 'Netflix', search: (q) => 'https://www.netflix.com/search?q=' + encodeURIComponent(q) },
+  prime: { name: 'Prime Video', search: (q) => 'https://www.primevideo.com/search/?phrase=' + encodeURIComponent(q) },
+};
+function platformUrlFor(title, platform) {
+  const p = PLATFORMS[platform] || PLATFORMS.crunchyroll;
+  return p.search(title || '');
+}
+function platformName(platform) {
+  return (PLATFORMS[platform] || PLATFORMS.crunchyroll).name;
+}
+
+function buildMessageData(n, platform) {
   const body = n.episode
     ? 'Ép. ' + n.episode + ' · ' + n.timeStr + ' — l’épisode vient de sortir !'
     : 'L’épisode vient de sortir ! (' + n.timeStr + ')';
-  return { title: n.title, body, url: SITE_URL, tag: n.key };
+  return { title: n.title, body, url: platformUrlFor(n.title, platform), tag: n.key };
 }
 
 // On ne garde que les alertes de moins de 7 jours (100 maximum).
@@ -242,10 +259,13 @@ async function main() {
       continue;
     }
     toSend += planned.length;
+    const platform = (user.prefs && typeof user.prefs.platform === 'string' && PLATFORMS[user.prefs.platform])
+      ? user.prefs.platform
+      : 'crunchyroll';
     for (const n of planned) {
-      const data = buildMessageData(n);
+      const data = buildMessageData(n, platform);
       if (dryRun) {
-        console.log('[yumecal] [DRY RUN] ' + doc.id + ' → « ' + data.title + ' » : ' + data.body);
+        console.log('[yumecal] [DRY RUN] ' + doc.id + ' → « ' + data.title + ' » : ' + data.body + ' → ' + data.url + ' (' + platformName(platform) + ')');
         continue;
       }
       const res = await admin.messaging().sendEachForMulticast({ tokens, data });
@@ -310,8 +330,16 @@ function selfTest() {
   check('sortie il y a 20 min → trop tard', old.length === 0);
   const pruned = pruneLastNotified({ 'a|1': 1700000000, 'b|2': 1700000000 - 8 * 86400 }, nowMs);
   check('prune : garde les alertes récentes, jette les vieilles', !!pruned['a|1'] && !pruned['b|2']);
-  const msg = buildMessageData({ title: 'Juuou Mujin Dandivine', episode: 10, timeStr: '18:00', key: 'x|1' });
+  const msg = buildMessageData({ title: 'Juuou Mujin Dandivine', episode: 10, timeStr: '18:00', key: 'x|1' }, 'crunchyroll');
   check('message : titre + épisode + heure', msg.title === 'Juuou Mujin Dandivine' && msg.body.indexOf('Ép. 10') === 0 && msg.body.indexOf('18:00') > 0);
+  console.log('[self-test] Liens plateforme (clic sur la notification) :');
+  check('Crunchyroll : recherche de l’anime', platformUrlFor('Juuou Mujin Dandivine', 'crunchyroll') === 'https://www.crunchyroll.com/fr/search?q=Juuou%20Mujin%20Dandivine');
+  check('ADN : recherche de l’anime', platformUrlFor('Naruto', 'adn') === 'https://animationdigitalnetwork.com/video?search=Naruto');
+  check('Netflix : recherche de l’anime', platformUrlFor('Naruto', 'netflix') === 'https://www.netflix.com/search?q=Naruto');
+  check('Prime Video : recherche de l’anime', platformUrlFor('Naruto', 'prime') === 'https://www.primevideo.com/search/?phrase=Naruto');
+  check('plateforme inconnue → Crunchyroll', platformUrlFor('Naruto', 'inconnue').indexOf('crunchyroll.com') > 0);
+  check('message : url = page Crunchyroll de l’anime', msg.url === 'https://www.crunchyroll.com/fr/search?q=Juuou%20Mujin%20Dandivine');
+  check('message ADN : url = page ADN de l’anime', buildMessageData({ title: 'Naruto', episode: 1, timeStr: '18:00', key: 'y|2' }, 'adn').url === 'https://animationdigitalnetwork.com/video?search=Naruto');
   console.log('[self-test] ' + pass + ' OK, ' + fail + ' échec(s).');
   return fail === 0;
 }
@@ -327,4 +355,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { slugify, parisParts, parisTimeToEpoch, todayInParis, findReleaseForFollow, decideNotificationsForUser, buildMessageData, pruneLastNotified, selfTest };
+module.exports = { slugify, parisParts, parisTimeToEpoch, todayInParis, findReleaseForFollow, decideNotificationsForUser, buildMessageData, pruneLastNotified, platformUrlFor, platformName, selfTest };
