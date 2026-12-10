@@ -30,7 +30,7 @@ const STRINGS = {
     searchPh: "🔍 Rechercher un anime…", searchAria: "Rechercher un anime", followedFilter: "⭐ Mes suivis", followedWord: "Mes suivis", filterAll: "Toutes",
     statusLoading: "Chargement des sorties du jour…", emptyMsg: "Aucun anime trouvé pour ce jour / ce filtre.",
     todayTitle: "Aujourd'hui", todayEmpty: "Aucun épisode ne sort aujourd'hui.", followedH2: "⭐ Mes anime suivis",
-    sortTime: "🕐 Prochaine sortie", sortName: "🔤 Nom",
+    sortTime: "🕐 Prochaine sortie", sortName: "🔤 Nom", sortAired: "✅ Sortis",
     suivisEmpty: "Tu ne suis encore aucun anime. Dans l'onglet Agenda ou « Aujourd'hui », tape sur une cover ou sur « ☆ Suivre » pour en suivre un : il apparaîtra ici.",
     settingsH2: "⚙️ Paramètres", notifH3: "🔔 Notifications",
     notifP: "Signaler tes suivis qui sortent aujourd'hui (badge 🔔) et t'envoyer une notification push quand un épisode sort, même appli fermée.",
@@ -44,7 +44,7 @@ const STRINGS = {
     signInBtn: "Se connecter", signUpBtn: "Créer un compte", signOutBtn: "Se déconnecter",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v67 — toute l'appli en français ou en anglais (sauf les titres des anime), résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v68 — toute l'appli en français ou en anglais (sauf les titres des anime), texte vert « Épisode sorti » dans Suivis, tri par épisode sorti, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Source des données : sorties de la semaine récupérées automatiquement via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a> (données Adkami enregistrées en repli, Jikan en dernier recours).",
     footerP2: "🔔 La cloche en haut active ou coupe les notifications : quand c'est activé et autorisé sur ton téléphone, YumeCal t'envoie une notification push quand un épisode suivi sort, même appli fermée.",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
@@ -54,8 +54,8 @@ const STRINGS = {
     navSearchAria: "Rechercher", topBtnAria: "Remonter en haut",
     todayWord: "Aujourd'hui", untitled: "Sans titre", timeNotGiven: "Heure non indiquée", scoreDash: "Score : —",
     episodesDash: "Épisodes : —", episodesCount: "{n} ép.", followBtn: "☆ Suivre", followingBtn: "★ Suivi",
-    sortNameNote: "Triés par nom (A → Z).", sortTimeNote: "Triés par prochaine sortie : le plus proche d'abord.",
-    addedManually: "· ajouté manuellement", manualSynopsis: "Ajouté manuellement à tes suivis.", airingToday: "🔔 Sort aujourd'hui", removeBtn: "✕ Retirer",
+    sortNameNote: "Triés par nom (A → Z).", sortTimeNote: "Triés par prochaine sortie : le plus proche d'abord.", sortAiredNote: "Triés par épisode sorti : ceux dont l'épisode est déjà sorti d'abord.",
+    addedManually: "· ajouté manuellement", manualSynopsis: "Ajouté manuellement à tes suivis.", airingToday: "🔔 Sort aujourd'hui", episodeAired: "✅ Épisode sorti", removeBtn: "✕ Retirer",
     shownPlural: "{n} anime affichés sur {total} ce jour-là", shownSingular: "{n} anime affiché sur {total} ce jour-là",
     statusDayCount: "{n} anime ce jour-là", statusDayCached: " (données en cache, moins de 6 h)", statusDayMal: " (données du jour, via MyAnimeList)",
     statusApiEmpty: "Aucun anime trouvé pour ce jour-là dans l’API. Tes suivis manuels sont toujours dans « Mes anime suivis ».",
@@ -108,7 +108,7 @@ const STRINGS = {
     searchPh: "🔍 Search for an anime…", searchAria: "Search for an anime", followedFilter: "⭐ My follows", followedWord: "My follows", filterAll: "All",
     statusLoading: "Loading today's releases…", emptyMsg: "No anime found for this day / filter.",
     todayTitle: "Today", todayEmpty: "No episode airs today.", followedH2: "⭐ My followed anime",
-    sortTime: "🕐 Next release", sortName: "🔤 Name",
+    sortTime: "🕐 Next release", sortName: "🔤 Name", sortAired: "✅ Aired",
     suivisEmpty: "You're not following any anime yet. In the Schedule or 'Today' tab, tap a cover or '☆ Follow' to follow one: it will show up here.",
     settingsH2: "⚙️ Settings", notifH3: "🔔 Notifications",
     notifP: "Flag your followed anime airing today (🔔 badge) and send you a push notification when an episode airs, even with the app closed.",
@@ -122,7 +122,7 @@ const STRINGS = {
     signInBtn: "Sign in", signUpBtn: "Create an account", signOutBtn: "Sign out",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v67 — the whole app in French or English (except anime titles), official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v68 — the whole app in French or English (except anime titles), green 'Episode out' text in Following, sort by aired episode, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Data source: this week's releases fetched automatically via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a> (saved Adkami data as fallback, Jikan as last resort).",
     footerP2: "🔔 The bell at the top turns notifications on or off: when on and allowed on your phone, YumeCal sends you a push notification when a followed episode airs, even with the app closed.",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
@@ -132,8 +132,8 @@ const STRINGS = {
     navSearchAria: "Search", topBtnAria: "Back to top",
     todayWord: "Today", untitled: "Untitled", timeNotGiven: "Time not given", scoreDash: "Score: —",
     episodesDash: "Episodes: —", episodesCount: "{n} ep.", followBtn: "☆ Follow", followingBtn: "★ Following",
-    sortNameNote: "Sorted by name (A → Z).", sortTimeNote: "Sorted by next release: soonest first.",
-    addedManually: "· added manually", manualSynopsis: "Added manually to your follows.", airingToday: "🔔 Airing today", removeBtn: "✕ Remove",
+    sortNameNote: "Sorted by name (A → Z).", sortTimeNote: "Sorted by next release: soonest first.", sortAiredNote: "Sorted by aired episode: those with an episode already out first.",
+    addedManually: "· added manually", manualSynopsis: "Added manually to your follows.", airingToday: "🔔 Airing today", episodeAired: "✅ Episode out", removeBtn: "✕ Remove",
     shownPlural: "{n} anime shown out of {total} today", shownSingular: "{n} anime shown out of {total} today",
     statusDayCount: "{n} anime today", statusDayCached: " (cached data, less than 6 h old)", statusDayMal: " (today's data, via MyAnimeList)",
     statusApiEmpty: "No anime found for this day in the API. Your manual follows are still in \"My followed anime\".",
@@ -251,6 +251,7 @@ const followedSection = document.getElementById('followedSection');
 const followedListEl = document.getElementById('followedList');
 const sortByTimeBtn = document.getElementById('sortByTime');
 const sortByNameBtn = document.getElementById('sortByName');
+const sortByAiredBtn = document.getElementById('sortByAired');
 const followedSortNoteEl = document.getElementById('followedSortNote');
 const installBtn = document.getElementById('installBtn');
 const notifBtn = document.getElementById('notifBtn');
@@ -340,6 +341,21 @@ function nextAirDate(dayKey, timeStr) {
   const date = episodeDate(dayKey, timeStr);
   if (date <= new Date()) date.setDate(date.getDate() + 7);
   return date;
+}
+// Épisode de CETTE semaine déjà diffusé : le jour est passé, ou c'est
+// aujourd'hui et l'heure est passée. (La semaine en cours va de lundi à
+// dimanche, comme les données ; l'épisode de la semaine dernière ne compte
+// pas.)
+function episodeAiredThisWeek(dayKey, timeStr) {
+  const todayIdx = JS_DAY_TO_INDEX[new Date().getDay()];
+  const dayIdx = DAYS.findIndex((d) => d.key === dayKey);
+  if (dayIdx < 0) return false;
+  if (dayIdx < todayIdx) return true;
+  if (dayIdx > todayIdx) return false;
+  const m = /^(\d{1,2}):(\d{2})/.exec(timeStr || '');
+  if (!m) return false;
+  const now = new Date();
+  return +m[1] < now.getHours() || (+m[1] === now.getHours() && +m[2] <= now.getMinutes());
 }
 function refreshCountdowns() {
   document.querySelectorAll('[data-target]').forEach((el) => {
@@ -1669,9 +1685,17 @@ function renderList() {
 
 // Heure de diffusion d'un anime suivi : celle enregistrée quand on l'a
 // suivi, sinon on la retrouve dans les données de la semaine par son titre.
-function findAirTime(info) {
+// Heure de diffusion d'un suivi : l'heure enregistrée d'abord, sinon celle
+// de la semaine en cours, retrouvée par mal_id (stable quand le titre
+// change, ex. « Tensei Ken » corrigé en « Tensei shitara Ken deshita » en
+// v67), puis par titre comme avant.
+function findAirTime(info, id) {
   if (info.time) return info.time;
   const items = (weekData.days[info.day] || []);
+  if (id) {
+    const byId = items.find((a) => String(a.mal_id) === String(id));
+    if (byId && byId.broadcast && byId.broadcast.time) return byId.broadcast.time;
+  }
   // Titre exact d'abord, puis titre normalisé (les titres AniList en romaji
   // peuvent différer légèrement des titres Adkami).
   const slug = slugify(info.title);
@@ -1688,22 +1712,31 @@ function findAirTime(info) {
 // Choix conservé dans le téléphone, comme le filtre de langue.
 const FOLLOWED_SORT_KEY = 'agenda-anime-followed-sort';
 function getFollowedSort() {
-  try { return localStorage.getItem(FOLLOWED_SORT_KEY) === 'name' ? 'name' : 'time'; }
-  catch { return 'time'; }
+  try {
+    const mode = localStorage.getItem(FOLLOWED_SORT_KEY);
+    return mode === 'name' || mode === 'aired' ? mode : 'time';
+  } catch { return 'time'; }
 }
 function setFollowedSort(mode) {
-  try { localStorage.setItem(FOLLOWED_SORT_KEY, mode === 'name' ? 'name' : 'time'); } catch { /* stockage indisponible */ }
+  try { localStorage.setItem(FOLLOWED_SORT_KEY, mode === 'name' || mode === 'aired' ? mode : 'time'); } catch { /* stockage indisponible */ }
   renderFollowedSection();
 }
 
 // Heure de la PROCHAINE sortie d'un suivi (en ms), ou Infinity si on ne
 // la connaît pas (anime ajouté manuellement sans horaire) : ces derniers
 // vont en fin de liste.
-function nextAirTimeFor(info) {
+function nextAirTimeFor(info, id) {
   if (!info || !info.day) return Infinity;
-  const t = findAirTime(info);
+  const t = findAirTime(info, id);
   if (!t) return Infinity;
   return nextAirDate(info.day, t).getTime();
+}
+
+// Épisode de la semaine déjà diffusé pour un suivi (horaire connu et passé).
+function isAired(info, id) {
+  if (!info || !info.day) return false;
+  const t = findAirTime(info, id);
+  return Boolean(t) && episodeAiredThisWeek(info.day, t);
 }
 
 function renderFollowedSection() {
@@ -1714,6 +1747,22 @@ function renderFollowedSection() {
   followedListEl.innerHTML = '';
   const notifsOn = getNotifs();
   const today = todayKey();
+  // Un titre peut changer dans les données (ex. « Tensei Ken » corrigé en
+  // « Tensei shitara Ken deshita » en v67) : on remet le suivi à jour par
+  // mal_id, stable, pour que l'horaire, le tri et le résumé TMDB suivent
+  // le nouveau titre. L'horaire est aussi recopié dans le suivi quand il
+  // manquait, pour ne plus dépendre de la recherche par titre.
+  let healedSnapshots = false;
+  ids.forEach((id) => {
+    const info = snapshots[id];
+    if (!info || !info.day) return;
+    const hit = (weekData.days[info.day] || []).find((a) => String(a.mal_id) === String(id));
+    if (!hit) return;
+    const newTitle = hit.title_english || hit.title;
+    if (newTitle && newTitle !== info.title) { info.title = newTitle; healedSnapshots = true; }
+    if (!info.time && hit.broadcast && hit.broadcast.time) { info.time = hit.broadcast.time; healedSnapshots = true; }
+  });
+  if (healedSnapshots) saveFollowed(ids, snapshots);
   // Tri des suivis : par prochaine sortie (le plus proche d'abord ; sans
   // horaire connu, en fin de liste) ou par nom (A → Z). Égalité : l'autre
   // critère départage.
@@ -1723,13 +1772,22 @@ function renderFollowedSection() {
     const infoB = snapshots[b] || {};
     const tA = String(infoA.title || '');
     const tB = String(infoB.title || '');
+    if (sortMode === 'aired') {
+      const airedA = isAired(infoA, a) ? 0 : 1;
+      const airedB = isAired(infoB, b) ? 0 : 1;
+      if (airedA !== airedB) return airedA - airedB;
+      const nextA = nextAirTimeFor(infoA, a);
+      const nextB = nextAirTimeFor(infoB, b);
+      if (nextA !== nextB) return nextA - nextB;
+      return tA.localeCompare(tB, 'fr');
+    }
     if (sortMode === 'name') {
       const byName = tA.localeCompare(tB, 'fr');
       if (byName !== 0) return byName;
-      return nextAirTimeFor(infoA) - nextAirTimeFor(infoB);
+      return nextAirTimeFor(infoA, a) - nextAirTimeFor(infoB, b);
     }
-    const nextA = nextAirTimeFor(infoA);
-    const nextB = nextAirTimeFor(infoB);
+    const nextA = nextAirTimeFor(infoA, a);
+    const nextB = nextAirTimeFor(infoB, b);
     if (nextA !== nextB) return nextA - nextB;
     return tA.localeCompare(tB, 'fr');
   });
@@ -1742,17 +1800,29 @@ function renderFollowedSection() {
     sortByNameBtn.classList.toggle('active', sortMode === 'name');
     sortByNameBtn.setAttribute('aria-pressed', String(sortMode === 'name'));
   }
+  if (sortByAiredBtn) {
+    sortByAiredBtn.classList.toggle('active', sortMode === 'aired');
+    sortByAiredBtn.setAttribute('aria-pressed', String(sortMode === 'aired'));
+  }
   if (followedSortNoteEl) {
     followedSortNoteEl.textContent = sortMode === 'name'
       ? t('sortNameNote')
-      : t('sortTimeNote');
+      : sortMode === 'aired'
+        ? t('sortAiredNote')
+        : t('sortTimeNote');
   }
   sortedIds.forEach((id) => {
     const info = snapshots[id] || { title: 'Anime #' + id };
     const li = document.createElement('li');
     const firstLetter = String(info.title || 'A').trim().charAt(0).toUpperCase() || 'A';
     // Petit compte à rebours sous le titre : prochaine diffusion de l'anime.
-    const airTime = info.day ? findAirTime(info) : '';
+    const airTime = info.day ? findAirTime(info, id) : '';
+    // Épisode de la semaine déjà diffusé : texte vert. Le badge doré ne
+    // couvre que le jour même (et seulement si les notifications sont
+    // activées) ; le texte vert couvre les jours précédents.
+    const airedText = (airTime && episodeAiredThisWeek(info.day, airTime) && !(notifsOn && info.day === today))
+      ? ' <small class="aired-badge">' + t('episodeAired') + '</small>'
+      : '';
     const countdownLine = (getCountdowns() && airTime)
       ? '<br><span class="followed-countdown" data-target="' + nextAirDate(info.day, airTime).getTime() + '">⏳…</span>'
       : '';
@@ -1770,6 +1840,7 @@ function renderFollowedSection() {
       (info.day ? ' <small>· ' + esc(dayLabel(info.day)) + '</small>' : '') +
       (info.manual ? ' <small>' + t('addedManually') + '</small>' : '') +
       (notifsOn && info.day === today ? ' <small class="today-badge">🔔 Sort aujourd\'hui</small>' : '') +
+      airedText +
       countdownLine + '</span>' +
       '<span class="followed-actions">' + platformLinksFor(info.title).join(' · ') +
       (info.url ? ' · <a href="' + esc(info.url) + '" target="_blank" rel="noopener">MAL ↗</a>' : '') +
@@ -1919,6 +1990,7 @@ followedFilterBtn.addEventListener('click', () => {
 // Boutons de tri des suivis : par prochaine sortie ou par nom.
 if (sortByTimeBtn) sortByTimeBtn.addEventListener('click', () => setFollowedSort('time'));
 if (sortByNameBtn) sortByNameBtn.addEventListener('click', () => setFollowedSort('name'));
+if (sortByAiredBtn) sortByAiredBtn.addEventListener('click', () => setFollowedSort('aired'));
 searchInput.addEventListener('input', renderList);
 
 // Filtre VF / VOSTFR / Multi
