@@ -183,6 +183,18 @@ function platformUrlFor(title, platform) {
 function platformName(platform) {
   return (PLATFORMS[platform] || PLATFORMS.crunchyroll).name;
 }
+// Plateforme du clic sur la notification : la première de celles choisies
+// par l'utilisateur (une notification ne peut ouvrir qu'une seule page).
+// Ancien réglage unique (prefs.platform) accepté en repli.
+function platformForUser(user) {
+  const prefs = (user && user.prefs) || {};
+  if (Array.isArray(prefs.platforms)) {
+    const ok = prefs.platforms.filter((p) => PLATFORMS[p]);
+    if (ok.length) return ok[0];
+  }
+  if (typeof prefs.platform === 'string' && PLATFORMS[prefs.platform]) return prefs.platform;
+  return 'crunchyroll';
+}
 
 function buildMessageData(n, platform) {
   const body = n.episode
@@ -259,9 +271,7 @@ async function main() {
       continue;
     }
     toSend += planned.length;
-    const platform = (user.prefs && typeof user.prefs.platform === 'string' && PLATFORMS[user.prefs.platform])
-      ? user.prefs.platform
-      : 'crunchyroll';
+    const platform = platformForUser(user);
     for (const n of planned) {
       const data = buildMessageData(n, platform);
       if (dryRun) {
@@ -340,6 +350,11 @@ function selfTest() {
   check('plateforme inconnue → Crunchyroll', platformUrlFor('Naruto', 'inconnue').indexOf('crunchyroll.com') > 0);
   check('message : url = page Crunchyroll de l’anime', msg.url === 'https://www.crunchyroll.com/fr/search?q=Juuou%20Mujin%20Dandivine');
   check('message ADN : url = page ADN de l’anime', buildMessageData({ title: 'Naruto', episode: 1, timeStr: '18:00', key: 'y|2' }, 'adn').url === 'https://animationdigitalnetwork.com/video?search=Naruto');
+  console.log('[self-test] Plateforme du clic (plusieurs choix possibles) :');
+  check('première plateforme choisie', platformForUser({ prefs: { platforms: ['adn', 'crunchyroll'] } }) === 'adn');
+  check('ancien réglage unique accepté', platformForUser({ prefs: { platform: 'prime' } }) === 'prime');
+  check('aucun réglage → Crunchyroll', platformForUser({ prefs: {} }) === 'crunchyroll');
+  check('plateforme inconnue ignorée', platformForUser({ prefs: { platforms: ['inconnue', 'netflix'] } }) === 'netflix');
   console.log('[self-test] ' + pass + ' OK, ' + fail + ' échec(s).');
   return fail === 0;
 }
@@ -355,4 +370,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { slugify, parisParts, parisTimeToEpoch, todayInParis, findReleaseForFollow, decideNotificationsForUser, buildMessageData, pruneLastNotified, platformUrlFor, platformName, selfTest };
+module.exports = { slugify, parisParts, parisTimeToEpoch, todayInParis, findReleaseForFollow, decideNotificationsForUser, buildMessageData, pruneLastNotified, platformUrlFor, platformName, platformForUser, selfTest };
