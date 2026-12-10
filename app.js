@@ -47,13 +47,14 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v87 — toute l'appli en français ou en anglais (sauf les titres des anime), photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v88 — toute l'appli en français ou en anglais (sauf les titres des anime), rappel 15 min avant la sortie, notifications coupables par anime avec tout couper / tout activer, photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Source des données : sorties de la semaine récupérées automatiquement via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
     footerP2: "🔔 La cloche en haut active ou coupe les notifications push.",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
-    colorOrange: "Orange", colorRed: "Rouge", colorWhite: "Blanc", colorBlack: "Noir", bottomNavAria: "Navigation principale", navHomeAria: "Agenda", navSuivisAria: "Mes suivis",
+    colorOrange: "Orange", colorRed: "Rouge", colorWhite: "Blanc", colorBlack: "Noir",
+    remind15H3: "⏰ Rappel 15 min avant", remind15P: "Une notification en plus, environ 15 min avant la sortie d'un épisode suivi.", muteAnime: "Couper les notifications pour cet anime", unmuteAnime: "Réactiver les notifications pour cet anime", muteAllOff: "🔕 Tout couper", muteAllOn: "🔔 Tout activer", bottomNavAria: "Navigation principale", navHomeAria: "Agenda", navSuivisAria: "Mes suivis",
     topBtnAria: "Remonter en haut",
     todayWord: "Aujourd'hui", untitled: "Sans titre", timeNotGiven: "Heure non indiquée", scoreDash: "Score : —",
     episodesDash: "Épisodes : —", episodesCount: "{n} ép.", followBtn: "☆ Suivre", followingBtn: "★ Suivi",
@@ -128,13 +129,14 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v87 — the whole app in French or English (except anime titles), profile photo properly round at the top right (44 px, neither oval nor ring), direct Plex links to the show page when Plex knows it, White and Black colors in Personalization, separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v88 — the whole app in French or English (except anime titles), reminder 15 min before airing, per-anime notification mute with mute/unmute all, profile photo properly round at the top right (44 px, neither oval nor ring), direct Plex links to the show page when Plex knows it, White and Black colors in Personalization, separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Data source: this week's releases fetched automatically via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
     footerP2: "🔔 The bell at the top turns push notifications on or off.",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
-    colorOrange: "Orange", colorRed: "Red", colorWhite: "White", colorBlack: "Black", bottomNavAria: "Main navigation", navHomeAria: "Schedule", navSuivisAria: "My follows",
+    colorOrange: "Orange", colorRed: "Red", colorWhite: "White", colorBlack: "Black",
+    remind15H3: "⏰ Reminder 15 min before", remind15P: "One extra notification, about 15 min before a followed episode airs.", muteAnime: "Mute notifications for this anime", unmuteAnime: "Unmute notifications for this anime", muteAllOff: "🔕 Mute all", muteAllOn: "🔔 Unmute all", bottomNavAria: "Main navigation", navHomeAria: "Schedule", navSuivisAria: "My follows",
     topBtnAria: "Back to top",
     todayWord: "Today", untitled: "Untitled", timeNotGiven: "Time not given", scoreDash: "Score: —",
     episodesDash: "Episodes: —", episodesCount: "{n} ep.", followBtn: "☆ Follow", followingBtn: "★ Following",
@@ -290,7 +292,9 @@ const profilePhotoBtn = document.getElementById('profilePhotoBtn');
 const profilePhotoInput = document.getElementById('profilePhotoInput');
 const profilePhotoRemoveBtn = document.getElementById('profilePhotoRemoveBtn');
 const setNotifs = document.getElementById('setNotifs');
+const muteAllBtn = document.getElementById('muteAllBtn');
 const setCountdowns = document.getElementById('setCountdowns');
+const setRemind15 = document.getElementById('setRemind15');
 const resetFollowedBtn = document.getElementById('resetFollowedBtn');
 const todayListEl = document.getElementById('todayList');
 const todayEmptyEl = document.getElementById('todayEmpty');
@@ -475,6 +479,31 @@ async function renderToday() {
     li.addEventListener('click', () => openDetail(a, today));
     todayListEl.appendChild(li);
   });
+}
+
+// --- Notifications par anime (couper la notif pour un anime précis) ---
+const MUTED_NOTIFS_KEY = 'agenda-anime-muted-notifs';
+function getMutedNotifs() {
+  try {
+    const raw = localStorage.getItem(MUTED_NOTIFS_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr.filter((x) => typeof x === 'string') : [];
+  } catch { return []; }
+}
+function isNotifMuted(id) { return getMutedNotifs().includes(String(id)); }
+function setNotifMuted(id, muted) {
+  const key = String(id);
+  const arr = getMutedNotifs().filter((x) => x !== key);
+  if (muted) arr.push(key);
+  try { localStorage.setItem(MUTED_NOTIFS_KEY, JSON.stringify(arr)); } catch { /* stockage indisponible */ }
+  scheduleCloudSave();
+  renderFollowedSection();
+}
+// --- Rappel 15 min avant la sortie (réglage, activé par défaut) ---
+const REMIND15_KEY = 'agenda-anime-remind15';
+function getRemind15() {
+  try { return localStorage.getItem(REMIND15_KEY) !== 'off'; }
+  catch { return true; }
 }
 
 // --- Notifications (bouton cloche) ---
@@ -856,6 +885,7 @@ function getCountdowns() {
 }
 function renderSettings() {
   if (setNotifs) setNotifs.checked = getNotifs();
+  if (setRemind15) setRemind15.checked = getRemind15();
   if (setCountdowns) setCountdowns.checked = getCountdowns();
   renderAccount();
 }
@@ -1223,6 +1253,8 @@ function collectLocalData() {
       platform: getPlatform(),
       platforms: getPlatforms(),
       lang: getLang(),
+      remind15: getRemind15(),
+      mutedNotifs: getMutedNotifs(),
     },
   };
 }
@@ -1285,6 +1317,12 @@ async function syncFromCloud(user) {
     }
     if (typeof prefs.displayName === 'string' && prefs.displayName) {
       try { localStorage.setItem(DISPLAY_NAME_KEY, prefs.displayName); } catch { /* stockage indisponible */ }
+    }
+    if (typeof prefs.remind15 === 'boolean') {
+      try { localStorage.setItem(REMIND15_KEY, prefs.remind15 ? 'on' : 'off'); } catch { /* stockage indisponible */ }
+    }
+    if (Array.isArray(prefs.mutedNotifs)) {
+      try { localStorage.setItem(MUTED_NOTIFS_KEY, JSON.stringify(prefs.mutedNotifs.filter((x) => typeof x === 'string'))); } catch { /* stockage indisponible */ }
     }
     if (typeof prefs.lang === 'string' && (prefs.lang === 'fr' || prefs.lang === 'en')) {
       try { localStorage.setItem(LANG_KEY, prefs.lang); } catch { /* stockage indisponible */ }
@@ -2135,8 +2173,15 @@ function renderFollowedSection() {
     sortByDayBtn.classList.toggle('active', sortMode === 'day');
     sortByDayBtn.setAttribute('aria-pressed', String(sortMode === 'day'));
   }
+  // Bouton tout couper / tout activer les notifications des suivis.
+  if (muteAllBtn) {
+    const allMuted = ids.length > 0 && ids.every((x) => isNotifMuted(x));
+    muteAllBtn.textContent = allMuted ? t('muteAllOn') : t('muteAllOff');
+    muteAllBtn.hidden = ids.length === 0;
+  }
   sortedIds.forEach((id) => {
     const info = snapshots[id] || { title: 'Anime #' + id };
+    const muted = isNotifMuted(id);
     const li = document.createElement('li');
     const firstLetter = String(info.title || 'A').trim().charAt(0).toUpperCase() || 'A';
     // Petit compte à rebours sous le titre : prochaine diffusion de l'anime.
@@ -2168,10 +2213,15 @@ function renderFollowedSection() {
       countdownLine + '</span>' +
       '<span class="followed-actions">' + platformLinksFor(info.title).join(' · ') +
       (info.url ? ' · <a href="' + esc(info.url) + '" target="_blank" rel="noopener">MAL ↗</a>' : '') +
+      ' · <button class="mute-btn' + (muted ? ' muted' : '') + '" type="button" aria-pressed="' + String(!muted) + '" title="' + esc(muted ? t('unmuteAnime') : t('muteAnime')) + '">' + (muted ? '🔕' : '🔔') + '</button>' +
       ' · <button class="unfollow-btn" type="button">✕ Retirer</button></span>';
     li.querySelector('.unfollow-btn').addEventListener('click', (e) => {
       e.stopPropagation();
       removeFollow(id);
+    });
+    li.querySelector('.mute-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      setNotifMuted(id, !isNotifMuted(id));
     });
     // Taper sur l'anime suivi ouvre sa fiche (détails + bouton Suivre).
     li.addEventListener('click', (e) => {
@@ -2302,6 +2352,13 @@ async function loadDay() {
 }
 
 // Boutons de tri des suivis : par prochaine sortie ou par nom.
+if (muteAllBtn) muteAllBtn.addEventListener('click', () => {
+  const ids = getFollowed();
+  const allMuted = ids.length > 0 && ids.every((x) => isNotifMuted(x));
+  try { localStorage.setItem(MUTED_NOTIFS_KEY, JSON.stringify(allMuted ? [] : ids.slice())); } catch { /* stockage indisponible */ }
+  scheduleCloudSave();
+  renderFollowedSection();
+});
 if (sortByTimeBtn) sortByTimeBtn.addEventListener('click', () => setFollowedSort('time'));
 if (sortByNameBtn) sortByNameBtn.addEventListener('click', () => setFollowedSort('name'));
 if (sortByAiredBtn) sortByAiredBtn.addEventListener('click', () => setFollowedSort('aired'));
@@ -2387,6 +2444,10 @@ if (setNotifs) setNotifs.addEventListener('change', () => {
   scheduleCloudSave();
   // Geste utilisateur : on peut demander l'autorisation push ici.
   if (setNotifs.checked) syncPushWithSetting(true);
+});
+if (setRemind15) setRemind15.addEventListener('change', () => {
+  try { localStorage.setItem(REMIND15_KEY, setRemind15.checked ? 'on' : 'off'); } catch { /* stockage indisponible */ }
+  scheduleCloudSave();
 });
 if (setCountdowns) setCountdowns.addEventListener('change', () => {
   try { localStorage.setItem(COUNTDOWN_KEY, setCountdowns.checked ? 'on' : 'off'); } catch { /* stockage indisponible */ }

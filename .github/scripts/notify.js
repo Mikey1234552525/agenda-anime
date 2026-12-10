@@ -150,21 +150,37 @@ function findReleaseForFollow(followTitle, releases) {
 
 // Pour un utilisateur : les sorties à notifier maintenant (fenêtre de
 // 16 min avant → 2 min après l'heure de sortie, jamais deux fois).
+// Rappel 15 min avant la sortie : fenêtre 13 à 30 min avant la diffusion
+// (le robot tourne toutes les 15 min : une fenêtre de 17 min garantit
+// qu'une exécution tombe dedans). Clé anti-doublon distincte de la sortie.
+const REMIND_MIN_BEFORE_MS = 13 * 60 * 1000;
+const REMIND_MAX_BEFORE_MS = 30 * 60 * 1000;
+
 function decideNotificationsForUser(user, releases, nowMs) {
   const out = [];
   const followed = Array.isArray(user.followed) ? user.followed : [];
   const snapshots = (user.snapshots && typeof user.snapshots === 'object') ? user.snapshots : {};
   const lastNotified = (user.lastNotified && typeof user.lastNotified === 'object') ? user.lastNotified : {};
+  const prefs = (user.prefs && typeof user.prefs === 'object') ? user.prefs : {};
+  const muted = new Set(Array.isArray(prefs.mutedNotifs) ? prefs.mutedNotifs.map(String) : []);
+  const remindOn = prefs.remind15 !== false;
   for (const id of followed) {
+    if (muted.has(String(id))) continue;
     const info = snapshots[id] || {};
     const title = info.title || String(id);
     const rel = findReleaseForFollow(title, releases);
     if (!rel) continue;
     const airingMs = rel.airingAt * 1000;
-    if (airingMs < nowMs - WINDOW_BEFORE_MS || airingMs > nowMs + WINDOW_AFTER_MS) continue;
-    const key = String(id) + '|' + rel.airingAt;
-    if (lastNotified[key]) continue;
-    out.push({ key, followId: id, title, episode: rel.episode, timeStr: rel.timeStr, airingAt: rel.airingAt });
+    // Sortie : de 2 min avant à 16 min après la diffusion.
+    if (airingMs >= nowMs - WINDOW_BEFORE_MS && airingMs <= nowMs + WINDOW_AFTER_MS) {
+      const key = String(id) + '|' + rel.airingAt;
+      if (!lastNotified[key]) out.push({ key, kind: 'release', followId: id, title, episode: rel.episode, timeStr: rel.timeStr, airingAt: rel.airingAt });
+    }
+    // Rappel : de 30 à 13 min avant la diffusion.
+    if (remindOn && airingMs >= nowMs + REMIND_MIN_BEFORE_MS && airingMs <= nowMs + REMIND_MAX_BEFORE_MS) {
+      const key = 'remind|' + String(id) + '|' + rel.airingAt;
+      if (!lastNotified[key]) out.push({ key, kind: 'remind', followId: id, title, episode: rel.episode, timeStr: rel.timeStr, airingAt: rel.airingAt, mins: Math.round((airingMs - nowMs) / 60000) });
+    }
   }
   return out;
 }
@@ -218,9 +234,11 @@ function platformForUser(user) {
 }
 
 function buildMessageData(n, platform) {
-  const body = n.episode
-    ? 'Ép. ' + n.episode + ' · ' + n.timeStr + ' — l’épisode vient de sortir !'
-    : 'L’épisode vient de sortir ! (' + n.timeStr + ')';
+  const body = n.kind === 'remind'
+    ? 'Ép. ' + n.episode + ' · sort dans ' + n.mins + ' min (' + n.timeStr + ')'
+    : n.episode
+      ? 'Ép. ' + n.episode + ' · ' + n.timeStr + ' — l’épisode vient de sortir !'
+      : 'L’épisode vient de sortir ! (' + n.timeStr + ')';
   return { title: n.title, body, url: platformUrlFor(n.title, platform), tag: n.key };
 }
 
@@ -359,6 +377,21 @@ function selfTest() {
   check('déjà notifiée → pas renvoyée', decideNotificationsForUser(userDup, relsNow, nowMs).length === 0);
   const old = decideNotificationsForUser(user, [{ airingAt: 1700000000 - 20 * 60, episode: 9, title: 'Juuou Mujin Dandivine', titleEnglish: 'Juuou Mujin Dandivine', timeStr: '17:40' }], nowMs);
   check('sortie il y a 20 min → trop tard', old.length === 0);
+  console.log('[self-test] Rappel 15 min et coupure par anime :');
+  const relsRemind = [
+    { airingAt: 1700000000 + 20 * 60, episode: 10, title: 'Juuou Mujin Dandivine', titleEnglish: 'Juuou Mujin Dandivine', timeStr: '18:20' },
+  ];
+  const plannedRemind = decideNotificationsForUser(user, relsRemind, nowMs);
+  check('sortie dans 20 min → rappel planifié', plannedRemind.some((n) => n.kind === 'remind' && n.followId === 'anilist-1'));
+  check('rappel : pas de notif de sortie en même temps', !plannedRemind.some((n) => n.kind === 'release'));
+  const userMuted = Object.assign({}, user, { prefs: { mutedNotifs: ['anilist-1'] } });
+  check('anime coupé → ni rappel ni sortie', decideNotificationsForUser(userMuted, relsRemind, nowMs).length === 0 && decideNotificationsForUser(userMuted, relsNow, nowMs).length === 0);
+  const userNoRemind = Object.assign({}, user, { prefs: { remind15: false } });
+  check('rappel désactivé → pas de rappel', !decideNotificationsForUser(userNoRemind, relsRemind, nowMs).some((n) => n.kind === 'remind'));
+  const userRemindDup = Object.assign({}, user, { lastNotified: { 'remind|anilist-1|1700001200': 1700001200 } });
+  check('rappel déjà envoyé → pas renvoyé', !decideNotificationsForUser(userRemindDup, relsRemind, nowMs).some((n) => n.kind === 'remind'));
+  const msgRemind = buildMessageData({ title: 'Juuou Mujin Dandivine', episode: 10, timeStr: '18:20', key: 'remind|x|1', kind: 'remind', mins: 20 }, 'crunchyroll');
+  check('message rappel : épisode + minutes + heure', msgRemind.body.indexOf('Ép. 10') === 0 && msgRemind.body.indexOf('20 min') > 0 && msgRemind.body.indexOf('18:20') > 0);
   const pruned = pruneLastNotified({ 'a|1': 1700000000, 'b|2': 1700000000 - 8 * 86400 }, nowMs);
   check('prune : garde les alertes récentes, jette les vieilles', !!pruned['a|1'] && !pruned['b|2']);
   const msg = buildMessageData({ title: 'Juuou Mujin Dandivine', episode: 10, timeStr: '18:00', key: 'x|1' }, 'crunchyroll');
