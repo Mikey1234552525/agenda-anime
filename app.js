@@ -1131,6 +1131,16 @@ function findAirTime(info) {
   return hit && hit.broadcast && hit.broadcast.time ? hit.broadcast.time : '';
 }
 
+// Heure de la PROCHAINE sortie d'un suivi (en ms), ou Infinity si on ne
+// la connaît pas (anime ajouté manuellement sans horaire) : ces derniers
+// vont en fin de liste.
+function nextAirTimeFor(info) {
+  if (!info || !info.day) return Infinity;
+  const t = findAirTime(info);
+  if (!t) return Infinity;
+  return nextAirDate(info.day, t).getTime();
+}
+
 function renderFollowedSection() {
   const snapshots = getSnapshots();
   const ids = getFollowed();
@@ -1139,7 +1149,17 @@ function renderFollowedSection() {
   followedListEl.innerHTML = '';
   const notifsOn = getNotifs();
   const today = todayKey();
-  ids.forEach((id) => {
+  // Tri par prochaine sortie : le plus proche d'abord ; sans horaire
+  // connu, en fin de liste (ordre alphabétique en cas d'égalité).
+  const sortedIds = ids.slice().sort((a, b) => {
+    const nextA = nextAirTimeFor(snapshots[a] || {});
+    const nextB = nextAirTimeFor(snapshots[b] || {});
+    if (nextA !== nextB) return nextA - nextB;
+    const tA = String((snapshots[a] || {}).title || '');
+    const tB = String((snapshots[b] || {}).title || '');
+    return tA.localeCompare(tB, 'fr');
+  });
+  sortedIds.forEach((id) => {
     const info = snapshots[id] || { title: 'Anime #' + id };
     const li = document.createElement('li');
     const firstLetter = String(info.title || 'A').trim().charAt(0).toUpperCase() || 'A';

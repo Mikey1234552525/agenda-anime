@@ -8,7 +8,7 @@
 <title>YumeCal</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=51">
+<link rel="stylesheet" href="styles.css?v=52">
 </head>
 <body>
 <header class="header">
@@ -75,6 +75,7 @@
   <div id="suivisView" hidden>
   <section id="followedSection" class="followed-section">
     <h2>⭐ Mes anime suivis</h2>
+    <p class="followed-sort-note">Triés par prochaine sortie : le plus proche d'abord.</p>
     <ul id="followedList" class="followed-list"></ul>
     <p id="suivisEmpty" class="empty" hidden>Tu ne suis encore aucun anime. Dans l'onglet Agenda ou « Aujourd'hui », tape sur une cover ou sur « ☆ Suivre » pour en suivre un : il apparaîtra ici.</p>
   </section>
@@ -123,7 +124,7 @@
       <button id="resetFollowedBtn" class="danger-btn" type="button">Tout retirer</button>
     </div>
     <div class="setting-row">
-      <div class="setting-text"><h3>ℹ️ À propos</h3><p>YumeCal v51 — notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami ↗</a> · <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+      <div class="setting-text"><h3>ℹ️ À propos</h3><p>YumeCal v52 — suivis triés par prochaine sortie, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami ↗</a> · <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
     </div>
   </section>
   </div>
@@ -147,6 +148,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
-<script src="app.js?v=51"></script>
+<script src="app.js?v=52"></script>
 </body>
 </html>

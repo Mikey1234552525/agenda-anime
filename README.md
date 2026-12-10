@@ -38,6 +38,7 @@ Quand un épisode d'un anime suivi sort, YumeCal envoie une notification push su
 - **Un robot GitHub Actions (gratuit, dépôt public)** : `.github/workflows/notify-releases.yml` tourne toutes les 15 minutes, récupère les sorties du jour via AniList (`data.json` en repli), compare avec les suivis de chaque utilisateur et envoie la notification à l'heure de sortie. Chaque alerte est enregistrée (`lastNotified`) pour ne jamais être envoyée deux fois. Les notifications peuvent arriver avec quelques minutes de décalage (délai des crons GitHub), jamais à la minute près.
 - **Secrets nécessaires** : la clé publique VAPID est dans `app.js` (`FCM_VAPID_KEY`, publique par conception, comme la clé API web Firebase). Le compte de service Firebase (lecture Firestore + envoi Cloud Messaging) est dans le secret GitHub `FIREBASE_SERVICE_ACCOUNT` — jamais dans le dépôt, jamais dans le chat.
 - **v51 (10 déc. 2026)** : clé VAPID branchée, notifications push actives.
+- **v52 (10 déc. 2026)** : suivis triés par prochaine sortie (le plus proche d'abord, sans horaire connu en fin de liste).
 
 ## Fichiers
 
