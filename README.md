@@ -47,6 +47,7 @@ Quand un épisode d'un anime suivi sort, YumeCal envoie une notification push su
 - **v58 (10 déc. 2026)** : vraie correction du débordement des lignes « Aujourd'hui » — la liste était en grille sans largeur minimale nulle, les lignes prenaient la largeur du titre le plus long (≈ 1 700 px) et entraînaient toute la page ; `minmax(0, 1fr)` sur la liste et `min-width: 0` sur les lignes, les titres se raccourcissent enfin avec « … ».
 - **v59 (10 déc. 2026)** : plateforme de streaming au choix (Crunchyroll, ADN, Netflix, Prime Video) dans Paramètres — les liens Adkami sont retirés partout, remplacés par la plateforme choisie (cartes, suivis, clic sur une notification) ; choix synchronisé sur le compte.
 - **v60 (10 déc. 2026)** : plusieurs plateformes sélectionnables à la fois (les liens des cartes et des suivis montrent chaque plateforme choisie ; le clic sur une notification ouvre la première) ; liens des cartes enfin visibles (une règle CSS les masquait) ; pastilles plateforme repliées proprement sans déborder à droite.
+- **v61 (10 déc. 2026)** : fiche détail quand on tape sur un anime (carte, ligne « Aujourd'hui » ou suivi) — grande affiche, description, studio, date de première diffusion, genres, note, prochaine sortie ; le bouton Suivre est sur sa propre ligne, les liens des plateformes choisies sont en dessous ; les détails AniList sont récupérés à la demande quand les données de la semaine ne les ont pas.
 
 ## Fichiers
 

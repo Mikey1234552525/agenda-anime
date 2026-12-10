@@ -192,7 +192,12 @@ async function renderToday() {
       '<button class="follow-btn' + (following ? ' following' : '') + '" type="button" aria-label="Suivre ou ne plus suivre">' +
         (following ? '★' : '☆') +
       '</button>';
-    li.querySelector('.follow-btn').addEventListener('click', () => toggleFollow(a, today));
+    li.querySelector('.follow-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleFollow(a, today);
+    });
+    // Taper sur la ligne ouvre la fiche de l'anime.
+    li.addEventListener('click', () => openDetail(a, today));
     todayListEl.appendChild(li);
   });
 }
@@ -967,7 +972,7 @@ async function fetchFromJikan(dayKey) {
 // langue ne s'applique qu'aux données de data.json (voir itemLang).
 const ANILIST_URL = 'https://graphql.anilist.co';
 const ANILIST_CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 h, comme Jikan
-const ANILIST_QUERY = 'query ($start: Int, $end: Int, $page: Int) { Page(page: $page, perPage: 50) { pageInfo { hasNextPage } airingSchedules(airingAt_greater: $start, airingAt_lesser: $end, sort: TIME) { airingAt episode media { id idMal isAdult title { romaji english native } coverImage { large extraLarge } averageScore description siteUrl } } } }';
+const ANILIST_QUERY = 'query ($start: Int, $end: Int, $page: Int) { Page(page: $page, perPage: 50) { pageInfo { hasNextPage } airingSchedules(airingAt_greater: $start, airingAt_lesser: $end, sort: TIME) { airingAt episode media { id idMal isAdult title { romaji english native } coverImage { large extraLarge } averageScore description siteUrl startDate { year month day } studios { nodes { name isAnimationStudio } } genres episodes status format } } } }';
 
 function currentWeekBounds() {
   const now = new Date();
@@ -1000,6 +1005,24 @@ function stripHtml(text) {
     .replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+// Détails d'un anime AniList, pour la fiche détail : description, studio,
+// date de première diffusion, genres, nombre total d'épisodes, statut.
+function anilistMediaToDetail(m) {
+  const studios = (m.studios && m.studios.nodes) || [];
+  const main = studios.find((s) => s.isAnimationStudio) || studios[0];
+  const sd = m.startDate || {};
+  return {
+    description: stripHtml(m.description || ''),
+    studio: main ? main.name : '',
+    startDate: sd.year ? { year: sd.year, month: sd.month || null, day: sd.day || null } : null,
+    genres: Array.isArray(m.genres) ? m.genres : [],
+    episodesTotal: m.episodes || null,
+    status: m.status || '',
+    format: m.format || '',
+    score: m.averageScore ? +(m.averageScore / 10).toFixed(1) : null,
+  };
+}
+
 // Une diffusion AniList → une fiche au format de l'appli (même format que
 // Jikan / data.json : mal_id, titres, images.jpg.image_url, broadcast.time,
 // episodes, genres, synopsis, url). Les heures sont celles du téléphone.
@@ -1023,7 +1046,41 @@ function anilistItemToAppItem(s) {
     synopsis: stripHtml(m.description || ''),
     url: m.siteUrl || '',
     source: 'anilist',
+    detail: anilistMediaToDetail(m),
   };
+}
+
+// Recherche d'un anime sur AniList par son titre, pour la fiche détail
+// quand les données de la semaine n'ont pas les détails (data.json).
+const ANILIST_SEARCH_QUERY = 'query ($s: String) { Media(search: $s, type: ANIME) { id title { romaji english native } description startDate { year month day } studios { nodes { name isAnimationStudio } } genres episodes status format averageScore coverImage { large extraLarge } siteUrl } }';
+const detailCache = new Map(); // slug du titre → promesse des détails
+async function fetchAnilistDetail(title) {
+  const key = slugify(title || '');
+  if (!key || key === 'anime') return null;
+  if (detailCache.has(key)) return detailCache.get(key);
+  const p = (async () => {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+      let res;
+      try {
+        res = await fetch(ANILIST_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ query: ANILIST_SEARCH_QUERY, variables: { s: title } }),
+          signal: controller.signal,
+        });
+      } finally {
+        clearTimeout(timer);
+      }
+      if (!res.ok) return null;
+      const json = await res.json();
+      const m = json.data && json.data.Media;
+      return m ? anilistMediaToDetail(m) : null;
+    } catch { return null; }
+  })();
+  detailCache.set(key, p);
+  return p;
 }
 
 let anilistWeekMem = null; // { key, days } : semaine déjà récupérée en mémoire
@@ -1151,7 +1208,7 @@ function renderList() {
     li.tabIndex = 0;
     li.setAttribute('role', 'button');
     li.setAttribute('aria-pressed', String(following));
-    li.setAttribute('aria-label', title + (following ? ' (suivi)' : ' (pas suivi)') + ' — taper pour ' + (following ? 'ne plus suivre' : 'suivre'));
+    li.setAttribute('aria-label', title + (following ? ' (suivi)' : ' (pas suivi)') + ' — taper pour voir la fiche');
     const firstLetter = title.trim().charAt(0).toUpperCase() || 'A';
     // Fallback onerror : si la cover ne charge pas (ex. image.adkami.com
     // protégé par Cloudflare côté navigateur), on masque l'image cassée et
@@ -1178,16 +1235,17 @@ function renderList() {
         '</div>' +
       '</div>';
 
-    // Taper n'importe où sur la carte (cover comprise) bascule le suivi,
+    // Taper n'importe où sur la carte (cover comprise) ouvre la fiche,
     // sauf sur les liens (MyAnimeList / plateforme) qui gardent leur action.
+    // Le bouton Suivre garde son action (il ne déclenche pas la fiche).
     li.addEventListener('click', (e) => {
       if (e.target.closest('a')) return;
-      toggleFollow(a);
+      openDetail(a, currentDay);
     });
     li.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        toggleFollow(a);
+        openDetail(a, currentDay);
       }
     });
     li.querySelector('.follow-btn').addEventListener('click', (e) => {
@@ -1306,7 +1364,27 @@ function renderFollowedSection() {
       '<span class="followed-actions">' + platformLinksFor(info.title).join(' · ') +
       (info.url ? ' · <a href="' + esc(info.url) + '" target="_blank" rel="noopener">MAL ↗</a>' : '') +
       ' · <button class="unfollow-btn" type="button">✕ Retirer</button></span>';
-    li.querySelector('.unfollow-btn').addEventListener('click', () => removeFollow(id));
+    li.querySelector('.unfollow-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      removeFollow(id);
+    });
+    // Taper sur l'anime suivi ouvre sa fiche (détails + bouton Suivre).
+    li.addEventListener('click', (e) => {
+      if (e.target.closest('a') || e.target.closest('button')) return;
+      const pseudo = {
+        mal_id: id,
+        title: info.title,
+        title_english: info.title,
+        images: { jpg: { image_url: info.image || '' } },
+        broadcast: { time: airTime },
+        episodes: null,
+        genres: [],
+        synopsis: '',
+        url: info.url || '',
+        source: info.url && info.url.includes('anilist') ? 'anilist' : 'mal',
+      };
+      openDetail(pseudo, info.day || '');
+    });
     followedListEl.appendChild(li);
   });
 }
@@ -1548,6 +1626,129 @@ document.querySelectorAll('.platform-chip').forEach((b) => b.addEventListener('c
   renderFollowedSection();
 }));
 applyPlatform();
+
+// --- Fiche détail d'un anime ---
+// Taper sur une carte ou une ligne « Aujourd'hui » ouvre la fiche : grande
+// affiche, description, date de première diffusion, studio, genres, note,
+// prochaine sortie. Le bouton Suivre est sur sa propre ligne, et les liens
+// vers les plateformes choisies sont EN DESSOUS (jamais au même niveau).
+const detailOverlay = document.createElement('div');
+detailOverlay.id = 'detailOverlay';
+detailOverlay.className = 'detail-overlay';
+detailOverlay.hidden = true;
+detailOverlay.innerHTML = '<div class="detail-sheet" role="dialog" aria-modal="true" aria-label="Fiche de l\'anime"><button class="detail-close" type="button" aria-label="Fermer la fiche">✕</button><div id="detailContent"></div></div>';
+document.body.appendChild(detailOverlay);
+const detailContentEl = document.getElementById('detailContent');
+let detailCurrent = null; // { anime, dayKey }
+let detailLoading = false;
+
+const DETAIL_MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+function formatStartDate(sd) {
+  if (!sd || !sd.year) return '';
+  if (sd.month && sd.day) return sd.day + ' ' + DETAIL_MONTHS[sd.month - 1] + ' ' + sd.year;
+  if (sd.month) return DETAIL_MONTHS[sd.month - 1] + ' ' + sd.year;
+  return String(sd.year);
+}
+function statusLabel(status) {
+  return { FINISHED: 'Terminé', RELEASING: 'En cours', NOT_YET_RELEASED: 'Bientôt', CANCELLED: 'Annulé', HIATUS: 'En pause' }[status] || '';
+}
+function detailFor(anime) {
+  const d = anime.detail;
+  if (d && (d.description || d.studio || d.startDate || (d.genres && d.genres.length))) return d;
+  return null;
+}
+// Description à afficher : celle d'AniList, sinon le résumé des données
+// (sauf le faux résumé « Épisode 11 — VOSTFR » de data.json, qui n'en est pas un).
+function descriptionFor(anime, detail) {
+  if (detail && detail.description) return detail.description;
+  const s = anime.synopsis || '';
+  if (s && !/^Épisode \d+\s*[—–-]/.test(s)) return s;
+  return '';
+}
+function openDetail(anime, dayKey) {
+  detailCurrent = { anime, dayKey: dayKey || '' };
+  detailLoading = false;
+  renderDetailSheet();
+  detailOverlay.hidden = false;
+  document.body.style.overflow = 'hidden';
+  if (!detailFor(anime)) {
+    detailLoading = true;
+    renderDetailSheet();
+    fetchAnilistDetail(anime.title_english || anime.title).then((fetched) => {
+      detailLoading = false;
+      if (!fetched) { if (detailCurrent && detailCurrent.anime === anime) renderDetailSheet(); return; }
+      anime.detail = fetched;
+      if (detailCurrent && detailCurrent.anime === anime) renderDetailSheet();
+    });
+  }
+}
+function closeDetail() {
+  detailCurrent = null;
+  detailOverlay.hidden = true;
+  document.body.style.overflow = '';
+}
+function renderDetailSheet() {
+  if (!detailCurrent) return;
+  const anime = detailCurrent.anime;
+  const dayKey = detailCurrent.dayKey;
+  const title = anime.title_english || anime.title || 'Sans titre';
+  const detail = detailFor(anime);
+  const img = anime.images && anime.images.jpg ? anime.images.jpg.image_url : '';
+  const firstLetter = String(title).trim().charAt(0).toUpperCase() || 'A';
+  const cover = img
+    ? '<img class="detail-cover" src="' + esc(img) + '" alt="" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f){f.style.display=\'flex\';}">' +
+      '<div class="detail-cover detail-cover-fallback" style="display:none" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>'
+    : '<div class="detail-cover detail-cover-fallback" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>';
+  const score = anime.score || (detail && detail.score) || null;
+  const status = detail ? statusLabel(detail.status) : '';
+  const totalEps = detail && detail.episodesTotal;
+  const meta = [score ? '⭐ ' + score : '', status, totalEps ? totalEps + ' ép.' : ''].filter(Boolean).join(' · ');
+  const genres = detail && detail.genres.length ? detail.genres : [];
+  const lang = itemLang(anime);
+  const time = anime.broadcast && anime.broadcast.time ? anime.broadcast.time : '';
+  const nextEp = time
+    ? 'Ép. ' + (anime.episodes || '?') + ' · ' + (dayKey ? dayLabel(dayKey) + ' ' : '') + time
+    : '';
+  const synopsis = descriptionFor(anime, detail);
+  const following = isFollowedItem(anime);
+  const infoRows = [];
+  if (detail && detail.studio) infoRows.push('<div><span>Studio</span><b>' + esc(detail.studio) + '</b></div>');
+  if (detail && detail.startDate) infoRows.push('<div><span>1re diffusion</span><b>' + esc(formatStartDate(detail.startDate)) + '</b></div>');
+  if (lang) infoRows.push('<div><span>Langue</span><b>' + esc(lang) + '</b></div>');
+  if (nextEp) infoRows.push('<div><span>Prochain épisode</span><b>' + esc(nextEp) + '</b></div>');
+  detailContentEl.innerHTML =
+    '<div class="detail-head">' + cover +
+      '<div class="detail-head-text">' +
+        '<h2>' + esc(title) + '</h2>' +
+        (anime.title_japanese ? '<p class="detail-sub">' + esc(anime.title_japanese) + '</p>' : '') +
+        (meta ? '<p class="detail-meta">' + esc(meta) + '</p>' : '') +
+        (genres.length ? '<p class="detail-genres">' + genres.map((g) => '<span class="chip">' + esc(g) + '</span>').join('') + '</p>' : '') +
+      '</div>' +
+    '</div>' +
+    (infoRows.length ? '<div class="detail-info">' + infoRows.join('') + '</div>' : '') +
+    (synopsis ? '<p class="detail-synopsis">' + esc(synopsis) + '</p>' : '') +
+    (detailLoading ? '<p class="detail-loading">Détails en cours de chargement…</p>' : '') +
+    (!synopsis && !detailLoading ? '<p class="detail-loading">Pas de description pour cet anime.</p>' : '') +
+    '<button class="detail-follow' + (following ? ' following' : '') + '" type="button">' +
+      (following ? '★ Suivi' : '☆ Suivre') +
+    '</button>' +
+    '<div class="detail-links">' +
+      platformLinksFor(title).join('') +
+      (anime.url ? '<a href="' + esc(anime.url) + '" target="_blank" rel="noopener">' + (anime.source === 'anilist' ? 'AniList ↗' : 'MyAnimeList ↗') + '</a>' : '') +
+    '</div>';
+  const followBtn = detailContentEl.querySelector('.detail-follow');
+  if (followBtn) followBtn.addEventListener('click', () => {
+    toggleFollow(anime, dayKey || undefined);
+    renderDetailSheet();
+  });
+}
+detailOverlay.addEventListener('click', (e) => {
+  if (e.target === detailOverlay) closeDetail();
+});
+detailOverlay.querySelector('.detail-close').addEventListener('click', closeDetail);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && detailCurrent) closeDetail();
+});
 
 // Petite flèche « remonter en haut » : apparaît quand on a défilé.
 if (topBtn) {
