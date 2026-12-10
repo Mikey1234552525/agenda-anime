@@ -491,11 +491,13 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
   margin: 0;
   padding: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
 .today-row {
   display: flex;
   align-items: center;
+  min-width: 0;
   gap: 8px;
   padding: 8px 10px;
   background: var(--bg-card);

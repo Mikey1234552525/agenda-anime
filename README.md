@@ -43,6 +43,8 @@ Quand un épisode d'un anime suivi sort, YumeCal envoie une notification push su
 - **v54 (10 déc. 2026)** : mini-affiches (36×48) à côté de chaque sortie dans l'onglet « Aujourd'hui ».
 - **v55 (10 déc. 2026)** : titres raccourcis avec « … » dans « Aujourd'hui » (titre complet en infobulle), pour des lignes propres sur une seule ligne.
 - **v56 (10 déc. 2026)** : lignes « Aujourd'hui » compactées pour tenir sur une seule ligne même sur petit écran — mini-affiches 32×42, compte à rebours court (« ⏳ 2 h 37 »), marges réduites, numéro d'épisode masqué sous 360 px de large.
+- **v57 (10 déc. 2026)** : aperçu de lien (Open Graph + Twitter) — image 1200×630 avec le logo YumeCal, le titre et la description, affichée quand on colle le lien dans une messagerie.
+- **v58 (10 déc. 2026)** : vraie correction du débordement des lignes « Aujourd'hui » — la liste était en grille sans largeur minimale nulle, les lignes prenaient la largeur du titre le plus long (≈ 1 700 px) et entraînaient toute la page ; `minmax(0, 1fr)` sur la liste et `min-width: 0` sur les lignes, les titres se raccourcissent enfin avec « … ».
 
 ## Fichiers
 
