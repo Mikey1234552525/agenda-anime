@@ -175,6 +175,7 @@ const PLATFORMS = {
   adn: { name: 'ADN', search: (q) => 'https://animationdigitalnetwork.com/video?search=' + encodeURIComponent(q) },
   netflix: { name: 'Netflix', search: (q) => 'https://www.netflix.com/search?q=' + encodeURIComponent(q) },
   prime: { name: 'Prime Video', search: (q) => 'https://www.primevideo.com/search/?phrase=' + encodeURIComponent(q) },
+  plex: { name: 'Plex', search: (q) => 'https://watch.plex.tv/search?query=' + encodeURIComponent(q) },
 };
 function platformUrlFor(title, platform) {
   const p = PLATFORMS[platform] || PLATFORMS.crunchyroll;
@@ -347,6 +348,7 @@ function selfTest() {
   check('ADN : recherche de l’anime', platformUrlFor('Naruto', 'adn') === 'https://animationdigitalnetwork.com/video?search=Naruto');
   check('Netflix : recherche de l’anime', platformUrlFor('Naruto', 'netflix') === 'https://www.netflix.com/search?q=Naruto');
   check('Prime Video : recherche de l’anime', platformUrlFor('Naruto', 'prime') === 'https://www.primevideo.com/search/?phrase=Naruto');
+  check('Plex : recherche de l’anime', platformUrlFor('Naruto', 'plex') === 'https://watch.plex.tv/search?query=Naruto');
   check('plateforme inconnue → Crunchyroll', platformUrlFor('Naruto', 'inconnue').indexOf('crunchyroll.com') > 0);
   check('message : url = page Crunchyroll de l’anime', msg.url === 'https://www.crunchyroll.com/fr/search?q=Juuou%20Mujin%20Dandivine');
   check('message ADN : url = page ADN de l’anime', buildMessageData({ title: 'Naruto', episode: 1, timeStr: '18:00', key: 'y|2' }, 'adn').url === 'https://animationdigitalnetwork.com/video?search=Naruto');
