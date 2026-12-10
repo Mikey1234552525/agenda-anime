@@ -181,7 +181,7 @@ async function renderToday() {
     li.innerHTML =
       '<span class="today-time">' + esc(time) + '</span>' +
       thumb +
-      '<span class="today-title">' + esc(title) + '</span>' +
+      '<span class="today-title" title="' + esc(title) + '">' + esc(title) + '</span>' +
       '<span class="today-ep">' + (a.episodes ? 'Ép. ' + a.episodes : '') + '</span>' +
       (time !== '—' ? '<span class="today-countdown" data-target="' + episodeDate(today, time).getTime() + '">⏳…</span>' : '') +
       '<button class="follow-btn' + (following ? ' following' : '') + '" type="button" aria-label="Suivre ou ne plus suivre">' +

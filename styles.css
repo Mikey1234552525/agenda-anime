@@ -511,7 +511,7 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
   font-size: 0.9rem;
   white-space: nowrap;
 }
-.today-title { flex: 1; min-width: 0; font-weight: 600; }
+.today-title { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .today-thumb {
   width: 36px;
   height: 48px;
