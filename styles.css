@@ -274,29 +274,6 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
   color: #fff;
 }
 
-.controls {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.controls .chip {
-  flex-shrink: 0;
-}
-
-/* Bouton « Mes suivis » : contour doré, comme sur la maquette. */
-.controls #followedFilter {
-  border: 1px solid var(--accent2);
-  color: var(--accent2);
-  background: transparent;
-  font-weight: 700;
-}
-
-.controls #followedFilter.active {
-  background: var(--accent2);
-  color: #1a1a1a;
-}
-
 .chip {
   padding: 10px 14px;
   border: none;
