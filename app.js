@@ -42,9 +42,11 @@ const STRINGS = {
     accountH3: "👤 Compte", googleBtn: "Se connecter avec Google", emailPh: "Adresse e-mail", emailAria: "Adresse e-mail",
     passwordPh: "Mot de passe (6 caractères min.)", passwordAria: "Mot de passe",
     signInBtn: "Se connecter", signUpBtn: "Créer un compte", signOutBtn: "Se déconnecter",
+    profileAria: "Profil", profileH2: "👤 Mon profil", profileNameLabel: "Nom affiché", profileNameP: "Le nom affiché sur ton profil et ton avatar.",
+    profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v81 — toute l'appli en français ou en anglais (sauf les titres des anime), mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v82 — toute l'appli en français ou en anglais (sauf les titres des anime), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Source des données : sorties de la semaine récupérées automatiquement via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
     footerP2: "🔔 La cloche en haut active ou coupe les notifications push.",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
@@ -120,9 +122,11 @@ const STRINGS = {
     accountH3: "👤 Account", googleBtn: "Sign in with Google", emailPh: "Email address", emailAria: "Email address",
     passwordPh: "Password (6 characters min.)", passwordAria: "Password",
     signInBtn: "Sign in", signUpBtn: "Create an account", signOutBtn: "Sign out",
+    profileAria: "Profile", profileH2: "👤 My profile", profileNameLabel: "Display name", profileNameP: "The name shown on your profile and avatar.",
+    profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v81 — the whole app in French or English (except anime titles), slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v82 — the whole app in French or English (except anime titles), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Data source: this week's releases fetched automatically via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
     footerP2: "🔔 The bell at the top turns push notifications on or off.",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
@@ -261,6 +265,24 @@ const tabToday = document.getElementById('tabToday');
 const tabSuivis = document.getElementById('tabSuivis');
 const todayView = document.getElementById('todayView');
 const settingsView = document.getElementById('settingsView');
+const profileBtn = document.getElementById('profileBtn');
+const profileBtnContent = document.getElementById('profileBtnContent');
+const profileMenu = document.getElementById('profileMenu');
+const profileMenuHead = document.getElementById('profileMenuHead');
+const profileMenuAvatar = document.getElementById('profileMenuAvatar');
+const profileMenuName = document.getElementById('profileMenuName');
+const profileMenuEmail = document.getElementById('profileMenuEmail');
+const menuSignInBtn = document.getElementById('menuSignInBtn');
+const menuProfileBtn = document.getElementById('menuProfileBtn');
+const menuSettingsBtn = document.getElementById('menuSettingsBtn');
+const menuCustomBtn = document.getElementById('menuCustomBtn');
+const menuAboutBtn = document.getElementById('menuAboutBtn');
+const menuSignOutBtn = document.getElementById('menuSignOutBtn');
+const profileView = document.getElementById('profileView');
+const customView = document.getElementById('customView');
+const profileAvatarPreview = document.getElementById('profileAvatarPreview');
+const profileNameInput = document.getElementById('profileNameInput');
+const profileSaveBtn = document.getElementById('profileSaveBtn');
 const settingsBtn = document.getElementById('settingsBtn');
 const setNotifs = document.getElementById('setNotifs');
 const setCountdowns = document.getElementById('setCountdowns');
@@ -274,15 +296,18 @@ const navHome = document.getElementById('navHome');
 const navSuivis = document.getElementById('navSuivis');
 const topBtn = document.getElementById('topBtn');
 
-let currentView = 'agenda'; // 'agenda' | 'today' | 'suivis'
+let currentView = 'agenda'; // 'agenda' | 'today' | 'suivis' | 'settings' | 'profil' | 'custom'
 
 // --- Vues Agenda / Sort aujourd'hui / Suivis ---
 function showView(view) {
   currentView = view;
+  closeProfileMenu();
   agendaView.hidden = view !== 'agenda';
   todayView.hidden = view !== 'today';
   suivisView.hidden = view !== 'suivis';
   settingsView.hidden = view !== 'settings';
+  profileView.hidden = view !== 'profil';
+  customView.hidden = view !== 'custom';
   tabAgenda.classList.toggle('active', view === 'agenda');
   tabAgenda.setAttribute('aria-pressed', String(view === 'agenda'));
   tabToday.classList.toggle('active', view === 'today');
@@ -290,11 +315,13 @@ function showView(view) {
   tabSuivis.classList.toggle('active', view === 'suivis');
   tabSuivis.setAttribute('aria-pressed', String(view === 'suivis'));
   if (settingsBtn) settingsBtn.classList.toggle('active', view === 'settings');
+  if (profileBtn) profileBtn.classList.toggle('active', view === 'profil' || view === 'custom');
   navHome.classList.toggle('active', view === 'agenda');
   navSuivis.classList.toggle('active', view === 'suivis');
   if (view === 'today') renderToday();
   if (view === 'suivis') renderFollowedSection();
   if (view === 'settings') renderSettings();
+  if (view === 'profil') renderProfile();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1043,6 +1070,65 @@ function renderAccount() {
     if (signOutBtn) signOutBtn.hidden = true;
   }
   renderPushStatus();
+  renderProfileButton();
+}
+
+// --- Profil : nom affiché, avatar, bouton et menu en haut à droite ---
+const DISPLAY_NAME_KEY = 'agenda-anime-display-name';
+function getDisplayName() {
+  try { const v = localStorage.getItem(DISPLAY_NAME_KEY); if (v) return v; } catch { /* stockage indisponible */ }
+  return (cloudUser && cloudUser.displayName) || '';
+}
+function profileInitial() {
+  const name = getDisplayName() || (cloudUser && cloudUser.email) || '';
+  return (name.trim().charAt(0) || '?').toUpperCase();
+}
+function avatarInnerHtml() {
+  if (cloudUser && cloudUser.photoURL) return '<img src="' + esc(cloudUser.photoURL) + '" alt="">';
+  return esc(profileInitial());
+}
+function renderProfileButton() {
+  if (!profileBtn) return;
+  if (cloudUser) {
+    profileBtn.classList.remove('login-pill');
+    if (profileBtnContent) profileBtnContent.innerHTML = avatarInnerHtml();
+    profileBtn.setAttribute('aria-label', getDisplayName() || t('profileAria'));
+  } else {
+    profileBtn.classList.add('login-pill');
+    if (profileBtnContent) profileBtnContent.innerHTML = '🔑 <span class="login-label">' + esc(t('signInBtn')) + '</span>';
+    profileBtn.setAttribute('aria-label', t('signInBtn'));
+  }
+}
+function renderProfileMenu() {
+  if (!profileMenu) return;
+  const logged = !!cloudUser;
+  if (profileMenuHead) profileMenuHead.hidden = !logged;
+  if (profileMenuAvatar) profileMenuAvatar.innerHTML = avatarInnerHtml();
+  if (profileMenuName) profileMenuName.textContent = logged ? (getDisplayName() || (cloudUser.email || '')) : '';
+  if (profileMenuEmail) profileMenuEmail.textContent = logged ? (cloudUser.email || '') : '';
+  if (menuSignInBtn) menuSignInBtn.hidden = logged;
+  if (menuProfileBtn) menuProfileBtn.hidden = !logged;
+  if (menuSignOutBtn) menuSignOutBtn.hidden = !logged;
+}
+function openProfileMenu() { renderProfileMenu(); if (profileMenu) { profileMenu.hidden = false; if (profileBtn) profileBtn.setAttribute('aria-expanded', 'true'); } }
+function closeProfileMenu() { if (profileMenu) { profileMenu.hidden = true; if (profileBtn) profileBtn.setAttribute('aria-expanded', 'false'); } }
+function toggleProfileMenu() { if (!profileMenu) return; if (profileMenu.hidden) openProfileMenu(); else closeProfileMenu(); }
+function renderProfile() {
+  renderAccount();
+  if (profileAvatarPreview) profileAvatarPreview.innerHTML = avatarInnerHtml();
+  if (profileNameInput && document.activeElement !== profileNameInput) profileNameInput.value = getDisplayName();
+  renderProfileButton();
+}
+async function saveProfileName() {
+  if (!profileNameInput) return;
+  const name = profileNameInput.value.trim().slice(0, 30);
+  try { localStorage.setItem(DISPLAY_NAME_KEY, name); } catch { /* stockage indisponible */ }
+  if (cloudUser && cloudUser.updateProfile) {
+    try { await cloudUser.updateProfile({ displayName: name }); } catch { /* le nom reste en local */ }
+  }
+  scheduleCloudSave();
+  renderProfile();
+  showToast(t('profileSaved'));
 }
 
 // Données locales complètes, telles qu'on les enregistre dans le cloud.
@@ -1054,6 +1140,7 @@ function collectLocalData() {
       notifs: getNotifs() ? 'on' : 'off',
       countdowns: getCountdowns(),
       accent: getAccent(),
+      displayName: getDisplayName(),
       platform: getPlatform(),
       platforms: getPlatforms(),
       lang: getLang(),
@@ -1113,6 +1200,9 @@ async function syncFromCloud(user) {
       }
     } else if (typeof prefs.platform === 'string' && PLATFORMS[prefs.platform]) {
       try { localStorage.setItem(PLATFORM_KEY, JSON.stringify([prefs.platform])); } catch { /* stockage indisponible */ }
+    }
+    if (typeof prefs.displayName === 'string' && prefs.displayName) {
+      try { localStorage.setItem(DISPLAY_NAME_KEY, prefs.displayName); } catch { /* stockage indisponible */ }
     }
     if (typeof prefs.lang === 'string' && (prefs.lang === 'fr' || prefs.lang === 'en')) {
       try { localStorage.setItem(LANG_KEY, prefs.lang); } catch { /* stockage indisponible */ }
@@ -2188,6 +2278,19 @@ tabAgenda.addEventListener('click', () => showView('agenda'));
 tabToday.addEventListener('click', () => showView('today'));
 tabSuivis.addEventListener('click', () => showView('suivis'));
 if (settingsBtn) settingsBtn.addEventListener('click', () => showView('settings'));
+if (profileBtn) profileBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleProfileMenu(); });
+if (menuSignInBtn) menuSignInBtn.addEventListener('click', () => { closeProfileMenu(); showView('profil'); });
+if (menuProfileBtn) menuProfileBtn.addEventListener('click', () => { closeProfileMenu(); showView('profil'); });
+if (menuSettingsBtn) menuSettingsBtn.addEventListener('click', () => { closeProfileMenu(); showView('settings'); });
+if (menuCustomBtn) menuCustomBtn.addEventListener('click', () => { closeProfileMenu(); showView('custom'); });
+if (menuAboutBtn) menuAboutBtn.addEventListener('click', () => { closeProfileMenu(); showView('settings'); });
+if (menuSignOutBtn) menuSignOutBtn.addEventListener('click', () => { closeProfileMenu(); signOutAccount(); });
+if (profileSaveBtn) profileSaveBtn.addEventListener('click', saveProfileName);
+document.addEventListener('click', (e) => {
+  if (profileMenu && !profileMenu.hidden && !profileMenu.contains(e.target) && profileBtn && !profileBtn.contains(e.target)) closeProfileMenu();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProfileMenu(); });
+renderProfileButton();
 
 // Interrupteurs de l'onglet Paramètres.
 if (setNotifs) setNotifs.addEventListener('change', () => {
@@ -2285,8 +2388,8 @@ detailOverlay.hidden = true;
 // vieille feuille de style en cache, la fiche reste utilisable et surtout
 // l'affiche ne s'affiche jamais en taille réelle (c'est elle qui faisait
 // dézoomer toute la page en élargissant la fenêtre).
-detailOverlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:50;align-items:flex-end;justify-content:center;';
-detailOverlay.innerHTML = '<div class="detail-sheet" role="dialog" aria-modal="true" aria-label="' + t('detailAria') + '" style="width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--bg-card, #17172a);color:var(--text, #fff);border-radius:20px 20px 0 0;padding:12px 16px 28px;"><button class="detail-close" type="button" aria-label="' + t('detailCloseAria') + '">✕</button><div id="detailContent"></div></div>';
+detailOverlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:50;justify-content:center;';
+detailOverlay.innerHTML = '<div class="detail-sheet" role="dialog" aria-modal="true" aria-label="' + t('detailAria') + '" style="width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--bg-card, #17172a);color:var(--text, #fff);padding:12px 16px 28px;"><button class="detail-close" type="button" aria-label="' + t('detailCloseAria') + '">✕</button><div id="detailContent"></div></div>';
 document.body.appendChild(detailOverlay);
 const detailContentEl = document.getElementById('detailContent');
 let detailCurrent = null; // { anime, dayKey }
