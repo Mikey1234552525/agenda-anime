@@ -46,6 +46,7 @@ body {
 }
 
 .header {
+  position: relative;
   padding: 20px 16px 12px;
   text-align: center;
   background: linear-gradient(160deg, var(--bg-card), var(--header-mid) 70%, var(--header-end));
@@ -703,3 +704,133 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 }
 
 .footer a { color: #8ecbff; }
+
+/* --- v82 : profil, menu, mise en page ordinateur, barres de défilement --- */
+
+/* Bouton profil en haut à droite (téléphone et ordinateur) */
+.profile-btn {
+  height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-card2);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0;
+  min-width: 44px;
+}
+.profile-btn:active { transform: scale(.9); }
+.profile-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.profile-btn.login-pill {
+  width: auto;
+  border-radius: 999px;
+  padding: 0 14px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+@media (max-width: 420px) {
+  .profile-btn .login-label { display: none; }
+}
+.profile-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.profile-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.profile-avatar-lg { width: 56px; height: 56px; font-size: 1.4rem; }
+
+/* Menu déroulant du profil */
+.profile-menu {
+  position: absolute;
+  top: calc(100% - 8px);
+  right: 12px;
+  z-index: 60;
+  width: min(280px, calc(100vw - 24px));
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  padding: 8px;
+}
+.profile-menu[hidden] { display: none; }
+.profile-menu-head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+.profile-menu-id { min-width: 0; }
+.profile-menu-id strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-menu-id span { display: block; color: var(--muted); font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-menu-item {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  gap: 10px;
+  padding: 10px 12px;
+  background: none;
+  border: none;
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.profile-menu-item:hover { background: var(--bg-card2); }
+
+/* Édition du profil */
+.profile-edit { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.profile-edit input {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-card2);
+  color: var(--text);
+  font-size: 1rem;
+  min-width: 0;
+  flex: 1 1 140px;
+}
+
+/* Barres de défilement assorties au thème sombre (plus de grosse barre blanche) */
+html { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+::-webkit-scrollbar { width: 10px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+.trend-row, .detail-chars, .followed-list, .detail-sheet {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+.trend-row::-webkit-scrollbar, .detail-chars::-webkit-scrollbar, .followed-list::-webkit-scrollbar, .detail-sheet::-webkit-scrollbar { height: 6px; width: 8px; }
+.trend-row::-webkit-scrollbar-track, .detail-chars::-webkit-scrollbar-track, .followed-list::-webkit-scrollbar-track, .detail-sheet::-webkit-scrollbar-track { background: transparent; }
+.trend-row::-webkit-scrollbar-thumb, .detail-chars::-webkit-scrollbar-thumb, .followed-list::-webkit-scrollbar-thumb, .detail-sheet::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+.trend-row::-webkit-scrollbar-thumb:hover, .detail-chars::-webkit-scrollbar-thumb:hover, .followed-list::-webkit-scrollbar-thumb:hover, .detail-sheet::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* Ordinateur : page plus large, 4 cartes par ligne, logo plus grand, fiche centrée */
+@media (min-width: 1024px) {
+  main { max-width: 1200px; }
+  .header-top { max-width: 1200px; margin: 0 auto; }
+  .anime-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .site-logo { width: 52px; height: 52px; }
+  .header h1 { font-size: 2.1rem; }
+  .detail-overlay { align-items: center; }
+  .detail-sheet { border-radius: 20px; max-width: 640px; }
+}

@@ -21,7 +21,7 @@
 <title>YumeCal</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=81">
+<link rel="stylesheet" href="styles.css?v=82">
 </head>
 <body>
 <header class="header">
@@ -30,7 +30,17 @@
     <div class="header-actions">
       <button id="settingsBtn" class="notif-btn settings-btn" type="button" aria-label="Paramètres" data-i18n-aria="settingsAria"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94L14.4 2.81c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41L9.25 5.35c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.3-.06.61-.06.94s.02.64.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button>
       <button id="notifBtn" class="notif-btn on" type="button" aria-pressed="true" aria-label="Activer ou couper les notifications" data-i18n-aria="notifAria">🔔</button>
+      <button id="profileBtn" class="profile-btn" type="button" aria-label="Profil" data-i18n-aria="profileAria" aria-haspopup="true" aria-expanded="false"><span id="profileBtnContent">👤</span></button>
     </div>
+  </div>
+  <div id="profileMenu" class="profile-menu" hidden>
+    <div class="profile-menu-head" id="profileMenuHead"><span id="profileMenuAvatar" class="profile-avatar">👤</span><div class="profile-menu-id"><strong id="profileMenuName">—</strong><span id="profileMenuEmail">—</span></div></div>
+    <button id="menuSignInBtn" class="profile-menu-item" type="button">🔑 <span data-i18n="signInBtn">Se connecter</span></button>
+    <button id="menuProfileBtn" class="profile-menu-item" type="button" data-i18n="menuProfile">👤 Mon profil</button>
+    <button id="menuSettingsBtn" class="profile-menu-item" type="button" data-i18n="menuSettings">⚙️ Paramètres</button>
+    <button id="menuCustomBtn" class="profile-menu-item" type="button" data-i18n="menuCustom">🎨 Personnalisation</button>
+    <button id="menuAboutBtn" class="profile-menu-item" type="button" data-i18n="menuAbout">ℹ️ À propos</button>
+    <button id="menuSignOutBtn" class="profile-menu-item" type="button" data-i18n="signOutBtn">Se déconnecter</button>
   </div>
   <button id="installBtn" class="install-btn" hidden data-i18n="installApp">📲 Installer l'appli</button>
 </header>
@@ -109,17 +119,6 @@
       <label class="switch"><input type="checkbox" id="setCountdowns" aria-label="Compte à rebours dans Suivis" data-i18n-aria="countdownAria" checked><span class="slider"></span></label>
     </div>
     <div class="setting-row setting-row-wrap">
-      <div class="setting-text"><h3 data-i18n="colorH3">🎨 Couleur de l'appli</h3><p data-i18n="colorP">Change la couleur principale (onglets, pastilles, cloche).</p></div>
-      <div class="theme-swatches" id="themeSwatches">
-        <button type="button" class="theme-swatch" data-color="#ef8fa3" style="background:#ef8fa3" aria-label="Rose" data-i18n-aria="colorPink"></button>
-        <button type="button" class="theme-swatch" data-color="#9b7ede" style="background:#9b7ede" aria-label="Violet" data-i18n-aria="colorPurple"></button>
-        <button type="button" class="theme-swatch" data-color="#5b8def" style="background:#5b8def" aria-label="Bleu" data-i18n-aria="colorBlue"></button>
-        <button type="button" class="theme-swatch" data-color="#3fbf7f" style="background:#3fbf7f" aria-label="Vert" data-i18n-aria="colorGreen"></button>
-        <button type="button" class="theme-swatch" data-color="#ff9f43" style="background:#ff9f43" aria-label="Orange" data-i18n-aria="colorOrange"></button>
-        <button type="button" class="theme-swatch" data-color="#ff6b6b" style="background:#ff6b6b" aria-label="Rouge" data-i18n-aria="colorRed"></button>
-      </div>
-    </div>
-    <div class="setting-row setting-row-wrap">
       <div class="setting-text"><h3 data-i18n="platformH3">▶️ Plateforme de streaming</h3><p data-i18n="platformP">Choisis une ou plusieurs plateformes : les liens des cartes et des suivis t'y renvoient, sur la page de l'anime. Le clic sur une notification ouvre la première choisie.</p></div>
       <div class="platform-chips" id="platformChips">
         <button type="button" class="chip platform-chip" data-platform="crunchyroll">Crunchyroll</button>
@@ -134,6 +133,26 @@
       <div class="platform-chips" id="langChips">
         <button type="button" class="chip lang-chip-site" data-lang="fr">Français</button>
         <button type="button" class="chip lang-chip-site" data-lang="en">English</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <div class="setting-text"><h3 data-i18n="resetH3">🗑️ Réinitialiser mes suivis</h3><p data-i18n="resetP">Retirer tous les anime suivis d'un coup.</p></div>
+      <button id="resetFollowedBtn" class="danger-btn" type="button" data-i18n="resetBtn">Tout retirer</button>
+    </div>
+    <div class="setting-row">
+      <div class="setting-text"><h3 data-i18n="aboutH3">ℹ️ À propos</h3><p data-i18n-html="aboutP">YumeCal v82 — toute l'appli en français ou en anglais (sauf les titres des anime), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+    </div>
+  </section>
+  </div>
+  <div id="profileView" hidden>
+  <section class="settings-section">
+    <h2 data-i18n="profileH2">👤 Mon profil</h2>
+    <div class="setting-row">
+      <div class="setting-text"><h3 data-i18n="profileNameLabel">Nom affiché</h3><p data-i18n="profileNameP">Le nom affiché sur ton profil et ton avatar.</p></div>
+      <div class="profile-edit">
+        <span id="profileAvatarPreview" class="profile-avatar profile-avatar-lg">👤</span>
+        <input type="text" id="profileNameInput" maxlength="30" placeholder="Ton nom…" data-i18n-placeholder="profileNamePh" aria-label="Nom affiché" data-i18n-aria="profileNameLabel">
+        <button id="profileSaveBtn" class="account-btn" type="button" data-i18n="profileSaveBtn">Enregistrer</button>
       </div>
     </div>
     <div class="setting-row setting-row-wrap">
@@ -152,12 +171,22 @@
         <button id="signOutBtn" class="danger-btn" type="button" hidden data-i18n="signOutBtn">Se déconnecter</button>
       </div>
     </div>
-    <div class="setting-row">
-      <div class="setting-text"><h3 data-i18n="resetH3">🗑️ Réinitialiser mes suivis</h3><p data-i18n="resetP">Retirer tous les anime suivis d'un coup.</p></div>
-      <button id="resetFollowedBtn" class="danger-btn" type="button" data-i18n="resetBtn">Tout retirer</button>
-    </div>
-    <div class="setting-row">
-      <div class="setting-text"><h3 data-i18n="aboutH3">ℹ️ À propos</h3><p data-i18n-html="aboutP">YumeCal v81 — toute l'appli en français ou en anglais (sauf les titres des anime), mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+  </section>
+  </div>
+
+  <div id="customView" hidden>
+  <section class="settings-section">
+    <h2 data-i18n="customH2">🎨 Personnalisation</h2>
+    <div class="setting-row setting-row-wrap">
+      <div class="setting-text"><h3 data-i18n="colorH3">🎨 Couleur de l'appli</h3><p data-i18n="colorP">Change la couleur principale (onglets, pastilles, cloche).</p></div>
+      <div class="theme-swatches" id="themeSwatches">
+        <button type="button" class="theme-swatch" data-color="#ef8fa3" style="background:#ef8fa3" aria-label="Rose" data-i18n-aria="colorPink"></button>
+        <button type="button" class="theme-swatch" data-color="#9b7ede" style="background:#9b7ede" aria-label="Violet" data-i18n-aria="colorPurple"></button>
+        <button type="button" class="theme-swatch" data-color="#5b8def" style="background:#5b8def" aria-label="Bleu" data-i18n-aria="colorBlue"></button>
+        <button type="button" class="theme-swatch" data-color="#3fbf7f" style="background:#3fbf7f" aria-label="Vert" data-i18n-aria="colorGreen"></button>
+        <button type="button" class="theme-swatch" data-color="#ff9f43" style="background:#ff9f43" aria-label="Orange" data-i18n-aria="colorOrange"></button>
+        <button type="button" class="theme-swatch" data-color="#ff6b6b" style="background:#ff6b6b" aria-label="Rouge" data-i18n-aria="colorRed"></button>
+      </div>
     </div>
   </section>
   </div>
@@ -180,6 +209,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
-<script src="app.js?v=81"></script>
+<script src="app.js?v=82"></script>
 </body>
 </html>
