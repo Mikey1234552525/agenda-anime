@@ -21,7 +21,7 @@
 <title>YumeCal</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=58">
+<link rel="stylesheet" href="styles.css?v=59">
 </head>
 <body>
 <header class="header">
@@ -121,6 +121,15 @@
       </div>
     </div>
     <div class="setting-row setting-row-wrap">
+      <div class="setting-text"><h3>▶️ Plateforme de streaming</h3><p>Où tu regardes tes anime : les liens des cartes et des suivis — et le clic sur une notification — t'y renvoient, sur la page de l'anime.</p></div>
+      <div class="platform-chips" id="platformChips">
+        <button type="button" class="chip platform-chip" data-platform="crunchyroll">Crunchyroll</button>
+        <button type="button" class="chip platform-chip" data-platform="adn">ADN</button>
+        <button type="button" class="chip platform-chip" data-platform="netflix">Netflix</button>
+        <button type="button" class="chip platform-chip" data-platform="prime">Prime Video</button>
+      </div>
+    </div>
+    <div class="setting-row setting-row-wrap">
       <div class="setting-text"><h3>👤 Compte</h3><p id="accountStatus">Non connecté. Connecte-toi pour garder tes suivis et tes réglages sur tous tes appareils.</p></div>
       <div class="account-box">
         <button id="googleSignInBtn" class="account-btn" type="button">Se connecter avec Google</button>
@@ -141,7 +150,7 @@
       <button id="resetFollowedBtn" class="danger-btn" type="button">Tout retirer</button>
     </div>
     <div class="setting-row">
-      <div class="setting-text"><h3>ℹ️ À propos</h3><p>YumeCal v58 — lignes « Aujourd'hui » enfin propres sur une seule ligne, bel aperçu quand on partage le lien, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami ↗</a> · <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+      <div class="setting-text"><h3>ℹ️ À propos</h3><p>YumeCal v59 — plateforme de streaming au choix (Crunchyroll, ADN, Netflix, Prime Video), lignes « Aujourd'hui » propres sur une seule ligne, bel aperçu quand on partage le lien, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
     </div>
   </section>
   </div>
@@ -157,7 +166,7 @@
 
 
 <footer class="footer">
-  <p>Source des données : sorties de la semaine récupérées automatiquement via <a href="https://anilist.co/" target="_blank" rel="noopener">AniList</a> (données Adkami enregistrées en repli, Jikan en dernier recours). Voir aussi <a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami</a>.</p>
+  <p>Source des données : sorties de la semaine récupérées automatiquement via <a href="https://anilist.co/" target="_blank" rel="noopener">AniList</a> (données Adkami enregistrées en repli, Jikan en dernier recours).</p>
   <p>🔔 La cloche en haut active ou coupe les notifications : quand c'est activé et autorisé sur ton téléphone, YumeCal t'envoie une notification push quand un épisode suivi sort, même appli fermée.</p>
 </footer>
 
@@ -165,6 +174,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
-<script src="app.js?v=58"></script>
+<script src="app.js?v=59"></script>
 </body>
 </html>

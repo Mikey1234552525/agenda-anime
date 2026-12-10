@@ -4,8 +4,9 @@
 // frais (titres Adkami, langue VF/VOSTFR/Multi) et le repli hors ligne.
 // Jikan (MyAnimeList) ne sert plus qu'en dernier recours.
 // Adkami n'a pas d'API et bloque les appels serveur (Cloudflare) : on ne
-// prétend donc pas scraper Adkami. Les fiches renvoient vers Adkami, MAL
-// ou AniList selon leur source.
+// prétend donc pas scraper Adkami. Les fiches renvoient vers la plateforme
+// de streaming choisie et MAL, jamais vers Adkami (les fiches AniList
+// gardent leur lien AniList).
 
 const DAYS = [
   { key: 'monday', label: 'Lun', full: 'Lundi' },
@@ -202,8 +203,11 @@ function getNotifs() {
   catch { return true; }
 }
 let toastTimer = null;
-function showToast(message) {
+let toastUrl = '';
+function showToast(message, url) {
   notifToast.textContent = message;
+  toastUrl = url || '';
+  notifToast.style.cursor = toastUrl ? 'pointer' : '';
   notifToast.hidden = false;
   requestAnimationFrame(() => notifToast.classList.add('show'));
   clearTimeout(toastTimer);
@@ -212,6 +216,14 @@ function showToast(message) {
     setTimeout(() => { notifToast.hidden = true; }, 300);
   }, 2500);
 }
+// Toucher l'alerte (quand elle renvoie vers la plateforme) ouvre la page
+// de l'anime sur la plateforme choisie.
+if (notifToast) {
+  notifToast.addEventListener('click', () => {
+    if (toastUrl) window.open(toastUrl, '_blank', 'noopener');
+  });
+}
+
 // --- Couleur de l'appli : tout le site suit la couleur choisie ---
 // La couleur principale recolore les boutons, mais aussi les fonds, les
 // cartes, les bordures et le dégradé de l'en-tête, calculés à partir de
@@ -256,6 +268,33 @@ function applyAccent(color) {
   document.querySelectorAll('.theme-swatch').forEach((b) => b.classList.toggle('active', b.dataset.color === color));
 }
 applyAccent(getAccent());
+
+// --- Plateforme de streaming : où l'utilisateur regarde ses anime ---
+// Les liens des cartes et des suivis — et le clic sur une notification —
+// renvoient vers la recherche de l'anime sur cette plateforme (la page de
+// la série : le lien direct vers un épisode précis n'existe pas sans
+// l'identifiant interne de la plateforme). URLs de recherche vérifiées :
+// Crunchyroll et ADN testées, Netflix et Prime Video en 200.
+const PLATFORMS = {
+  crunchyroll: { name: 'Crunchyroll', search: (q) => 'https://www.crunchyroll.com/fr/search?q=' + encodeURIComponent(q) },
+  adn: { name: 'ADN', search: (q) => 'https://animationdigitalnetwork.com/video?search=' + encodeURIComponent(q) },
+  netflix: { name: 'Netflix', search: (q) => 'https://www.netflix.com/search?q=' + encodeURIComponent(q) },
+  prime: { name: 'Prime Video', search: (q) => 'https://www.primevideo.com/search/?phrase=' + encodeURIComponent(q) },
+};
+const PLATFORM_KEY = 'agenda-anime-platform';
+function getPlatform() {
+  try { const p = localStorage.getItem(PLATFORM_KEY); if (p && PLATFORMS[p]) return p; } catch { /* stockage indisponible */ }
+  return 'crunchyroll';
+}
+function platformName() { return (PLATFORMS[getPlatform()] || PLATFORMS.crunchyroll).name; }
+function platformUrlFor(title) {
+  const p = PLATFORMS[getPlatform()] || PLATFORMS.crunchyroll;
+  return p.search(title || '');
+}
+function applyPlatform() {
+  const current = getPlatform();
+  document.querySelectorAll('.platform-chip').forEach((b) => b.classList.toggle('active', b.dataset.platform === current));
+}
 
 // --- Paramètres ---
 const COUNTDOWN_KEY = 'agenda-anime-countdowns';
@@ -427,7 +466,7 @@ if (firebaseMessaging && typeof firebaseMessaging.onMessage === 'function') {
     const notif = (payload && payload.notification) || {};
     const title = data.title || notif.title || 'YumeCal';
     const body = data.body || notif.body || '';
-    if (body) showToast('🔔 ' + title + ' — ' + body);
+    if (body) showToast('🔔 ' + title + ' — ' + body, data.url || '');
   });
 }
 // Le token peut changer (réinstallation, expiration) : on le renouvelle.
@@ -531,6 +570,7 @@ function collectLocalData() {
       notifs: getNotifs() ? 'on' : 'off',
       countdowns: getCountdowns(),
       accent: getAccent(),
+      platform: getPlatform(),
     },
   };
 }
@@ -580,7 +620,11 @@ async function syncFromCloud(user) {
     if (typeof prefs.accent === 'string' && prefs.accent) {
       try { localStorage.setItem(THEME_KEY, prefs.accent); } catch { /* stockage indisponible */ }
     }
+    if (typeof prefs.platform === 'string' && PLATFORMS[prefs.platform]) {
+      try { localStorage.setItem(PLATFORM_KEY, prefs.platform); } catch { /* stockage indisponible */ }
+    }
     applyAccent(getAccent());
+    applyPlatform();
     applyNotifs(false);
     renderList();
     renderFollowedSection();
@@ -1105,12 +1149,12 @@ function renderList() {
             (following ? '★ Suivi' : '☆ Suivre') +
           '</button>' +
           (a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + (a.source === 'anilist' ? 'AniList ↗' : 'MyAnimeList ↗') + '</a>' : '') +
-          '<a href="https://www.adkami.com/" target="_blank" rel="noopener">Voir sur Adkami ↗</a>' +
+          '<a href="' + esc(platformUrlFor(title)) + '" target="_blank" rel="noopener">▶ ' + esc(platformName()) + ' ↗</a>' +
         '</div>' +
       '</div>';
 
     // Taper n'importe où sur la carte (cover comprise) bascule le suivi,
-    // sauf sur les liens (MyAnimeList / Adkami) qui gardent leur action.
+    // sauf sur les liens (MyAnimeList / plateforme) qui gardent leur action.
     li.addEventListener('click', (e) => {
       if (e.target.closest('a')) return;
       toggleFollow(a);
@@ -1234,7 +1278,7 @@ function renderFollowedSection() {
       (info.manual ? ' <small>· ajouté manuellement</small>' : '') +
       (notifsOn && info.day === today ? ' <small class="today-badge">🔔 Sort aujourd\'hui</small>' : '') +
       countdownLine + '</span>' +
-      '<span class="followed-actions"><a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami ↗</a>' +
+      '<span class="followed-actions"><a href="' + esc(platformUrlFor(info.title)) + '" target="_blank" rel="noopener">▶ ' + esc(platformName()) + ' ↗</a>' +
       (info.url ? ' · <a href="' + esc(info.url) + '" target="_blank" rel="noopener">MAL ↗</a>' : '') +
       ' · <button class="unfollow-btn" type="button">✕ Retirer</button></span>';
     li.querySelector('.unfollow-btn').addEventListener('click', () => removeFollow(id));
@@ -1457,6 +1501,19 @@ document.querySelectorAll('.theme-swatch').forEach((b) => b.addEventListener('cl
   applyAccent(color);
   scheduleCloudSave();
 }));
+
+// Choix de la plateforme : les liens des cartes et des suivis changent
+// tout de suite, et le réglage est synchronisé sur le compte.
+document.querySelectorAll('.platform-chip').forEach((b) => b.addEventListener('click', () => {
+  const platform = b.dataset.platform;
+  if (!PLATFORMS[platform]) return;
+  try { localStorage.setItem(PLATFORM_KEY, platform); } catch { /* stockage indisponible */ }
+  applyPlatform();
+  scheduleCloudSave();
+  renderList();
+  renderFollowedSection();
+}));
+applyPlatform();
 
 // Petite flèche « remonter en haut » : apparaît quand on a défilé.
 if (topBtn) {
