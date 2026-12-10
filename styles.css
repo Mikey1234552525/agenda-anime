@@ -280,17 +280,6 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
   margin-bottom: 12px;
 }
 
-.controls input {
-  flex: 1;
-  min-width: 0;
-  padding: 11px 12px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg-card);
-  color: var(--text);
-  font-size: 1rem;
-}
-
 .controls .chip {
   flex-shrink: 0;
 }
