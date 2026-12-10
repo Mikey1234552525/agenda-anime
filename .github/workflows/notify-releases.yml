@@ -1,0 +1,43 @@
+name: Notifier les sorties d'anime suivis
+
+# Toutes les 15 minutes (heure UTC — les crons GitHub sont en UTC).
+# Le script ne notifie que les sorties des 16 dernières minutes, avec une
+# clé anti-doublon par utilisateur : une exécution manquée ou en retard ne
+# fait donc jamais envoyer deux fois la même alerte. Les notifications
+# peuvent arriver avec quelques minutes de décalage (délai des crons).
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Test sans rien envoyer (oui/non)'
+        required: false
+        default: 'oui'
+        type: choice
+        options: ['oui', 'non']
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Installer les dépendances
+        run: npm ci
+        working-directory: .github/scripts
+      - name: Envoyer les notifications
+        run: node notify.js
+        working-directory: .github/scripts
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          # Exécutions planifiées : envoi réel. Lancement manuel : test
+          # sans envoi par défaut (choisir « non » pour envoyer vraiment).
+          DRY_RUN: ${{ github.event_name == 'schedule' && '0' || inputs.dry_run }}
