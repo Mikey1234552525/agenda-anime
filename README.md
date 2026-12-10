@@ -62,6 +62,7 @@ Quand un épisode d'un anime suivi sort, YumeCal envoie une notification push su
 - **v73 (10 déc. 2026)** : fiches enrichies — tous les personnages principaux (jusqu'à 10, avec leur image, initiale en repli) au lieu de 5 ; la description reste affichée pour chaque anime (chaîne TMDB → Wikipédia FR → AniList → Jikan/Kitsu), y compris pour les anime des tendances et des recommandations.
 - **v74 (10 déc. 2026)** : ligne de statut simplifiée dans l'Agenda — « 4 anime ce jour-là. » sans la mention « (données enregistrées du 2026-12-09) ».
 - **v75 (10 déc. 2026)** : note de source en bas de page simplifiée — « Source des données : sorties de la semaine récupérées automatiquement via AniList. » sans la mention « (données Adkami enregistrées en repli, Jikan en dernier recours) » ; ligne de statut « 4 anime ce jour-là. » retirée (elle ne s'affiche plus que s'il y a quelque chose à dire : chargement, erreur, filtre actif, jour vide).
+- **v76 (10 déc. 2026)** : note de tri retirée dans Suivis (« Triés par prochaine sortie : le plus proche d'abord. » — les boutons montrent déjà le tri actif) ; descriptions des notifications raccourcies (Paramètres : « Badge 🔔 et notification push quand un épisode suivi sort. » ; bas de page : « 🔔 La cloche en haut active ou coupe les notifications push. »).
 
 ## Fichiers
 
