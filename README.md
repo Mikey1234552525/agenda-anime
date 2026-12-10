@@ -64,6 +64,7 @@ Quand un épisode d'un anime suivi sort, YumeCal envoie une notification push su
 - **v75 (10 déc. 2026)** : note de source en bas de page simplifiée — « Source des données : sorties de la semaine récupérées automatiquement via AniList. » sans la mention « (données Adkami enregistrées en repli, Jikan en dernier recours) » ; ligne de statut « 4 anime ce jour-là. » retirée (elle ne s'affiche plus que s'il y a quelque chose à dire : chargement, erreur, filtre actif, jour vide).
 - **v76 (10 déc. 2026)** : note de tri retirée dans Suivis (« Triés par prochaine sortie : le plus proche d'abord. » — les boutons montrent déjà le tri actif) ; descriptions des notifications raccourcies (Paramètres : « Badge 🔔 et notification push quand un épisode suivi sort. » ; bas de page : « 🔔 La cloche en haut active ou coupe les notifications push. »).
 - **v77 (10 déc. 2026)** : petit espace gardé sous les boutons de tri dans Suivis (12 px) là où était la note de tri retirée en v76, pour que la liste ne colle pas aux boutons.
+- **v78 (10 déc. 2026)** : plus de carré bleu au tap sur les boutons (surbrillance de tap transparente, contour de focus masqué après un tap, texte des boutons non sélectionnable) ; le contour reste visible pour la navigation au clavier.
 
 ## Fichiers
 

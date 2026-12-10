@@ -16,6 +16,21 @@
 
 * { box-sizing: border-box; }
 
+/* Pas de carré bleu au tap sur les boutons : la surbrillance de tap et le
+   contour de focus du navigateur sont masqués après un tap, et le texte
+   des boutons ne peut pas être sélectionné. Le contour reste visible
+   pour la navigation au clavier (:focus-visible). */
+button, a, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+button, [role="button"] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+button:focus:not(:focus-visible), a:focus:not(:focus-visible) {
+  outline: none;
+}
+
 body {
   margin: 0;
   /* Fond : halo lumineux de la couleur du thème en haut, qui se fond
