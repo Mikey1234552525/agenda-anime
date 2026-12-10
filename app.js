@@ -33,7 +33,7 @@ const STRINGS = {
     sortTime: "🕐 Prochaine sortie", sortName: "🔤 Nom", sortAired: "✅ Sortis", sortDay: "📅 Par jour",
     suivisEmpty: "Tu ne suis encore aucun anime. Dans l'onglet Agenda ou « Aujourd'hui », tape sur une cover ou sur « ☆ Suivre » pour en suivre un : il apparaîtra ici.",
     settingsH2: "⚙️ Paramètres", notifH3: "🔔 Notifications",
-    notifP: "Signaler tes suivis qui sortent aujourd'hui (badge 🔔) et t'envoyer une notification push quand un épisode sort, même appli fermée.",
+    notifP: "Badge 🔔 et notification push quand un épisode suivi sort.",
     countdownH3: "⏳ Compte à rebours dans Suivis", countdownP: "Petit compteur sous chaque anime suivi (« Dans 2 h 15 »).",
     colorH3: "🎨 Couleur de l'appli", colorP: "Change la couleur principale (onglets, pastilles, cloche).",
     platformH3: "▶️ Plateforme de streaming",
@@ -44,9 +44,9 @@ const STRINGS = {
     signInBtn: "Se connecter", signUpBtn: "Créer un compte", signOutBtn: "Se déconnecter",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v75 — toute l'appli en français ou en anglais (sauf les titres des anime), fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v76 — toute l'appli en français ou en anglais (sauf les titres des anime), fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Source des données : sorties de la semaine récupérées automatiquement via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
-    footerP2: "🔔 La cloche en haut active ou coupe les notifications : quand c'est activé et autorisé sur ton téléphone, YumeCal t'envoie une notification push quand un épisode suivi sort, même appli fermée.",
+    footerP2: "🔔 La cloche en haut active ou coupe les notifications push.",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
@@ -54,7 +54,6 @@ const STRINGS = {
     navSearchAria: "Rechercher", topBtnAria: "Remonter en haut",
     todayWord: "Aujourd'hui", untitled: "Sans titre", timeNotGiven: "Heure non indiquée", scoreDash: "Score : —",
     episodesDash: "Épisodes : —", episodesCount: "{n} ép.", followBtn: "☆ Suivre", followingBtn: "★ Suivi",
-    sortNameNote: "Triés par nom (A → Z).", sortTimeNote: "Triés par prochaine sortie : le plus proche d'abord.", sortAiredNote: "Triés par épisode sorti : ceux dont l'épisode est déjà sorti d'abord.", sortDayNote: "Triés par jour : de lundi à dimanche, puis par heure.",
     trendingH2: "🔥 Tendances de la semaine", trendingLoading: "Chargement des tendances…", recsH2: "✨ Pour toi", recsLoading: "Recommandations en cours…", detailTrailer: "▶ Bande-annonce", detailCharacters: "Personnages", detailSimilar: "Tu aimeras aussi",
     addedManually: "· ajouté manuellement", manualSynopsis: "Ajouté manuellement à tes suivis.", airingToday: "🔔 Sort aujourd'hui", episodeAired: "✅ Épisode sorti", removeBtn: "✕ Retirer",
     shownPlural: "{n} anime affichés sur {total} ce jour-là", shownSingular: "{n} anime affiché sur {total} ce jour-là",
@@ -112,7 +111,7 @@ const STRINGS = {
     sortTime: "🕐 Next release", sortName: "🔤 Name", sortAired: "✅ Aired", sortDay: "📅 By day",
     suivisEmpty: "You're not following any anime yet. In the Schedule or 'Today' tab, tap a cover or '☆ Follow' to follow one: it will show up here.",
     settingsH2: "⚙️ Settings", notifH3: "🔔 Notifications",
-    notifP: "Flag your followed anime airing today (🔔 badge) and send you a push notification when an episode airs, even with the app closed.",
+    notifP: "🔔 badge and push notification when a followed episode airs.",
     countdownH3: "⏳ Countdown in Following", countdownP: "Small countdown under each followed anime ('In 2 h 15').",
     colorH3: "🎨 App color", colorP: "Change the main color (tabs, chips, bell).",
     platformH3: "▶️ Streaming platform",
@@ -123,9 +122,9 @@ const STRINGS = {
     signInBtn: "Sign in", signUpBtn: "Create an account", signOutBtn: "Sign out",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v75 — the whole app in French or English (except anime titles), enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v76 — the whole app in French or English (except anime titles), enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Data source: this week's releases fetched automatically via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
-    footerP2: "🔔 The bell at the top turns notifications on or off: when on and allowed on your phone, YumeCal sends you a push notification when a followed episode airs, even with the app closed.",
+    footerP2: "🔔 The bell at the top turns push notifications on or off.",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
@@ -133,7 +132,6 @@ const STRINGS = {
     navSearchAria: "Search", topBtnAria: "Back to top",
     todayWord: "Today", untitled: "Untitled", timeNotGiven: "Time not given", scoreDash: "Score: —",
     episodesDash: "Episodes: —", episodesCount: "{n} ep.", followBtn: "☆ Follow", followingBtn: "★ Following",
-    sortNameNote: "Sorted by name (A → Z).", sortTimeNote: "Sorted by next release: soonest first.", sortAiredNote: "Sorted by aired episode: those with an episode already out first.", sortDayNote: "Sorted by day: Monday to Sunday, then by time.",
     trendingH2: "🔥 Trending this week", trendingLoading: "Loading trending…", recsH2: "✨ For you", recsLoading: "Loading recommendations…", detailTrailer: "▶ Trailer", detailCharacters: "Characters", detailSimilar: "You may also like",
     addedManually: "· added manually", manualSynopsis: "Added manually to your follows.", airingToday: "🔔 Airing today", episodeAired: "✅ Episode out", removeBtn: "✕ Remove",
     shownPlural: "{n} anime shown out of {total} today", shownSingular: "{n} anime shown out of {total} today",
@@ -255,7 +253,6 @@ const sortByTimeBtn = document.getElementById('sortByTime');
 const sortByNameBtn = document.getElementById('sortByName');
 const sortByAiredBtn = document.getElementById('sortByAired');
 const sortByDayBtn = document.getElementById('sortByDay');
-const followedSortNoteEl = document.getElementById('followedSortNote');
 const installBtn = document.getElementById('installBtn');
 const notifBtn = document.getElementById('notifBtn');
 const notifToast = document.getElementById('notifToast');
@@ -1978,15 +1975,6 @@ function renderFollowedSection() {
   if (sortByDayBtn) {
     sortByDayBtn.classList.toggle('active', sortMode === 'day');
     sortByDayBtn.setAttribute('aria-pressed', String(sortMode === 'day'));
-  }
-  if (followedSortNoteEl) {
-    followedSortNoteEl.textContent = sortMode === 'name'
-      ? t('sortNameNote')
-      : sortMode === 'aired'
-        ? t('sortAiredNote')
-        : sortMode === 'day'
-          ? t('sortDayNote')
-          : t('sortTimeNote');
   }
   sortedIds.forEach((id) => {
     const info = snapshots[id] || { title: 'Anime #' + id };
