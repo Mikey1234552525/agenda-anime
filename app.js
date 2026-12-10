@@ -44,7 +44,7 @@ const STRINGS = {
     signInBtn: "Se connecter", signUpBtn: "Créer un compte", signOutBtn: "Se déconnecter",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v71 — toute l'appli en français ou en anglais (sauf les titres des anime), texte vert « Épisode sorti » dès que l'épisode est diffusé (même le jour même), compte à rebours hybride dans Suivis, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v72 — toute l'appli en français ou en anglais (sauf les titres des anime), tendances de la semaine, fiches enrichies (bande-annonce, personnages, anime similaires), recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Source des données : sorties de la semaine récupérées automatiquement via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a> (données Adkami enregistrées en repli, Jikan en dernier recours).",
     footerP2: "🔔 La cloche en haut active ou coupe les notifications : quand c'est activé et autorisé sur ton téléphone, YumeCal t'envoie une notification push quand un épisode suivi sort, même appli fermée.",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
@@ -55,6 +55,7 @@ const STRINGS = {
     todayWord: "Aujourd'hui", untitled: "Sans titre", timeNotGiven: "Heure non indiquée", scoreDash: "Score : —",
     episodesDash: "Épisodes : —", episodesCount: "{n} ép.", followBtn: "☆ Suivre", followingBtn: "★ Suivi",
     sortNameNote: "Triés par nom (A → Z).", sortTimeNote: "Triés par prochaine sortie : le plus proche d'abord.", sortAiredNote: "Triés par épisode sorti : ceux dont l'épisode est déjà sorti d'abord.", sortDayNote: "Triés par jour : de lundi à dimanche, puis par heure.",
+    trendingH2: "🔥 Tendances de la semaine", trendingLoading: "Chargement des tendances…", recsH2: "✨ Pour toi", recsLoading: "Recommandations en cours…", detailTrailer: "▶ Bande-annonce", detailCharacters: "Personnages", detailSimilar: "Tu aimeras aussi",
     addedManually: "· ajouté manuellement", manualSynopsis: "Ajouté manuellement à tes suivis.", airingToday: "🔔 Sort aujourd'hui", episodeAired: "✅ Épisode sorti", removeBtn: "✕ Retirer",
     shownPlural: "{n} anime affichés sur {total} ce jour-là", shownSingular: "{n} anime affiché sur {total} ce jour-là",
     statusDayCount: "{n} anime ce jour-là", statusDayCached: " (données en cache, moins de 6 h)", statusDayMal: " (données du jour, via MyAnimeList)",
@@ -122,7 +123,7 @@ const STRINGS = {
     signInBtn: "Sign in", signUpBtn: "Create an account", signOutBtn: "Sign out",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v71 — the whole app in French or English (except anime titles), green 'Episode out' text as soon as the episode has aired (even the same day), hybrid countdown in Following, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v72 — the whole app in French or English (except anime titles), trending this week, enriched detail sheets (trailer, characters, similar anime), recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Data source: this week's releases fetched automatically via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a> (saved Adkami data as fallback, Jikan as last resort).",
     footerP2: "🔔 The bell at the top turns notifications on or off: when on and allowed on your phone, YumeCal sends you a push notification when a followed episode airs, even with the app closed.",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
@@ -133,6 +134,7 @@ const STRINGS = {
     todayWord: "Today", untitled: "Untitled", timeNotGiven: "Time not given", scoreDash: "Score: —",
     episodesDash: "Episodes: —", episodesCount: "{n} ep.", followBtn: "☆ Follow", followingBtn: "★ Following",
     sortNameNote: "Sorted by name (A → Z).", sortTimeNote: "Sorted by next release: soonest first.", sortAiredNote: "Sorted by aired episode: those with an episode already out first.", sortDayNote: "Sorted by day: Monday to Sunday, then by time.",
+    trendingH2: "🔥 Trending this week", trendingLoading: "Loading trending…", recsH2: "✨ For you", recsLoading: "Loading recommendations…", detailTrailer: "▶ Trailer", detailCharacters: "Characters", detailSimilar: "You may also like",
     addedManually: "· added manually", manualSynopsis: "Added manually to your follows.", airingToday: "🔔 Airing today", episodeAired: "✅ Episode out", removeBtn: "✕ Remove",
     shownPlural: "{n} anime shown out of {total} today", shownSingular: "{n} anime shown out of {total} today",
     statusDayCount: "{n} anime today", statusDayCached: " (cached data, less than 6 h old)", statusDayMal: " (today's data, via MyAnimeList)",
@@ -1466,6 +1468,12 @@ function anilistMediaToDetail(m) {
     status: m.status || '',
     format: m.format || '',
     score: m.averageScore ? +(m.averageScore / 10).toFixed(1) : null,
+    // Bande-annonce (YouTube seulement), personnages principaux et anime
+    // similaires (recommandations AniList). Absents pour les fiches de la
+    // semaine, qui ne demandent pas ces champs : on renvoie vide.
+    trailer: (m.trailer && m.trailer.site === 'youtube' && m.trailer.id) ? { id: m.trailer.id, site: 'youtube' } : null,
+    characters: ((m.characters && m.characters.edges) || []).filter((e) => e.role === 'MAIN').map((e) => ({ name: e.node && e.node.name ? e.node.name.full : '', image: e.node && e.node.image ? e.node.image.medium : '' })).filter((c) => c.name).slice(0, 5),
+    similar: ((m.recommendations && m.recommendations.edges) || []).map((e) => e.node && e.node.mediaRecommendation).filter(Boolean).map((r) => ({ id: r.id, title: (r.title && (r.title.romaji || r.title.english)) || '', image: (r.coverImage && r.coverImage.large) || '', score: r.averageScore ? +(r.averageScore / 10).toFixed(1) : null })).filter((r) => r.title).slice(0, 6),
   };
 }
 
@@ -1498,7 +1506,7 @@ function anilistItemToAppItem(s) {
 
 // Recherche d'un anime sur AniList par son titre, pour la fiche détail
 // quand les données de la semaine n'ont pas les détails (data.json).
-const ANILIST_SEARCH_QUERY = 'query ($s: String) { Media(search: $s, type: ANIME) { id title { romaji english native } description startDate { year month day } studios { nodes { name isAnimationStudio } } genres episodes status format averageScore coverImage { large extraLarge } siteUrl } }';
+const ANILIST_SEARCH_QUERY = 'query ($s: String) { Media(search: $s, type: ANIME) { id title { romaji english native } description startDate { year month day } studios { nodes { name isAnimationStudio } } genres episodes status format averageScore coverImage { large extraLarge } siteUrl trailer { id site } characters(page: 1, perPage: 6, sort: ROLE) { edges { role node { name { full } image { medium } } } } recommendations(page: 1, perPage: 6, sort: RATING_DESC) { edges { node { mediaRecommendation { id title { romaji english } coverImage { large } averageScore } } } } } }';
 const detailCache = new Map(); // slug du titre → promesse des détails
 async function fetchAnilistDetail(title) {
   const key = slugify(title || '');
@@ -1527,6 +1535,136 @@ async function fetchAnilistDetail(title) {
   })();
   detailCache.set(key, p);
   return p;
+}
+
+// --- Tendances, fiches enrichies, recommandations ---
+// Mini-carte (cover + titre + note) pour les rangées Tendances,
+// Recommandations et « Tu aimeras aussi » de la fiche. Un tap ouvre la
+// fiche détail de l'anime.
+function miniCardHtml(it) {
+  const t = it.title || '';
+  const img = it.image || '';
+  const firstLetter = String(t).trim().charAt(0).toUpperCase() || 'A';
+  return '<div class="trend-card" data-mini-id="' + esc(it.id || '') + '" role="button" tabindex="0">' +
+    (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '<div class="trend-card-fallback"><span>' + esc(firstLetter) + '</span></div>') +
+    '<p class="trend-card-title" title="' + esc(t) + '">' + esc(t) + '</p>' +
+    (it.score ? '<p class="trend-card-score">⭐ ' + it.score + '</p>' : '') +
+  '</div>';
+}
+function openMiniCard(it) {
+  openDetail({ mal_id: 'anilist-' + it.id, title: it.title, title_english: it.title, images: { jpg: { image_url: it.image || '' } }, score: it.score || null, source: 'anilist', url: 'https://anilist.co/anime/' + it.id }, undefined);
+}
+function bindMiniCards(row, items) {
+  if (!row) return;
+  row.querySelectorAll('.trend-card').forEach((el) => {
+    el.addEventListener('click', () => {
+      const id = el.getAttribute('data-mini-id');
+      const it = (items || []).find((x) => String(x.id) === String(id));
+      if (it) openMiniCard(it);
+    });
+  });
+}
+
+// Tendances de la semaine (AniList, tri par tendance), en cache 6 h comme
+// la semaine AniList, pour ne pas refaire la requête à chaque ouverture.
+const ANILIST_TRENDING_QUERY = 'query { Page(page: 1, perPage: 10) { media(sort: TRENDING_DESC, type: ANIME, isAdult: false) { id title { romaji english } coverImage { large } averageScore siteUrl } } }';
+const TRENDING_CACHE_KEY = 'agenda-anime-trending';
+let trendingMem = null;
+async function fetchTrending() {
+  if (trendingMem) return trendingMem;
+  try {
+    const cached = JSON.parse(localStorage.getItem(TRENDING_CACHE_KEY) || 'null');
+    if (cached && cached.at && Date.now() - cached.at < ANILIST_CACHE_TTL_MS && Array.isArray(cached.items) && cached.items.length) {
+      trendingMem = cached.items;
+      return trendingMem;
+    }
+  } catch { /* pas de cache */ }
+  try {
+    const res = await fetch(ANILIST_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ query: ANILIST_TRENDING_QUERY }) });
+    if (!res.ok) return trendingMem || [];
+    const json = await res.json();
+    const list = ((json.data && json.data.Page && json.data.Page.media) || []).map((m) => ({
+      id: m.id, title: (m.title && (m.title.romaji || m.title.english)) || '', image: (m.coverImage && m.coverImage.large) || '', score: m.averageScore ? +(m.averageScore / 10).toFixed(1) : null, url: m.siteUrl || '',
+    })).filter((it) => it.title);
+    if (list.length) {
+      trendingMem = list;
+      try { localStorage.setItem(TRENDING_CACHE_KEY, JSON.stringify({ at: Date.now(), items: list })); } catch { /* stockage indisponible */ }
+    }
+    return trendingMem || [];
+  } catch { return trendingMem || []; }
+}
+function renderTrending(items) {
+  const section = document.getElementById('trendingSection');
+  const row = document.getElementById('trendingRow');
+  const loading = document.getElementById('trendingLoading');
+  if (loading) loading.hidden = true;
+  if (!section || !row) return;
+  if (!items || !items.length) { section.hidden = true; return; }
+  section.hidden = false;
+  row.innerHTML = items.map(miniCardHtml).join('');
+  bindMiniCards(row, items);
+}
+async function loadTrending() {
+  const loading = document.getElementById('trendingLoading');
+  if (loading) loading.hidden = false;
+  renderTrending(await fetchTrending());
+}
+
+// Recommandations pour les suivis : on agrège les « similaires » AniList
+// des anime suivis, sans doublon et sans ceux déjà suivis, meilleurs
+// d'abord (un par anime suivi à tour de rôle, pour ne pas laisser un seul
+// anime dominer la liste).
+function collectRecs(similarLists, followedTitles, max) {
+  const seen = new Set();
+  const followed = new Set((followedTitles || []).map((t) => slugify(t)));
+  const out = [];
+  const lists = (similarLists || []).filter(Boolean);
+  const limit = max || 10;
+  let i = 0, added = true;
+  while (out.length < limit && added) {
+    added = false;
+    for (const list of lists) {
+      if (out.length >= limit) break;
+      const it = list[i];
+      if (!it) continue;
+      const key = String(it.id || slugify(it.title));
+      if (seen.has(key) || followed.has(slugify(it.title || ''))) continue;
+      seen.add(key);
+      out.push(it);
+      added = true;
+    }
+    i++;
+  }
+  return out;
+}
+let recsMem = null; // { key, items } : recommandations déjà calculées
+function renderRecs(items) {
+  const section = document.getElementById('recsSection');
+  const row = document.getElementById('recsRow');
+  const loading = document.getElementById('recsLoading');
+  if (loading) loading.hidden = true;
+  if (!section || !row) return;
+  if (!items || !items.length) { section.hidden = true; return; }
+  section.hidden = false;
+  row.innerHTML = items.map(miniCardHtml).join('');
+  bindMiniCards(row, items);
+}
+async function loadRecommendations() {
+  const ids = getFollowed();
+  const section = document.getElementById('recsSection');
+  const loading = document.getElementById('recsLoading');
+  if (!ids.length) { if (section) section.hidden = true; return; }
+  const key = ids.slice().sort().join('|');
+  if (recsMem && recsMem.key === key) { renderRecs(recsMem.items); return; }
+  if (loading) loading.hidden = false;
+  if (section) section.hidden = false;
+  const snapshots = getSnapshots();
+  const titles = ids.slice(0, 5).map((id) => (snapshots[id] && snapshots[id].title) || '');
+  const details = await Promise.all(titles.map((t) => t ? fetchAnilistDetail(cleanTitleForSearch(t)) : Promise.resolve(null)));
+  const followedTitles = ids.map((id) => (snapshots[id] && snapshots[id].title) || '');
+  const items = collectRecs(details.map((d) => (d && d.similar) || []), followedTitles, 10);
+  recsMem = { key, items };
+  renderRecs(items);
 }
 
 let anilistWeekMem = null; // { key, days } : semaine déjà récupérée en mémoire
@@ -1906,6 +2044,7 @@ function renderFollowedSection() {
     });
     followedListEl.appendChild(li);
   });
+  loadRecommendations();
 }
 
 // Nombre d'anime affichés avec les filtres actuels (langue, recherche,
@@ -2212,7 +2351,7 @@ function statusLabel(status) {
 }
 function detailFor(anime) {
   const d = anime.detail;
-  if (d && (d.description || d.studio || d.startDate || (d.genres && d.genres.length))) return d;
+  if (d && (d.description || d.studio || d.startDate || (d.genres && d.genres.length) || d.trailer || (d.characters && d.characters.length) || (d.similar && d.similar.length))) return d;
   return null;
 }
 // Description à afficher : en français, le résumé Wikipédia s'il existe,
@@ -2315,6 +2454,9 @@ function renderDetailSheet() {
     : '';
   const synopsis = descriptionFor(anime, detail);
   const following = isFollowedItem(anime);
+  const chars = detail && detail.characters ? detail.characters : [];
+  const similar = detail && detail.similar ? detail.similar : [];
+  const trailerLink = (detail && detail.trailer) ? '<a href="https://www.youtube.com/watch?v=' + esc(detail.trailer.id) + '" target="_blank" rel="noopener">' + t('detailTrailer') + ' ↗</a>' : '';
   const infoRows = [];
   if (detail && detail.studio) infoRows.push('<div><span>Studio</span><b>' + esc(detail.studio) + '</b></div>');
   if (detail && detail.startDate) infoRows.push('<div><span>' + t('detailFirstAired') + '</span><b>' + esc(formatStartDate(detail.startDate)) + '</b></div>');
@@ -2337,10 +2479,15 @@ function renderDetailSheet() {
     '<button class="detail-follow' + (following ? ' following' : '') + '" type="button">' +
       (following ? t('followingBtn') : t('followBtn')) +
     '</button>' +
+    (chars.length ? '<h3 class="detail-sub-h">' + t('detailCharacters') + '</h3><div class="detail-chars">' + chars.map((c) => '<div class="detail-char">' + (c.image ? '<img src="' + esc(c.image) + '" alt="" loading="lazy">' : '') + '<span>' + esc(c.name) + '</span></div>').join('') + '</div>' : '') +
+    (similar.length ? '<h3 class="detail-sub-h">' + t('detailSimilar') + '</h3><div class="trend-row detail-similar-row">' + similar.map(miniCardHtml).join('') + '</div>' : '') +
     '<div class="detail-links">' +
+      trailerLink +
       platformLinksFor(title).join('') +
       (anime.url ? '<a href="' + esc(anime.url) + '" target="_blank" rel="noopener">' + (anime.source === 'anilist' ? 'AniList ↗' : 'MyAnimeList ↗') + '</a>' : '') +
     '</div>';
+  const similarRow = detailContentEl.querySelector('.detail-similar-row');
+  if (similarRow && similar.length) bindMiniCards(similarRow, similar);
   const followBtn = detailContentEl.querySelector('.detail-follow');
   if (followBtn) followBtn.addEventListener('click', () => {
     toggleFollow(anime, dayKey || undefined);
@@ -2398,3 +2545,4 @@ renderPushStatus();
 renderFollowedSection();
 applyLang();
 loadDay();
+loadTrending();
