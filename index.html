@@ -21,14 +21,13 @@
 <title>YumeCal</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=83">
+<link rel="stylesheet" href="styles.css?v=84">
 </head>
 <body>
 <header class="header">
   <div class="header-top">
     <h1 id="siteTitle" class="site-title" title="Retour à l'accueil" data-i18n-title="siteTitleTitle"><img src="assets/icons/logo.webp" alt="" class="site-logo"> YumeCal</h1>
     <div class="header-actions">
-      <button id="settingsBtn" class="notif-btn settings-btn" type="button" aria-label="Paramètres" data-i18n-aria="settingsAria"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94L14.4 2.81c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41L9.25 5.35c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.3-.06.61-.06.94s.02.64.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button>
       <button id="notifBtn" class="notif-btn on" type="button" aria-pressed="true" aria-label="Activer ou couper les notifications" data-i18n-aria="notifAria">🔔</button>
       <button id="profileBtn" class="profile-btn" type="button" aria-label="Profil" data-i18n-aria="profileAria" aria-haspopup="true" aria-expanded="false"><span id="profileBtnContent">👤</span></button>
     </div>
@@ -139,9 +138,6 @@
       <div class="setting-text"><h3 data-i18n="resetH3">🗑️ Réinitialiser mes suivis</h3><p data-i18n="resetP">Retirer tous les anime suivis d'un coup.</p></div>
       <button id="resetFollowedBtn" class="danger-btn" type="button" data-i18n="resetBtn">Tout retirer</button>
     </div>
-    <div class="setting-row">
-      <div class="setting-text"><h3 data-i18n="aboutH3">ℹ️ À propos</h3><p data-i18n-html="aboutP">YumeCal v83 — toute l'appli en français ou en anglais (sauf les titres des anime), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
-    </div>
   </section>
   </div>
   <div id="profileView" hidden>
@@ -192,6 +188,14 @@
     </div>
   </section>
   </div>
+  <div id="aboutView" hidden>
+  <section class="settings-section">
+    <h2 data-i18n="aboutH2">ℹ️ À propos</h2>
+    <div class="setting-row">
+      <div class="setting-text"><h3 data-i18n="aboutH3">ℹ️ À propos</h3><p data-i18n-html="aboutP">YumeCal v84 — toute l'appli en français ou en anglais (sauf les titres des anime), page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+    </div>
+  </section>
+  </div>
 </main>
 
 <nav class="bottom-nav" aria-label="Navigation principale" data-i18n-aria="bottomNavAria">
@@ -211,6 +215,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
-<script src="app.js?v=83"></script>
+<script src="app.js?v=84"></script>
 </body>
 </html>
