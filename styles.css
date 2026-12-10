@@ -705,6 +705,9 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 
 .footer a { color: #8ecbff; }
 
+/* Un élément caché doit rester caché, même si une règle lui donne un display. */
+[hidden] { display: none !important; }
+
 /* --- v82 : profil, menu, mise en page ordinateur, barres de défilement --- */
 
 /* Bouton profil en haut à droite (téléphone et ordinateur) */
@@ -833,4 +836,22 @@ html { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
   .header h1 { font-size: 2.1rem; }
   .detail-overlay { align-items: center; }
   .detail-sheet { border-radius: 20px; max-width: 640px; }
+}
+
+/* --- v83 : photo de profil changeable --- */
+.profile-photo-btn { position: relative; background: none; border: none; padding: 0; cursor: pointer; flex-shrink: 0; }
+.profile-photo-edit {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  border: 2px solid var(--bg-card);
 }
