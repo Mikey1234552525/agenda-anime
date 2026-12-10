@@ -44,7 +44,7 @@ const STRINGS = {
     signInBtn: "Se connecter", signUpBtn: "Créer un compte", signOutBtn: "Se déconnecter",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v69 — toute l'appli en français ou en anglais (sauf les titres des anime), texte vert « Épisode sorti » dans Suivis, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v70 — toute l'appli en français ou en anglais (sauf les titres des anime), compte à rebours hybride dans Suivis (la date quand la sortie est loin, le compte à rebours quand c'est proche), texte vert « Épisode sorti », tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Source des données : sorties de la semaine récupérées automatiquement via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a> (données Adkami enregistrées en repli, Jikan en dernier recours).",
     footerP2: "🔔 La cloche en haut active ou coupe les notifications : quand c'est activé et autorisé sur ton téléphone, YumeCal t'envoie une notification push quand un épisode suivi sort, même appli fermée.",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
@@ -122,7 +122,7 @@ const STRINGS = {
     signInBtn: "Sign in", signUpBtn: "Create an account", signOutBtn: "Sign out",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v69 — the whole app in French or English (except anime titles), green 'Episode out' text in Following, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v70 — the whole app in French or English (except anime titles), hybrid countdown in Following (the date when the release is far, the countdown when it's close), green 'Episode out' text, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Data source: this week's releases fetched automatically via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a> (saved Adkami data as fallback, Jikan as last resort).",
     footerP2: "🔔 The bell at the top turns notifications on or off: when on and allowed on your phone, YumeCal sends you a push notification when a followed episode airs, even with the app closed.",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
@@ -358,15 +358,33 @@ function episodeAiredThisWeek(dayKey, timeStr) {
   const now = new Date();
   return +m[1] < now.getHours() || (+m[1] === now.getHours() && +m[2] <= now.getMinutes());
 }
+// Date de la prochaine diffusion, pour l'affichage hybride dans Suivis :
+// « Mer. 16 déc. • 16:30 » (FR) / « Wed, Dec 16 • 16:30 » (EN).
+function formatNextAirDate(ms) {
+  const d = new Date(ms);
+  const dayIdx = JS_DAY_TO_INDEX[d.getDay()];
+  const day = DAYS[dayIdx] ? (DAYS[dayIdx].short[getLang()] || DAYS[dayIdx].short.fr) : '';
+  const months = DETAIL_MONTHS[getLang()] || DETAIL_MONTHS.fr;
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  if (getLang() === 'en') return '📅 ' + day + ', ' + months[d.getMonth()] + ' ' + d.getDate() + ' • ' + hh + ':' + mm;
+  return '📅 ' + day + '. ' + d.getDate() + ' ' + months[d.getMonth()] + ' • ' + hh + ':' + mm;
+}
 function refreshCountdowns() {
   document.querySelectorAll('[data-target]').forEach((el) => {
     const diff = +el.dataset.target - Date.now();
     if (diff > 0) {
-      // Compte à rebours court (« ⏳ 2 h 37 ») dans « Aujourd'hui » où la
-      // place est comptée ; « Dans … » ailleurs.
-      el.textContent = el.hasAttribute('data-short')
-        ? '⏳ ' + formatDuration(diff, false)
-        : t('countdownIn', { dur: formatDuration(diff, false) });
+      // Hybride dans Suivis (data-hybrid) : compte à rebours quand c'est
+      // proche (moins de 24 h), date de la prochaine diffusion sinon.
+      if (el.hasAttribute('data-hybrid') && diff >= 86400000) {
+        el.textContent = formatNextAirDate(+el.dataset.target);
+      } else {
+        // Compte à rebours court (« ⏳ 2 h 37 ») dans « Aujourd'hui » où la
+        // place est comptée ; « Dans … » ailleurs.
+        el.textContent = el.hasAttribute('data-short')
+          ? '⏳ ' + formatDuration(diff, false)
+          : t('countdownIn', { dur: formatDuration(diff, false) });
+      }
       el.classList.remove('done');
     } else {
       el.textContent = t('countdownAired');
@@ -1844,7 +1862,7 @@ function renderFollowedSection() {
       ? ' <small class="aired-badge">' + t('episodeAired') + '</small>'
       : '';
     const countdownLine = (getCountdowns() && airTime)
-      ? '<br><span class="followed-countdown" data-target="' + nextAirDate(info.day, airTime).getTime() + '">⏳…</span>'
+      ? '<br><span class="followed-countdown" data-hybrid data-target="' + nextAirDate(info.day, airTime).getTime() + '">⏳…</span>'
       : '';
     // Mini-affiche à côté du titre ; repli dégradé + initiale si pas d'image.
     // Taille en style inline aussi, pour que l'image reste petite même si
