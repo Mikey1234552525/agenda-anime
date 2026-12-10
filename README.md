@@ -57,6 +57,7 @@ Quand un épisode d'un anime suivi sort, YumeCal envoie une notification push su
 - **v68 (10 déc. 2026)** : dans Suivis, l'épisode de la semaine déjà diffusé affiche un texte vert « ✅ Épisode sorti » (le badge doré ne couvrait que le jour même) ; nouveau tri « ✅ Sortis » (les épisodes déjà sortis d'abord) ; l'horaire d'un suivi est retrouvé par mal_id (stable) quand le titre change — la correction « Tensei Ken » → « Tensei shitara Ken deshita » de la v67 avait cassé le compte à rebours du suivi — et le titre du suivi est remis à jour tout seul.
 - **v69 (10 déc. 2026)** : dans Suivis, nouveau tri « 📅 Par jour » (de lundi à dimanche, puis par heure), en plus de « 🕐 Prochaine sortie », « 🔤 Nom » et « ✅ Sortis ».
 - **v70 (10 déc. 2026)** : dans Suivis, compte à rebours hybride — la date de la prochaine diffusion (« 📅 Mer. 16 déc. • 16:30 ») quand la sortie est à plus de 24 h, le compte à rebours (« ⏳ Dans 3 h 12 ») quand c'est proche. L'onglet « Aujourd'hui » garde son petit compte à rebours.
+- **v71 (10 déc. 2026)** : dans Suivis, le texte vert « ✅ Épisode sorti » s'affiche dès que l'épisode est diffusé, même le jour même (avant, il était caché quand le badge doré « 🔔 Sort aujourd'hui » s'affichait — c'est ce qui manquait sur la carte FX Senshi).
 
 ## Fichiers
 
