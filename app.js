@@ -281,19 +281,38 @@ const PLATFORMS = {
   netflix: { name: 'Netflix', search: (q) => 'https://www.netflix.com/search?q=' + encodeURIComponent(q) },
   prime: { name: 'Prime Video', search: (q) => 'https://www.primevideo.com/search/?phrase=' + encodeURIComponent(q) },
 };
-const PLATFORM_KEY = 'agenda-anime-platform';
-function getPlatform() {
-  try { const p = localStorage.getItem(PLATFORM_KEY); if (p && PLATFORMS[p]) return p; } catch { /* stockage indisponible */ }
-  return 'crunchyroll';
+const PLATFORM_KEY = 'agenda-anime-platforms';
+function getPlatforms() {
+  try {
+    const raw = localStorage.getItem(PLATFORM_KEY);
+    if (raw) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) {
+        const ok = arr.filter((p) => PLATFORMS[p]);
+        if (ok.length) return ok;
+      }
+    }
+    // Migration de l'ancien réglage unique (une seule plateforme).
+    const old = localStorage.getItem('agenda-anime-platform');
+    if (old && PLATFORMS[old]) return [old];
+  } catch { /* stockage indisponible */ }
+  return ['crunchyroll'];
 }
-function platformName() { return (PLATFORMS[getPlatform()] || PLATFORMS.crunchyroll).name; }
-function platformUrlFor(title) {
-  const p = PLATFORMS[getPlatform()] || PLATFORMS.crunchyroll;
+// Première plateforme choisie : c'est elle que le clic sur une
+// notification ouvre (une notification ne peut ouvrir qu'une seule page).
+function getPlatform() { return getPlatforms()[0] || 'crunchyroll'; }
+function platformName(platform) { return (PLATFORMS[platform] || PLATFORMS.crunchyroll).name; }
+function platformUrlFor(title, platform) {
+  const p = PLATFORMS[platform || getPlatform()] || PLATFORMS.crunchyroll;
   return p.search(title || '');
 }
+function platformLinksFor(title) {
+  return getPlatforms().map((p) =>
+    '<a href="' + esc(platformUrlFor(title, p)) + '" target="_blank" rel="noopener">▶ ' + esc(platformName(p)) + ' ↗</a>');
+}
 function applyPlatform() {
-  const current = getPlatform();
-  document.querySelectorAll('.platform-chip').forEach((b) => b.classList.toggle('active', b.dataset.platform === current));
+  const selected = getPlatforms();
+  document.querySelectorAll('.platform-chip').forEach((b) => b.classList.toggle('active', selected.includes(b.dataset.platform)));
 }
 
 // --- Paramètres ---
@@ -571,6 +590,7 @@ function collectLocalData() {
       countdowns: getCountdowns(),
       accent: getAccent(),
       platform: getPlatform(),
+      platforms: getPlatforms(),
     },
   };
 }
@@ -620,8 +640,13 @@ async function syncFromCloud(user) {
     if (typeof prefs.accent === 'string' && prefs.accent) {
       try { localStorage.setItem(THEME_KEY, prefs.accent); } catch { /* stockage indisponible */ }
     }
-    if (typeof prefs.platform === 'string' && PLATFORMS[prefs.platform]) {
-      try { localStorage.setItem(PLATFORM_KEY, prefs.platform); } catch { /* stockage indisponible */ }
+    if (Array.isArray(prefs.platforms) && prefs.platforms.length) {
+      const ok = prefs.platforms.filter((p) => PLATFORMS[p]);
+      if (ok.length) {
+        try { localStorage.setItem(PLATFORM_KEY, JSON.stringify(ok)); } catch { /* stockage indisponible */ }
+      }
+    } else if (typeof prefs.platform === 'string' && PLATFORMS[prefs.platform]) {
+      try { localStorage.setItem(PLATFORM_KEY, JSON.stringify([prefs.platform])); } catch { /* stockage indisponible */ }
     }
     applyAccent(getAccent());
     applyPlatform();
@@ -1149,7 +1174,7 @@ function renderList() {
             (following ? '★ Suivi' : '☆ Suivre') +
           '</button>' +
           (a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + (a.source === 'anilist' ? 'AniList ↗' : 'MyAnimeList ↗') + '</a>' : '') +
-          '<a href="' + esc(platformUrlFor(title)) + '" target="_blank" rel="noopener">▶ ' + esc(platformName()) + ' ↗</a>' +
+          platformLinksFor(title).join('') +
         '</div>' +
       '</div>';
 
@@ -1278,7 +1303,7 @@ function renderFollowedSection() {
       (info.manual ? ' <small>· ajouté manuellement</small>' : '') +
       (notifsOn && info.day === today ? ' <small class="today-badge">🔔 Sort aujourd\'hui</small>' : '') +
       countdownLine + '</span>' +
-      '<span class="followed-actions"><a href="' + esc(platformUrlFor(info.title)) + '" target="_blank" rel="noopener">▶ ' + esc(platformName()) + ' ↗</a>' +
+      '<span class="followed-actions">' + platformLinksFor(info.title).join(' · ') +
       (info.url ? ' · <a href="' + esc(info.url) + '" target="_blank" rel="noopener">MAL ↗</a>' : '') +
       ' · <button class="unfollow-btn" type="button">✕ Retirer</button></span>';
     li.querySelector('.unfollow-btn').addEventListener('click', () => removeFollow(id));
@@ -1502,12 +1527,21 @@ document.querySelectorAll('.theme-swatch').forEach((b) => b.addEventListener('cl
   scheduleCloudSave();
 }));
 
-// Choix de la plateforme : les liens des cartes et des suivis changent
-// tout de suite, et le réglage est synchronisé sur le compte.
+// Choix des plateformes : on peut en sélectionner plusieurs (une pastille
+// = une plateforme). On garde toujours au moins une plateforme choisie.
+// Les liens des cartes et des suivis changent tout de suite, et le réglage
+// est synchronisé sur le compte.
 document.querySelectorAll('.platform-chip').forEach((b) => b.addEventListener('click', () => {
   const platform = b.dataset.platform;
   if (!PLATFORMS[platform]) return;
-  try { localStorage.setItem(PLATFORM_KEY, platform); } catch { /* stockage indisponible */ }
+  let selected = getPlatforms();
+  if (selected.includes(platform)) {
+    if (selected.length === 1) return;
+    selected = selected.filter((p) => p !== platform);
+  } else {
+    selected = selected.concat(platform);
+  }
+  try { localStorage.setItem(PLATFORM_KEY, JSON.stringify(selected)); } catch { /* stockage indisponible */ }
   applyPlatform();
   scheduleCloudSave();
   renderList();
