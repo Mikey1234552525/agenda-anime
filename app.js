@@ -170,8 +170,17 @@ async function renderToday() {
     const following = isFollowedItem(a);
     const li = document.createElement('li');
     li.className = 'today-row';
+    // Mini-affiche à côté de l'heure ; repli dégradé + initiale si pas d'image.
+    const img = a.images && a.images.jpg ? a.images.jpg.image_url : '';
+    const firstLetter = String(title).trim().charAt(0).toUpperCase() || 'A';
+    const thumbStyle = 'width:36px;height:48px;object-fit:cover;border-radius:6px;flex-shrink:0;';
+    const thumb = img
+      ? '<img class="today-thumb" style="' + thumbStyle + '" src="' + esc(img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f){f.style.display=\'flex\';}">' +
+        '<div class="today-thumb today-thumb-fallback" style="' + thumbStyle + 'display:none" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>'
+      : '<div class="today-thumb today-thumb-fallback" style="' + thumbStyle + '" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>';
     li.innerHTML =
       '<span class="today-time">' + esc(time) + '</span>' +
+      thumb +
       '<span class="today-title">' + esc(title) + '</span>' +
       '<span class="today-ep">' + (a.episodes ? 'Ép. ' + a.episodes : '') + '</span>' +
       (time !== '—' ? '<span class="today-countdown" data-target="' + episodeDate(today, time).getTime() + '">⏳…</span>' : '') +

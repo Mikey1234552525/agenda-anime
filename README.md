@@ -40,6 +40,7 @@ Quand un épisode d'un anime suivi sort, YumeCal envoie une notification push su
 - **v51 (10 déc. 2026)** : clé VAPID branchée, notifications push actives.
 - **v52 (10 déc. 2026)** : suivis triés par prochaine sortie (le plus proche d'abord, sans horaire connu en fin de liste).
 - **v53 (10 déc. 2026)** : boutons de tri des suivis — par prochaine sortie ou par nom (choix conservé dans le téléphone).
+- **v54 (10 déc. 2026)** : mini-affiches (36×48) à côté de chaque sortie dans l'onglet « Aujourd'hui ».
 
 ## Fichiers
 
