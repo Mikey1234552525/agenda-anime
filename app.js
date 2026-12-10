@@ -274,6 +274,68 @@ function applyAccent(color) {
 }
 applyAccent(getAccent());
 
+// --- Langue des résumés : français (Wikipédia) ou anglais (AniList) ---
+const SUMMARY_LANG_KEY = 'agenda-anime-summary-lang';
+function getSummaryLang() {
+  try { const l = localStorage.getItem(SUMMARY_LANG_KEY); if (l === 'en' || l === 'fr') return l; } catch { /* stockage indisponible */ }
+  return 'fr';
+}
+function applySummaryLang() {
+  const current = getSummaryLang();
+  document.querySelectorAll('.summary-lang-chip').forEach((b) => b.classList.toggle('active', b.dataset.lang === current));
+}
+
+// --- Résumés en français (Wikipédia en français) ---
+// Les descriptions AniList sont en anglais. On cherche le résumé français
+// sur Wikipédia : recherche du titre, puis lecture de l'intro de l'article
+// trouvé (on vérifie que l'intro parle bien de l'anime, sinon on refuse,
+// par exemple la page du studio, pas celle de l'anime).
+const WIKI_FR_API = 'https://fr.wikipedia.org/w/api.php';
+const WIKI_FR_SUMMARY = 'https://fr.wikipedia.org/api/rest_v1/page/summary/';
+const summaryCache = new Map(); // slug du titre → promesse du résumé français
+function truncateSummary(text) {
+  const t = String(text || '').replace(/\s+/g, ' ').trim();
+  if (t.length <= 700) return t;
+  const cut = t.slice(0, 700);
+  const lastDot = cut.lastIndexOf('. ');
+  return (lastDot > 300 ? cut.slice(0, lastDot + 1) : cut + '…');
+}
+async function fetchFrenchSummary(title, englishTitle) {
+  const key = slugify(title || '');
+  if (!key || key === 'anime') return null;
+  if (summaryCache.has(key)) return summaryCache.get(key);
+  const p = (async () => {
+    const queries = [];
+    [title, englishTitle].forEach((t) => { if (t && !queries.includes(t)) queries.push(t); });
+    for (const q of queries) {
+      try {
+        const res = await fetch(WIKI_FR_API + '?action=query&format=json&list=search&srsearch=' + encodeURIComponent(q) + '&srlimit=3&srnamespace=0&origin=*');
+        if (!res.ok) continue;
+        const json = await res.json();
+        const results = ((json.query || {}).search) || [];
+        for (const r of results.slice(0, 2)) {
+          try {
+            const res2 = await fetch(WIKI_FR_SUMMARY + encodeURIComponent(r.title));
+            if (!res2.ok) continue;
+            const d = await res2.json();
+            if (!d || d.type === 'disambiguation' || !d.extract) continue;
+            const norm = (s) => slugify(s || '');
+            const hay = norm(d.extract.slice(0, 400));
+            const needles = [title, englishTitle].map(norm).filter((n) => n && n !== 'anime');
+            const pageSlug = norm(r.title);
+            const ok = needles.some((n) => hay.includes(n)) || pageSlug === key || pageSlug.includes(key) || key.includes(pageSlug);
+            if (!ok) continue;
+            return truncateSummary(d.extract);
+          } catch { continue; }
+        }
+      } catch { continue; }
+    }
+    return null;
+  })();
+  summaryCache.set(key, p);
+  return p;
+}
+
 // --- Plateforme de streaming : où l'utilisateur regarde ses anime ---
 // Les liens des cartes et des suivis — et le clic sur une notification —
 // renvoient vers la recherche de l'anime sur cette plateforme (la page de
@@ -285,6 +347,7 @@ const PLATFORMS = {
   adn: { name: 'ADN', search: (q) => 'https://animationdigitalnetwork.com/video?search=' + encodeURIComponent(q) },
   netflix: { name: 'Netflix', search: (q) => 'https://www.netflix.com/search?q=' + encodeURIComponent(q) },
   prime: { name: 'Prime Video', search: (q) => 'https://www.primevideo.com/search/?phrase=' + encodeURIComponent(q) },
+  plex: { name: 'Plex', search: (q) => 'https://watch.plex.tv/search?query=' + encodeURIComponent(q) },
 };
 const PLATFORM_KEY = 'agenda-anime-platforms';
 function getPlatforms() {
@@ -596,6 +659,7 @@ function collectLocalData() {
       accent: getAccent(),
       platform: getPlatform(),
       platforms: getPlatforms(),
+      summaryLang: getSummaryLang(),
     },
   };
 }
@@ -653,8 +717,12 @@ async function syncFromCloud(user) {
     } else if (typeof prefs.platform === 'string' && PLATFORMS[prefs.platform]) {
       try { localStorage.setItem(PLATFORM_KEY, JSON.stringify([prefs.platform])); } catch { /* stockage indisponible */ }
     }
+    if (typeof prefs.summaryLang === 'string' && (prefs.summaryLang === 'fr' || prefs.summaryLang === 'en')) {
+      try { localStorage.setItem(SUMMARY_LANG_KEY, prefs.summaryLang); } catch { /* stockage indisponible */ }
+    }
     applyAccent(getAccent());
     applyPlatform();
+    applySummaryLang();
     applyNotifs(false);
     renderList();
     renderFollowedSection();
@@ -1231,7 +1299,6 @@ function renderList() {
             (following ? '★ Suivi' : '☆ Suivre') +
           '</button>' +
           (a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + (a.source === 'anilist' ? 'AniList ↗' : 'MyAnimeList ↗') + '</a>' : '') +
-          platformLinksFor(title).join('') +
         '</div>' +
       '</div>';
 
@@ -1627,6 +1694,28 @@ document.querySelectorAll('.platform-chip').forEach((b) => b.addEventListener('c
 }));
 applyPlatform();
 
+// Choix de la langue des résumés : français (Wikipédia) ou anglais (AniList).
+document.querySelectorAll('.summary-lang-chip').forEach((b) => b.addEventListener('click', () => {
+  const lang = b.dataset.lang;
+  if (lang !== 'fr' && lang !== 'en') return;
+  try { localStorage.setItem(SUMMARY_LANG_KEY, lang); } catch { /* stockage indisponible */ }
+  applySummaryLang();
+  scheduleCloudSave();
+  if (detailCurrent) {
+    const anime = detailCurrent.anime;
+    if (lang === 'fr' && !anime.summaryFr) {
+      summaryLoading = true;
+      fetchFrenchSummary(anime.title || anime.title_english, anime.title_english).then((fr) => {
+        summaryLoading = false;
+        if (fr) anime.summaryFr = fr;
+        if (detailCurrent && detailCurrent.anime === anime) renderDetailSheet();
+      });
+    }
+    renderDetailSheet();
+  }
+}));
+applySummaryLang();
+
 // --- Fiche détail d'un anime ---
 // Taper sur une carte ou une ligne « Aujourd'hui » ouvre la fiche : grande
 // affiche, description, date de première diffusion, studio, genres, note,
@@ -1636,11 +1725,17 @@ const detailOverlay = document.createElement('div');
 detailOverlay.id = 'detailOverlay';
 detailOverlay.className = 'detail-overlay';
 detailOverlay.hidden = true;
-detailOverlay.innerHTML = '<div class="detail-sheet" role="dialog" aria-modal="true" aria-label="Fiche de l\'anime"><button class="detail-close" type="button" aria-label="Fermer la fiche">✕</button><div id="detailContent"></div></div>';
+// Tailles et position en style inline aussi : si le téléphone a encore une
+// vieille feuille de style en cache, la fiche reste utilisable et surtout
+// l'affiche ne s'affiche jamais en taille réelle (c'est elle qui faisait
+// dézoomer toute la page en élargissant la fenêtre).
+detailOverlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:50;align-items:flex-end;justify-content:center;';
+detailOverlay.innerHTML = '<div class="detail-sheet" role="dialog" aria-modal="true" aria-label="Fiche de l\'anime" style="width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--bg-card, #17172a);color:var(--text, #fff);border-radius:20px 20px 0 0;padding:12px 16px 28px;"><button class="detail-close" type="button" aria-label="Fermer la fiche">✕</button><div id="detailContent"></div></div>';
 document.body.appendChild(detailOverlay);
 const detailContentEl = document.getElementById('detailContent');
 let detailCurrent = null; // { anime, dayKey }
 let detailLoading = false;
+let summaryLoading = false;
 
 const DETAIL_MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 function formatStartDate(sd) {
@@ -1657,19 +1752,24 @@ function detailFor(anime) {
   if (d && (d.description || d.studio || d.startDate || (d.genres && d.genres.length))) return d;
   return null;
 }
-// Description à afficher : celle d'AniList, sinon le résumé des données
-// (sauf le faux résumé « Épisode 11 — VOSTFR » de data.json, qui n'en est pas un).
+// Description à afficher : en français, le résumé Wikipédia s'il existe,
+// sinon la description anglaise (signalée comme telle dans la fiche) ;
+// en anglais, la description AniList directement. Le faux résumé
+// « Épisode 11 — VOSTFR » de data.json n'en est pas un : on l'ignore.
 function descriptionFor(anime, detail) {
-  if (detail && detail.description) return detail.description;
+  if (getSummaryLang() === 'fr' && anime.summaryFr) return { text: anime.summaryFr, lang: 'fr' };
+  if (detail && detail.description) return { text: detail.description, lang: 'en' };
   const s = anime.synopsis || '';
-  if (s && !/^Épisode \d+\s*[—–-]/.test(s)) return s;
-  return '';
+  if (s && !/^Épisode \d+\s*[—–-]/.test(s)) return { text: s, lang: getSummaryLang() === 'fr' ? 'fr' : 'en' };
+  return { text: '', lang: '' };
 }
 function openDetail(anime, dayKey) {
   detailCurrent = { anime, dayKey: dayKey || '' };
   detailLoading = false;
+  summaryLoading = false;
   renderDetailSheet();
   detailOverlay.hidden = false;
+  detailOverlay.style.display = 'flex';
   document.body.style.overflow = 'hidden';
   if (!detailFor(anime)) {
     detailLoading = true;
@@ -1681,10 +1781,20 @@ function openDetail(anime, dayKey) {
       if (detailCurrent && detailCurrent.anime === anime) renderDetailSheet();
     });
   }
+  if (getSummaryLang() === 'fr' && !anime.summaryFr) {
+    summaryLoading = true;
+    renderDetailSheet();
+    fetchFrenchSummary(anime.title || anime.title_english, anime.title_english).then((fr) => {
+      summaryLoading = false;
+      if (fr) anime.summaryFr = fr;
+      if (detailCurrent && detailCurrent.anime === anime) renderDetailSheet();
+    });
+  }
 }
 function closeDetail() {
   detailCurrent = null;
   detailOverlay.hidden = true;
+  detailOverlay.style.display = 'none';
   document.body.style.overflow = '';
 }
 function renderDetailSheet() {
@@ -1695,10 +1805,11 @@ function renderDetailSheet() {
   const detail = detailFor(anime);
   const img = anime.images && anime.images.jpg ? anime.images.jpg.image_url : '';
   const firstLetter = String(title).trim().charAt(0).toUpperCase() || 'A';
+  const coverStyle = 'width:108px;height:152px;object-fit:cover;border-radius:12px;flex-shrink:0;';
   const cover = img
-    ? '<img class="detail-cover" src="' + esc(img) + '" alt="" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f){f.style.display=\'flex\';}">' +
-      '<div class="detail-cover detail-cover-fallback" style="display:none" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>'
-    : '<div class="detail-cover detail-cover-fallback" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>';
+    ? '<img class="detail-cover" style="' + coverStyle + '" width="108" height="152" src="' + esc(img) + '" alt="" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f){f.style.display=\'flex\';}">' +
+      '<div class="detail-cover detail-cover-fallback" style="' + coverStyle + 'display:none" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>'
+    : '<div class="detail-cover detail-cover-fallback" style="' + coverStyle + '" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>';
   const score = anime.score || (detail && detail.score) || null;
   const status = detail ? statusLabel(detail.status) : '';
   const totalEps = detail && detail.episodesTotal;
@@ -1726,9 +1837,10 @@ function renderDetailSheet() {
       '</div>' +
     '</div>' +
     (infoRows.length ? '<div class="detail-info">' + infoRows.join('') + '</div>' : '') +
-    (synopsis ? '<p class="detail-synopsis">' + esc(synopsis) + '</p>' : '') +
-    (detailLoading ? '<p class="detail-loading">Détails en cours de chargement…</p>' : '') +
-    (!synopsis && !detailLoading ? '<p class="detail-loading">Pas de description pour cet anime.</p>' : '') +
+    (synopsis.text ? '<p class="detail-synopsis">' + esc(synopsis.text) + '</p>' : '') +
+    (synopsis.text && getSummaryLang() === 'fr' && synopsis.lang === 'en' && !summaryLoading ? '<p class="detail-loading">Résumé en anglais — pas de version française trouvée.</p>' : '') +
+    (detailLoading || summaryLoading ? '<p class="detail-loading">Détails en cours de chargement…</p>' : '') +
+    (!synopsis.text && !detailLoading && !summaryLoading ? '<p class="detail-loading">Pas de description pour cet anime.</p>' : '') +
     '<button class="detail-follow' + (following ? ' following' : '') + '" type="button">' +
       (following ? '★ Suivi' : '☆ Suivre') +
     '</button>' +
