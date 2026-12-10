@@ -293,10 +293,11 @@ function applySummaryLang() {
 const WIKI_FR_API = 'https://fr.wikipedia.org/w/api.php';
 const WIKI_FR_SUMMARY = 'https://fr.wikipedia.org/api/rest_v1/page/summary/';
 const summaryCache = new Map(); // slug du titre → promesse du résumé français
-function truncateSummary(text) {
+function truncateSummary(text, max) {
+  const limit = max || 700;
   const t = String(text || '').replace(/\s+/g, ' ').trim();
-  if (t.length <= 700) return t;
-  const cut = t.slice(0, 700);
+  if (t.length <= limit) return t;
+  const cut = t.slice(0, limit);
   const lastDot = cut.lastIndexOf('. ');
   return (lastDot > 300 ? cut.slice(0, lastDot + 1) : cut + '…');
 }
@@ -334,6 +335,97 @@ async function fetchFrenchSummary(title, englishTitle) {
   })();
   summaryCache.set(key, p);
   return p;
+}
+
+// Nettoie un titre avant une recherche : enlève « (saison 2) », « Saison 2 »,
+// « (season 2) », « Season 2 » — ces suffixes empêchent AniList, Wikipédia
+// et les autres bases de retrouver l'anime.
+function cleanTitleForSearch(title) {
+  return String(title || '')
+    .replace(/\s*\(\s*saison\s+\d+\s*\)\s*$/i, '')
+    .replace(/\s*\(\s*season\s+\s*\d+\s*\)\s*$/i, '')
+    .replace(/\s+saison\s+\d+\s*$/i, '')
+    .replace(/\s+season\s+\d+\s*$/i, '')
+    .trim();
+}
+
+// MyAnimeList (via Jikan, gratuit, sans clé) et Kitsu (gratuit, sans clé) :
+// deux sources de secours pour le résumé quand ni Wikipédia (français) ni
+// AniList (anglais) n'en ont. En anglais, signalé comme tel dans la fiche.
+const jikanSynopsisCache = new Map();
+async function fetchJikanSynopsis(title) {
+  const key = slugify(title || '');
+  if (!key || key === 'anime') return null;
+  if (jikanSynopsisCache.has(key)) return jikanSynopsisCache.get(key);
+  const p = (async () => {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
+      let res;
+      try {
+        res = await fetch('https://api.jikan.moe/v4/anime?q=' + encodeURIComponent(title) + '&limit=3&order_by=members&sort=desc', { signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+      if (!res.ok) return null;
+      const json = await res.json();
+      for (const a of (json.data || [])) {
+        if (!a.synopsis) continue;
+        const norm = (s) => slugify(s || '');
+        const titles = [a.title, a.title_english, a.title_japanese].map(norm).filter((t) => t && t !== 'anime');
+        const ok = titles.some((t) => t === key || t.includes(key) || (t.length >= 10 && key.includes(t)));
+        if (!ok) continue;
+        return truncateSummary(a.synopsis, 1000);
+      }
+      return null;
+    } catch { return null; }
+  })();
+  jikanSynopsisCache.set(key, p);
+  return p;
+}
+const kitsuSynopsisCache = new Map();
+async function fetchKitsuSynopsis(title) {
+  const key = slugify(title || '');
+  if (!key || key === 'anime') return null;
+  if (kitsuSynopsisCache.has(key)) return kitsuSynopsisCache.get(key);
+  const p = (async () => {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
+      let res;
+      try {
+        res = await fetch('https://kitsu.io/api/edge/anime?filter[text]=' + encodeURIComponent(title) + '&page[limit]=3', { headers: { Accept: 'application/vnd.api+json' }, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+      if (!res.ok) return null;
+      const json = await res.json();
+      for (const a of (json.data || [])) {
+        const at = a.attributes || {};
+        if (!at.synopsis) continue;
+        const norm = (s) => slugify(s || '');
+        const titles = [at.canonicalTitle, at.titles && at.titles.en, at.titles && at.titles.en_jp].map(norm).filter((t) => t && t !== 'anime');
+        const ok = titles.some((t) => t === key || t.includes(key) || (t.length >= 10 && key.includes(t)));
+        if (!ok) continue;
+        return truncateSummary(at.synopsis, 1000);
+      }
+      return null;
+    } catch { return null; }
+  })();
+  kitsuSynopsisCache.set(key, p);
+  return p;
+}
+
+// Si la fiche n'a toujours aucune description après AniList, essaie
+// MyAnimeList puis Kitsu (en anglais). Ne fait rien si un résumé existe déjà.
+async function ensureExtraDescription(anime, searchTitle) {
+  try {
+    const detail = await fetchAnilistDetail(searchTitle);
+    if (detail && !anime.detail) anime.detail = detail;
+  } catch { /* AniList indisponible */ }
+  if (descriptionFor(anime, anime.detail).text) return;
+  const extra = (await fetchJikanSynopsis(searchTitle)) || (await fetchKitsuSynopsis(searchTitle));
+  if (extra) anime.extraDescription = extra;
 }
 
 // --- Plateforme de streaming : où l'utilisateur regarde ses anime ---
@@ -1705,7 +1797,7 @@ document.querySelectorAll('.summary-lang-chip').forEach((b) => b.addEventListene
     const anime = detailCurrent.anime;
     if (lang === 'fr' && !anime.summaryFr) {
       summaryLoading = true;
-      fetchFrenchSummary(anime.title || anime.title_english, anime.title_english).then((fr) => {
+      fetchFrenchSummary(cleanTitleForSearch(anime.title || anime.title_english), cleanTitleForSearch(anime.title_english)).then((fr) => {
         summaryLoading = false;
         if (fr) anime.summaryFr = fr;
         if (detailCurrent && detailCurrent.anime === anime) renderDetailSheet();
@@ -1736,6 +1828,7 @@ const detailContentEl = document.getElementById('detailContent');
 let detailCurrent = null; // { anime, dayKey }
 let detailLoading = false;
 let summaryLoading = false;
+let extraLoading = false;
 
 const DETAIL_MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 function formatStartDate(sd) {
@@ -1759,6 +1852,7 @@ function detailFor(anime) {
 function descriptionFor(anime, detail) {
   if (getSummaryLang() === 'fr' && anime.summaryFr) return { text: anime.summaryFr, lang: 'fr' };
   if (detail && detail.description) return { text: detail.description, lang: 'en' };
+  if (anime.extraDescription) return { text: anime.extraDescription, lang: 'en' };
   const s = anime.synopsis || '';
   if (s && !/^Épisode \d+\s*[—–-]/.test(s)) return { text: s, lang: getSummaryLang() === 'fr' ? 'fr' : 'en' };
   return { text: '', lang: '' };
@@ -1767,14 +1861,16 @@ function openDetail(anime, dayKey) {
   detailCurrent = { anime, dayKey: dayKey || '' };
   detailLoading = false;
   summaryLoading = false;
+  extraLoading = false;
   renderDetailSheet();
   detailOverlay.hidden = false;
   detailOverlay.style.display = 'flex';
   document.body.style.overflow = 'hidden';
+  const searchTitle = cleanTitleForSearch(anime.title_english || anime.title);
   if (!detailFor(anime)) {
     detailLoading = true;
     renderDetailSheet();
-    fetchAnilistDetail(anime.title_english || anime.title).then((fetched) => {
+    fetchAnilistDetail(searchTitle).then((fetched) => {
       detailLoading = false;
       if (!fetched) { if (detailCurrent && detailCurrent.anime === anime) renderDetailSheet(); return; }
       anime.detail = fetched;
@@ -1784,12 +1880,19 @@ function openDetail(anime, dayKey) {
   if (getSummaryLang() === 'fr' && !anime.summaryFr) {
     summaryLoading = true;
     renderDetailSheet();
-    fetchFrenchSummary(anime.title || anime.title_english, anime.title_english).then((fr) => {
+    fetchFrenchSummary(cleanTitleForSearch(anime.title || anime.title_english), cleanTitleForSearch(anime.title_english)).then((fr) => {
       summaryLoading = false;
       if (fr) anime.summaryFr = fr;
       if (detailCurrent && detailCurrent.anime === anime) renderDetailSheet();
     });
   }
+  // Dernier recours pour la description : MyAnimeList puis Kitsu.
+  extraLoading = true;
+  renderDetailSheet();
+  ensureExtraDescription(anime, searchTitle).finally(() => {
+    extraLoading = false;
+    if (detailCurrent && detailCurrent.anime === anime) renderDetailSheet();
+  });
 }
 function closeDetail() {
   detailCurrent = null;
@@ -1838,9 +1941,9 @@ function renderDetailSheet() {
     '</div>' +
     (infoRows.length ? '<div class="detail-info">' + infoRows.join('') + '</div>' : '') +
     (synopsis.text ? '<p class="detail-synopsis">' + esc(synopsis.text) + '</p>' : '') +
-    (synopsis.text && getSummaryLang() === 'fr' && synopsis.lang === 'en' && !summaryLoading ? '<p class="detail-loading">Résumé en anglais — pas de version française trouvée.</p>' : '') +
-    (detailLoading || summaryLoading ? '<p class="detail-loading">Détails en cours de chargement…</p>' : '') +
-    (!synopsis.text && !detailLoading && !summaryLoading ? '<p class="detail-loading">Pas de description pour cet anime.</p>' : '') +
+    (synopsis.text && getSummaryLang() === 'fr' && synopsis.lang === 'en' && !summaryLoading && !extraLoading ? '<p class="detail-loading">Résumé en anglais — pas de version française trouvée.</p>' : '') +
+    (detailLoading || summaryLoading || extraLoading ? '<p class="detail-loading">Détails en cours de chargement…</p>' : '') +
+    (!synopsis.text && !detailLoading && !summaryLoading && !extraLoading ? '<p class="detail-loading">Pas de description pour cet anime.</p>' : '') +
     '<button class="detail-follow' + (following ? ' following' : '') + '" type="button">' +
       (following ? '★ Suivi' : '☆ Suivre') +
     '</button>' +
