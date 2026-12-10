@@ -60,6 +60,7 @@ Quand un épisode d'un anime suivi sort, YumeCal envoie une notification push su
 - **v71 (10 déc. 2026)** : dans Suivis, le texte vert « ✅ Épisode sorti » s'affiche dès que l'épisode est diffusé, même le jour même (avant, il était caché quand le badge doré « 🔔 Sort aujourd'hui » s'affichait — c'est ce qui manquait sur la carte FX Senshi).
 - **v72 (10 déc. 2026)** : tendances de la semaine (rangée AniList en haut de l'Agenda), fiches enrichies (bande-annonce YouTube, personnages principaux, « Tu aimeras aussi »), recommandations « ✨ Pour toi » dans Suivis à partir des anime suivis (recommandations AniList, sans doublon ni déjà-suivi).
 - **v73 (10 déc. 2026)** : fiches enrichies — tous les personnages principaux (jusqu'à 10, avec leur image, initiale en repli) au lieu de 5 ; la description reste affichée pour chaque anime (chaîne TMDB → Wikipédia FR → AniList → Jikan/Kitsu), y compris pour les anime des tendances et des recommandations.
+- **v74 (10 déc. 2026)** : ligne de statut simplifiée dans l'Agenda — « 4 anime ce jour-là. » sans la mention « (données enregistrées du 2026-12-09) ».
 
 ## Fichiers
 
