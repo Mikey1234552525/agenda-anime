@@ -42,11 +42,12 @@ const STRINGS = {
     accountH3: "👤 Compte", googleBtn: "Se connecter avec Google", emailPh: "Adresse e-mail", emailAria: "Adresse e-mail",
     passwordPh: "Mot de passe (6 caractères min.)", passwordAria: "Mot de passe",
     signInBtn: "Se connecter", signUpBtn: "Créer un compte", signOutBtn: "Se déconnecter",
+    aboutH2: "ℹ️ À propos",
     profileAria: "Profil", profileH2: "👤 Mon profil", profileNameLabel: "Nom affiché", profileNameP: "Le nom et la photo affichés sur ton profil. Tape sur ta photo pour la changer.", profilePhotoSaved: "Photo enregistrée.", profilePhotoRemove: "Retirer ma photo", profilePhotoAria: "Changer ma photo de profil",
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v83 — toute l'appli en français ou en anglais (sauf les titres des anime), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v84 — toute l'appli en français ou en anglais (sauf les titres des anime), page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Source des données : sorties de la semaine récupérées automatiquement via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
     footerP2: "🔔 La cloche en haut active ou coupe les notifications push.",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
@@ -122,11 +123,12 @@ const STRINGS = {
     accountH3: "👤 Account", googleBtn: "Sign in with Google", emailPh: "Email address", emailAria: "Email address",
     passwordPh: "Password (6 characters min.)", passwordAria: "Password",
     signInBtn: "Sign in", signUpBtn: "Create an account", signOutBtn: "Sign out",
+    aboutH2: "ℹ️ About",
     profileAria: "Profile", profileH2: "👤 My profile", profileNameLabel: "Display name", profileNameP: "The name and photo shown on your profile. Tap your photo to change it.", profilePhotoSaved: "Photo saved.", profilePhotoRemove: "Remove my photo", profilePhotoAria: "Change my profile photo",
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v83 — the whole app in French or English (except anime titles), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v84 — the whole app in French or English (except anime titles), separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Data source: this week's releases fetched automatically via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
     footerP2: "🔔 The bell at the top turns push notifications on or off.",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
@@ -279,6 +281,7 @@ const menuCustomBtn = document.getElementById('menuCustomBtn');
 const menuAboutBtn = document.getElementById('menuAboutBtn');
 const menuSignOutBtn = document.getElementById('menuSignOutBtn');
 const profileView = document.getElementById('profileView');
+const aboutView = document.getElementById('aboutView');
 const customView = document.getElementById('customView');
 const profileAvatarPreview = document.getElementById('profileAvatarPreview');
 const profileNameInput = document.getElementById('profileNameInput');
@@ -286,7 +289,6 @@ const profileSaveBtn = document.getElementById('profileSaveBtn');
 const profilePhotoBtn = document.getElementById('profilePhotoBtn');
 const profilePhotoInput = document.getElementById('profilePhotoInput');
 const profilePhotoRemoveBtn = document.getElementById('profilePhotoRemoveBtn');
-const settingsBtn = document.getElementById('settingsBtn');
 const setNotifs = document.getElementById('setNotifs');
 const setCountdowns = document.getElementById('setCountdowns');
 const resetFollowedBtn = document.getElementById('resetFollowedBtn');
@@ -299,7 +301,7 @@ const navHome = document.getElementById('navHome');
 const navSuivis = document.getElementById('navSuivis');
 const topBtn = document.getElementById('topBtn');
 
-let currentView = 'agenda'; // 'agenda' | 'today' | 'suivis' | 'settings' | 'profil' | 'custom'
+let currentView = 'agenda'; // 'agenda' | 'today' | 'suivis' | 'settings' | 'profil' | 'custom' | 'about'
 
 // --- Vues Agenda / Sort aujourd'hui / Suivis ---
 function showView(view) {
@@ -311,14 +313,14 @@ function showView(view) {
   settingsView.hidden = view !== 'settings';
   profileView.hidden = view !== 'profil';
   customView.hidden = view !== 'custom';
+  aboutView.hidden = view !== 'about';
   tabAgenda.classList.toggle('active', view === 'agenda');
   tabAgenda.setAttribute('aria-pressed', String(view === 'agenda'));
   tabToday.classList.toggle('active', view === 'today');
   tabToday.setAttribute('aria-pressed', String(view === 'today'));
   tabSuivis.classList.toggle('active', view === 'suivis');
   tabSuivis.setAttribute('aria-pressed', String(view === 'suivis'));
-  if (settingsBtn) settingsBtn.classList.toggle('active', view === 'settings');
-  if (profileBtn) profileBtn.classList.toggle('active', view === 'profil' || view === 'custom');
+  if (profileBtn) profileBtn.classList.toggle('active', view === 'profil' || view === 'custom' || view === 'about');
   navHome.classList.toggle('active', view === 'agenda');
   navSuivis.classList.toggle('active', view === 'suivis');
   if (view === 'today') renderToday();
@@ -2319,13 +2321,12 @@ if (siteTitle) siteTitle.addEventListener('click', () => {
 tabAgenda.addEventListener('click', () => showView('agenda'));
 tabToday.addEventListener('click', () => showView('today'));
 tabSuivis.addEventListener('click', () => showView('suivis'));
-if (settingsBtn) settingsBtn.addEventListener('click', () => showView('settings'));
 if (profileBtn) profileBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleProfileMenu(); });
 if (menuSignInBtn) menuSignInBtn.addEventListener('click', () => { closeProfileMenu(); showView('profil'); });
 if (menuProfileBtn) menuProfileBtn.addEventListener('click', () => { closeProfileMenu(); showView('profil'); });
 if (menuSettingsBtn) menuSettingsBtn.addEventListener('click', () => { closeProfileMenu(); showView('settings'); });
 if (menuCustomBtn) menuCustomBtn.addEventListener('click', () => { closeProfileMenu(); showView('custom'); });
-if (menuAboutBtn) menuAboutBtn.addEventListener('click', () => { closeProfileMenu(); showView('settings'); });
+if (menuAboutBtn) menuAboutBtn.addEventListener('click', () => { closeProfileMenu(); showView('about'); });
 if (menuSignOutBtn) menuSignOutBtn.addEventListener('click', () => { closeProfileMenu(); signOutAccount(); });
 if (profileSaveBtn) profileSaveBtn.addEventListener('click', saveProfileName);
 if (profilePhotoBtn && profilePhotoInput) profilePhotoBtn.addEventListener('click', () => profilePhotoInput.click());
