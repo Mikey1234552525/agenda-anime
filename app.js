@@ -307,13 +307,11 @@ try {
 } catch { /* SDK indisponible : localStorage seul */ }
 
 // --- Notifications push (Firebase Cloud Messaging, gratuit) ---
-// La clé VAPID PUBLIQUE va ici (remplacée à la phase 2) : elle est publique
-// par conception, comme la clé API web Firebase. Tant qu'elle vaut
-// '___VAPID_KEY___', les notifications push sont inactives et l'appli
-// continue exactement comme avant (badge 🔔 dans l'appli uniquement).
-// Le robot GitHub Actions envoie ensuite la notification à l'heure de
-// sortie, en lisant les tokens dans le document Firestore de l'utilisateur.
-const FCM_VAPID_KEY = '___VAPID_KEY___';
+// La clé VAPID PUBLIQUE est ici (branchée en v51) : elle est publique
+// par conception, comme la clé API web Firebase. Le robot GitHub Actions
+// envoie ensuite la notification à l'heure de sortie, en lisant les
+// tokens dans le document Firestore de l'utilisateur.
+const FCM_VAPID_KEY = 'BE1qX-JsKO7oCwCAIFqfs3hFJQhmGCWESJBcMC4bYidlPLIhtEhElQTuLGd_ep-xygNnmqHUjXZcM0GHA8V_lY8';
 const FCM_TOKEN_KEY = 'agenda-anime-fcm-token';
 let firebaseMessaging = null;
 
