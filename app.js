@@ -9,14 +9,227 @@
 // gardent leur lien AniList).
 
 const DAYS = [
-  { key: 'monday', label: 'Lun', full: 'Lundi' },
-  { key: 'tuesday', label: 'Mar', full: 'Mardi' },
-  { key: 'wednesday', label: 'Mer', full: 'Mercredi' },
-  { key: 'thursday', label: 'Jeu', full: 'Jeudi' },
-  { key: 'friday', label: 'Ven', full: 'Vendredi' },
-  { key: 'saturday', label: 'Sam', full: 'Samedi' },
-  { key: 'sunday', label: 'Dim', full: 'Dimanche' },
+  { key: 'monday', short: { fr: 'Lun', en: 'Mon' }, full: { fr: 'Lundi', en: 'Monday' } },
+  { key: 'tuesday', short: { fr: 'Mar', en: 'Tue' }, full: { fr: 'Mardi', en: 'Tuesday' } },
+  { key: 'wednesday', short: { fr: 'Mer', en: 'Wed' }, full: { fr: 'Mercredi', en: 'Wednesday' } },
+  { key: 'thursday', short: { fr: 'Jeu', en: 'Thu' }, full: { fr: 'Jeudi', en: 'Thursday' } },
+  { key: 'friday', short: { fr: 'Ven', en: 'Fri' }, full: { fr: 'Vendredi', en: 'Friday' } },
+  { key: 'saturday', short: { fr: 'Sam', en: 'Sat' }, full: { fr: 'Samedi', en: 'Saturday' } },
+  { key: 'sunday', short: { fr: 'Dim', en: 'Sun' }, full: { fr: 'Dimanche', en: 'Sunday' } },
 ];
+
+// --- Langue du site : français ou anglais (sauf les titres des anime) ---
+// Toute l'interface passe par ce dictionnaire : le texte fixe de la page
+// (data-i18n dans index.html) et les messages construits dans ce fichier
+// (t('clé')). La langue des résumés suit celle du site.
+const LANG_KEY = 'agenda-anime-lang';
+const SUMMARY_LANG_KEY = 'agenda-anime-summary-lang'; // ancien réglage (migré)
+const STRINGS = {
+  fr: {
+    installApp: "📲 Installer l'appli", tabAgenda: "📅 Agenda", tabToday: "🕐 Aujourd'hui", tabSuivis: "Suivis",
+    searchPh: "🔍 Rechercher un anime…", searchAria: "Rechercher un anime", followedFilter: "⭐ Mes suivis", followedWord: "Mes suivis", filterAll: "Toutes",
+    statusLoading: "Chargement des sorties du jour…", emptyMsg: "Aucun anime trouvé pour ce jour / ce filtre.",
+    todayTitle: "Aujourd'hui", todayEmpty: "Aucun épisode ne sort aujourd'hui.", followedH2: "⭐ Mes anime suivis",
+    sortTime: "🕐 Prochaine sortie", sortName: "🔤 Nom",
+    suivisEmpty: "Tu ne suis encore aucun anime. Dans l'onglet Agenda ou « Aujourd'hui », tape sur une cover ou sur « ☆ Suivre » pour en suivre un : il apparaîtra ici.",
+    settingsH2: "⚙️ Paramètres", notifH3: "🔔 Notifications",
+    notifP: "Signaler tes suivis qui sortent aujourd'hui (badge 🔔) et t'envoyer une notification push quand un épisode sort, même appli fermée.",
+    countdownH3: "⏳ Compte à rebours dans Suivis", countdownP: "Petit compteur sous chaque anime suivi (« Dans 2 h 15 »).",
+    colorH3: "🎨 Couleur de l'appli", colorP: "Change la couleur principale (onglets, pastilles, cloche).",
+    platformH3: "▶️ Plateforme de streaming",
+    platformP: "Choisis une ou plusieurs plateformes : les liens des cartes et des suivis t'y renvoient, sur la page de l'anime. Le clic sur une notification ouvre la première choisie.",
+    langH3: "🌐 Langue du site", langP: "La langue de toute l'appli (sauf les titres des anime) et des résumés.",
+    accountH3: "👤 Compte", googleBtn: "Se connecter avec Google", emailPh: "Adresse e-mail", emailAria: "Adresse e-mail",
+    passwordPh: "Mot de passe (6 caractères min.)", passwordAria: "Mot de passe",
+    signInBtn: "Se connecter", signUpBtn: "Créer un compte", signOutBtn: "Se déconnecter",
+    resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
+    aboutH3: "ℹ️ À propos",
+    aboutP: "YumeCal v64 — toute l'appli en français ou en anglais (sauf les titres des anime), résumé pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    footerP1: "Source des données : sorties de la semaine récupérées automatiquement via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a> (données Adkami enregistrées en repli, Jikan en dernier recours).",
+    footerP2: "🔔 La cloche en haut active ou coupe les notifications : quand c'est activé et autorisé sur ton téléphone, YumeCal t'envoie une notification push quand un épisode suivi sort, même appli fermée.",
+    siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
+    viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
+    countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
+    colorOrange: "Orange", colorRed: "Rouge", bottomNavAria: "Navigation principale", navHomeAria: "Agenda", navSuivisAria: "Mes suivis",
+    navSearchAria: "Rechercher", topBtnAria: "Remonter en haut",
+    todayWord: "Aujourd'hui", untitled: "Sans titre", timeNotGiven: "Heure non indiquée", scoreDash: "Score : —",
+    episodesDash: "Épisodes : —", episodesCount: "{n} ép.", followBtn: "☆ Suivre", followingBtn: "★ Suivi",
+    sortNameNote: "Triés par nom (A → Z).", sortTimeNote: "Triés par prochaine sortie : le plus proche d'abord.",
+    addedManually: "· ajouté manuellement", manualSynopsis: "Ajouté manuellement à tes suivis.", airingToday: "🔔 Sort aujourd'hui", removeBtn: "✕ Retirer",
+    shownPlural: "{n} anime affichés sur {total} ce jour-là", shownSingular: "{n} anime affiché sur {total} ce jour-là",
+    statusDayCount: "{n} anime ce jour-là", statusDayCached: " (données en cache, moins de 6 h)", statusDayMal: " (données du jour, via MyAnimeList)",
+    statusApiEmpty: "Aucun anime trouvé pour ce jour-là dans l’API. Tes suivis manuels sont toujours dans « Mes anime suivis ».",
+    statusSaved: "{n} anime ce jour-là (données enregistrées{date}).", statusSavedEmpty: "Aucune sortie enregistrée pour ce jour pour le moment.",
+    statusFetchingWeek: "Récupération des sorties de la semaine…",
+    statusAnilist: "{n} anime ce jour-là (sorties de la semaine, via AniList — mise à jour automatique).",
+    statusAnilistEmpty: "Aucun anime trouvé pour ce jour-là via AniList.",
+    statusAnilistDown: "AniList ne répond pas pour le moment. Recherche d’une autre source…",
+    statusAnilistSaved: "AniList ne répond pas pour le moment — voici les dernières données enregistrées (semaine précédente). Tes suivis sont toujours là.",
+    statusJikanDown: "L’API des sorties (Jikan) ne répond pas pour le moment — voici les dernières données enregistrées. Tes suivis sont toujours là.",
+    statusNoData: "Impossible de récupérer les sorties du jour (ni AniList ni Jikan ne répondent) et aucune donnée enregistrée pour ce jour.",
+    toastAdded: "« {title} » ajouté à tes suivis", resetNone: "Tu ne suis aucun anime.",
+    resetConfirm: "Retirer tous tes anime suivis ?", resetDone: "Suivis réinitialisés.",
+    notifOn: "🔔 Notifications activées", notifOff: "🔕 Notifications désactivées",
+    pushNoBrowser: "Ton navigateur ne gère pas les notifications push.",
+    pushSettingUp: "Notifications push en cours de mise en place…",
+    pushNeedAccount: "Connecte-toi à ton compte pour recevoir les notifications push sur ce téléphone.",
+    pushBlocked: "Notifications bloquées pour ce site : autorise-les dans les réglages du navigateur ou du téléphone.",
+    pushOffSetting: "Notifications coupées (réglage) — réactive-les avec la cloche 🔔.",
+    pushOn: "Notifications push activées sur ce téléphone ✅",
+    pushReady: "Notifications push prêtes : touche la cloche 🔔 pour les autoriser.",
+    authInvalidEmail: "Adresse e-mail invalide.", authUserDisabled: "Ce compte est désactivé.",
+    authUserNotFound: "Aucun compte avec cette adresse e-mail.", authWrongPassword: "Mot de passe incorrect.",
+    authWrongCreds: "Adresse e-mail ou mot de passe incorrect.",
+    authEmailInUse: "Un compte existe déjà avec cette adresse e-mail.",
+    authWeakPassword: "Mot de passe trop faible (6 caractères minimum).", authNetwork: "Pas de connexion réseau.",
+    authTooMany: "Trop de tentatives, réessaie plus tard.", authCancelled: "Connexion annulée.",
+    authPopupBusy: "Une autre connexion était déjà en cours.",
+    authGoogleNotAllowed: "Ce site n’est pas encore autorisé pour la connexion Google (réglage à faire dans la console Firebase).",
+    authRetryLater: "Réessaie plus tard.",
+    accountUnavailable: "Compte indisponible pour le moment (vérifie ta connexion). Tes suivis restent enregistrés sur ce téléphone.",
+    googleAccount: "compte Google",
+    accountSignedInAs: "Connecté en tant que {email} (compte Google). Tes suivis et tes réglages sont synchronisés sur tous tes appareils.",
+    accountSignedOut: "Non connecté. Connecte-toi pour garder tes suivis et tes réglages sur tous tes appareils.",
+    accountUnavailableShort: "La connexion est indisponible pour le moment (vérifie ta connexion).",
+    accountNeedEmailPass: "Écris ton adresse e-mail et un mot de passe d’au moins 6 caractères.",
+    accountCreateFail: "Création du compte impossible : {err}",
+    accountSignedOutMsg: "Déconnecté. Tes suivis restent sur ce téléphone.",
+    accountSynced: "Connecté : tes suivis sont synchronisés.",
+    cardAriaFollowed: "{title} (suivi) — taper pour voir la fiche", cardAriaNotFollowed: "{title} (pas suivi) — taper pour voir la fiche",
+    detailAria: "Fiche de l'anime", detailCloseAria: "Fermer la fiche", detailFirstAired: "1re diffusion",
+    detailLang: "Langue", detailNextEp: "Prochain épisode", detailLoading: "Détails en cours de chargement…",
+    detailNoDesc: "Pas de description pour cet anime.",
+    detailEnNote: "Résumé en anglais — pas de version française trouvée.",
+    releasesDay: "Sorties — {day}", unknownError: "erreur inconnue",
+    countdownIn: "⏳ Dans {dur}", countdownAired: "✅ Sorti", followAria: "Suivre ou ne plus suivre",
+  },
+  en: {
+    installApp: "📲 Install the app", tabAgenda: "📅 Schedule", tabToday: "🕐 Today", tabSuivis: "Following",
+    searchPh: "🔍 Search for an anime…", searchAria: "Search for an anime", followedFilter: "⭐ My follows", followedWord: "My follows", filterAll: "All",
+    statusLoading: "Loading today's releases…", emptyMsg: "No anime found for this day / filter.",
+    todayTitle: "Today", todayEmpty: "No episode airs today.", followedH2: "⭐ My followed anime",
+    sortTime: "🕐 Next release", sortName: "🔤 Name",
+    suivisEmpty: "You're not following any anime yet. In the Schedule or 'Today' tab, tap a cover or '☆ Follow' to follow one: it will show up here.",
+    settingsH2: "⚙️ Settings", notifH3: "🔔 Notifications",
+    notifP: "Flag your followed anime airing today (🔔 badge) and send you a push notification when an episode airs, even with the app closed.",
+    countdownH3: "⏳ Countdown in Following", countdownP: "Small countdown under each followed anime ('In 2 h 15').",
+    colorH3: "🎨 App color", colorP: "Change the main color (tabs, chips, bell).",
+    platformH3: "▶️ Streaming platform",
+    platformP: "Pick one or more platforms: the links in cards and Following take you there, to the anime's page. Tapping a notification opens the first one picked.",
+    langH3: "🌐 Site language", langP: "The language of the whole app (except anime titles) and of the summaries.",
+    accountH3: "👤 Account", googleBtn: "Sign in with Google", emailPh: "Email address", emailAria: "Email address",
+    passwordPh: "Password (6 characters min.)", passwordAria: "Password",
+    signInBtn: "Sign in", signUpBtn: "Create an account", signOutBtn: "Sign out",
+    resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
+    aboutH3: "ℹ️ About",
+    aboutP: "YumeCal v64 — the whole app in French or English (except anime titles), a summary for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    footerP1: "Data source: this week's releases fetched automatically via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a> (saved Adkami data as fallback, Jikan as last resort).",
+    footerP2: "🔔 The bell at the top turns notifications on or off: when on and allowed on your phone, YumeCal sends you a push notification when a followed episode airs, even with the app closed.",
+    siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
+    viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
+    countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
+    colorOrange: "Orange", colorRed: "Red", bottomNavAria: "Main navigation", navHomeAria: "Schedule", navSuivisAria: "My follows",
+    navSearchAria: "Search", topBtnAria: "Back to top",
+    todayWord: "Today", untitled: "Untitled", timeNotGiven: "Time not given", scoreDash: "Score: —",
+    episodesDash: "Episodes: —", episodesCount: "{n} ep.", followBtn: "☆ Follow", followingBtn: "★ Following",
+    sortNameNote: "Sorted by name (A → Z).", sortTimeNote: "Sorted by next release: soonest first.",
+    addedManually: "· added manually", manualSynopsis: "Added manually to your follows.", airingToday: "🔔 Airing today", removeBtn: "✕ Remove",
+    shownPlural: "{n} anime shown out of {total} today", shownSingular: "{n} anime shown out of {total} today",
+    statusDayCount: "{n} anime today", statusDayCached: " (cached data, less than 6 h old)", statusDayMal: " (today's data, via MyAnimeList)",
+    statusApiEmpty: "No anime found for this day in the API. Your manual follows are still in \"My followed anime\".",
+    statusSaved: "{n} anime today (saved data{date}).", statusSavedEmpty: "No saved release for this day yet.",
+    statusFetchingWeek: "Fetching this week's releases…",
+    statusAnilist: "{n} anime today (this week's releases, via AniList — updated automatically).",
+    statusAnilistEmpty: "No anime found for this day via AniList.",
+    statusAnilistDown: "AniList is not responding right now. Trying another source…",
+    statusAnilistSaved: "AniList is not responding right now — here is the latest saved data (previous week). Your follows are still here.",
+    statusJikanDown: "The releases API (Jikan) is not responding right now — here is the latest saved data. Your follows are still here.",
+    statusNoData: "Could not fetch today's releases (neither AniList nor Jikan is responding) and there is no saved data for this day.",
+    toastAdded: "« {title} » added to your follows", resetNone: "You're not following any anime.",
+    resetConfirm: "Remove all your followed anime?", resetDone: "Follows reset.",
+    notifOn: "🔔 Notifications on", notifOff: "🔕 Notifications off",
+    pushNoBrowser: "Your browser does not support push notifications.",
+    pushSettingUp: "Setting up push notifications…",
+    pushNeedAccount: "Sign in to your account to receive push notifications on this phone.",
+    pushBlocked: "Notifications are blocked for this site: allow them in your browser or phone settings.",
+    pushOffSetting: "Notifications off (setting) — turn them back on with the bell 🔔.",
+    pushOn: "Push notifications on for this phone ✅",
+    pushReady: "Push notifications ready: tap the bell 🔔 to allow them.",
+    authInvalidEmail: "Invalid email address.", authUserDisabled: "This account is disabled.",
+    authUserNotFound: "No account with this email address.", authWrongPassword: "Wrong password.",
+    authWrongCreds: "Incorrect email address or password.",
+    authEmailInUse: "An account already exists with this email address.",
+    authWeakPassword: "Password too weak (6 characters minimum).", authNetwork: "No network connection.",
+    authTooMany: "Too many attempts, try again later.", authCancelled: "Sign-in cancelled.",
+    authPopupBusy: "Another sign-in was already in progress.",
+    authGoogleNotAllowed: "This site is not yet allowed for Google sign-in (a setting to change in the Firebase console).",
+    authRetryLater: "Try again later.",
+    accountUnavailable: "Account unavailable right now (check your connection). Your follows stay saved on this phone.",
+    googleAccount: "Google account",
+    accountSignedInAs: "Signed in as {email} (Google account). Your follows and settings are synced on all your devices.",
+    accountSignedOut: "Not signed in. Sign in to keep your follows and settings on all your devices.",
+    accountUnavailableShort: "Sign-in is unavailable right now (check your connection).",
+    accountNeedEmailPass: "Enter your email address and a password of at least 6 characters.",
+    accountCreateFail: "Could not create the account: {err}",
+    accountSignedOutMsg: "Signed out. Your follows stay on this phone.",
+    accountSynced: "Signed in: your follows are synced.",
+    cardAriaFollowed: "{title} (followed) — tap to see details", cardAriaNotFollowed: "{title} (not followed) — tap to see details",
+    detailAria: "Anime details", detailCloseAria: "Close details", detailFirstAired: "First aired",
+    detailLang: "Language", detailNextEp: "Next episode", detailLoading: "Loading details…",
+    detailNoDesc: "No description for this anime.",
+    detailEnNote: "Summary in English — no French version found.",
+    releasesDay: "Releases — {day}", unknownError: "unknown error",
+    countdownIn: "⏳ In {dur}", countdownAired: "✅ Aired", followAria: "Follow or unfollow",
+  },
+};
+function getLang() {
+  try {
+    const l = localStorage.getItem(LANG_KEY);
+    if (l === 'en' || l === 'fr') return l;
+    const old = localStorage.getItem(SUMMARY_LANG_KEY);
+    if (old === 'en' || old === 'fr') { try { localStorage.setItem(LANG_KEY, old); } catch { /* stockage indisponible */ } return old; }
+  } catch { /* stockage indisponible */ }
+  return 'fr';
+}
+// La langue des résumés suit celle du site.
+function getSummaryLang() { return getLang(); }
+function t(key, vars) {
+  const lang = getLang();
+  let s = (STRINGS[lang] && STRINGS[lang][key] !== undefined) ? STRINGS[lang][key] : STRINGS.fr[key];
+  if (s === undefined) return key;
+  if (vars) for (const k in vars) s = s.split('{' + k + '}').join(String(vars[k]));
+  return s;
+}
+function epShort(n) { return (getLang() === 'en' ? 'Ep. ' : 'Ép. ') + n; }
+function dayShort(key) {
+  const d = DAYS.find((x) => x.key === key);
+  return d ? (d.short[getLang()] || d.short.fr) : key;
+}
+function dayFull(key) {
+  const d = DAYS.find((x) => x.key === key);
+  return d ? (d.full[getLang()] || d.full.fr) : key;
+}
+function dayLabel(key) { return dayFull(key); }
+// Applique la langue à toute la page (textes fixes + listes + fiche ouverte).
+function applyLang() {
+  const lang = getLang();
+  const dict = STRINGS[lang] || STRINGS.fr;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach((el) => { const v = dict[el.dataset.i18n]; if (v !== undefined) el.textContent = v; });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => { const v = dict[el.dataset.i18nHtml]; if (v !== undefined) el.innerHTML = v; });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { const v = dict[el.dataset.i18nPlaceholder]; if (v !== undefined) el.placeholder = v; });
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => { const v = dict[el.dataset.i18nAria]; if (v !== undefined) el.setAttribute('aria-label', v); });
+  document.querySelectorAll('[data-i18n-title]').forEach((el) => { const v = dict[el.dataset.i18nTitle]; if (v !== undefined) el.setAttribute('title', v); });
+  document.querySelectorAll('.lang-chip-site').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
+  renderDays();
+  renderList();
+  renderToday();
+  renderFollowedSection();
+  refreshCountdowns();
+  renderPushStatus();
+  renderAccount();
+  if (typeof detailCurrent !== 'undefined' && detailCurrent) renderDetailSheet();
+}
 
 // JS : 0 = dimanche … 6 = samedi. DAYS commence lundi.
 const JS_DAY_TO_INDEX = [6, 0, 1, 2, 3, 4, 5];
@@ -39,9 +252,6 @@ const sortByTimeBtn = document.getElementById('sortByTime');
 const sortByNameBtn = document.getElementById('sortByName');
 const followedSortNoteEl = document.getElementById('followedSortNote');
 const installBtn = document.getElementById('installBtn');
-const manualForm = document.getElementById('manualForm');
-const manualTitleInput = document.getElementById('manualTitle');
-const manualMsgEl = document.getElementById('manualMsg');
 const notifBtn = document.getElementById('notifBtn');
 const notifToast = document.getElementById('notifToast');
 const agendaView = document.getElementById('agendaView');
@@ -105,10 +315,11 @@ function episodeDate(dayKey, timeStr) {
 }
 function formatDuration(ms, withSeconds) {
   if (ms <= 0) return '';
+  const dayUnit = getLang() === 'en' ? ' d' : ' j';
   if (ms >= 86400000) {
     const d = Math.floor(ms / 86400000);
     const h = Math.floor((ms % 86400000) / 3600000);
-    return d + ' j' + (h ? ' ' + h + ' h' : '');
+    return d + dayUnit + (h ? ' ' + h + ' h' : '');
   }
   const s = Math.floor(ms / 1000);
   const h = Math.floor(s / 3600);
@@ -137,10 +348,10 @@ function refreshCountdowns() {
       // place est comptée ; « Dans … » ailleurs.
       el.textContent = el.hasAttribute('data-short')
         ? '⏳ ' + formatDuration(diff, false)
-        : '⏳ Dans ' + formatDuration(diff, false);
+        : t('countdownIn', { dur: formatDuration(diff, false) });
       el.classList.remove('done');
     } else {
-      el.textContent = '✅ Sorti';
+      el.textContent = t('countdownAired');
       el.classList.add('done');
     }
   });
@@ -159,7 +370,7 @@ async function renderToday() {
   if (!todayListEl) return;
   const today = todayKey();
   const found = DAYS.find((d) => d.key === today);
-  if (todayTitleEl) todayTitleEl.textContent = 'Aujourd\'hui' + (found ? ' · ' + found.full : '');
+  if (todayTitleEl) todayTitleEl.textContent = t('todayWord') + (found ? ' · ' + dayFull(today) : '');
   const dataJson = (weekData && weekData.days && Object.keys(weekData.days).length)
     ? weekData // semaine déjà chargée par loadDay (AniList si data.json périmé)
     : await fetchDataJson();
@@ -170,7 +381,7 @@ async function renderToday() {
   todayListEl.innerHTML = '';
   if (todayEmptyEl) todayEmptyEl.hidden = items.length > 0;
   items.forEach((a) => {
-    const title = a.title_english || a.title || 'Sans titre';
+    const title = a.title_english || a.title || t('untitled');
     const time = a.broadcast && a.broadcast.time ? a.broadcast.time : '—';
     const following = isFollowedItem(a);
     const li = document.createElement('li');
@@ -187,9 +398,9 @@ async function renderToday() {
       '<span class="today-time">' + esc(time) + '</span>' +
       thumb +
       '<span class="today-title" title="' + esc(title) + '">' + esc(title) + '</span>' +
-      '<span class="today-ep">' + (a.episodes ? 'Ép. ' + a.episodes : '') + '</span>' +
+      '<span class="today-ep">' + (a.episodes ? epShort(a.episodes) : '') + '</span>' +
       (time !== '—' ? '<span class="today-countdown" data-short data-target="' + episodeDate(today, time).getTime() + '">⏳…</span>' : '') +
-      '<button class="follow-btn' + (following ? ' following' : '') + '" type="button" aria-label="Suivre ou ne plus suivre">' +
+      '<button class="follow-btn' + (following ? ' following' : '') + '" type="button" aria-label="' + t('followAria') + '">' +
         (following ? '★' : '☆') +
       '</button>';
     li.querySelector('.follow-btn').addEventListener('click', (e) => {
@@ -273,17 +484,6 @@ function applyAccent(color) {
   document.querySelectorAll('.theme-swatch').forEach((b) => b.classList.toggle('active', b.dataset.color === color));
 }
 applyAccent(getAccent());
-
-// --- Langue des résumés : français (Wikipédia) ou anglais (AniList) ---
-const SUMMARY_LANG_KEY = 'agenda-anime-summary-lang';
-function getSummaryLang() {
-  try { const l = localStorage.getItem(SUMMARY_LANG_KEY); if (l === 'en' || l === 'fr') return l; } catch { /* stockage indisponible */ }
-  return 'fr';
-}
-function applySummaryLang() {
-  const current = getSummaryLang();
-  document.querySelectorAll('.summary-lang-chip').forEach((b) => b.classList.toggle('active', b.dataset.lang === current));
-}
 
 // --- Résumés en français (Wikipédia en français) ---
 // Les descriptions AniList sont en anglais. On cherche le résumé français
@@ -498,7 +698,7 @@ function applyNotifs(showFeedback) {
     notifBtn.classList.remove('ring');
     void notifBtn.offsetWidth; // relance l'animation
     notifBtn.classList.add('ring');
-    showToast(on ? '🔔 Notifications activées' : '🔕 Notifications désactivées');
+    showToast(on ? t('notifOn') : t('notifOff'));
   }
   renderFollowedSection();
   // Sans demande d'autorisation ici (pas de geste utilisateur garanti) :
@@ -662,30 +862,30 @@ const pushStatusEl = document.getElementById('pushStatus');
 function renderPushStatus() {
   if (!pushStatusEl) return;
   if (!pushSupported()) {
-    pushStatusEl.textContent = 'Ton navigateur ne gère pas les notifications push.';
+    pushStatusEl.textContent = t('pushNoBrowser');
     return;
   }
   if (!fcmConfigured()) {
-    pushStatusEl.textContent = 'Notifications push en cours de mise en place…';
+    pushStatusEl.textContent = t('pushSettingUp');
     return;
   }
   if (!cloudUser) {
-    pushStatusEl.textContent = 'Connecte-toi à ton compte pour recevoir les notifications push sur ce téléphone.';
+    pushStatusEl.textContent = t('pushNeedAccount');
     return;
   }
   if (Notification.permission === 'denied') {
-    pushStatusEl.textContent = 'Notifications bloquées pour ce site : autorise-les dans les réglages du navigateur ou du téléphone.';
+    pushStatusEl.textContent = t('pushBlocked');
     return;
   }
   if (!getNotifs()) {
-    pushStatusEl.textContent = 'Notifications coupées (réglage) — réactive-les avec la cloche 🔔.';
+    pushStatusEl.textContent = t('pushOffSetting');
     return;
   }
   if (Notification.permission === 'granted' && getStoredFcmToken()) {
-    pushStatusEl.textContent = 'Notifications push activées sur ce téléphone ✅';
+    pushStatusEl.textContent = t('pushOn');
     return;
   }
-  pushStatusEl.textContent = 'Notifications push prêtes : touche la cloche 🔔 pour les autoriser.';
+  pushStatusEl.textContent = t('pushReady');
 }
 
 function firebaseReady() {
@@ -698,28 +898,28 @@ function accountMsg(text) {
 
 function friendlyAuthError(err) {
   const messages = {
-    'auth/invalid-email': 'Adresse e-mail invalide.',
-    'auth/user-disabled': 'Ce compte est désactivé.',
-    'auth/user-not-found': 'Aucun compte avec cette adresse e-mail.',
-    'auth/wrong-password': 'Mot de passe incorrect.',
-    'auth/invalid-credential': 'Adresse e-mail ou mot de passe incorrect.',
-    'auth/invalid-login-credentials': 'Adresse e-mail ou mot de passe incorrect.',
-    'auth/email-already-in-use': 'Un compte existe déjà avec cette adresse e-mail.',
-    'auth/weak-password': 'Mot de passe trop faible (6 caractères minimum).',
-    'auth/network-request-failed': 'Pas de connexion réseau.',
-    'auth/too-many-requests': 'Trop de tentatives, réessaie plus tard.',
-    'auth/popup-closed-by-user': 'Connexion annulée.',
-    'auth/cancelled-popup-request': 'Une autre connexion était déjà en cours.',
-    'auth/unauthorized-domain': 'Ce site n\u2019est pas encore autorisé pour la connexion Google (réglage à faire dans la console Firebase).',
+    'auth/invalid-email': t('authInvalidEmail'),
+    'auth/user-disabled': t('authUserDisabled'),
+    'auth/user-not-found': t('authUserNotFound'),
+    'auth/wrong-password': t('authWrongPassword'),
+    'auth/invalid-credential': t('authWrongCreds'),
+    'auth/invalid-login-credentials': t('authWrongCreds'),
+    'auth/email-already-in-use': t('authEmailInUse'),
+    'auth/weak-password': t('authWeakPassword'),
+    'auth/network-request-failed': t('authNetwork'),
+    'auth/too-many-requests': t('authTooMany'),
+    'auth/popup-closed-by-user': t('authCancelled'),
+    'auth/cancelled-popup-request': t('authPopupBusy'),
+    'auth/unauthorized-domain': t('authGoogleNotAllowed'),
   };
   if (err && err.code && messages[err.code]) return messages[err.code];
-  return 'Réessaie plus tard.';
+  return t('authRetryLater');
 }
 
 function renderAccount() {
   if (!accountStatusEl) return;
   if (!firebaseReady()) {
-    accountStatusEl.textContent = 'Compte indisponible pour le moment (vérifie ta connexion). Tes suivis restent enregistrés sur ce téléphone.';
+    accountStatusEl.textContent = t('accountUnavailable');
     if (googleSignInBtn) googleSignInBtn.hidden = true;
     if (emailAuthForm) emailAuthForm.hidden = true;
     if (signOutBtn) signOutBtn.hidden = true;
@@ -727,12 +927,12 @@ function renderAccount() {
     return;
   }
   if (cloudUser) {
-    accountStatusEl.textContent = 'Connecté en tant que ' + (cloudUser.email || 'compte Google') + '. Tes suivis et tes réglages sont synchronisés sur tous tes appareils.';
+    accountStatusEl.textContent = t('accountSignedInAs', { email: cloudUser.email || t('googleAccount') });
     if (googleSignInBtn) googleSignInBtn.hidden = true;
     if (emailAuthForm) emailAuthForm.hidden = true;
     if (signOutBtn) signOutBtn.hidden = false;
   } else {
-    accountStatusEl.textContent = 'Non connecté. Connecte-toi pour garder tes suivis et tes réglages sur tous tes appareils.';
+    accountStatusEl.textContent = t('accountSignedOut');
     if (googleSignInBtn) googleSignInBtn.hidden = false;
     if (emailAuthForm) emailAuthForm.hidden = false;
     if (signOutBtn) signOutBtn.hidden = true;
@@ -751,7 +951,7 @@ function collectLocalData() {
       accent: getAccent(),
       platform: getPlatform(),
       platforms: getPlatforms(),
-      summaryLang: getSummaryLang(),
+      lang: getLang(),
     },
   };
 }
@@ -809,12 +1009,14 @@ async function syncFromCloud(user) {
     } else if (typeof prefs.platform === 'string' && PLATFORMS[prefs.platform]) {
       try { localStorage.setItem(PLATFORM_KEY, JSON.stringify([prefs.platform])); } catch { /* stockage indisponible */ }
     }
-    if (typeof prefs.summaryLang === 'string' && (prefs.summaryLang === 'fr' || prefs.summaryLang === 'en')) {
-      try { localStorage.setItem(SUMMARY_LANG_KEY, prefs.summaryLang); } catch { /* stockage indisponible */ }
+    if (typeof prefs.lang === 'string' && (prefs.lang === 'fr' || prefs.lang === 'en')) {
+      try { localStorage.setItem(LANG_KEY, prefs.lang); } catch { /* stockage indisponible */ }
+    } else if (typeof prefs.summaryLang === 'string' && (prefs.summaryLang === 'fr' || prefs.summaryLang === 'en')) {
+      try { localStorage.setItem(LANG_KEY, prefs.summaryLang); } catch { /* stockage indisponible */ }
     }
     applyAccent(getAccent());
     applyPlatform();
-    applySummaryLang();
+    applyLang();
     applyNotifs(false);
     renderList();
     renderFollowedSection();
@@ -825,7 +1027,7 @@ async function syncFromCloud(user) {
 }
 
 async function signInWithGoogle() {
-  if (!firebaseReady()) { accountMsg('La connexion est indisponible pour le moment (vérifie ta connexion).'); return; }
+  if (!firebaseReady()) { accountMsg(t('accountUnavailableShort')); return; }
   const provider = new firebase.auth.GoogleAuthProvider();
   try {
     await firebaseAuth.signInWithPopup(provider);
@@ -842,11 +1044,11 @@ async function signInWithGoogle() {
 }
 
 async function signInWithEmail() {
-  if (!firebaseReady()) { accountMsg('La connexion est indisponible pour le moment (vérifie ta connexion).'); return; }
+  if (!firebaseReady()) { accountMsg(t('accountUnavailableShort')); return; }
   const email = accountEmailInput ? accountEmailInput.value.trim() : '';
   const password = accountPasswordInput ? accountPasswordInput.value : '';
   if (!email || password.length < 6) {
-    accountMsg('Écris ton adresse e-mail et un mot de passe d\u2019au moins 6 caractères.');
+    accountMsg(t('accountNeedEmailPass'));
     return;
   }
   try {
@@ -858,18 +1060,18 @@ async function signInWithEmail() {
 }
 
 async function signUpWithEmail() {
-  if (!firebaseReady()) { accountMsg('La connexion est indisponible pour le moment (vérifie ta connexion).'); return; }
+  if (!firebaseReady()) { accountMsg(t('accountUnavailableShort')); return; }
   const email = accountEmailInput ? accountEmailInput.value.trim() : '';
   const password = accountPasswordInput ? accountPasswordInput.value : '';
   if (!email || password.length < 6) {
-    accountMsg('Écris ton adresse e-mail et un mot de passe d\u2019au moins 6 caractères.');
+    accountMsg(t('accountNeedEmailPass'));
     return;
   }
   try {
     await firebaseAuth.createUserWithEmailAndPassword(email, password);
     accountMsg('');
   } catch (err) {
-    accountMsg('Création du compte impossible : ' + friendlyAuthError(err));
+    accountMsg(t('accountCreateFail', { err: friendlyAuthError(err) }));
   }
 }
 
@@ -881,7 +1083,7 @@ async function signOutAccount() {
   if (token) { storeFcmTokenLocally(''); removePushTokenFromCloud(token); }
   try { await firebaseAuth.signOut(); } catch { /* déjà déconnecté */ }
   // Les données locales restent sur le téléphone : rien n'est effacé.
-  showToast('Déconnecté. Tes suivis restent sur ce téléphone.');
+  showToast(t('accountSignedOutMsg'));
   renderPushStatus();
 }
 
@@ -898,7 +1100,7 @@ if (firebaseAuth) {
       // Si les notifications sont déjà autorisées sur ce téléphone, on
       // (re)envoie le token push dans le document cloud.
       syncPushWithSetting(false);
-      showToast('Connecté : tes suivis sont synchronisés.');
+      showToast(t('accountSynced'));
     }
   });
 }
@@ -924,8 +1126,7 @@ let baseStatus = ''; // Message de fond (total du jour / erreur API) : la ligne
 function updateStatus(shownCount) {
   const q = searchInput.value.trim();
   if (langFilter !== 'all' || q || onlyFollowed) {
-    statusEl.textContent = shownCount + (shownCount > 1 ? ' anime affichés sur ' : ' anime affiché sur ') +
-      currentItems.length + ' ce jour-là' +
+    statusEl.textContent = t(shownCount > 1 ? 'shownPlural' : 'shownSingular', { n: shownCount, total: currentItems.length }) +
       (langFilter !== 'all' ? ' (' + langFilter + ')' : '') + '.';
   } else {
     statusEl.textContent = baseStatus;
@@ -1006,29 +1207,6 @@ function slugify(text) {
     .slice(0, 60) || 'anime';
 }
 
-// Ajout manuel d'un anime à suivre : fonctionne même sans aucune donnée
-// de sorties (liste vide, API indisponible). L'anime est enregistré en
-// localStorage avec un id "manual-<slug>".
-function addManualFollow(title, dayKey) {
-  const cleanTitle = String(title || '').trim();
-  if (!cleanTitle) return { ok: false, message: 'Écris le titre de l\u2019anime.' };
-  const malId = 'manual-' + slugify(cleanTitle);
-  const ids = getFollowed();
-  const snapshots = getSnapshots();
-  if (!ids.includes(malId)) ids.push(malId);
-  snapshots[malId] = {
-    title: cleanTitle,
-    image: '',
-    day: dayKey,
-    url: '',
-    manual: true,
-  };
-  saveFollowed(ids, snapshots);
-  renderList();
-  renderFollowedSection();
-  return { ok: true, message: '« ' + cleanTitle + ' » ajouté à tes suivis (' + dayLabel(dayKey) + ').' };
-}
-
 // Anime suivis manuellement pour un jour donné, présentés comme des fiches
 // (même format que Jikan) pour qu'ils apparaissent aussi dans la liste du jour.
 function manualItemsForDay(dayKey) {
@@ -1044,7 +1222,7 @@ function manualItemsForDay(dayKey) {
       score: null,
       episodes: null,
       genres: [],
-      synopsis: 'Ajouté manuellement à tes suivis.',
+      synopsis: t('manualSynopsis'),
       url: '',
       manual: true,
     }));
@@ -1083,7 +1261,7 @@ function toggleFollow(anime, dayKey) {
   renderToday();
   // On reste sur la page où on est : plus de bascule automatique vers
   // Suivis quand on suit un anime, juste un petit message de confirmation.
-  if (!wasFollowing) showToast('« ' + (anime.title_english || anime.title) + ' » ajouté à tes suivis');
+  if (!wasFollowing) showToast(t('toastAdded', { title: anime.title_english || anime.title }));
 }
 
 function esc(s) {
@@ -1095,11 +1273,6 @@ function esc(s) {
 function shortSynopsis(text) {
   if (!text) return '';
   return text.length > 160 ? text.slice(0, 157).trim() + '…' : text;
-}
-
-function dayLabel(key) {
-  const d = DAYS.find((x) => x.key === key);
-  return d ? d.full : key;
 }
 
 async function fetchFromJikan(dayKey) {
@@ -1189,7 +1362,7 @@ function anilistMediaToDetail(m) {
 function anilistItemToAppItem(s) {
   const m = s.media || {};
   const titles = m.title || {};
-  const title = titles.romaji || titles.english || titles.native || 'Sans titre';
+  const title = titles.romaji || titles.english || titles.native || t('untitled');
   const d = new Date(s.airingAt * 1000);
   const time = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
   const img = (m.coverImage && (m.coverImage.extraLarge || m.coverImage.large)) || '';
@@ -1282,7 +1455,7 @@ async function fetchAnilistWeek() {
     }
     if (!res.ok) throw new Error('AniList indisponible (HTTP ' + res.status + ')');
     const json = await res.json();
-    if (json.errors) throw new Error('AniList : ' + ((json.errors[0] && json.errors[0].message) || 'erreur inconnue'));
+    if (json.errors) throw new Error('AniList : ' + ((json.errors[0] && json.errors[0].message) || t('unknownError')));
     const pageData = (json.data && json.data.Page) || {};
     const list = Array.isArray(pageData.airingSchedules) ? pageData.airingSchedules : [];
     list.forEach((s) => {
@@ -1316,8 +1489,8 @@ function renderDays() {
   DAYS.forEach((d) => {
     const btn = document.createElement('button');
     btn.className = 'day-btn' + (d.key === currentDay ? ' active' : '');
-    btn.textContent = d.label;
-    btn.setAttribute('aria-label', d.full);
+    btn.textContent = dayShort(d.key);
+    btn.setAttribute('aria-label', dayFull(d.key));
     btn.addEventListener('click', () => {
       currentDay = d.key;
       // Le filtre de langue reste tel quel quand on change de jour : si
@@ -1343,7 +1516,7 @@ function renderList() {
   // Cartes triées par heure de sortie, comme dans « Sort aujourd'hui ».
   items = items.slice().sort((a, b) => timeMinutes(a) - timeMinutes(b));
 
-  dayTitleEl.textContent = 'Sorties — ' + dayLabel(currentDay) + (onlyFollowed ? ' · Mes suivis' : '') + (langFilter !== 'all' ? ' · ' + langFilter : '');
+  dayTitleEl.textContent = t('releasesDay', { day: dayLabel(currentDay) }) + (onlyFollowed ? ' · ' + t('followedWord') : '') + (langFilter !== 'all' ? ' · ' + langFilter : '');
   animeListEl.innerHTML = '';
   emptyMsgEl.hidden = items.length > 0;
 
@@ -1351,13 +1524,13 @@ function renderList() {
     const li = document.createElement('li');
     li.style.animationDelay = Math.min(i, 12) * 40 + 'ms';
     const img = a.images && a.images.jpg ? a.images.jpg.image_url : '';
-    const title = a.title_english || a.title || 'Sans titre';
+    const title = a.title_english || a.title || t('untitled');
     const timeRaw = a.broadcast && a.broadcast.time ? a.broadcast.time : '';
     const epPill = (a.episodes && timeRaw)
-      ? 'Ép. ' + a.episodes + ' • ' + timeRaw
-      : (timeRaw || 'Heure non indiquée');
-    const score = a.score ? '⭐ ' + a.score : 'Score : —';
-    const eps = a.episodes ? a.episodes + ' ép.' : 'Épisodes : —';
+      ? epShort(a.episodes) + ' • ' + timeRaw
+      : (timeRaw || t('timeNotGiven'));
+    const score = a.score ? '⭐ ' + a.score : t('scoreDash');
+    const eps = a.episodes ? t('episodesCount', { n: a.episodes }) : t('episodesDash');
     const genres = (a.genres || []).map((g) => g.name).join(' · ');
     const following = isFollowedItem(a);
 
@@ -1368,7 +1541,7 @@ function renderList() {
     li.tabIndex = 0;
     li.setAttribute('role', 'button');
     li.setAttribute('aria-pressed', String(following));
-    li.setAttribute('aria-label', title + (following ? ' (suivi)' : ' (pas suivi)') + ' — taper pour voir la fiche');
+    li.setAttribute('aria-label', t(following ? 'cardAriaFollowed' : 'cardAriaNotFollowed', { title }));
     const firstLetter = title.trim().charAt(0).toUpperCase() || 'A';
     // Fallback onerror : si la cover ne charge pas (ex. image.adkami.com
     // protégé par Cloudflare côté navigateur), on masque l'image cassée et
@@ -1379,7 +1552,7 @@ function renderList() {
       : fallbackDiv;
 
     li.innerHTML =
-      '<span class="follow-badge" aria-hidden="true">★ Suivi</span>' +
+      '<span class="follow-badge" aria-hidden="true">' + t('followingBtn') + '</span>' +
       cover +
       '<div class="card-body">' +
         '<h3>' + esc(title) + '</h3>' +
@@ -1388,7 +1561,7 @@ function renderList() {
         (a.synopsis ? '<p class="synopsis">' + esc(shortSynopsis(a.synopsis)) + '</p>' : '') +
         '<div class="card-actions">' +
           '<button class="follow-btn' + (following ? ' following' : '') + '" data-mal="' + a.mal_id + '">' +
-            (following ? '★ Suivi' : '☆ Suivre') +
+            (following ? t('followingBtn') : t('followBtn')) +
           '</button>' +
           (a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + (a.source === 'anilist' ? 'AniList ↗' : 'MyAnimeList ↗') + '</a>' : '') +
         '</div>' +
@@ -1493,8 +1666,8 @@ function renderFollowedSection() {
   }
   if (followedSortNoteEl) {
     followedSortNoteEl.textContent = sortMode === 'name'
-      ? 'Triés par nom (A → Z).'
-      : 'Triés par prochaine sortie : le plus proche d\'abord.';
+      ? t('sortNameNote')
+      : t('sortTimeNote');
   }
   sortedIds.forEach((id) => {
     const info = snapshots[id] || { title: 'Anime #' + id };
@@ -1517,7 +1690,7 @@ function renderFollowedSection() {
       thumb +
       '<span class="followed-title-wrap" style="flex:1;min-width:0"><strong class="followed-title" title="' + esc(info.title) + '">' + esc(info.title) + '</strong>' +
       (info.day ? ' <small>· ' + esc(dayLabel(info.day)) + '</small>' : '') +
-      (info.manual ? ' <small>· ajouté manuellement</small>' : '') +
+      (info.manual ? ' <small>' + t('addedManually') + '</small>' : '') +
       (notifsOn && info.day === today ? ' <small class="today-badge">🔔 Sort aujourd\'hui</small>' : '') +
       countdownLine + '</span>' +
       '<span class="followed-actions">' + platformLinksFor(info.title).join(' · ') +
@@ -1570,17 +1743,17 @@ async function tryJikanForDay(dayKey, localItems) {
     if (localItems.length === 0) {
       currentItems = mergeItems(items, manualItemsForDay(dayKey));
       baseStatus = items.length
-        ? items.length + ' anime ce jour-là' + (fromCache ? ' (données en cache, moins de 6 h)' : ' (données du jour, via MyAnimeList)') + '.'
-        : 'Aucun anime trouvé pour ce jour-là dans l’API. Tes suivis manuels sont toujours dans « Mes anime suivis ».';
+        ? t('statusDayCount', { n: items.length }) + (fromCache ? t('statusDayCached') : t('statusDayMal')) + '.'
+        : t('statusApiEmpty');
     }
   } catch (err) {
     if (dayKey !== currentDay) return;
     // Jikan ne répond pas : on garde ce qui est déjà affiché.
     if (currentItems.length > 0) {
-      baseStatus = 'L’API des sorties (Jikan) ne répond pas pour le moment — voici les dernières données enregistrées. Tes suivis sont toujours là.';
+      baseStatus = t('statusJikanDown');
     } else {
       statusEl.classList.add('error');
-      baseStatus = 'Impossible de récupérer les sorties du jour (ni AniList ni Jikan ne répondent) et aucune donnée enregistrée pour ce jour. Ajoute tes anime à suivre avec le formulaire ci-dessous — ils apparaîtront dans « Mes anime suivis ».';
+      baseStatus = t('statusNoData');
     }
   }
 }
@@ -1602,10 +1775,9 @@ async function loadDay() {
     currentItems = mergeItems(localItems, manualItemsForDay(dayKey));
     renderList();
     if (currentItems.length > 0) {
-      baseStatus = currentItems.length + ' anime ce jour-là (données enregistrées' +
-        (dataJson.generated_at ? ' du ' + dataJson.generated_at : '') + ').';
+      baseStatus = t('statusSaved', { n: currentItems.length, date: dataJson.generated_at ? (getLang() === 'en' ? ' from ' : ' du ') + dataJson.generated_at : '' });
     } else {
-      baseStatus = 'Aucune sortie enregistrée pour ce jour pour le moment. Tu peux ajouter tes anime à suivre avec le formulaire ci-dessous.';
+      baseStatus = t('statusSavedEmpty');
     }
     updateStatus(countShown());
     // Jikan en arrière-plan, seulement s'il n'y a rien pour ce jour.
@@ -1613,7 +1785,7 @@ async function loadDay() {
   } else {
     // Données enregistrées périmées (autre semaine) : on récupère la
     // semaine en cours via AniList, pour ne plus dépendre du relevé manuel.
-    baseStatus = 'Récupération des sorties de la semaine…';
+    baseStatus = t('statusFetchingWeek');
     currentItems = manualItemsForDay(dayKey);
     renderList();
     try {
@@ -1624,8 +1796,8 @@ async function loadDay() {
       currentItems = mergeItems(apiItems, manualItemsForDay(dayKey));
       renderList();
       baseStatus = apiItems.length
-        ? apiItems.length + ' anime ce jour-là (sorties de la semaine, via AniList — mise à jour automatique).'
-        : 'Aucun anime trouvé pour ce jour-là via AniList.';
+        ? t('statusAnilist', { n: apiItems.length })
+        : t('statusAnilistEmpty');
       updateStatus(countShown());
     } catch (err) {
       if (dayKey !== currentDay) return;
@@ -1635,10 +1807,10 @@ async function loadDay() {
       currentItems = mergeItems(localItems, manualItemsForDay(dayKey));
       renderList();
       if (currentItems.length > 0) {
-        baseStatus = 'AniList ne répond pas pour le moment — voici les dernières données enregistrées (semaine précédente). Tes suivis sont toujours là.';
+        baseStatus = t('statusAnilistSaved');
         updateStatus(countShown());
       } else {
-        baseStatus = 'AniList ne répond pas pour le moment. Recherche d’une autre source…';
+        baseStatus = t('statusAnilistDown');
         updateStatus(countShown());
         await tryJikanForDay(dayKey, localItems);
       }
@@ -1694,22 +1866,6 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pageshow', goToTodayIfChanged);
 
-// Formulaire "Ajouter un anime à mes suivis" (fonctionne même liste vide).
-// Le jour de l'anime ajouté est celui de l'onglet ouvert (currentDay) :
-// les pastilles Lun–Dim sont le seul choix de jour.
-if (manualForm) {
-  manualForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const result = addManualFollow(manualTitleInput.value, currentDay);
-    manualMsgEl.textContent = result.message;
-    manualMsgEl.classList.toggle('error', !result.ok);
-    if (result.ok) {
-      manualTitleInput.value = '';
-      // On reste sur l'Agenda : le message sous la barre confirme l'ajout.
-    }
-  });
-}
-
 // Bouton cloche : active / coupe les notifications dans l'appli.
 notifBtn.addEventListener('click', () => {
   try { localStorage.setItem(NOTIF_KEY, getNotifs() ? 'off' : 'on'); } catch { /* stockage indisponible */ }
@@ -1746,13 +1902,13 @@ if (setCountdowns) setCountdowns.addEventListener('change', () => {
   scheduleCloudSave();
 });
 if (resetFollowedBtn) resetFollowedBtn.addEventListener('click', () => {
-  if (!getFollowed().length) { showToast('Tu ne suis aucun anime.'); return; }
-  if (window.confirm('Retirer tous tes anime suivis ?')) {
+  if (!getFollowed().length) { showToast(t('resetNone')); return; }
+  if (window.confirm(t('resetConfirm'))) {
     saveFollowed([], {});
     renderList();
     renderFollowedSection();
     renderToday();
-    showToast('Suivis réinitialisés.');
+    showToast(t('resetDone'));
   }
 });
 
@@ -1786,12 +1942,12 @@ document.querySelectorAll('.platform-chip').forEach((b) => b.addEventListener('c
 }));
 applyPlatform();
 
-// Choix de la langue des résumés : français (Wikipédia) ou anglais (AniList).
-document.querySelectorAll('.summary-lang-chip').forEach((b) => b.addEventListener('click', () => {
+// Choix de la langue du site : français ou anglais (sauf les titres des anime).
+// La langue des résumés suit celle du site.
+document.querySelectorAll('.lang-chip-site').forEach((b) => b.addEventListener('click', () => {
   const lang = b.dataset.lang;
   if (lang !== 'fr' && lang !== 'en') return;
-  try { localStorage.setItem(SUMMARY_LANG_KEY, lang); } catch { /* stockage indisponible */ }
-  applySummaryLang();
+  try { localStorage.setItem(LANG_KEY, lang); } catch { /* stockage indisponible */ }
   scheduleCloudSave();
   if (detailCurrent) {
     const anime = detailCurrent.anime;
@@ -1803,10 +1959,9 @@ document.querySelectorAll('.summary-lang-chip').forEach((b) => b.addEventListene
         if (detailCurrent && detailCurrent.anime === anime) renderDetailSheet();
       });
     }
-    renderDetailSheet();
   }
+  applyLang();
 }));
-applySummaryLang();
 
 // --- Fiche détail d'un anime ---
 // Taper sur une carte ou une ligne « Aujourd'hui » ouvre la fiche : grande
@@ -1822,7 +1977,7 @@ detailOverlay.hidden = true;
 // l'affiche ne s'affiche jamais en taille réelle (c'est elle qui faisait
 // dézoomer toute la page en élargissant la fenêtre).
 detailOverlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:50;align-items:flex-end;justify-content:center;';
-detailOverlay.innerHTML = '<div class="detail-sheet" role="dialog" aria-modal="true" aria-label="Fiche de l\'anime" style="width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--bg-card, #17172a);color:var(--text, #fff);border-radius:20px 20px 0 0;padding:12px 16px 28px;"><button class="detail-close" type="button" aria-label="Fermer la fiche">✕</button><div id="detailContent"></div></div>';
+detailOverlay.innerHTML = '<div class="detail-sheet" role="dialog" aria-modal="true" aria-label="' + t('detailAria') + '" style="width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--bg-card, #17172a);color:var(--text, #fff);border-radius:20px 20px 0 0;padding:12px 16px 28px;"><button class="detail-close" type="button" aria-label="' + t('detailCloseAria') + '">✕</button><div id="detailContent"></div></div>';
 document.body.appendChild(detailOverlay);
 const detailContentEl = document.getElementById('detailContent');
 let detailCurrent = null; // { anime, dayKey }
@@ -1830,15 +1985,23 @@ let detailLoading = false;
 let summaryLoading = false;
 let extraLoading = false;
 
-const DETAIL_MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const DETAIL_MONTHS = {
+  fr: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+};
 function formatStartDate(sd) {
   if (!sd || !sd.year) return '';
-  if (sd.month && sd.day) return sd.day + ' ' + DETAIL_MONTHS[sd.month - 1] + ' ' + sd.year;
-  if (sd.month) return DETAIL_MONTHS[sd.month - 1] + ' ' + sd.year;
+  const months = DETAIL_MONTHS[getLang()] || DETAIL_MONTHS.fr;
+  if (sd.month && sd.day) return sd.day + ' ' + months[sd.month - 1] + ' ' + sd.year;
+  if (sd.month) return months[sd.month - 1] + ' ' + sd.year;
   return String(sd.year);
 }
 function statusLabel(status) {
-  return { FINISHED: 'Terminé', RELEASING: 'En cours', NOT_YET_RELEASED: 'Bientôt', CANCELLED: 'Annulé', HIATUS: 'En pause' }[status] || '';
+  const map = {
+    fr: { FINISHED: 'Terminé', RELEASING: 'En cours', NOT_YET_RELEASED: 'Bientôt', CANCELLED: 'Annulé', HIATUS: 'En pause' },
+    en: { FINISHED: 'Finished', RELEASING: 'Airing', NOT_YET_RELEASED: 'Coming soon', CANCELLED: 'Cancelled', HIATUS: 'On hiatus' },
+  };
+  return (map[getLang()] || map.fr)[status] || '';
 }
 function detailFor(anime) {
   const d = anime.detail;
@@ -1904,7 +2067,7 @@ function renderDetailSheet() {
   if (!detailCurrent) return;
   const anime = detailCurrent.anime;
   const dayKey = detailCurrent.dayKey;
-  const title = anime.title_english || anime.title || 'Sans titre';
+  const title = anime.title_english || anime.title || t('untitled');
   const detail = detailFor(anime);
   const img = anime.images && anime.images.jpg ? anime.images.jpg.image_url : '';
   const firstLetter = String(title).trim().charAt(0).toUpperCase() || 'A';
@@ -1916,20 +2079,20 @@ function renderDetailSheet() {
   const score = anime.score || (detail && detail.score) || null;
   const status = detail ? statusLabel(detail.status) : '';
   const totalEps = detail && detail.episodesTotal;
-  const meta = [score ? '⭐ ' + score : '', status, totalEps ? totalEps + ' ép.' : ''].filter(Boolean).join(' · ');
+  const meta = [score ? '⭐ ' + score : '', status, totalEps ? t('episodesCount', { n: totalEps }) : ''].filter(Boolean).join(' · ');
   const genres = detail && detail.genres.length ? detail.genres : [];
   const lang = itemLang(anime);
   const time = anime.broadcast && anime.broadcast.time ? anime.broadcast.time : '';
   const nextEp = time
-    ? 'Ép. ' + (anime.episodes || '?') + ' · ' + (dayKey ? dayLabel(dayKey) + ' ' : '') + time
+    ? epShort(anime.episodes || '?') + ' · ' + (dayKey ? dayLabel(dayKey) + ' ' : '') + time
     : '';
   const synopsis = descriptionFor(anime, detail);
   const following = isFollowedItem(anime);
   const infoRows = [];
   if (detail && detail.studio) infoRows.push('<div><span>Studio</span><b>' + esc(detail.studio) + '</b></div>');
-  if (detail && detail.startDate) infoRows.push('<div><span>1re diffusion</span><b>' + esc(formatStartDate(detail.startDate)) + '</b></div>');
-  if (lang) infoRows.push('<div><span>Langue</span><b>' + esc(lang) + '</b></div>');
-  if (nextEp) infoRows.push('<div><span>Prochain épisode</span><b>' + esc(nextEp) + '</b></div>');
+  if (detail && detail.startDate) infoRows.push('<div><span>' + t('detailFirstAired') + '</span><b>' + esc(formatStartDate(detail.startDate)) + '</b></div>');
+  if (lang) infoRows.push('<div><span>' + t('detailLang') + '</span><b>' + esc(lang) + '</b></div>');
+  if (nextEp) infoRows.push('<div><span>' + t('detailNextEp') + '</span><b>' + esc(nextEp) + '</b></div>');
   detailContentEl.innerHTML =
     '<div class="detail-head">' + cover +
       '<div class="detail-head-text">' +
@@ -1941,11 +2104,11 @@ function renderDetailSheet() {
     '</div>' +
     (infoRows.length ? '<div class="detail-info">' + infoRows.join('') + '</div>' : '') +
     (synopsis.text ? '<p class="detail-synopsis">' + esc(synopsis.text) + '</p>' : '') +
-    (synopsis.text && getSummaryLang() === 'fr' && synopsis.lang === 'en' && !summaryLoading && !extraLoading ? '<p class="detail-loading">Résumé en anglais — pas de version française trouvée.</p>' : '') +
-    (detailLoading || summaryLoading || extraLoading ? '<p class="detail-loading">Détails en cours de chargement…</p>' : '') +
-    (!synopsis.text && !detailLoading && !summaryLoading && !extraLoading ? '<p class="detail-loading">Pas de description pour cet anime.</p>' : '') +
+    (synopsis.text && getSummaryLang() === 'fr' && synopsis.lang === 'en' && !summaryLoading && !extraLoading ? '<p class="detail-loading">' + t('detailEnNote') + '</p>' : '') +
+    (detailLoading || summaryLoading || extraLoading ? '<p class="detail-loading">' + t('detailLoading') + '</p>' : '') +
+    (!synopsis.text && !detailLoading && !summaryLoading && !extraLoading ? '<p class="detail-loading">' + t('detailNoDesc') + '</p>' : '') +
     '<button class="detail-follow' + (following ? ' following' : '') + '" type="button">' +
-      (following ? '★ Suivi' : '☆ Suivre') +
+      (following ? t('followingBtn') : t('followBtn')) +
     '</button>' +
     '<div class="detail-links">' +
       platformLinksFor(title).join('') +
@@ -2006,4 +2169,5 @@ applyNotifs(false);
 renderAccount();
 renderPushStatus();
 renderFollowedSection();
+applyLang();
 loadDay();
