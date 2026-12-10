@@ -42,11 +42,11 @@ const STRINGS = {
     accountH3: "👤 Compte", googleBtn: "Se connecter avec Google", emailPh: "Adresse e-mail", emailAria: "Adresse e-mail",
     passwordPh: "Mot de passe (6 caractères min.)", passwordAria: "Mot de passe",
     signInBtn: "Se connecter", signUpBtn: "Créer un compte", signOutBtn: "Se déconnecter",
-    profileAria: "Profil", profileH2: "👤 Mon profil", profileNameLabel: "Nom affiché", profileNameP: "Le nom affiché sur ton profil et ton avatar.",
+    profileAria: "Profil", profileH2: "👤 Mon profil", profileNameLabel: "Nom affiché", profileNameP: "Le nom et la photo affichés sur ton profil. Tape sur ta photo pour la changer.", profilePhotoSaved: "Photo enregistrée.", profilePhotoRemove: "Retirer ma photo", profilePhotoAria: "Changer ma photo de profil",
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v82 — toute l'appli en français ou en anglais (sauf les titres des anime), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v83 — toute l'appli en français ou en anglais (sauf les titres des anime), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Source des données : sorties de la semaine récupérées automatiquement via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
     footerP2: "🔔 La cloche en haut active ou coupe les notifications push.",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
@@ -122,11 +122,11 @@ const STRINGS = {
     accountH3: "👤 Account", googleBtn: "Sign in with Google", emailPh: "Email address", emailAria: "Email address",
     passwordPh: "Password (6 characters min.)", passwordAria: "Password",
     signInBtn: "Sign in", signUpBtn: "Create an account", signOutBtn: "Sign out",
-    profileAria: "Profile", profileH2: "👤 My profile", profileNameLabel: "Display name", profileNameP: "The name shown on your profile and avatar.",
+    profileAria: "Profile", profileH2: "👤 My profile", profileNameLabel: "Display name", profileNameP: "The name and photo shown on your profile. Tap your photo to change it.", profilePhotoSaved: "Photo saved.", profilePhotoRemove: "Remove my photo", profilePhotoAria: "Change my profile photo",
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v82 — the whole app in French or English (except anime titles), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v83 — the whole app in French or English (except anime titles), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Data source: this week's releases fetched automatically via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
     footerP2: "🔔 The bell at the top turns push notifications on or off.",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
@@ -283,6 +283,9 @@ const customView = document.getElementById('customView');
 const profileAvatarPreview = document.getElementById('profileAvatarPreview');
 const profileNameInput = document.getElementById('profileNameInput');
 const profileSaveBtn = document.getElementById('profileSaveBtn');
+const profilePhotoBtn = document.getElementById('profilePhotoBtn');
+const profilePhotoInput = document.getElementById('profilePhotoInput');
+const profilePhotoRemoveBtn = document.getElementById('profilePhotoRemoveBtn');
 const settingsBtn = document.getElementById('settingsBtn');
 const setNotifs = document.getElementById('setNotifs');
 const setCountdowns = document.getElementById('setCountdowns');
@@ -1083,9 +1086,43 @@ function profileInitial() {
   const name = getDisplayName() || (cloudUser && cloudUser.email) || '';
   return (name.trim().charAt(0) || '?').toUpperCase();
 }
+const AVATAR_PHOTO_KEY = 'agenda-anime-avatar-photo';
+function getAvatarPhoto() {
+  try { return localStorage.getItem(AVATAR_PHOTO_KEY) || ''; } catch { /* stockage indisponible */ }
+  return '';
+}
 function avatarInnerHtml() {
+  const custom = getAvatarPhoto();
+  if (custom) return '<img src="' + custom + '" alt="">';
   if (cloudUser && cloudUser.photoURL) return '<img src="' + esc(cloudUser.photoURL) + '" alt="">';
   return esc(profileInitial());
+}
+function handleProfilePhotoFile(file) {
+  if (!file || !file.type || file.type.indexOf('image/') !== 0) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const size = 128;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const side = Math.min(img.width, img.height);
+      ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+      try { localStorage.setItem(AVATAR_PHOTO_KEY, canvas.toDataURL('image/jpeg', 0.85)); } catch { /* stockage indisponible */ }
+      scheduleCloudSave();
+      renderProfile();
+      showToast(t('profilePhotoSaved'));
+    };
+    img.src = String(reader.result);
+  };
+  reader.readAsDataURL(file);
+}
+function removeProfilePhoto() {
+  try { localStorage.removeItem(AVATAR_PHOTO_KEY); } catch { /* stockage indisponible */ }
+  scheduleCloudSave();
+  renderProfile();
 }
 function renderProfileButton() {
   if (!profileBtn) return;
@@ -1117,6 +1154,7 @@ function renderProfile() {
   renderAccount();
   if (profileAvatarPreview) profileAvatarPreview.innerHTML = avatarInnerHtml();
   if (profileNameInput && document.activeElement !== profileNameInput) profileNameInput.value = getDisplayName();
+  if (profilePhotoRemoveBtn) profilePhotoRemoveBtn.hidden = !getAvatarPhoto();
   renderProfileButton();
 }
 async function saveProfileName() {
@@ -1141,6 +1179,7 @@ function collectLocalData() {
       countdowns: getCountdowns(),
       accent: getAccent(),
       displayName: getDisplayName(),
+      avatarPhoto: getAvatarPhoto(),
       platform: getPlatform(),
       platforms: getPlatforms(),
       lang: getLang(),
@@ -1200,6 +1239,9 @@ async function syncFromCloud(user) {
       }
     } else if (typeof prefs.platform === 'string' && PLATFORMS[prefs.platform]) {
       try { localStorage.setItem(PLATFORM_KEY, JSON.stringify([prefs.platform])); } catch { /* stockage indisponible */ }
+    }
+    if (typeof prefs.avatarPhoto === 'string' && prefs.avatarPhoto) {
+      try { localStorage.setItem(AVATAR_PHOTO_KEY, prefs.avatarPhoto); } catch { /* stockage indisponible */ }
     }
     if (typeof prefs.displayName === 'string' && prefs.displayName) {
       try { localStorage.setItem(DISPLAY_NAME_KEY, prefs.displayName); } catch { /* stockage indisponible */ }
@@ -2286,6 +2328,13 @@ if (menuCustomBtn) menuCustomBtn.addEventListener('click', () => { closeProfileM
 if (menuAboutBtn) menuAboutBtn.addEventListener('click', () => { closeProfileMenu(); showView('settings'); });
 if (menuSignOutBtn) menuSignOutBtn.addEventListener('click', () => { closeProfileMenu(); signOutAccount(); });
 if (profileSaveBtn) profileSaveBtn.addEventListener('click', saveProfileName);
+if (profilePhotoBtn && profilePhotoInput) profilePhotoBtn.addEventListener('click', () => profilePhotoInput.click());
+if (profilePhotoInput) profilePhotoInput.addEventListener('change', () => {
+  const file = profilePhotoInput.files && profilePhotoInput.files[0];
+  profilePhotoInput.value = '';
+  handleProfilePhotoFile(file);
+});
+if (profilePhotoRemoveBtn) profilePhotoRemoveBtn.addEventListener('click', removeProfilePhoto);
 document.addEventListener('click', (e) => {
   if (profileMenu && !profileMenu.hidden && !profileMenu.contains(e.target) && profileBtn && !profileBtn.contains(e.target)) closeProfileMenu();
 });
