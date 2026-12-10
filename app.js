@@ -27,7 +27,7 @@ const SUMMARY_LANG_KEY = 'agenda-anime-summary-lang'; // ancien réglage (migré
 const STRINGS = {
   fr: {
     installApp: "📲 Installer l'appli", tabAgenda: "📅 Agenda", tabToday: "🕐 Aujourd'hui", tabSuivis: "Suivis",
-    searchPh: "🔍 Rechercher un anime…", searchAria: "Rechercher un anime", followedFilter: "⭐ Mes suivis", followedWord: "Mes suivis", filterAll: "Toutes",
+    followedFilter: "⭐ Mes suivis", followedWord: "Mes suivis", filterAll: "Toutes",
     statusLoading: "Chargement des sorties du jour…", emptyMsg: "Aucun anime trouvé pour ce jour / ce filtre.",
     todayTitle: "Aujourd'hui", todayEmpty: "Aucun épisode ne sort aujourd'hui.", followedH2: "⭐ Mes anime suivis",
     sortTime: "🕐 Prochaine sortie", sortName: "🔤 Nom", sortAired: "✅ Sortis", sortDay: "📅 Par jour",
@@ -44,14 +44,14 @@ const STRINGS = {
     signInBtn: "Se connecter", signUpBtn: "Créer un compte", signOutBtn: "Se déconnecter",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v78 — toute l'appli en français ou en anglais (sauf les titres des anime), plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v79 — toute l'appli en français ou en anglais (sauf les titres des anime), barre de recherche retirée, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Source des données : sorties de la semaine récupérées automatiquement via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
     footerP2: "🔔 La cloche en haut active ou coupe les notifications push.",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
     colorOrange: "Orange", colorRed: "Rouge", bottomNavAria: "Navigation principale", navHomeAria: "Agenda", navSuivisAria: "Mes suivis",
-    navSearchAria: "Rechercher", topBtnAria: "Remonter en haut",
+    topBtnAria: "Remonter en haut",
     todayWord: "Aujourd'hui", untitled: "Sans titre", timeNotGiven: "Heure non indiquée", scoreDash: "Score : —",
     episodesDash: "Épisodes : —", episodesCount: "{n} ép.", followBtn: "☆ Suivre", followingBtn: "★ Suivi",
     trendingH2: "🔥 Tendances de la semaine", trendingLoading: "Chargement des tendances…", recsH2: "✨ Pour toi", recsLoading: "Recommandations en cours…", detailTrailer: "▶ Bande-annonce", detailCharacters: "Personnages", detailSimilar: "Tu aimeras aussi",
@@ -105,7 +105,7 @@ const STRINGS = {
   },
   en: {
     installApp: "📲 Install the app", tabAgenda: "📅 Schedule", tabToday: "🕐 Today", tabSuivis: "Following",
-    searchPh: "🔍 Search for an anime…", searchAria: "Search for an anime", followedFilter: "⭐ My follows", followedWord: "My follows", filterAll: "All",
+    followedFilter: "⭐ My follows", followedWord: "My follows", filterAll: "All",
     statusLoading: "Loading today's releases…", emptyMsg: "No anime found for this day / filter.",
     todayTitle: "Today", todayEmpty: "No episode airs today.", followedH2: "⭐ My followed anime",
     sortTime: "🕐 Next release", sortName: "🔤 Name", sortAired: "✅ Aired", sortDay: "📅 By day",
@@ -122,14 +122,14 @@ const STRINGS = {
     signInBtn: "Sign in", signUpBtn: "Create an account", signOutBtn: "Sign out",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v78 — the whole app in French or English (except anime titles), no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v79 — the whole app in French or English (except anime titles), search bar removed, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Data source: this week's releases fetched automatically via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
     footerP2: "🔔 The bell at the top turns push notifications on or off.",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
     colorOrange: "Orange", colorRed: "Red", bottomNavAria: "Main navigation", navHomeAria: "Schedule", navSuivisAria: "My follows",
-    navSearchAria: "Search", topBtnAria: "Back to top",
+    topBtnAria: "Back to top",
     todayWord: "Today", untitled: "Untitled", timeNotGiven: "Time not given", scoreDash: "Score: —",
     episodesDash: "Episodes: —", episodesCount: "{n} ep.", followBtn: "☆ Follow", followingBtn: "★ Following",
     trendingH2: "🔥 Trending this week", trendingLoading: "Loading trending…", recsH2: "✨ For you", recsLoading: "Loading recommendations…", detailTrailer: "▶ Trailer", detailCharacters: "Characters", detailSimilar: "You may also like",
@@ -241,7 +241,6 @@ const SNAPSHOT_KEY = 'agenda-anime-followed-info';
 const NOTIF_KEY = 'agenda-anime-notifs'; // 'on' (défaut) ou 'off'
 
 const daysNav = document.getElementById('days');
-const searchInput = document.getElementById('search');
 const followedFilterBtn = document.getElementById('followedFilter');
 const statusEl = document.getElementById('status');
 const animeListEl = document.getElementById('animeList');
@@ -274,7 +273,6 @@ const suivisCountEl = document.getElementById('suivisCount');
 const suivisEmptyEl = document.getElementById('suivisEmpty');
 const navHome = document.getElementById('navHome');
 const navSuivis = document.getElementById('navSuivis');
-const navSearch = document.getElementById('navSearch');
 const topBtn = document.getElementById('topBtn');
 
 let currentView = 'agenda'; // 'agenda' | 'today' | 'suivis'
@@ -1236,8 +1234,7 @@ function refreshBaseStatus() { if (baseStatusFn) baseStatus = baseStatusFn(); }
 // Affiche la ligne de statut : le compteur filtré quand un filtre est actif,
 // sinon le message de fond. Appelée à la fin de chaque renderList().
 function updateStatus(shownCount) {
-  const q = searchInput.value.trim();
-  if (langFilter !== 'all' || q || onlyFollowed) {
+  if (langFilter !== 'all' || onlyFollowed) {
     statusEl.textContent = t(shownCount > 1 ? 'shownPlural' : 'shownSingular', { n: shownCount, total: currentItems.length }) +
       (langFilter !== 'all' ? ' (' + langFilter + ')' : '') + '.';
   } else {
@@ -1752,16 +1749,9 @@ function renderDays() {
 }
 
 function renderList() {
-  const q = searchInput.value.trim().toLowerCase();
   let items = currentItems;
   if (onlyFollowed) items = items.filter((a) => storedFollowIdFor(a) !== null);
   if (langFilter !== 'all') items = items.filter((a) => itemLang(a) === langFilter);
-  if (q) {
-    items = items.filter((a) => {
-      const hay = ((a.title || '') + ' ' + (a.title_english || '') + ' ' + (a.title_japanese || '')).toLowerCase();
-      return hay.includes(q);
-    });
-  }
   // Cartes triées par heure de sortie, comme dans « Sort aujourd'hui ».
   items = items.slice().sort((a, b) => timeMinutes(a) - timeMinutes(b));
 
@@ -2036,15 +2026,13 @@ function renderFollowedSection() {
   loadRecommendations();
 }
 
-// Nombre d'anime affichés avec les filtres actuels (langue, recherche,
+// Nombre d'anime affichés avec les filtres actuels (langue,
 // « Mes suivis ») — même logique que renderList(). Sert à la ligne de
 // statut quand on vient de changer de jour, avant la fin du chargement.
 function countShown() {
   let items = currentItems.slice();
   if (onlyFollowed) items = items.filter((a) => storedFollowIdFor(a) !== null);
   if (langFilter !== 'all') items = items.filter((a) => itemLang(a) === langFilter);
-  const q = searchInput.value.trim().toLowerCase();
-  if (q) items = items.filter((a) => ((a.title || '') + ' ' + (a.title_english || '') + ' ' + (a.title_japanese || '')).toLowerCase().includes(q));
   return items.length;
 }
 
@@ -2158,7 +2146,6 @@ if (sortByTimeBtn) sortByTimeBtn.addEventListener('click', () => setFollowedSort
 if (sortByNameBtn) sortByNameBtn.addEventListener('click', () => setFollowedSort('name'));
 if (sortByAiredBtn) sortByAiredBtn.addEventListener('click', () => setFollowedSort('aired'));
 if (sortByDayBtn) sortByDayBtn.addEventListener('click', () => setFollowedSort('day'));
-searchInput.addEventListener('input', renderList);
 
 // Filtre VF / VOSTFR / Multi
 document.querySelectorAll('.lang-chip').forEach((btn) => {
@@ -2500,10 +2487,6 @@ if (topBtn) {
 }
 navHome.addEventListener('click', () => showView('agenda'));
 navSuivis.addEventListener('click', () => showView('suivis'));
-navSearch.addEventListener('click', () => {
-  showView('agenda');
-  searchInput.focus();
-});
 
 // Installation PWA
 let deferredPrompt = null;
