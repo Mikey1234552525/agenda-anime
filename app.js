@@ -267,6 +267,9 @@ function applyNotifs(showFeedback) {
     showToast(on ? '🔔 Notifications activées' : '🔕 Notifications désactivées');
   }
   renderFollowedSection();
+  // Sans demande d'autorisation ici (pas de geste utilisateur garanti) :
+  // on ne fait qu'aligner le token si l'autorisation existe déjà.
+  syncPushWithSetting(false);
 }
 
 // --- Compte Firebase : suivis et réglages synchronisés en ligne ---
@@ -303,6 +306,156 @@ try {
   }
 } catch { /* SDK indisponible : localStorage seul */ }
 
+// --- Notifications push (Firebase Cloud Messaging, gratuit) ---
+// La clé VAPID PUBLIQUE va ici (remplacée à la phase 2) : elle est publique
+// par conception, comme la clé API web Firebase. Tant qu'elle vaut
+// '___VAPID_KEY___', les notifications push sont inactives et l'appli
+// continue exactement comme avant (badge 🔔 dans l'appli uniquement).
+// Le robot GitHub Actions envoie ensuite la notification à l'heure de
+// sortie, en lisant les tokens dans le document Firestore de l'utilisateur.
+const FCM_VAPID_KEY = '___VAPID_KEY___';
+const FCM_TOKEN_KEY = 'agenda-anime-fcm-token';
+let firebaseMessaging = null;
+
+try {
+  if (firebaseApp && typeof firebase !== 'undefined' && typeof firebase.messaging === 'function') {
+    firebaseMessaging = firebase.messaging();
+  }
+} catch { /* messaging indisponible : pas de push, l'appli continue */ }
+
+function fcmConfigured() {
+  return !!(firebaseMessaging && FCM_VAPID_KEY && FCM_VAPID_KEY !== '___VAPID_KEY___');
+}
+function pushSupported() {
+  try {
+    return ('Notification' in window) && ('serviceWorker' in navigator) &&
+      typeof firebase !== 'undefined' && typeof firebase.messaging === 'function' &&
+      firebase.messaging.isSupported();
+  } catch { return false; }
+}
+function getStoredFcmToken() {
+  try { return localStorage.getItem(FCM_TOKEN_KEY) || ''; }
+  catch { return ''; }
+}
+function storeFcmTokenLocally(token) {
+  try {
+    if (token) localStorage.setItem(FCM_TOKEN_KEY, token);
+    else localStorage.removeItem(FCM_TOKEN_KEY);
+  } catch { /* stockage indisponible */ }
+}
+
+async function savePushTokenToCloud(token) {
+  if (!firebaseReady() || !cloudUser || !token) return;
+  try {
+    await firebaseDb.collection('users').doc(cloudUser.uid).set({
+      fcmTokens: firebase.firestore.FieldValue.arrayUnion(token),
+    }, { merge: true });
+  } catch { /* hors ligne : le token reste en local, on le renverra à la prochaine connexion */ }
+}
+async function removePushTokenFromCloud(token) {
+  if (!firebaseReady() || !cloudUser || !token) return;
+  try {
+    await firebaseDb.collection('users').doc(cloudUser.uid).set({
+      fcmTokens: firebase.firestore.FieldValue.arrayRemove(token),
+    }, { merge: true });
+  } catch { /* hors ligne : le token restera dans le cloud jusqu'à la prochaine synchro */ }
+}
+
+// Récupère (ou renouvelle) le token push de ce téléphone et l'enregistre
+// dans le document cloud de l'utilisateur. allowPrompt = vrai seulement
+// quand l'utilisateur vient de toucher la cloche ou l'interrupteur :
+// la demande d'autorisation doit partir d'un geste, sinon le navigateur
+// l'ignore. Sans autorisation, on ne fait rien et l'appli continue.
+async function ensurePushToken(allowPrompt) {
+  if (!fcmConfigured() || !pushSupported()) { renderPushStatus(); return null; }
+  if (!getNotifs()) { renderPushStatus(); return null; }
+  try {
+    if (Notification.permission === 'default') {
+      if (!allowPrompt) { renderPushStatus(); return null; }
+      const result = await Notification.requestPermission();
+      if (result !== 'granted') { renderPushStatus(); return null; }
+    }
+    if (Notification.permission !== 'granted') { renderPushStatus(); return null; }
+    const token = await firebaseMessaging.getToken({ vapidKey: FCM_VAPID_KEY });
+    if (!token) return null;
+    const previous = getStoredFcmToken();
+    if (previous && previous !== token) await removePushTokenFromCloud(previous);
+    storeFcmTokenLocally(token);
+    await savePushTokenToCloud(token);
+    renderPushStatus();
+    return token;
+  } catch {
+    // ex. clé VAPID invalide, service worker indisponible : on reste en
+    // notifications dans l'appli uniquement, sans rien casser.
+    renderPushStatus();
+    return null;
+  }
+}
+
+// Aligne l'inscription push sur le réglage Notifications : activé → on
+// (re)demande le token ; coupé → on retire le token du cloud pour ne plus
+// recevoir de notification sur ce téléphone.
+async function syncPushWithSetting(allowPrompt) {
+  if (!fcmConfigured() || !pushSupported()) { renderPushStatus(); return; }
+  if (!getNotifs()) {
+    const token = getStoredFcmToken();
+    if (token) { storeFcmTokenLocally(''); await removePushTokenFromCloud(token); }
+    renderPushStatus();
+    return;
+  }
+  await ensurePushToken(allowPrompt);
+}
+
+// Message reçu appli ouverte : petite alerte dans l'appli (toast).
+if (firebaseMessaging && typeof firebaseMessaging.onMessage === 'function') {
+  firebaseMessaging.onMessage((payload) => {
+    const data = (payload && payload.data) || {};
+    const notif = (payload && payload.notification) || {};
+    const title = data.title || notif.title || 'YumeCal';
+    const body = data.body || notif.body || '';
+    if (body) showToast('🔔 ' + title + ' — ' + body);
+  });
+}
+// Le token peut changer (réinstallation, expiration) : on le renouvelle.
+if (firebaseMessaging && typeof firebaseMessaging.onTokenRefresh === 'function') {
+  firebaseMessaging.onTokenRefresh(async () => {
+    try {
+      const token = await firebaseMessaging.getToken({ vapidKey: FCM_VAPID_KEY });
+      if (token) { storeFcmTokenLocally(token); await savePushTokenToCloud(token); }
+    } catch { /* on réessaiera au prochain chargement */ }
+  });
+}
+
+const pushStatusEl = document.getElementById('pushStatus');
+function renderPushStatus() {
+  if (!pushStatusEl) return;
+  if (!pushSupported()) {
+    pushStatusEl.textContent = 'Ton navigateur ne gère pas les notifications push.';
+    return;
+  }
+  if (!fcmConfigured()) {
+    pushStatusEl.textContent = 'Notifications push en cours de mise en place…';
+    return;
+  }
+  if (!cloudUser) {
+    pushStatusEl.textContent = 'Connecte-toi à ton compte pour recevoir les notifications push sur ce téléphone.';
+    return;
+  }
+  if (Notification.permission === 'denied') {
+    pushStatusEl.textContent = 'Notifications bloquées pour ce site : autorise-les dans les réglages du navigateur ou du téléphone.';
+    return;
+  }
+  if (!getNotifs()) {
+    pushStatusEl.textContent = 'Notifications coupées (réglage) — réactive-les avec la cloche 🔔.';
+    return;
+  }
+  if (Notification.permission === 'granted' && getStoredFcmToken()) {
+    pushStatusEl.textContent = 'Notifications push activées sur ce téléphone ✅';
+    return;
+  }
+  pushStatusEl.textContent = 'Notifications push prêtes : touche la cloche 🔔 pour les autoriser.';
+}
+
 function firebaseReady() {
   return !!(firebaseApp && firebaseAuth && firebaseDb);
 }
@@ -338,6 +491,7 @@ function renderAccount() {
     if (googleSignInBtn) googleSignInBtn.hidden = true;
     if (emailAuthForm) emailAuthForm.hidden = true;
     if (signOutBtn) signOutBtn.hidden = true;
+    renderPushStatus();
     return;
   }
   if (cloudUser) {
@@ -351,6 +505,7 @@ function renderAccount() {
     if (emailAuthForm) emailAuthForm.hidden = false;
     if (signOutBtn) signOutBtn.hidden = true;
   }
+  renderPushStatus();
 }
 
 // Données locales complètes, telles qu'on les enregistre dans le cloud.
@@ -472,9 +627,14 @@ async function signUpWithEmail() {
 
 async function signOutAccount() {
   if (!firebaseReady()) return;
+  // Ce téléphone ne doit plus recevoir les notifications push du compte :
+  // on retire son token avant de se déconnecter.
+  const token = getStoredFcmToken();
+  if (token) { storeFcmTokenLocally(''); removePushTokenFromCloud(token); }
   try { await firebaseAuth.signOut(); } catch { /* déjà déconnecté */ }
   // Les données locales restent sur le téléphone : rien n'est effacé.
   showToast('Déconnecté. Tes suivis restent sur ce téléphone.');
+  renderPushStatus();
 }
 
 if (firebaseAuth) {
@@ -487,6 +647,9 @@ if (firebaseAuth) {
     renderAccount();
     if (user && !wasConnected) {
       syncFromCloud(user);
+      // Si les notifications sont déjà autorisées sur ce téléphone, on
+      // (re)envoie le token push dans le document cloud.
+      syncPushWithSetting(false);
       showToast('Connecté : tes suivis sont synchronisés.');
     }
   });
@@ -1173,6 +1336,8 @@ notifBtn.addEventListener('click', () => {
   try { localStorage.setItem(NOTIF_KEY, getNotifs() ? 'off' : 'on'); } catch { /* stockage indisponible */ }
   applyNotifs(true);
   scheduleCloudSave();
+  // Geste utilisateur : on peut demander l'autorisation push ici.
+  if (getNotifs()) syncPushWithSetting(true);
 });
 
 // Onglets Agenda / Aujourd'hui / Suivis / Paramètres + barre du bas
@@ -1193,6 +1358,8 @@ if (setNotifs) setNotifs.addEventListener('change', () => {
   try { localStorage.setItem(NOTIF_KEY, setNotifs.checked ? 'on' : 'off'); } catch { /* stockage indisponible */ }
   applyNotifs(true);
   scheduleCloudSave();
+  // Geste utilisateur : on peut demander l'autorisation push ici.
+  if (setNotifs.checked) syncPushWithSetting(true);
 });
 if (setCountdowns) setCountdowns.addEventListener('change', () => {
   try { localStorage.setItem(COUNTDOWN_KEY, setCountdowns.checked ? 'on' : 'off'); } catch { /* stockage indisponible */ }
@@ -1257,5 +1424,6 @@ if ('serviceWorker' in navigator) {
 renderDays();
 applyNotifs(false);
 renderAccount();
+renderPushStatus();
 renderFollowedSection();
 loadDay();

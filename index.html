@@ -8,7 +8,7 @@
 <title>YumeCal</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=49">
+<link rel="stylesheet" href="styles.css?v=50">
 </head>
 <body>
 <header class="header">
@@ -84,7 +84,7 @@
   <section class="settings-section">
     <h2>⚙️ Paramètres</h2>
     <div class="setting-row">
-      <div class="setting-text"><h3>🔔 Notifications</h3><p>Signaler tes suivis qui sortent aujourd'hui (badge 🔔).</p></div>
+      <div class="setting-text"><h3>🔔 Notifications</h3><p>Signaler tes suivis qui sortent aujourd'hui (badge 🔔) et t'envoyer une notification push quand un épisode sort, même appli fermée.</p><p id="pushStatus" class="push-status"></p></div>
       <label class="switch"><input type="checkbox" id="setNotifs" aria-label="Notifications"><span class="slider"></span></label>
     </div>
     <div class="setting-row">
@@ -123,7 +123,7 @@
       <button id="resetFollowedBtn" class="danger-btn" type="button">Tout retirer</button>
     </div>
     <div class="setting-row">
-      <div class="setting-text"><h3>ℹ️ À propos</h3><p>YumeCal v49 — sorties de la semaine automatiques via AniList, données Adkami en repli. <a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami ↗</a> · <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+      <div class="setting-text"><h3>ℹ️ À propos</h3><p>YumeCal v50 — notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami ↗</a> · <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
     </div>
   </section>
   </div>
@@ -140,12 +140,13 @@
 
 <footer class="footer">
   <p>Source des données : sorties de la semaine récupérées automatiquement via <a href="https://anilist.co/" target="_blank" rel="noopener">AniList</a> (données Adkami enregistrées en repli, Jikan en dernier recours). Voir aussi <a href="https://www.adkami.com/" target="_blank" rel="noopener">Adkami</a>.</p>
-  <p>🔔 La cloche en haut active ou coupe les alertes dans l'appli (quand c'est activé, tes suivis qui sortent aujourd'hui sont signalés). Les notifications push natives ne sont pas possibles sur GitHub Pages seul : Muse te prévient dans le chat quand un épisode d'un anime suivi sort.</p>
+  <p>🔔 La cloche en haut active ou coupe les notifications : quand c'est activé et autorisé sur ton téléphone, YumeCal t'envoie une notification push quand un épisode suivi sort, même appli fermée.</p>
 </footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="app.js?v=44"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
+<script src="app.js?v=50"></script>
 </body>
 </html>

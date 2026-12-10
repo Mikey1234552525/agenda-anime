@@ -1,0 +1,1 @@
+{"dependencies":{"firebase-admin":"^13.0.0"},"description":"Robot GitHub Actions : notifications push YumeCal quand un épisode suivi sort.","main":"notify.js","name":"yumecal-notify","private":true,"scripts":{"test":"node notify.js --self-test"},"type":"commonjs","version":"1.0.0"}

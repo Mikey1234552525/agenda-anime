@@ -21,7 +21,7 @@ Ouvre le site dans Chrome, puis « Installer l'appli » (bouton dans l'appli si 
 
 ## Rythme hebdomadaire
 
-Depuis la v48, l'appli récupère toute seule la semaine en cours via l'API AniList quand `data.json` est périmé : plus besoin du relevé manuel pour que les sorties restent à jour. **Tous les dimanches soir (vers 20 h)**, Muse relève quand même l'agenda Adkami du lundi au dimanche suivant et met à jour `data.json` (sorties + covers) : ces données restent la référence quand elles sont fraîches, car elles seules donnent la langue (VF / VOSTFR / Multi) et les titres Adkami. Un récap de la semaine est envoyé dans le chat, avec les anime suivis en premier. En plus, Muse prévient le jour même quand un épisode d'un anime suivi sort.
+Depuis la v48, l'appli récupère toute seule la semaine en cours via l'API AniList quand `data.json` est périmé : plus besoin du relevé manuel pour que les sorties restent à jour. **Tous les dimanches soir (vers 20 h)**, Muse relève quand même l'agenda Adkami du lundi au dimanche suivant et met à jour `data.json` (sorties + covers) : ces données restent la référence quand elles sont fraîches, car elles seules donnent la langue (VF / VOSTFR / Multi) et les titres Adkami. Un récap de la semaine est envoyé dans le chat, avec les anime suivis en premier. En plus, l'appli envoie une notification push le jour même quand un épisode d'un anime suivi sort (voir « Notifications push » ci-dessous).
 
 ## Source des données
 
@@ -31,9 +31,12 @@ Depuis la v48, l'appli récupère toute seule la semaine en cours via l'API AniL
 - **Adkami n'a pas d'API** : l'appli ne peut donc pas scraper Adkami en direct (le site est en plus protégé par Cloudflare). Chaque fiche renvoie vers Adkami, vers MyAnimeList ou vers AniList selon sa source.
 - **Limites connues** : AniList ne donne pas la langue (VF / VOSTFR / Multi) — quand la semaine vient d'AniList, le filtre de langue n'affiche les résultats que sous « Toutes ». Les titres AniList (romaji) peuvent différer légèrement des titres Adkami : un anime suivi sous un titre peut ne pas retrouver son heure exacte dans la semaine AniList (le compte à rebours ne s'affiche pas dans ce cas, mais le suivi et le badge « Sort aujourd'hui » restent).
 
-## Notifications
+## Notifications push
 
-Les notifications push natives ne sont pas possibles avec GitHub Pages seul (il faudrait un serveur). C'est **Muse qui prévient Alix dans le chat** quand un épisode d'un anime suivi sort.
+Quand un épisode d'un anime suivi sort, YumeCal envoie une notification push sur le téléphone (même appli fermée). Ça marche grâce à :
+- **Firebase Cloud Messaging (gratuit)** : l'appli demande l'autorisation quand on active les notifications (cloche 🔔 ou Paramètres) et enregistre le token de l'appareil dans le document Firestore de l'utilisateur (`fcmTokens`). Couper les notifications retire le token. Le réglage « Notifications » de l'appli est aussi respecté côté envoi.
+- **Un robot GitHub Actions (gratuit, dépôt public)** : `.github/workflows/notify-releases.yml` tourne toutes les 15 minutes, récupère les sorties du jour via AniList (`data.json` en repli), compare avec les suivis de chaque utilisateur et envoie la notification à l'heure de sortie. Chaque alerte est enregistrée (`lastNotified`) pour ne jamais être envoyée deux fois. Les notifications peuvent arriver avec quelques minutes de décalage (délai des crons GitHub), jamais à la minute près.
+- **Secrets nécessaires** : la clé publique VAPID est dans `app.js` (`FCM_VAPID_KEY`, publique par conception, comme la clé API web Firebase). Le compte de service Firebase (lecture Firestore + envoi Cloud Messaging) est dans le secret GitHub `FIREBASE_SERVICE_ACCOUNT` — jamais dans le dépôt, jamais dans le chat.
 
 ## Fichiers
 
@@ -43,6 +46,9 @@ Les notifications push natives ne sont pas possibles avec GitHub Pages seul (il 
 - `manifest.json` — PWA, avec icônes PNG 192 et 512 (`assets/icons/`)
 - `assets/icons/icon-192.png`, `assets/icons/icon-512.png` — icône de l'appli (lune + calendrier)
 - `sw.js` — service worker (cache de l'appli, pas des données)
+- `firebase-messaging-sw.js` — service worker Firebase Cloud Messaging (notifications push en arrière-plan)
+- `.github/workflows/notify-releases.yml` — robot GitHub Actions : envoi des notifications toutes les 15 min
+- `.github/scripts/notify.js` (+ `package.json`, `package-lock.json`) — script du robot (sorties du jour, suivis Firestore, envoi FCM, anti-doublon)
 - `data.json` — données enregistrées (référence quand elles sont fraîches, repli si l'API ne répond pas)
 
 ## Activer le site (GitHub Pages)

@@ -1,0 +1,330 @@
+'use strict';
+// YumeCal — robot d'envoi des notifications push (GitHub Actions).
+// Toutes les 15 min : récupère les sorties du jour (AniList, data.json en
+// repli), compare avec les anime suivis de chaque utilisateur (Firestore),
+// et envoie une notification FCM à ceux dont un anime suivi vient de sortir.
+// Ne jamais envoyer deux fois la même alerte : chaque notification est
+// enregistrée dans le document utilisateur (lastNotified) et ignorée ensuite.
+// Les heures sont celles de Paris (Europe/Paris), comme dans l'appli.
+// Variables d'environnement : FIREBASE_SERVICE_ACCOUNT (JSON du compte de
+// service, secret GitHub — jamais dans le dépôt), DRY_RUN=1 pour tester
+// sans rien envoyer. Usage local : node notify.js --self-test (hors ligne).
+
+const ANILIST_URL = 'https://graphql.anilist.co';
+const ANILIST_QUERY = 'query ($start: Int, $end: Int, $page: Int) { Page(page: $page, perPage: 50) { pageInfo { hasNextPage } airingSchedules(airingAt_greater: $start, airingAt_lesser: $end, sort: TIME) { airingAt episode media { id idMal isAdult title { romaji english native } coverImage { large extraLarge } averageScore description siteUrl } } } }';
+const DATA_JSON_URL = 'https://raw.githubusercontent.com/Mikey1234552525/agenda-anime/main/data.json';
+const SITE_URL = 'https://mikey1234552525.github.io/agenda-anime/';
+const TIMEZONE = 'Europe/Paris';
+const WINDOW_BEFORE_MS = 16 * 60 * 1000; // une exécution manquée ou en retard reste couverte
+const WINDOW_AFTER_MS = 2 * 60 * 1000; // les crons GitHub peuvent démarrer un peu en avance
+const DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+const JS_DAY_TO_INDEX = [6, 0, 1, 2, 3, 4, 5];
+
+// Même normalisation que dans app.js (titres Adkami, romaji AniList, etc.).
+function slugify(text) {
+  return String(text || '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+    .slice(0, 60) || 'anime';
+}
+
+// --- Fuseau Europe/Paris (le robot tourne en UTC sur GitHub) ---
+function parisParts(date) {
+  const fmt = new Intl.DateTimeFormat('en-CA', {
+    timeZone: TIMEZONE, year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  });
+  const parts = {};
+  for (const p of fmt.formatToParts(date)) parts[p.type] = p.value;
+  return { year: +parts.year, month: +parts.month, day: +parts.day, hour: +parts.hour, minute: +parts.minute };
+}
+function parisOffsetMs(date) {
+  const p = parisParts(date);
+  const asUTC = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute);
+  const rounded = Math.floor(date.getTime() / 60000) * 60000;
+  return asUTC - rounded;
+}
+function parisTimeToEpoch(year, month, day, hour, minute) {
+  let guess = Date.UTC(year, month - 1, day, hour, minute) - 3600000;
+  for (let i = 0; i < 2; i++) guess = Date.UTC(year, month - 1, day, hour, minute) - parisOffsetMs(new Date(guess));
+  return guess;
+}
+function todayInParis(now) {
+  const p = parisParts(now);
+  const weekday = new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay();
+  return {
+    ...p,
+    dayKey: DAYS[JS_DAY_TO_INDEX[weekday]],
+    dateStr: p.year + '-' + String(p.month).padStart(2, '0') + '-' + String(p.day).padStart(2, '0'),
+  };
+}
+
+// --- Sorties du jour ---
+async function fetchAnilistToday(now) {
+  const today = todayInParis(now);
+  // Bornes de la semaine (lundi 00:00 → lundi suivant 00:00, heure de Paris).
+  const dayOffset = (new Date(Date.UTC(today.year, today.month - 1, today.day)).getUTCDay() + 6) % 7;
+  const mondayDate = new Date(Date.UTC(today.year, today.month - 1, today.day - dayOffset));
+  const start = Math.floor(parisTimeToEpoch(mondayDate.getUTCFullYear(), mondayDate.getUTCMonth() + 1, mondayDate.getUTCDate(), 0, 0) / 1000);
+  const end = start + 7 * 86400;
+  const releases = [];
+  let page = 1;
+  let hasNext = true;
+  while (hasNext && page <= 8) {
+    const res = await fetch(ANILIST_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ query: ANILIST_QUERY, variables: { start, end, page } }),
+    });
+    if (!res.ok) throw new Error('AniList indisponible (HTTP ' + res.status + ')');
+    const json = await res.json();
+    if (json.errors) throw new Error('AniList : ' + ((json.errors[0] && json.errors[0].message) || 'erreur inconnue'));
+    const pageData = (json.data && json.data.Page) || {};
+    for (const s of (pageData.airingSchedules || [])) {
+      const m = s.media || {};
+      if (m.isAdult) continue;
+      const d = new Date(s.airingAt * 1000);
+      const relDay = todayInParis(d);
+      if (relDay.dateStr !== today.dateStr) continue;
+      const title = (m.title && (m.title.romaji || m.title.english || m.title.native)) || 'Sans titre';
+      releases.push({
+        airingAt: s.airingAt,
+        episode: s.episode || null,
+        title,
+        titleEnglish: (m.title && (m.title.english || m.title.romaji)) || title,
+        timeStr: String(relDay.hour).padStart(2, '0') + ':' + String(relDay.minute).padStart(2, '0'),
+        source: 'anilist',
+      });
+    }
+    hasNext = !!(pageData.pageInfo && pageData.pageInfo.hasNextPage);
+    page += 1;
+  }
+  return releases;
+}
+
+async function fetchDataJsonToday(now) {
+  const today = todayInParis(now);
+  const res = await fetch(DATA_JSON_URL);
+  if (!res.ok) throw new Error('data.json indisponible (HTTP ' + res.status + ')');
+  const json = await res.json();
+  const items = Array.isArray((json.days || {})[today.dayKey]) ? json.days[today.dayKey] : [];
+  const seen = new Set();
+  const releases = [];
+  for (const a of items) {
+    const m = /^(\d{1,2}):(\d{2})/.exec((a.broadcast && a.broadcast.time) || '');
+    if (!m) continue;
+    const title = a.title_english || a.title || 'Sans titre';
+    const airingAt = Math.floor(parisTimeToEpoch(today.year, today.month, today.day, +m[1], +m[2]) / 1000);
+    const dedupKey = slugify(title) + '|' + (a.episodes || '?') + '|' + airingAt;
+    if (seen.has(dedupKey)) continue;
+    seen.add(dedupKey);
+    releases.push({
+      airingAt,
+      episode: a.episodes || null,
+      title,
+      titleEnglish: title,
+      timeStr: String(m[1]).padStart(2, '0') + ':' + m[2],
+      source: 'data.json',
+    });
+  }
+  return releases;
+}
+
+// --- Correspondance suivi ↔ sortie (même tolérance que dans app.js) ---
+// On compare le titre suivi avec le titre romaji ET le titre anglais de
+// la sortie : les titres AniList (romaji) diffèrent souvent du titre
+// enregistré au moment du suivi (Adkami, anglais…).
+function findReleaseForFollow(followTitle, releases) {
+  if (!followTitle) return null;
+  const slug = slugify(followTitle);
+  const byExact = releases.find((r) => (r.titleEnglish || r.title) === followTitle || r.title === followTitle);
+  if (byExact) return byExact;
+  if (slug === 'anime') return null;
+  const slugsOf = (r) => [slugify(r.title), slugify(r.titleEnglish)].filter((s) => s && s !== 'anime');
+  const bySlug = releases.find((r) => slugsOf(r).includes(slug));
+  if (bySlug) return bySlug;
+  return releases.find((r) => slugsOf(r).some((s) => s.includes(slug) || slug.includes(s))) || null;
+}
+
+// Pour un utilisateur : les sorties à notifier maintenant (fenêtre de
+// 16 min avant → 2 min après l'heure de sortie, jamais deux fois).
+function decideNotificationsForUser(user, releases, nowMs) {
+  const out = [];
+  const followed = Array.isArray(user.followed) ? user.followed : [];
+  const snapshots = (user.snapshots && typeof user.snapshots === 'object') ? user.snapshots : {};
+  const lastNotified = (user.lastNotified && typeof user.lastNotified === 'object') ? user.lastNotified : {};
+  for (const id of followed) {
+    const info = snapshots[id] || {};
+    const title = info.title || String(id);
+    const rel = findReleaseForFollow(title, releases);
+    if (!rel) continue;
+    const airingMs = rel.airingAt * 1000;
+    if (airingMs < nowMs - WINDOW_BEFORE_MS || airingMs > nowMs + WINDOW_AFTER_MS) continue;
+    const key = String(id) + '|' + rel.airingAt;
+    if (lastNotified[key]) continue;
+    out.push({ key, followId: id, title, episode: rel.episode, timeStr: rel.timeStr, airingAt: rel.airingAt });
+  }
+  return out;
+}
+
+function buildMessageData(n) {
+  const body = n.episode
+    ? 'Ép. ' + n.episode + ' · ' + n.timeStr + ' — l’épisode vient de sortir !'
+    : 'L’épisode vient de sortir ! (' + n.timeStr + ')';
+  return { title: n.title, body, url: SITE_URL, tag: n.key };
+}
+
+// On ne garde que les alertes de moins de 7 jours (100 maximum).
+function pruneLastNotified(map, nowMs) {
+  const cutoff = Math.floor(nowMs / 1000) - 7 * 86400;
+  const entries = Object.entries(map || {}).filter(([, v]) => typeof v === 'number' && v >= cutoff);
+  entries.sort((a, b) => b[1] - a[1]);
+  return Object.fromEntries(entries.slice(0, 100));
+}
+
+async function main() {
+  const dryRun = ['1', 'oui', 'true', 'yes'].includes(String(process.env.DRY_RUN || '').toLowerCase().trim()) ||
+    process.argv.includes('--dry-run');
+  const nowMs = Date.now();
+  const today = todayInParis(new Date(nowMs));
+  console.log('[yumecal] ' + today.dateStr + ' (' + today.dayKey + ', Europe/Paris) — recherche des sorties du jour…');
+  let releases = [];
+  let source = '';
+  try {
+    releases = await fetchAnilistToday(new Date(nowMs));
+    source = 'AniList';
+  } catch (e) {
+    console.log('[yumecal] AniList indisponible : ' + e.message + ' — repli sur data.json.');
+  }
+  if (!releases.length) {
+    try {
+      releases = await fetchDataJsonToday(new Date(nowMs));
+      source = source ? source + ' + data.json' : 'data.json';
+    } catch (e) {
+      console.log('[yumecal] data.json indisponible : ' + e.message);
+    }
+  }
+  console.log('[yumecal] ' + releases.length + ' sortie(s) aujourd’hui (' + (source || 'aucune source') + ').');
+
+  const rawSa = process.env.FIREBASE_SERVICE_ACCOUNT || '';
+  if (!rawSa) {
+    console.error('[yumecal] ERREUR : secret FIREBASE_SERVICE_ACCOUNT manquant (à ajouter dans les secrets GitHub du dépôt).');
+    process.exitCode = 1;
+    return;
+  }
+  let serviceAccount;
+  try {
+    serviceAccount = JSON.parse(rawSa);
+  } catch {
+    console.error('[yumecal] ERREUR : FIREBASE_SERVICE_ACCOUNT n’est pas du JSON valide.');
+    process.exitCode = 1;
+    return;
+  }
+  const admin = require('firebase-admin');
+  if (!admin.apps.length) admin.initializeApp({ credential: admin.credential.cert(serviceAccount) });
+  const db = admin.firestore();
+  const snap = await db.collection('users').get();
+  console.log('[yumecal] ' + snap.size + ' compte(s) à vérifier.');
+
+  let usersChecked = 0;
+  let toSend = 0;
+  let sent = 0;
+  let skippedOff = 0;
+  for (const doc of snap.docs) {
+    const user = doc.data() || {};
+    usersChecked += 1;
+    if (user.prefs && user.prefs.notifs === 'off') { skippedOff += 1; continue; }
+    const tokens = Array.isArray(user.fcmTokens) ? user.fcmTokens.filter(Boolean) : [];
+    const planned = decideNotificationsForUser(user, releases, nowMs);
+    if (!planned.length) continue;
+    if (!tokens.length) {
+      console.log('[yumecal] ' + doc.id + ' : ' + planned.length + ' sortie(s) mais aucun token FCM.');
+      continue;
+    }
+    toSend += planned.length;
+    for (const n of planned) {
+      const data = buildMessageData(n);
+      if (dryRun) {
+        console.log('[yumecal] [DRY RUN] ' + doc.id + ' → « ' + data.title + ' » : ' + data.body);
+        continue;
+      }
+      const res = await admin.messaging().sendEachForMulticast({ tokens, data });
+      const invalidTokens = [];
+      res.responses.forEach((r, i) => {
+        if (!r.success && r.error && ['messaging/registration-token-not-registered', 'messaging/invalid-registration-token'].includes(r.error.code)) invalidTokens.push(tokens[i]);
+      });
+      console.log('[yumecal] ' + doc.id + ' → « ' + data.title + ' » : ' + res.successCount + '/' + tokens.length + ' token(s) OK' + (res.failureCount ? ', ' + res.failureCount + ' échec(s)' : ''));
+      if (res.successCount > 0) sent += 1;
+      // Enregistre l'alerte pour ne pas la renvoyer + nettoie les tokens morts.
+      const updates = { lastNotified: pruneLastNotified(Object.assign({}, user.lastNotified || {}, { [n.key]: n.airingAt }), nowMs) };
+      if (invalidTokens.length) updates.fcmTokens = tokens.filter((t) => !invalidTokens.includes(t));
+      await doc.ref.set(updates, { merge: true });
+      user.lastNotified = updates.lastNotified;
+      if (updates.fcmTokens) user.fcmTokens = updates.fcmTokens;
+    }
+  }
+  console.log('[yumecal] Terminé : ' + usersChecked + ' compte(s), ' + toSend + ' notification(s) prévue(s), ' + sent + ' envoyée(s)' + (dryRun ? ' (DRY RUN, rien envoyé)' : '') + ', ' + skippedOff + ' compte(s) avec les notifications coupées.');
+}
+
+// --- Tests hors ligne : node notify.js --self-test ---
+function selfTest() {
+  let pass = 0;
+  let fail = 0;
+  const check = (name, cond) => {
+    if (cond) { pass += 1; console.log('  OK  ' + name); }
+    else { fail += 1; console.log('  ÉCHEC  ' + name); }
+  };
+  console.log('[self-test] Conversions Europe/Paris :');
+  check('14:00 Paris en hiver = 13:00 UTC', parisTimeToEpoch(2026, 12, 10, 14, 0) === Date.UTC(2026, 11, 10, 13, 0));
+  check('14:00 Paris en été = 12:00 UTC', parisTimeToEpoch(2026, 7, 10, 14, 0) === Date.UTC(2026, 6, 10, 12, 0));
+  check('00:30 Paris le 10 déc. = 23:30 UTC le 9 déc.', parisTimeToEpoch(2026, 12, 10, 0, 30) === Date.UTC(2026, 11, 9, 23, 30));
+  const t = todayInParis(new Date(Date.UTC(2026, 11, 9, 23, 30)));
+  check('9 déc. 23:30 UTC = 10 déc. à Paris (jeudi)', t.dateStr === '2026-12-10' && t.dayKey === 'thursday');
+  console.log('[self-test] Correspondance des titres :');
+  const rels = [
+    { airingAt: 1700000000, episode: 10, title: 'Juuou Mujin Dandivine', titleEnglish: 'Juuou Mujin Dandivine', timeStr: '18:00' },
+    { airingAt: 1700003600, episode: 22, title: 'Kikansha no Mahou wa Tokubetsu desu', titleEnglish: 'The Reincarnation of the Strongest Exorcist in Another World', timeStr: '18:15' },
+  ];
+  check('titre exact', !!findReleaseForFollow('Juuou Mujin Dandivine', rels));
+  check('titre anglais', !!findReleaseForFollow('The Reincarnation of the Strongest Exorcist in Another World', rels));
+  check('titre partiel (romaji)', !!findReleaseForFollow('Kikansha no Mahou', rels));
+  check('pas de faux positif', !findReleaseForFollow('One Piece', rels));
+  check('pas de faux positif sur titre court', !findReleaseForFollow('Tensei', rels));
+  console.log('[self-test] Fenêtre de notification et anti-doublon :');
+  const nowMs = 1700000000 * 1000;
+  const user = {
+    followed: ['anilist-1', 'anilist-2'],
+    snapshots: { 'anilist-1': { title: 'Juuou Mujin Dandivine' }, 'anilist-2': { title: 'Kikansha no Mahou wa Tokubetsu desu' } },
+    lastNotified: {},
+  };
+  const relsNow = [
+    { airingAt: 1700000000 - 600, episode: 10, title: 'Juuou Mujin Dandivine', titleEnglish: 'Juuou Mujin Dandivine', timeStr: '18:00' },
+    { airingAt: 1700000000 + 5400, episode: 22, title: 'Kikansha no Mahou wa Tokubetsu desu', titleEnglish: 'Kikansha no Mahou wa Tokubetsu desu', timeStr: '18:15' },
+  ];
+  const planned = decideNotificationsForUser(user, relsNow, nowMs);
+  check('sortie il y a 10 min → notifiée', planned.some((n) => n.followId === 'anilist-1'));
+  check('sortie dans 90 min → pas notifiée', !planned.some((n) => n.followId === 'anilist-2'));
+  const userDup = Object.assign({}, user, { lastNotified: { 'anilist-1|1699999400': 1699999400 } });
+  check('déjà notifiée → pas renvoyée', decideNotificationsForUser(userDup, relsNow, nowMs).length === 0);
+  const old = decideNotificationsForUser(user, [{ airingAt: 1700000000 - 20 * 60, episode: 9, title: 'Juuou Mujin Dandivine', titleEnglish: 'Juuou Mujin Dandivine', timeStr: '17:40' }], nowMs);
+  check('sortie il y a 20 min → trop tard', old.length === 0);
+  const pruned = pruneLastNotified({ 'a|1': 1700000000, 'b|2': 1700000000 - 8 * 86400 }, nowMs);
+  check('prune : garde les alertes récentes, jette les vieilles', !!pruned['a|1'] && !pruned['b|2']);
+  const msg = buildMessageData({ title: 'Juuou Mujin Dandivine', episode: 10, timeStr: '18:00', key: 'x|1' });
+  check('message : titre + épisode + heure', msg.title === 'Juuou Mujin Dandivine' && msg.body.indexOf('Ép. 10') === 0 && msg.body.indexOf('18:00') > 0);
+  console.log('[self-test] ' + pass + ' OK, ' + fail + ' échec(s).');
+  return fail === 0;
+}
+
+if (require.main === module) {
+  if (process.argv.includes('--self-test')) {
+    process.exitCode = selfTest() ? 0 : 1;
+  } else {
+    main().catch((err) => {
+      console.error('[yumecal] ERREUR : ' + (err && err.message ? err.message : err));
+      process.exitCode = 1;
+    });
+  }
+}
+
+module.exports = { slugify, parisParts, parisTimeToEpoch, todayInParis, findReleaseForFollow, decideNotificationsForUser, buildMessageData, pruneLastNotified, selfTest };
