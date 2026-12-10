@@ -6,6 +6,7 @@
   --muted: #a8a8c0;
   --accent: #ef8fa3;
   --accent2: #ffb703;
+  --ok: #3fbf7f;
   --border: #2e2e4a;
   --header-mid: #2b1055;
   --header-end: #3d0c3d;
@@ -190,6 +191,12 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 
 .today-badge {
   color: var(--accent2);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.aired-badge {
+  color: var(--ok);
   font-weight: 700;
   white-space: nowrap;
 }
