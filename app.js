@@ -44,7 +44,7 @@ const STRINGS = {
     signInBtn: "Se connecter", signUpBtn: "Créer un compte", signOutBtn: "Se déconnecter",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v70 — toute l'appli en français ou en anglais (sauf les titres des anime), compte à rebours hybride dans Suivis (la date quand la sortie est loin, le compte à rebours quand c'est proche), texte vert « Épisode sorti », tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v71 — toute l'appli en français ou en anglais (sauf les titres des anime), texte vert « Épisode sorti » dès que l'épisode est diffusé (même le jour même), compte à rebours hybride dans Suivis, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Source des données : sorties de la semaine récupérées automatiquement via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a> (données Adkami enregistrées en repli, Jikan en dernier recours).",
     footerP2: "🔔 La cloche en haut active ou coupe les notifications : quand c'est activé et autorisé sur ton téléphone, YumeCal t'envoie une notification push quand un épisode suivi sort, même appli fermée.",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
@@ -122,7 +122,7 @@ const STRINGS = {
     signInBtn: "Sign in", signUpBtn: "Create an account", signOutBtn: "Sign out",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v70 — the whole app in French or English (except anime titles), hybrid countdown in Following (the date when the release is far, the countdown when it's close), green 'Episode out' text, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v71 — the whole app in French or English (except anime titles), green 'Episode out' text as soon as the episode has aired (even the same day), hybrid countdown in Following, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Data source: this week's releases fetched automatically via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a> (saved Adkami data as fallback, Jikan as last resort).",
     footerP2: "🔔 The bell at the top turns notifications on or off: when on and allowed on your phone, YumeCal sends you a push notification when a followed episode airs, even with the app closed.",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
@@ -1855,10 +1855,10 @@ function renderFollowedSection() {
     const firstLetter = String(info.title || 'A').trim().charAt(0).toUpperCase() || 'A';
     // Petit compte à rebours sous le titre : prochaine diffusion de l'anime.
     const airTime = info.day ? findAirTime(info, id) : '';
-    // Épisode de la semaine déjà diffusé : texte vert. Le badge doré ne
-    // couvre que le jour même (et seulement si les notifications sont
-    // activées) ; le texte vert couvre les jours précédents.
-    const airedText = (airTime && episodeAiredThisWeek(info.day, airTime) && !(notifsOn && info.day === today))
+    // Épisode de la semaine déjà diffusé : texte vert, même le jour même
+    // (le badge doré « Sort aujourd'hui » reste en plus pour dire que
+    // c'est aujourd'hui).
+    const airedText = (airTime && episodeAiredThisWeek(info.day, airTime))
       ? ' <small class="aired-badge">' + t('episodeAired') + '</small>'
       : '';
     const countdownLine = (getCountdowns() && airTime)
