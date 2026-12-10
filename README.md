@@ -56,6 +56,7 @@ Quand un épisode d'un anime suivi sort, YumeCal envoie une notification push su
 - **v67 (10 déc. 2026)** : titre tronqué « Tensei Ken » corrigé en « Tensei shitara Ken deshita » (Reincarnated as a Sword, saison 2, épisode 11 du mercredi) — vérifié sur TMDB (id 134667) et Anime News Network / TVmaze — avec son résumé officiel TMDB en français ajouté dans `tmdb.json` (62 résumés désormais ; seul « Ojisan wa Kawaii Mono ga Osuki. » reste sans résumé TMDB, la chaîne habituelle s'applique pour lui).
 - **v68 (10 déc. 2026)** : dans Suivis, l'épisode de la semaine déjà diffusé affiche un texte vert « ✅ Épisode sorti » (le badge doré ne couvrait que le jour même) ; nouveau tri « ✅ Sortis » (les épisodes déjà sortis d'abord) ; l'horaire d'un suivi est retrouvé par mal_id (stable) quand le titre change — la correction « Tensei Ken » → « Tensei shitara Ken deshita » de la v67 avait cassé le compte à rebours du suivi — et le titre du suivi est remis à jour tout seul.
 - **v69 (10 déc. 2026)** : dans Suivis, nouveau tri « 📅 Par jour » (de lundi à dimanche, puis par heure), en plus de « 🕐 Prochaine sortie », « 🔤 Nom » et « ✅ Sortis ».
+- **v70 (10 déc. 2026)** : dans Suivis, compte à rebours hybride — la date de la prochaine diffusion (« 📅 Mer. 16 déc. • 16:30 ») quand la sortie est à plus de 24 h, le compte à rebours (« ⏳ Dans 3 h 12 ») quand c'est proche. L'onglet « Aujourd'hui » garde son petit compte à rebours.
 
 ## Fichiers
 
