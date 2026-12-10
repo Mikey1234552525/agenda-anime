@@ -44,7 +44,7 @@ const STRINGS = {
     signInBtn: "Se connecter", signUpBtn: "Créer un compte", signOutBtn: "Se déconnecter",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v64 — toute l'appli en français ou en anglais (sauf les titres des anime), résumé pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v65 — toute l'appli en français ou en anglais (sauf les titres des anime), résumé pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Source des données : sorties de la semaine récupérées automatiquement via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a> (données Adkami enregistrées en repli, Jikan en dernier recours).",
     footerP2: "🔔 La cloche en haut active ou coupe les notifications : quand c'est activé et autorisé sur ton téléphone, YumeCal t'envoie une notification push quand un épisode suivi sort, même appli fermée.",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
@@ -122,7 +122,7 @@ const STRINGS = {
     signInBtn: "Sign in", signUpBtn: "Create an account", signOutBtn: "Sign out",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v64 — the whole app in French or English (except anime titles), a summary for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v65 — the whole app in French or English (except anime titles), a summary for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Data source: this week's releases fetched automatically via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a> (saved Adkami data as fallback, Jikan as last resort).",
     footerP2: "🔔 The bell at the top turns notifications on or off: when on and allowed on your phone, YumeCal sends you a push notification when a followed episode airs, even with the app closed.",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
@@ -221,6 +221,7 @@ function applyLang() {
   document.querySelectorAll('[data-i18n-aria]').forEach((el) => { const v = dict[el.dataset.i18nAria]; if (v !== undefined) el.setAttribute('aria-label', v); });
   document.querySelectorAll('[data-i18n-title]').forEach((el) => { const v = dict[el.dataset.i18nTitle]; if (v !== undefined) el.setAttribute('title', v); });
   document.querySelectorAll('.lang-chip-site').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
+  refreshBaseStatus();
   renderDays();
   renderList();
   renderToday();
@@ -613,6 +614,55 @@ async function fetchKitsuSynopsis(title) {
     } catch { return null; }
   })();
   kitsuSynopsisCache.set(key, p);
+  return p;
+}
+
+// --- Résumés officiels via TMDB (The Movie Database) ---
+// Clé API gratuite (v3) : une fois créée sur themoviedb.org, elle va dans
+// TMDB_API_KEY ci-dessous. Tant qu'elle est vide, TMDB est ignoré et la
+// chaîne habituelle (Wikipédia, AniList, MyAnimeList, Kitsu) s'applique.
+// C'est une clé cliente publique (comme celle de Firebase) : elle est
+// visible dans le code, TMDB la limite en débit par clé.
+// Résumé officiel d'un anime via TMDB : recherche de la série, puis détails
+// en français si possible, sinon en anglais. Renvoie { text, lang } ou null.
+const TMDB_API_KEY = '';
+const tmdbCache = new Map();
+async function fetchTmdbSynopsis(searchTitle) {
+  if (!TMDB_API_KEY) return null;
+  const lang = getSummaryLang();
+  const key = slugify(searchTitle || '') + '|' + lang;
+  if (tmdbCache.has(key)) return tmdbCache.get(key);
+  const p = (async () => {
+    try {
+      const q = String(searchTitle || '').trim();
+      if (!q) return null;
+      const searchRes = await fetch('https://api.themoviedb.org/3/search/tv?api_key=' + TMDB_API_KEY + '&query=' + encodeURIComponent(q) + '&language=en-US&include_adult=false&page=1');
+      if (!searchRes.ok) return null;
+      const searchJson = await searchRes.json();
+      const norm = (s) => slugify(s || '');
+      const target = norm(q);
+      const rawQ = q.toLowerCase();
+      const hit = ((searchJson && searchJson.results) || []).find((r) => {
+        // Comparaison sur le titre brut (pour les titres 100 % japonais,
+        // dont le slug est vide) puis sur les slugs, sans le repli 'anime'
+        // de slugify qui ferait correspondre n'importe quel titre.
+        const rawNames = [r.name, r.original_name].filter(Boolean).map((s) => String(s).toLowerCase());
+        if (rawNames.some((n) => n === rawQ)) return true;
+        const names = [r.name, r.original_name].map(norm).filter((n) => n && n !== 'anime');
+        return names.some((n) => n === target || n.includes(target) || (target.length >= 8 && target.includes(n)));
+      });
+      if (!hit) return null;
+      const langs = lang === 'fr' ? ['fr-FR', 'en-US'] : ['en-US'];
+      for (const l of langs) {
+        const detRes = await fetch('https://api.themoviedb.org/3/tv/' + hit.id + '?api_key=' + TMDB_API_KEY + '&language=' + l);
+        if (!detRes.ok) continue;
+        const det = await detRes.json();
+        if (det && det.overview) return { text: truncateSummary(det.overview, 1000), lang: l === 'fr-FR' ? 'fr' : 'en' };
+      }
+      return null;
+    } catch { return null; }
+  })();
+  tmdbCache.set(key, p);
   return p;
 }
 
@@ -1120,6 +1170,10 @@ let langFilter = 'all'; // all | VOSTFR | VF | MULTI
 let baseStatus = ''; // Message de fond (total du jour / erreur API) : la ligne
 // de statut n'est écrite que par updateStatus(), jamais directement,
 // sinon une réponse Jikan tardive écrase le compteur filtré.
+// baseStatusFn recalcule baseStatus dans la langue du moment : sans elle,
+// la ligne restait en français après un passage en anglais.
+let baseStatusFn = null;
+function refreshBaseStatus() { if (baseStatusFn) baseStatus = baseStatusFn(); }
 
 // Affiche la ligne de statut : le compteur filtré quand un filtre est actif,
 // sinon le message de fond. Appelée à la fin de chaque renderList().
@@ -1742,18 +1796,21 @@ async function tryJikanForDay(dayKey, localItems) {
     if (dayKey !== currentDay) return;
     if (localItems.length === 0) {
       currentItems = mergeItems(items, manualItemsForDay(dayKey));
-      baseStatus = items.length
+      baseStatusFn = () => items.length
         ? t('statusDayCount', { n: items.length }) + (fromCache ? t('statusDayCached') : t('statusDayMal')) + '.'
         : t('statusApiEmpty');
+      baseStatus = baseStatusFn();
     }
   } catch (err) {
     if (dayKey !== currentDay) return;
     // Jikan ne répond pas : on garde ce qui est déjà affiché.
     if (currentItems.length > 0) {
-      baseStatus = t('statusJikanDown');
+      baseStatusFn = () => t('statusJikanDown');
+      baseStatus = baseStatusFn();
     } else {
       statusEl.classList.add('error');
-      baseStatus = t('statusNoData');
+      baseStatusFn = () => t('statusNoData');
+      baseStatus = baseStatusFn();
     }
   }
 }
@@ -1775,9 +1832,11 @@ async function loadDay() {
     currentItems = mergeItems(localItems, manualItemsForDay(dayKey));
     renderList();
     if (currentItems.length > 0) {
-      baseStatus = t('statusSaved', { n: currentItems.length, date: dataJson.generated_at ? (getLang() === 'en' ? ' from ' : ' du ') + dataJson.generated_at : '' });
+      baseStatusFn = () => t('statusSaved', { n: currentItems.length, date: dataJson.generated_at ? (getLang() === 'en' ? ' from ' : ' du ') + dataJson.generated_at : '' });
+      baseStatus = baseStatusFn();
     } else {
-      baseStatus = t('statusSavedEmpty');
+      baseStatusFn = () => t('statusSavedEmpty');
+      baseStatus = baseStatusFn();
     }
     updateStatus(countShown());
     // Jikan en arrière-plan, seulement s'il n'y a rien pour ce jour.
@@ -1785,7 +1844,8 @@ async function loadDay() {
   } else {
     // Données enregistrées périmées (autre semaine) : on récupère la
     // semaine en cours via AniList, pour ne plus dépendre du relevé manuel.
-    baseStatus = t('statusFetchingWeek');
+    baseStatusFn = () => t('statusFetchingWeek');
+    baseStatus = baseStatusFn();
     currentItems = manualItemsForDay(dayKey);
     renderList();
     try {
@@ -1795,9 +1855,10 @@ async function loadDay() {
       const apiItems = Array.isArray(week.days[dayKey]) ? week.days[dayKey] : [];
       currentItems = mergeItems(apiItems, manualItemsForDay(dayKey));
       renderList();
-      baseStatus = apiItems.length
+      baseStatusFn = () => apiItems.length
         ? t('statusAnilist', { n: apiItems.length })
         : t('statusAnilistEmpty');
+      baseStatus = baseStatusFn();
       updateStatus(countShown());
     } catch (err) {
       if (dayKey !== currentDay) return;
@@ -1807,10 +1868,12 @@ async function loadDay() {
       currentItems = mergeItems(localItems, manualItemsForDay(dayKey));
       renderList();
       if (currentItems.length > 0) {
-        baseStatus = t('statusAnilistSaved');
+        baseStatusFn = () => t('statusAnilistSaved');
+        baseStatus = baseStatusFn();
         updateStatus(countShown());
       } else {
-        baseStatus = t('statusAnilistDown');
+        baseStatusFn = () => t('statusAnilistDown');
+        baseStatus = baseStatusFn();
         updateStatus(countShown());
         await tryJikanForDay(dayKey, localItems);
       }
@@ -1959,6 +2022,14 @@ document.querySelectorAll('.lang-chip-site').forEach((b) => b.addEventListener('
         if (detailCurrent && detailCurrent.anime === anime) renderDetailSheet();
       });
     }
+    // Le résumé TMDB dépend de la langue : on le recharge dans la nouvelle langue.
+    anime.tmdb = null;
+    tmdbLoading = true;
+    fetchTmdbSynopsis(cleanTitleForSearch(anime.title || anime.title_english)).then((tm) => {
+      tmdbLoading = false;
+      if (tm) anime.tmdb = tm;
+      if (detailCurrent && detailCurrent.anime === anime) renderDetailSheet();
+    });
   }
   applyLang();
 }));
@@ -1984,6 +2055,7 @@ let detailCurrent = null; // { anime, dayKey }
 let detailLoading = false;
 let summaryLoading = false;
 let extraLoading = false;
+let tmdbLoading = false;
 
 const DETAIL_MONTHS = {
   fr: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
@@ -2013,9 +2085,13 @@ function detailFor(anime) {
 // en anglais, la description AniList directement. Le faux résumé
 // « Épisode 11 — VOSTFR » de data.json n'en est pas un : on l'ignore.
 function descriptionFor(anime, detail) {
-  if (getSummaryLang() === 'fr' && anime.summaryFr) return { text: anime.summaryFr, lang: 'fr' };
+  const lang = getSummaryLang();
+  // Le résumé officiel TMDB dans la langue du site passe en premier.
+  if (anime.tmdb && anime.tmdb.lang === lang) return anime.tmdb;
+  if (lang === 'fr' && anime.summaryFr) return { text: anime.summaryFr, lang: 'fr' };
   if (detail && detail.description) return { text: detail.description, lang: 'en' };
   if (anime.extraDescription) return { text: anime.extraDescription, lang: 'en' };
+  if (anime.tmdb) return anime.tmdb; // officiel, dans l'autre langue, en dernier recours
   const s = anime.synopsis || '';
   if (s && !/^Épisode \d+\s*[—–-]/.test(s)) return { text: s, lang: getSummaryLang() === 'fr' ? 'fr' : 'en' };
   return { text: '', lang: '' };
@@ -2025,6 +2101,7 @@ function openDetail(anime, dayKey) {
   detailLoading = false;
   summaryLoading = false;
   extraLoading = false;
+  tmdbLoading = false;
   renderDetailSheet();
   detailOverlay.hidden = false;
   detailOverlay.style.display = 'flex';
@@ -2049,6 +2126,14 @@ function openDetail(anime, dayKey) {
       if (detailCurrent && detailCurrent.anime === anime) renderDetailSheet();
     });
   }
+  // Résumé officiel via TMDB (dans la langue du site, sinon en anglais).
+  tmdbLoading = true;
+  renderDetailSheet();
+  fetchTmdbSynopsis(searchTitle).then((tm) => {
+    tmdbLoading = false;
+    if (tm) anime.tmdb = tm;
+    if (detailCurrent && detailCurrent.anime === anime) renderDetailSheet();
+  });
   // Dernier recours pour la description : MyAnimeList puis Kitsu.
   extraLoading = true;
   renderDetailSheet();
@@ -2079,7 +2164,14 @@ function renderDetailSheet() {
   const score = anime.score || (detail && detail.score) || null;
   const status = detail ? statusLabel(detail.status) : '';
   const totalEps = detail && detail.episodesTotal;
-  const meta = [score ? '⭐ ' + score : '', status, totalEps ? t('episodesCount', { n: totalEps }) : ''].filter(Boolean).join(' · ');
+  // La fiche AniList trouvée par titre peut être celle d'une autre saison
+  // (ex. Koori no Jouheki : 14 ép. « Terminé » alors que l'ép. 25 sort jeudi) :
+  // si le prochain épisode dépasse le total annoncé, on n'affiche ni le total
+  // ni un statut « Terminé » qui contredit la sortie à venir.
+  const nextEpNum = anime.episodes ? parseInt(anime.episodes, 10) : 0;
+  const metaMismatch = !!(nextEpNum && totalEps && nextEpNum > totalEps);
+  const metaStatus = (metaMismatch && /finish|termin/i.test(status || '')) ? '' : status;
+  const meta = [score ? '⭐ ' + score : '', metaStatus, (!metaMismatch && totalEps) ? t('episodesCount', { n: totalEps }) : ''].filter(Boolean).join(' · ');
   const genres = detail && detail.genres.length ? detail.genres : [];
   const lang = itemLang(anime);
   const time = anime.broadcast && anime.broadcast.time ? anime.broadcast.time : '';
@@ -2104,9 +2196,9 @@ function renderDetailSheet() {
     '</div>' +
     (infoRows.length ? '<div class="detail-info">' + infoRows.join('') + '</div>' : '') +
     (synopsis.text ? '<p class="detail-synopsis">' + esc(synopsis.text) + '</p>' : '') +
-    (synopsis.text && getSummaryLang() === 'fr' && synopsis.lang === 'en' && !summaryLoading && !extraLoading ? '<p class="detail-loading">' + t('detailEnNote') + '</p>' : '') +
-    (detailLoading || summaryLoading || extraLoading ? '<p class="detail-loading">' + t('detailLoading') + '</p>' : '') +
-    (!synopsis.text && !detailLoading && !summaryLoading && !extraLoading ? '<p class="detail-loading">' + t('detailNoDesc') + '</p>' : '') +
+    (synopsis.text && getSummaryLang() === 'fr' && synopsis.lang === 'en' && !summaryLoading && !extraLoading && !tmdbLoading ? '<p class="detail-loading">' + t('detailEnNote') + '</p>' : '') +
+    (detailLoading || summaryLoading || extraLoading || tmdbLoading ? '<p class="detail-loading">' + t('detailLoading') + '</p>' : '') +
+    (!synopsis.text && !detailLoading && !summaryLoading && !extraLoading && !tmdbLoading ? '<p class="detail-loading">' + t('detailNoDesc') + '</p>' : '') +
     '<button class="detail-follow' + (following ? ' following' : '') + '" type="button">' +
       (following ? t('followingBtn') : t('followBtn')) +
     '</button>' +
