@@ -67,6 +67,7 @@ Quand un épisode d'un anime suivi sort, YumeCal envoie une notification push su
 - **v78 (10 déc. 2026)** : plus de carré bleu au tap sur les boutons (surbrillance de tap transparente, contour de focus masqué après un tap, texte des boutons non sélectionnable) ; le contour reste visible pour la navigation au clavier.
 - **v79 (10 déc. 2026)** : barre de recherche retirée de l'Agenda (champ + filtre de recherche dans le code, loupe de la barre du bas retirée aussi car elle ne servait qu'à aller sur la recherche) ; la pastille « ⭐ Mes suivis » et les filtres de langue restent.
 - **v80 (10 déc. 2026)** : pastille « ⭐ Mes suivis » retirée de l'Agenda (toute la ligne .controls, filtre onlyFollowed et clés i18n) ; l'onglet Suivis reste, avec ses suivis et ses tris.
+- **v81 (10 déc. 2026)** : mini-cartes Tendances un peu plus larges (92 → 104 px, affiche 104×145) pour que les noms tiennent ; hauteur du titre corrigée (max 1,9 em → 2,5 em) car la 2e ligne était coupée à mi-hauteur.
 
 ## Fichiers
 
