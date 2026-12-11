@@ -64,8 +64,8 @@ if (typeof importScripts === 'function') {
   } catch { /* Firebase indisponible : le cache de l'appli fonctionne quand meme */ }
 }
 
-const CACHE_NAME = 'agenda-anime-v117';
-const APP_SHELL = ['.', 'index.html', 'styles.css?v=117', 'app.js?v=117', 'manifest.json', 'data.json', 'tmdb.json', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/badge-192.png'];
+const CACHE_NAME = 'agenda-anime-v118';
+const APP_SHELL = ['.', 'index.html', 'styles.css?v=118', 'app.js?v=118', 'manifest.json', 'data.json', 'tmdb.json', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/badge-192.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

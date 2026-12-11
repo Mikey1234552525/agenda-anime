@@ -223,21 +223,37 @@ try {
   const parsedTmdb = JSON.parse(rawTmdb);
   if (parsedTmdb && parsedTmdb.items) tmdbFr = parsedTmdb.items;
 } catch (_) { /* tmdb.json absent : titre d'origine en repli */ }
+// Titre de base d'une série (sans marqueur de saison) : comme dans
+// app.js — sert à retrouver l'entrée tmdb.json quand le titre porte
+// un « S3 » final (« Kusuriya no Hitorigoto S3 », v118).
+function baseTitleFor(title) {
+  return cleanTitleForSearch(title || '')
+    .replace(/\s+s\d+\s*$/i, '')
+    .replace(/\s+(?:ii|iii|iv)\s*$/i, '')
+    .replace(/[:·]\s*$/, '')
+    .trim();
+}
 // Titre français d'un anime (ou le titre d'origine en repli). La clé
 // est le slug du titre nettoyé, comme dans tmdb.json ; pour les arcs
 // (« Tokyo Revengers: Seiya Kessen-hen »), on essaie aussi le titre
-// de base. Seul title_fr compte : un nom anglais dans l'entrée ne
-// doit jamais être pris pour un titre français.
+// de base ; pour les titres en « S3 », on essaie aussi le titre sans
+// le marqueur de saison (v118). Seul title_fr compte : un nom anglais
+// dans l'entrée ne doit jamais être pris pour un titre français.
 function frenchTitleFor(title, map) {
   const m = map || tmdbFr;
   const keys = [slugify(cleanTitleForSearch(title || ''))];
   const base = String(title || '').replace(/\s*:\s*[^:]*$/, '').trim();
   const baseKey = slugify(cleanTitleForSearch(base));
   if (baseKey && baseKey !== keys[0]) keys.push(baseKey);
+  const cleanSlug = slugify(cleanTitleForSearch(title || ''));
+  const baseSlug = slugify(baseTitleFor(title || ''));
+  if (baseSlug && baseSlug !== keys[0] && !keys.includes(baseSlug)) keys.push(baseSlug);
   for (const k of keys) {
     const entry = m && m[k];
     const fr = entry && typeof entry.title_fr === 'string' ? entry.title_fr.trim() : '';
-    if (fr) return fr;
+    // Un title_fr égal au titre romaji (à la casse et au marqueur de
+    // saison près) n'apporte rien : on le traite comme absent.
+    if (fr && slugify(fr) !== cleanSlug && slugify(fr) !== baseSlug) return fr;
   }
   return title;
 }
@@ -456,6 +472,7 @@ function selfTest() {
     'shingeki-no-kyojin': { title: 'Shingeki no Kyojin', title_fr: 'L’Attaque des Titans' },
   };
   check('titre français connu', frenchTitleFor('Kusuriya no Hitorigoto', frMap) === 'Les Carnets de l’apothicaire');
+  check('titre avec « S3 » → titre français de la série', frenchTitleFor('Kusuriya no Hitorigoto S3', frMap) === 'Les Carnets de l’apothicaire');
   check('sans titre français → titre d’origine', frenchTitleFor('Koori no Jouheki', frMap) === 'Koori no Jouheki');
   check('titre inconnu → titre d’origine', frenchTitleFor('One Piece', frMap) === 'One Piece');
   check('arc → titre français de la série', frenchTitleFor('Tokyo Revengers: Seiya Kessen-hen', frMap) === 'Tokyo Revengers');
@@ -463,6 +480,8 @@ function selfTest() {
   check('le nom anglais de repli n’est jamais un titre français', frenchTitleFor('Koori no Jouheki', { 'koori-no-jouheki': { title: 'The Ramparts of Ice' } }) === 'Koori no Jouheki');
   const msgFr = buildMessageData({ title: 'Kusuriya no Hitorigoto', episode: 59, timeStr: '16:00', key: 'z|3' }, 'crunchyroll', frMap);
   check('message : titre français, url en titre d’origine', msgFr.title === 'Les Carnets de l’apothicaire' && msgFr.url === 'https://www.crunchyroll.com/fr/search?q=Kusuriya%20no%20Hitorigoto');
+  const msgFrS3 = buildMessageData({ title: 'Kusuriya no Hitorigoto S3', episode: 59, timeStr: '16:00', key: 'z|4' }, 'crunchyroll', frMap);
+  check('message avec « S3 » : titre français, url en titre d’origine avec S3', msgFrS3.title === 'Les Carnets de l’apothicaire' && msgFrS3.url === 'https://www.crunchyroll.com/fr/search?q=Kusuriya%20no%20Hitorigoto%20S3');
   console.log('[self-test] Liens plateforme (clic sur la notification) :');
   check('Crunchyroll : recherche de l’anime', platformUrlFor('Juuou Mujin Dandivine', 'crunchyroll') === 'https://www.crunchyroll.com/fr/search?q=Juuou%20Mujin%20Dandivine');
   check('ADN : recherche de l’anime', platformUrlFor('Naruto', 'adn') === 'https://animationdigitalnetwork.com/video?search=Naruto');
