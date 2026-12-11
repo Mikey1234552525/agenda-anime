@@ -300,6 +300,30 @@ async function main() {
       console.log('[yumecal] data.json indisponible : ' + e.message);
     }
   }
+  // Test de notification (test-notif.json à la racine du dépôt, facultatif) :
+  // une sortie factice (ex. « Test notif ») qu'un utilisateur peut suivre
+  // pour vérifier la réception d'une notification. Lu depuis le dépôt
+  // (checkout de l'action) ; absent ou invalide = ignoré silencieusement.
+  try {
+    const rawTest = fs.readFileSync(path.join(__dirname, '..', '..', 'test-notif.json'), 'utf8');
+    const test = JSON.parse(rawTest);
+    const testMs = test && test.airingAt ? Date.parse(String(test.airingAt)) : NaN;
+    const testTitle = test && typeof test.title === 'string' ? test.title.trim() : '';
+    if (testTitle && Number.isFinite(testMs)) {
+      const m = /T(\d{2}):(\d{2})/.exec(String(test.airingAt || ''));
+      const hh = m ? m[1] : String((new Date(testMs).getUTCHours() + 1) % 24).padStart(2, '0');
+      const mm = m ? m[2] : String(new Date(testMs).getUTCMinutes()).padStart(2, '0');
+      releases.push({
+        airingAt: Math.floor(testMs / 1000),
+        episode: (test && Number.isFinite(+test.episode)) ? +test.episode : null,
+        title: testTitle,
+        titleEnglish: testTitle,
+        timeStr: hh + ':' + mm,
+        source: 'test',
+      });
+      console.log('[yumecal] sortie de test ajoutée : « ' + testTitle + ' » à ' + hh + ':' + mm + '.');
+    }
+  } catch (_) { /* pas de test-notif.json : rien à ajouter */ }
   console.log('[yumecal] ' + releases.length + ' sortie(s) aujourd’hui (' + (source || 'aucune source') + ').');
 
   const rawSa = process.env.FIREBASE_SERVICE_ACCOUNT || '';
