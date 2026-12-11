@@ -49,7 +49,7 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v121 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v121 — où regarder en streaming, génériques, reconnaissance d'anime par capture, mangas suivis, actus et stats AniList.<br>v120 — langue affichée sur les cartes de l'agenda (VOSTFR, VF ou Multi).<br>v119 — À propos allégé.<br>v118 — titres français corrigés pour les titres avec « S3 ».<br>v117 — icône de notification monochrome.<br>v116 — notifications push réparées.<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v122 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v122 — correctifs d'affichage : cartes manga, stats AniList, numéros des génériques et recherche manga.<br>v121 — où regarder en streaming, génériques, reconnaissance d'anime par capture, mangas suivis, actus et stats AniList.<br>v120 — langue affichée sur les cartes de l'agenda (VOSTFR, VF ou Multi).<br>v119 — À propos allégé.<br>v118 — titres français corrigés pour les titres avec « S3 ».<br>v117 — icône de notification monochrome.<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
@@ -142,7 +142,7 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v121 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v121 — where to watch, themes, screenshot recognition, followed manga, news and AniList stats.<br>v120 — language shown on schedule cards (VOSTFR, VF or Multi).<br>v119 — About page slimmed down.<br>v118 — French titles fixed for titles ending in S3.<br>v117 — monochrome notification icon.<br>v116 — push notifications fixed.<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v122 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v122 — display fixes: manga cards, AniList stats, theme numbers and manga search.<br>v121 — where to watch, themes, screenshot recognition, followed manga, news and AniList stats.<br>v120 — language shown on schedule cards (VOSTFR, VF or Multi).<br>v119 — About page slimmed down.<br>v118 — French titles fixed for titles ending in S3.<br>v117 — monochrome notification icon.<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
@@ -4638,12 +4638,21 @@ function normalizeAnimeThemes(json) {
   const found = (json && json.data && json.data.findAnimeByExternalSite) || [];
   const anime = found[0];
   if (!anime || !Array.isArray(anime.animethemes)) return [];
+  // AnimeThemes renvoie parfois sequence: null (ex. le 2e ED de Frieren,
+  // « bliss ») : on numérote dans l'ordre par type, sinon la fiche
+  // affiche « ED » sans numéro. La numérotation suit la vraie séquence
+  // (un générique filtré faute de vidéo consomme quand même son numéro).
+  const maxSeq = {};
   return anime.animethemes.map((th) => {
     const first = (th.animethemeentries || [])[0] || {};
     const picked = pickThemeVideo(first);
     const songTitle = (th.song && th.song.title && th.song.title.romaji) || '';
     const artist = ((th.song && th.song.performances) || []).map((p) => (p.artist && p.artist.name && p.artist.name.main) || '').filter(Boolean).join(', ');
-    return { type: th.type || '', sequence: th.sequence || null, song: songTitle, artist, episodes: first.episodes || '', video: picked.video, audio: picked.audio };
+    const type = th.type || '';
+    let seq = th.sequence || null;
+    if (seq == null) seq = (maxSeq[type] || 0) + 1;
+    maxSeq[type] = Math.max(maxSeq[type] || 0, seq);
+    return { type, sequence: seq, song: songTitle, artist, episodes: first.episodes || '', video: picked.video, audio: picked.audio };
   }).filter((th) => th.video || th.audio);
 }
 async function fetchAnimeThemes(anilistId) {
@@ -4751,6 +4760,13 @@ function downscaleImageFile(file, maxWidth) {
 // la recherche affiche simplement une erreur, sans rien casser d'autre.
 const MANGADEX_PROXY = 'https://proxy.cors.dev/';
 const MANGADEX_API = 'https://api.mangadex.org';
+// Tags MangaDex (groupe « format », liste publique /manga/tag) exclus de
+// la recherche : sans eux, « Frieren » renvoyait surtout des doujinshi
+// et des anthologies avant le titre canonique.
+const MANGADEX_EXCLUDED_TAGS = [
+  'b13b2a48-c720-44a9-9c77-39c9979373fb', // Doujinshi
+  '51d83883-4103-437c-b4b1-731cb73d786c', // Anthology
+];
 const MANGA_FOLLOWED_KEY = 'agenda-anime-manga-followed';
 const MANGA_FEED_CACHE_KEY = 'agenda-anime-manga-feed-cache';
 function getMangaFollowed() {
@@ -4803,7 +4819,34 @@ function mangaSearchUrl(query) {
   p.append('availableTranslatedLanguage[]', 'en');
   p.append('includes[]', 'cover_art');
   p.append('order[relevance]', 'desc');
+  MANGADEX_EXCLUDED_TAGS.forEach((id) => p.append('excludedTags[]', id));
   return MANGADEX_PROXY + MANGADEX_API + '/manga?' + p.toString();
+}
+// Tri des résultats MangaDex (v122) : le classement par pertinence de
+// l'API met encore les dérivés avant le titre canonique (ex. « Sousou no
+// Frieren: Betsutan » avant « Sousou no Frieren »). On remonte les titres
+// les plus proches de la recherche, et on relègue ce qui porte encore un
+// tag Doujinshi ou Anthology (filet de sécurité si le filtre de la
+// requête est ignoré). Tri stable : à score égal, l'ordre de l'API reste.
+function mangaHasExcludedFormatTag(m) {
+  const tags = (m && m.attributes && m.attributes.tags) || [];
+  return tags.some((tg) => tg && MANGADEX_EXCLUDED_TAGS.indexOf(tg.id) >= 0);
+}
+function mangaTitleScore(m, query) {
+  const title = (mangaDisplayTitle(m) || '').toLowerCase();
+  const q = String(query || '').trim().toLowerCase();
+  if (!q) return 0;
+  if (title === q) return 100;
+  if (title.indexOf(q) === 0) return 80;
+  const at = title.indexOf(q);
+  if (at < 0) return 0;
+  // Titre canonique = le plus court parmi ceux qui contiennent la requête.
+  return Math.max(0, 60 - Math.floor((title.length - q.length) / 5));
+}
+function sortMangaSearchResults(results, query) {
+  return (results || []).slice().map((m, i) => ({ m, i, score: mangaTitleScore(m, query) - (mangaHasExcludedFormatTag(m) ? 50 : 0) }))
+    .sort((a, b) => (b.score - a.score) || (a.i - b.i))
+    .map((x) => x.m);
 }
 function mangaFeedUrl(mangaId) {
   const p = new URLSearchParams();
@@ -4827,7 +4870,7 @@ async function mangadexFetchJson(url) {
 async function searchMangaDex(query) {
   const json = await mangadexFetchJson(mangaSearchUrl(query));
   if (!json || !Array.isArray(json.data)) return null;
-  return json.data;
+  return sortMangaSearchResults(json.data, query);
 }
 function mangaFeedCacheGet(id) {
   try {
@@ -4930,6 +4973,12 @@ function formatDecimal1(x) {
 }
 function anilistStatusLabel(status) {
   return { CURRENT: t('statsStatusWatching'), COMPLETED: t('statsStatusCompleted'), PLANNING: t('statsStatusPlanning'), PAUSED: t('statsStatusPaused'), DROPPED: t('statsStatusDropped'), REPEATING: t('statsStatusRepeating') }[status] || status || '';
+}
+// Alix ne note pas ses anime sur AniList : meanScore vaut 0, afficher
+// « 0 » serait trompeur — on affiche un tiret. (v122)
+function anilistMeanScoreLabel(meanScore) {
+  if (!meanScore) return '—';
+  return formatDecimal1(meanScore);
 }
 function normalizeAnilistStats(json) {
   const a = json && json.data && json.data.User && json.data.User.statistics && json.data.User.statistics.anime;
@@ -5199,11 +5248,11 @@ function renderAnilistStatsSection() {
 function renderAnilistStatsContent(el, stats) {
   const maxStatus = Math.max.apply(null, stats.statuses.map((s) => s.count).concat([1]));
   el.innerHTML = '<h3 class="stats-sub">' + esc(t('statsAnilistH')) + '</h3>' +
-    '<div class="collection-stats-row">' +
+    '<div class="collection-stats-row anilist-stats-row">' +
       '<div class="collection-stat"><b>' + stats.count + '</b><span>' + esc(t('statsAnilistAnime')) + '</span></div>' +
       '<div class="collection-stat"><b>' + stats.episodesWatched + '</b><span>' + esc(t('statsAnilistEps')) + '</span></div>' +
       '<div class="collection-stat"><b>' + esc(formatDecimal1(stats.minutesWatched / 1440)) + '</b><span>' + esc(t('statsAnilistDays')) + '</span></div>' +
-      '<div class="collection-stat"><b>' + esc(formatDecimal1(stats.meanScore)) + '</b><span>' + esc(t('statsAnilistMean')) + ' /100</span></div>' +
+      '<div class="collection-stat"><b>' + esc(anilistMeanScoreLabel(stats.meanScore)) + '</b><span>' + esc(t('statsAnilistMean')) + ' /100</span></div>' +
     '</div>' +
     (stats.statuses.length ? '<ul class="stats-bars">' + stats.statuses.map((s, i) =>
       '<li><span class="stats-bar-label">' + esc(anilistStatusLabel(s.status)) + '</span>' +
