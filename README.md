@@ -1,118 +1,74 @@
-# YumeCal 🌙
+<p align="center">
+  <img src="assets/icons/logo.webp" alt="Logo YumeCal" width="160" />
+</p>
 
-Les sorties anime de chaque jour, tes anime suivis, et une alerte quand un épisode sort.
+<h1 align="center">YumeCal 🌙</h1>
 
-## Utiliser l'appli
+<p align="center">
+  <strong>Les sorties anime de chaque jour, tes anime suivis, et une alerte quand un épisode sort.</strong>
+</p>
 
-1. Ouvre le site (GitHub Pages, voir ci-dessous).
-2. Choisis le jour avec les onglets Lun / Mar / Mer / Jeu / Ven / Sam / Dim — le jour actuel est sélectionné par défaut.
-3. Recherche un anime avec la barre de recherche.
-4. **Grille avec covers** : chaque anime s'affiche en carte avec sa cover en grand. **Tape sur une carte (ou sa cover) pour suivre / ne plus suivre** l'anime — une pastille **★ Suivi** apparaît sur les cartes suivies. Le bouton ☆ Suivre / ★ Suivi fait la même chose.
-5. Le filtre **⭐ Mes suivis** n'affiche que les anime que tu suis ce jour-là.
-6. **Si la liste ne s'affiche pas** : utilise le formulaire **« ➕ Ajouter un anime à mes suivis »** (titre + jour). L'anime est enregistré sur ton téléphone et apparaît dans « Mes anime suivis », même sans aucune donnée de sorties. Chaque suivi peut être retiré avec le bouton **✕ Retirer**.
+<p align="center">
+  <a href="https://mikey1234552525.github.io/agenda-anime/"><img alt="Ouvrir l'appli" src="https://img.shields.io/badge/Ouvrir_l%27appli-YumeCal-ef8fa3?style=for-the-badge" /></a>
+  <img alt="Version" src="https://img.shields.io/badge/version-v111-ef8fa3" />
+  <img alt="PWA" src="https://img.shields.io/badge/PWA-installable-3fbf7f" />
+</p>
 
-Les covers viennent d'AniList (quand l'appli récupère la semaine en cours automatiquement), de `data.json` (relevé hebdomadaire Adkami) ou de l'API Jikan quand elle répond. Si un anime n'a pas de cover, la carte affiche un dégradé sombre avec la première lettre du titre — aucune image n'est inventée.
+<p align="center">
+  <img src="assets/icons/og-image.png" alt="YumeCal — agenda anime" width="720" />
+</p>
 
-Tes suivis sont enregistrés sur ton téléphone (localStorage) et, si tu es connecté à ton compte YumeCal, synchronisés sur ton compte (Firebase) pour les retrouver sur tous tes appareils.
+---
 
-## Installer sur téléphone (Android)
+## ✨ Ce que fait YumeCal
 
-Ouvre le site dans Chrome, puis « Installer l'appli » (bouton dans l'appli si proposé, ou menu ⋮ → « Ajouter à l'écran d'accueil » / « Installer l'application »). L'appli fonctionne ensuite en plein écran, comme une appli normale, avec sa propre icône (lune et calendrier sur fond sombre, `assets/icons/icon-192.png` et `icon-512.png`, déclarées dans `manifest.json` avec `purpose: any` et `maskable`).
+- **📅 Agenda** — les sorties anime de chaque jour (Lun → Dim), avec l'heure, l'épisode et la langue (VF / VOSTFR / Multi).
+- **⭐ Suivis** — tes anime suivis avec compte à rebours, badge « Sort aujourd'hui », tris (prochaine sortie, sortis, par jour, nom) et alerte doublon.
+- **📚 Ma collection** — les anime vus avec leurs saisons, leurs épisodes et tes statistiques (anime, épisodes vus, saisons terminées) ; recherche AniList pour en ajouter.
+- **📺 Ma progression** — dans chaque fiche, coche les épisodes vus saison par saison (ou « Toute la saison »).
+- **🔥 Tendances & ✨ Pour toi** — les anime du moment et des recommandations selon tes suivis.
+- **🔔 Notifications push** — une alerte quand un épisode suivi sort, et un rappel 15 min avant (désactivable par anime).
+- **👤 Compte** — connexion e-mail / Google, suivis et réglages synchronisés sur tous tes appareils.
+- **🎨 Personnalisation** — 8 couleurs de thème, site en français ou en anglais.
 
-## Rythme hebdomadaire
+## 🚀 Utiliser l'appli
 
-Depuis la v48, l'appli récupère toute seule la semaine en cours via l'API AniList quand `data.json` est périmé : plus besoin du relevé manuel pour que les sorties restent à jour. **Tous les dimanches soir (vers 20 h)**, Muse relève quand même l'agenda Adkami du lundi au dimanche suivant et met à jour `data.json` (sorties + covers) : ces données restent la référence quand elles sont fraîches, car elles seules donnent la langue (VF / VOSTFR / Multi) et les titres Adkami. Un récap de la semaine est envoyé dans le chat, avec les anime suivis en premier. En plus, l'appli envoie une notification push le jour même quand un épisode d'un anime suivi sort (voir « Notifications push » ci-dessous).
+1. Ouvre **[mikey1234552525.github.io/agenda-anime](https://mikey1234552525.github.io/agenda-anime/)**.
+2. Choisis le jour (Lun / Mar / Mer / Jeu / Ven / Sam / Dim) — le jour actuel est sélectionné par défaut.
+3. Tape sur une carte pour voir sa fiche (résumé, studio, note, prochaine sortie, progression).
+4. Tape sur **☆ Suivre** pour suivre un anime — il apparaît dans Suivis et tu reçois une notification à sa sortie.
 
-## Source des données
+## 📱 Installer sur téléphone (Android)
 
-- **Ordre de chargement (v48, 9 déc. 2026)** : l'appli charge **d'abord `data.json`** (données enregistrées dans le dépôt) et l'affiche immédiatement. Si `data.json` est frais (généré dans la semaine en cours ou le dimanche juste avant), ce sont ces données qui restent affichées : elles seules donnent la langue (VF / VOSTFR / Multi) et les titres Adkami. Si `data.json` est périmé (autre semaine), l'appli récupère la semaine en cours via **l'API AniList** (GraphQL, gratuite, sans clé, CORS autorisé) : épisodes, heures et covers arrivent automatiquement, sans relevé manuel. Si AniList ne répond pas, l'appli garde les données enregistrées et l'explique clairement — plus jamais une liste vide sans explication.
-- **AniList (choisie le 9 déc. 2026)** : testée depuis cet environnement, elle est bloquée en 403 par le filtrage réseau local (comme Jikan, injoignable en timeout) — mais plusieurs tests indépendants d'octobre-novembre 2026 confirment qu'elle répond depuis un navigateur normal (CORS `Access-Control-Allow-Origin: *`, limite 90 requêtes/min, 30 en ce moment car l'API est en état dégradé). Les données AniList et Jikan sont mises en cache 6 h dans le navigateur.
-- **Jikan (dernier recours)** : l'API publique de MyAnimeList (`https://api.jikan.moe/v4/schedules`) ne sert plus que quand il n'y a aucune donnée pour le jour, ni dans `data.json` ni via AniList. Elle ne répond pas depuis cet environnement (testé le 9 déc. 2026 : timeouts, connexion fermée).
-- **Adkami n'a pas d'API** : l'appli ne peut donc pas scraper Adkami en direct (le site est en plus protégé par Cloudflare). Chaque fiche renvoie vers Adkami, vers MyAnimeList ou vers AniList selon sa source.
-- **Limites connues** : AniList ne donne pas la langue (VF / VOSTFR / Multi) — quand la semaine vient d'AniList, le filtre de langue n'affiche les résultats que sous « Toutes ». Les titres AniList (romaji) peuvent différer légèrement des titres Adkami : un anime suivi sous un titre peut ne pas retrouver son heure exacte dans la semaine AniList (le compte à rebours ne s'affiche pas dans ce cas, mais le suivi et le badge « Sort aujourd'hui » restent).
+Ouvre le site dans Chrome → menu ⋮ → **« Installer l'application »** (ou « Ajouter à l'écran d'accueil »). L'appli fonctionne ensuite en plein écran, comme une appli normale, avec sa propre icône.
 
-## Notifications push
+## 🔔 Notifications
 
-Quand un épisode d'un anime suivi sort, YumeCal envoie une notification push sur le téléphone (même appli fermée). Ça marche grâce à :
-- **Firebase Cloud Messaging (gratuit)** : l'appli demande l'autorisation quand on active les notifications (cloche 🔔 ou Paramètres) et enregistre le token de l'appareil dans le document Firestore de l'utilisateur (`fcmTokens`). Couper les notifications retire le token. Le réglage « Notifications » de l'appli est aussi respecté côté envoi.
-- **Un robot GitHub Actions (gratuit, dépôt public)** : `.github/workflows/notify-releases.yml` tourne toutes les 15 minutes, récupère les sorties du jour via AniList (`data.json` en repli), compare avec les suivis de chaque utilisateur et envoie la notification à l'heure de sortie. Chaque alerte est enregistrée (`lastNotified`) pour ne jamais être envoyée deux fois. Les notifications peuvent arriver avec quelques minutes de décalage (délai des crons GitHub), jamais à la minute près.
-- **Secrets nécessaires** : la clé publique VAPID est dans `app.js` (`FCM_VAPID_KEY`, publique par conception, comme la clé API web Firebase). Le compte de service Firebase (lecture Firestore + envoi Cloud Messaging) est dans le secret GitHub `FIREBASE_SERVICE_ACCOUNT` — jamais dans le dépôt, jamais dans le chat.
-- **v51 (10 déc. 2026)** : clé VAPID branchée, notifications push actives.
-- **v52 (10 déc. 2026)** : suivis triés par prochaine sortie (le plus proche d'abord, sans horaire connu en fin de liste).
-- **v53 (10 déc. 2026)** : boutons de tri des suivis — par prochaine sortie ou par nom (choix conservé dans le téléphone).
-- **v54 (10 déc. 2026)** : mini-affiches (36×48) à côté de chaque sortie dans l'onglet « Aujourd'hui ».
-- **v55 (10 déc. 2026)** : titres raccourcis avec « … » dans « Aujourd'hui » (titre complet en infobulle), pour des lignes propres sur une seule ligne.
-- **v56 (10 déc. 2026)** : lignes « Aujourd'hui » compactées pour tenir sur une seule ligne même sur petit écran — mini-affiches 32×42, compte à rebours court (« ⏳ 2 h 37 »), marges réduites, numéro d'épisode masqué sous 360 px de large.
-- **v57 (10 déc. 2026)** : aperçu de lien (Open Graph + Twitter) — image 1200×630 avec le logo YumeCal, le titre et la description, affichée quand on colle le lien dans une messagerie.
-- **v58 (10 déc. 2026)** : vraie correction du débordement des lignes « Aujourd'hui » — la liste était en grille sans largeur minimale nulle, les lignes prenaient la largeur du titre le plus long (≈ 1 700 px) et entraînaient toute la page ; `minmax(0, 1fr)` sur la liste et `min-width: 0` sur les lignes, les titres se raccourcissent enfin avec « … ».
-- **v59 (10 déc. 2026)** : plateforme de streaming au choix (Crunchyroll, ADN, Netflix, Prime Video) dans Paramètres — les liens Adkami sont retirés partout, remplacés par la plateforme choisie (cartes, suivis, clic sur une notification) ; choix synchronisé sur le compte.
-- **v60 (10 déc. 2026)** : plusieurs plateformes sélectionnables à la fois (les liens des cartes et des suivis montrent chaque plateforme choisie ; le clic sur une notification ouvre la première) ; liens des cartes enfin visibles (une règle CSS les masquait) ; pastilles plateforme repliées proprement sans déborder à droite.
-- **v61 (10 déc. 2026)** : fiche détail quand on tape sur un anime (carte, ligne « Aujourd'hui » ou suivi) — grande affiche, description, studio, date de première diffusion, genres, note, prochaine sortie ; le bouton Suivre est sur sa propre ligne, les liens des plateformes choisies sont en dessous ; les détails AniList sont récupérés à la demande quand les données de la semaine ne les ont pas.
-- **v62 (10 déc. 2026)** : résumés en français dans la fiche (Wikipédia en français, sinon la version anglaise avec une note) + réglage « Langue des résumés » (Français / English) ; Plex ajouté aux plateformes ; liens plateforme retirés des cartes de l'accueil (ils restent dans les Suivis et la fiche) ; correction du dézoom à l'ouverture de la fiche — l'affiche et le panneau ont leurs tailles en style inline (comme les mini-affiches) pour ne jamais dépendre de la feuille de style en cache, et styles.css passe en réseau-d'abord comme app.js.
-- **v63 (10 déc. 2026)** : la fiche cherche une description pour (presque) tous les anime — le titre est nettoyé avant chaque recherche (« (saison 2) » retiré, c'est ce qui empêchait de retrouver Koori no Jouheki) et la chaîne de secours est complétée : Wikipédia en français, puis AniList (anglais), puis MyAnimeList via Jikan et Kitsu (anglais, en dernier recours). Le résumé officiel français façon TMDB/Plex demanderait une clé API TMDB gratuite — pas encore branchée.
-- **v64 (10 déc. 2026)** : le réglage de langue devient « Langue du site » — toute l'appli passe en français ou en anglais (onglets, jours, boutons, messages, fiche détail, paramètres), sauf les titres des anime ; la langue des résumés suit celle du site. Barre « Ajouter un anime… » supprimée (les anime déjà ajoutés manuellement, comme One Piece, restent dans les suivis).
-- **v65 (10 déc. 2026)** : la ligne de statut se traduit aussi en anglais (elle restait en français après le passage en anglais) ; la fiche n'affiche plus un total d'épisodes ni un statut « Terminé » qui contredit le prochain épisode (ex. Koori no Jouheki : plus de « 14 ép. · Terminé » alors que l'ép. 25 sort) ; TMDB est branché dans la chaîne des résumés (résumé officiel en français si possible, sinon en anglais, en premier) — la clé API gratuite reste à renseigner dans `TMDB_API_KEY`.
-- **v66 (10 déc. 2026)** : TMDB branché pour de vrai — les résumés officiels sont préparés côté Muse avec la clé API gardée dans le coffre sécurisé (jamais dans le code) et livrés dans `tmdb.json` : 61 titres de la semaine, tous en français (seuls « Ojisan wa Kawaii Mono ga Osuki. » et « Tensei Ken » n'ont pas de résumé TMDB, la chaîne habituelle s'applique pour eux). La fiche affiche donc le résumé officiel TMDB en premier, sans que la clé ne soit visible dans le dépôt public. `tmdb.json` est servi réseau-d'abord comme `data.json`.
-- **v67 (10 déc. 2026)** : titre tronqué « Tensei Ken » corrigé en « Tensei shitara Ken deshita » (Reincarnated as a Sword, saison 2, épisode 11 du mercredi) — vérifié sur TMDB (id 134667) et Anime News Network / TVmaze — avec son résumé officiel TMDB en français ajouté dans `tmdb.json` (62 résumés désormais ; seul « Ojisan wa Kawaii Mono ga Osuki. » reste sans résumé TMDB, la chaîne habituelle s'applique pour lui).
-- **v68 (10 déc. 2026)** : dans Suivis, l'épisode de la semaine déjà diffusé affiche un texte vert « ✅ Épisode sorti » (le badge doré ne couvrait que le jour même) ; nouveau tri « ✅ Sortis » (les épisodes déjà sortis d'abord) ; l'horaire d'un suivi est retrouvé par mal_id (stable) quand le titre change — la correction « Tensei Ken » → « Tensei shitara Ken deshita » de la v67 avait cassé le compte à rebours du suivi — et le titre du suivi est remis à jour tout seul.
-- **v69 (10 déc. 2026)** : dans Suivis, nouveau tri « 📅 Par jour » (de lundi à dimanche, puis par heure), en plus de « 🕐 Prochaine sortie », « 🔤 Nom » et « ✅ Sortis ».
-- **v70 (10 déc. 2026)** : dans Suivis, compte à rebours hybride — la date de la prochaine diffusion (« 📅 Mer. 16 déc. • 16:30 ») quand la sortie est à plus de 24 h, le compte à rebours (« ⏳ Dans 3 h 12 ») quand c'est proche. L'onglet « Aujourd'hui » garde son petit compte à rebours.
-- **v71 (10 déc. 2026)** : dans Suivis, le texte vert « ✅ Épisode sorti » s'affiche dès que l'épisode est diffusé, même le jour même (avant, il était caché quand le badge doré « 🔔 Sort aujourd'hui » s'affichait — c'est ce qui manquait sur la carte FX Senshi).
-- **v72 (10 déc. 2026)** : tendances de la semaine (rangée AniList en haut de l'Agenda), fiches enrichies (bande-annonce YouTube, personnages principaux, « Tu aimeras aussi »), recommandations « ✨ Pour toi » dans Suivis à partir des anime suivis (recommandations AniList, sans doublon ni déjà-suivi).
-- **v73 (10 déc. 2026)** : fiches enrichies — tous les personnages principaux (jusqu'à 10, avec leur image, initiale en repli) au lieu de 5 ; la description reste affichée pour chaque anime (chaîne TMDB → Wikipédia FR → AniList → Jikan/Kitsu), y compris pour les anime des tendances et des recommandations.
-- **v74 (10 déc. 2026)** : ligne de statut simplifiée dans l'Agenda — « 4 anime ce jour-là. » sans la mention « (données enregistrées du 2026-12-09) ».
-- **v75 (10 déc. 2026)** : note de source en bas de page simplifiée — « Source des données : sorties de la semaine récupérées automatiquement via AniList. » sans la mention « (données Adkami enregistrées en repli, Jikan en dernier recours) » ; ligne de statut « 4 anime ce jour-là. » retirée (elle ne s'affiche plus que s'il y a quelque chose à dire : chargement, erreur, filtre actif, jour vide).
-- **v76 (10 déc. 2026)** : note de tri retirée dans Suivis (« Triés par prochaine sortie : le plus proche d'abord. » — les boutons montrent déjà le tri actif) ; descriptions des notifications raccourcies (Paramètres : « Badge 🔔 et notification push quand un épisode suivi sort. » ; bas de page : « 🔔 La cloche en haut active ou coupe les notifications push. »).
-- **v77 (10 déc. 2026)** : petit espace gardé sous les boutons de tri dans Suivis (12 px) là où était la note de tri retirée en v76, pour que la liste ne colle pas aux boutons.
-- **v78 (10 déc. 2026)** : plus de carré bleu au tap sur les boutons (surbrillance de tap transparente, contour de focus masqué après un tap, texte des boutons non sélectionnable) ; le contour reste visible pour la navigation au clavier.
-- **v79 (10 déc. 2026)** : barre de recherche retirée de l'Agenda (champ + filtre de recherche dans le code, loupe de la barre du bas retirée aussi car elle ne servait qu'à aller sur la recherche) ; la pastille « ⭐ Mes suivis » et les filtres de langue restent.
-- **v80 (10 déc. 2026)** : pastille « ⭐ Mes suivis » retirée de l'Agenda (toute la ligne .controls, filtre onlyFollowed et clés i18n) ; l'onglet Suivis reste, avec ses suivis et ses tris.
-- **v81 (10 déc. 2026)** : mini-cartes Tendances un peu plus larges (92 → 104 px, affiche 104×145) pour que les noms tiennent ; hauteur du titre corrigée (max 1,9 em → 2,5 em) car la 2e ligne était coupée à mi-hauteur.
-- **v111 (11 déc. 2026)** : correctif du regroupement des arcs — `migrateSeriesArcs` enregistre désormais aussi les marques déplacées (`localStorage WATCHED_KEY` + synchro cloud), comme `migrateOrdinalSeasonKeys` : en v110, les marques restaient sous les clés d'arcs (la migration ne sauvegardait que la collection), donc `migrateWatchedToCollection` recréait les cartes d'arcs avec le slug comme titre et la marque S4 devenait [11, 61]. Tests unitaires 16/16 (v110/v111, rendus fidèles au stockage, 2 scénarios).
-- **v110 (11 déc. 2026)** : regroupement des arcs Tokyo Revengers — « Seiya Kessen-hen » (saison 2) et « Tenjiku-hen » (saison 3) fusionnés dans « Tokyo Revengers » (table explicite `SERIES_ARC_ALIASES`, reconnue par `parseSeasonFromTitle`, `showKeyFor`, l'import AniList et `tmdbSeasonsFor` ; migration `migrateSeriesArcs` : marques déplacées dans leur saison, marque cumulative ép. 61 convertie en ép. 11 de la saison 4, total 62 ép.) ; `tmdb.json` : saisons détaillées 24/13/13/12 pour « tokyo-revengers » (au lieu de la saison cumulative 63), clés `-hen` supprimées. Tests unitaires 12/12 (v110).
-- **v109 (11 déc. 2026)** : `showKeyFor` utilise la clé de base (`dupKeyFor`) : les marques faites dans une fiche, le bouton « ✓ Vu » et la boucle « Vu jusqu'à » n'écrivent plus sous une clé suffixée — la carte « Tokyo Revengers S4 » ne ressuscite plus après la migration et la marque n'est plus comptée deux fois (cause du +1 vus entre v106 et v107, prouvée par simulation du rendu complet). Tests unitaires 7/7 (v109).
-- **v108 (11 déc. 2026)** : (1) `baseTitleFor` retire la ponctuation restante après le suffixe de saison (« Fruits Basket: » → « Fruits Basket »). (2) `mergeSeasonLists` : fusion des saisons sans double comptage quand une série est en une seule saison cumulative chez TMDB (ex. Tokyo Revengers 63 ép. en une saison) — le découpage détaillé est préféré quand il existe. Tests unitaires 9/9 (v108).
-- **Données (11 déc. 2026)** : `tmdb.json` enrichi pour les 281 anime de la collection — saisons + résumés français (305 entrées ; 271 des 281 titres couverts, dont 10 des 12 titres en « Part 2 » et les 3 en « (TV) » ; 10 sans correspondance TMDB : OVA/spéciaux, années « (2014)/(2018) », spin-off Chimi Kyara, SAO WoU Part 2, Zom 100, BLEACH Ketsubetsu-tan, Dr. STONE: Ryuusui). Les clés suivent les règles v106/v107 (« S2 », « Season 2 », « 2nd Season », « II »… regroupés sur le titre de base ; les titres en « Part 2 » restent des entrées séparées). Mise à jour de données, pas de nouvelle version de l'appli.
-- **v107 (11 déc. 2026)** : (1) anti-doublons Suivis — `storedFollowIdFor` compare par titre nettoyé (`dupKeyFor` : « 2nd Season », « S2 », « II »… retirés), donc un anime suivi depuis l'agenda puis depuis les Tendances est reconnu comme déjà suivi ; `findFollowDuplicates` signale les suivis en double en haut de la liste. (2) `baseTitleFor`/`dupKeyFor` : les titres « S2 », « Season 2 », « II »… sont regroupés avec leur série (import + migration étendue aux suffixes `-sN`, `-season-N`, `-ii/iii/iv`, `-1st-season` ; titres d'entrée nettoyés). (3) fiche : l'épisode cumulé est utilisé pour `resolveSeasons` (Ansatsu affichait « 25/3 vus » au lieu de 25/25) et les marques sont lues sous les clés romaji ET anglaise. Tests unitaires 28/28.
-- **v106 (11 déc. 2026)** : les titres « 2nd Season » / « 3rd Season »… (romaji AniList) sont regroupés avec leur série — `cleanTitleForSearch` retire le suffixe ordinal et `parseSeasonFromTitle` le reconnaît, donc la fiche de la saison 2 affiche les saisons 1 et 2 (Tensei shitara Ken deshita 2nd Season ne montrait que la saison 1) ; migration `migrateOrdinalSeasonKeys` (marques et entrées de collection regroupées, idempotente).
-- **v105 (11 déc. 2026)** : (1) fiche détail : les saisons viennent de TMDB OU de l'entrée de collection (celles cumulées par l'import AniList) — avant, la fiche n'utilisait que TMDB, donc Shingeki no Kyojin n'affichait qu'une saison avec « 25/12 vus ». (2) total d'une seule saison = le plus grand nombre d'épisodes vu quand deux entrées AniList partagent le même titre (Hataraku Maou-sama!! 13/12). (3) import AniList : 3 tentatives (2 s puis 5 s).
-- **v104 (11 déc. 2026)** : (1) import AniList plus fiable — nouvelle tentative automatique après 2 s et délai porté à 45 s par essai (la 1re requête peut échouer sur téléphone alors que la liste est publique) ; le message annonce désormais la taille réelle de la collection. (2) total d'épisodes juste pour les séries dont plusieurs entrées AniList partagent la même clé (Tate no Yuusha 50/12, Vinland 48/24…) : les saisons sont cumulées (S1+S2+S3) quand TMDB ne connaît pas la série. (3) placeholder du pseudo sans « (ex. Yaoro) ». (4) boutons Suivis réorganisés : Tout, Prochaine sortie, Sortis, Par jour, Nom.
-- **v103 (11 déc. 2026)** : import AniList dans « Ma collection » — bouton « 📥 Importer depuis AniList » (pseudo gardé en mémoire, « 🔄 Resynchroniser AniList » ensuite) : la liste AniList (anime seulement, `type: ANIME` — ni manga, ni webtoons, ni films) est importée avec la progression (épisodes cochés, répartis par saison ; un « Terminé » sans progression compte comme vu en entier) ; les anime retirés à la main ne reviennent pas, la progression n'est jamais retirée, un seul enregistrement à la fin ; la liste doit être publique, sinon message « pseudo introuvable ou liste privée ».
-- **v102 (11 déc. 2026)** : Suivis — « Prochaine sortie » ne montre plus les épisodes déjà sortis (ils allaient en bas de liste avec un compte à rebours vers la semaine prochaine) ; « Sortis » ne montre que les épisodes sortis (le plus récent d'abord) ; nouveau bouton « 📋 Tout » pour voir tous ses suivis (à venir d'abord, sortis ensuite) ; le n° de l'épisode de la semaine s'affiche sur chaque carte Suivis (« Ép. 12 »).
-- **v101 (11 déc. 2026)** : (1) épisodes manquants dans la fiche — 12 entrées TMDB n'existaient que sous leur clé avec marqueur de saison (« black-clover-s2 ») : ouvert depuis Tendances/recherche, le titre sans marqueur ne trouvait pas les saisons et la saison 1 n'avait aucune liste. Alias sans marqueur ajoutés dans `tmdb.json` (et dans le script d'enrichissement pour les prochaines passes) + repli sur le total AniList quand il n'y a ni saisons TMDB ni n° d'épisode. (2) connexion Google sur téléphone : la fenêtre surgissante est contournée, on passe directement par la redirection Google dans le même onglet, pour ne plus rester bloqué sur la page Firebase « The requested action is invalid ».
-- **v100 (11 déc. 2026)** : note « 🔔 La cloche… » retirée aussi — il n'y a plus de pied de page du tout.
-- **v99 (11 déc. 2026)** : note « Source des données » retirée du bas de la page (elle gênait en descendant), à la demande d'Alix.
-- **v98 (11 déc. 2026)** : coquille d'affichage — la carte de la collection disait « 1 vus » au lieu de « 1 vu » (singulier/pluriel).
-- **v97 (11 déc. 2026)** : correctif du correctif — la migration de la v96 plantait (`snapshots` n'existe pas au niveau du module, seulement en variable locale dans chaque fonction) : la page Collection restait vide et sans statistiques (trouvé par le test visuel de la v96). On passe par `getSnapshots()` comme partout ailleurs.
-- **v96 (11 déc. 2026)** : correctif de la migration de la collection — les marques « Vu jusqu'à » (bouton « ✓ Vu » de la carte) sans épisode coché dans la fiche n'apparaissaient pas dans la collection : l'épisode est désormais reporté dans la carte des épisodes vus, et l'anime rejoint la collection (trouvé par le test visuel de la v95 : FX Senshi n'y figurait pas malgré sa ligne « Vu jusqu'à l'ép. 1 »).
-- **v95 (11 déc. 2026)** : nouvelle page « 📚 Ma collection » (3e bouton de la barre du bas) — les anime vus avec leurs saisons et épisodes (carte avec cover, nombre de saisons et d'épisodes, épisodes vus et barre de progression ; tap = fiche avec « Ma progression »), des statistiques (nombre d'anime, épisodes vus, saisons terminées, barre de progression globale) et une recherche AniList pour ajouter un anime (résultats avec cover, nombre d'épisodes, année et note ; tap = ajout à la collection). Un anime entre dans la collection quand on marque un épisode comme vu ou quand on l'ajoute avec la recherche ; le bouton « ✕ Retirer » l'enlève (les marques d'épisodes restent, et il ne revient pas tout seul). La collection est synchronisée dans le cloud (`prefs.collection`). Limite : la recherche passe par AniList (TMDB ne peut pas être appelé depuis l'appli, la clé reste côté Muse) — les saisons TMDB sont utilisées quand l'anime est dans `tmdb.json`, sinon une seule saison avec le nombre total d'épisodes.
-- **v94 (11 déc. 2026)** : pastilles stables — le gras de la pastille verte élargissait les pastilles et décalait toute la fiche à chaque tap (signalé par Alix sur vidéo) : plus de changement de taille quand on coche (même graisse, largeur minimale fixe, compteur à chiffres tabulaires) et la section « Ma progression » se re-rend seule (le reste de la fiche ne bouge plus) ; saisons de One Piece ajoutées dans `tmdb.json` (23 saisons, S1 61 ép. … S23 25 ép.) et l'enrichissement conserve désormais les entrées hors semaine.
-- **v93 (11 déc. 2026)** : correctifs de la v92 — la fiche ouverte depuis Suivis ne connaissait pas le n° de l'épisode de la semaine (le pseudo passait `episodes: null`), donc la saison en cours n'avait pas de liste d'épisodes (Koori S2) : le pseudo porte maintenant l'épisode de la semaine ; « Vu jusqu'à l'ép. X » est recalculé depuis les épisodes cochés (il avance, recule ou s'efface quand on décoche) au lieu de ne faire qu'avancer ; une marque « Vu jusqu'à » antérieure à la v92 est reportée dans la saison en cours à l'ouverture de la fiche.
-- **v92 (11 déc. 2026)** : « 📺 Ma progression » dans la fiche détail — saisons dépliantes (1..saison en cours, d'après le titre et TMDB), épisodes à cocher un par un (« Ép. 1 », « Ép. 2 »…), bouton « ✓ Toute la saison » par saison ; compteur « X/Y vus » par saison ; état par anime synchronisé dans le cloud (`prefs.watched`) ; cocher dans la fiche fait avancer « Vu jusqu'à l'ép. X » de la carte Suivis (et inversement le bouton « ✓ Vu » de la carte coche l'épisode dans la fiche). Limite connue : TMDB regroupe parfois toute une série en une seule « saison » cumulative (Kusuriya 60 ép., Tokyo Revengers 63 ép.) — ces saisons passées n'ont alors que le bouton « saison vue », sans liste d'épisodes, et la saison en cours liste les épisodes avec les numéros des cartes.
-- **v91 (11 déc. 2026)** : correctif de la v90 — la ligne « Vu jusqu'à l'ép. X » n'apparaissait qu'après rechargement (le dernier épisode vu était enregistré après le re-rendu de la liste). Ordre corrigé : on enregistre le dernier épisode vu avant de re-rendre, la ligne s'affiche tout de suite.
-- **v90 (11 déc. 2026)** : « Vu jusqu'à l'ép. X » sur chaque carte Suivis — quand on marque l'épisode de la semaine comme vu, son numéro est retenu (synchro cloud `prefs.lastSeen`, n'avance que vers l'avant) et reste affiché même la semaine suivante, pour savoir quel épisode on a regardé en dernier.
-- **v89 (11 déc. 2026)** : bouton « ✓ Vu » sur chaque carte Suivis — marque l'épisode de la semaine comme vu (carte estompée, bouton vert, le texte « ✅ Épisode sorti » reste visible) ; clé = identifiant du suivi + n° d'épisode + date/heure de diffusion de la semaine, la marque expire donc toute seule à l'épisode suivant ; état synchronisé dans le cloud comme les cloches.
-- **v88 (10 déc. 2026)** : rappel 15 min avant la sortie (réglage dans Paramètres, activé par défaut ; le robot envoie « Ép. X · sort dans ~15 min (HH:MM) » dans une fenêtre 13–30 min avant, anti-doublon propre) ; notifications coupables par anime (petite cloche 🔔/🔕 sur chaque suivi, synchronisée dans le cloud) avec « Tout couper / Tout activer » en haut de Suivis. Robot : auto-test 34/34.
-- **v87 (10 déc. 2026)** : correctif de la v86 — la photo en haut à droite était devenue un ovale (le bouton a une largeur auto, l'avatar en 100% prenait la largeur naturelle de l'image, 128 px). Tailles fixes partout : bouton 44 px, avatar 44 px, photo bien ronde et remplie.
-- **v86 (10 déc. 2026)** : la photo de profil remplit tout le rond du bouton en haut à droite (plus d'anneau de 2 px autour : l'avatar fait 44 px, toute la taille du bouton, sans bordure).
-- **v85 (10 déc. 2026)** : liens Plex directs sur la page de l'anime quand Plex le connaît (`plex.json`, 13/63 titres de la semaine — les autres gardent la recherche Plex) ; photo de profil bien ronde en haut à droite (l'image n'était pas limitée à la taille du bouton) ; couleurs Blanc et Noir dans Personnalisation (texte sur accent adapté, palette neutre sans teinte pour le gris).
-- **v84 (10 déc. 2026)** : page « À propos » séparée (le texte sort des Paramètres) ; bouton engrenage retiré de l'en-tête — tout passe par le menu du profil (Paramètres, Personnalisation, À propos, Mon profil) ; la vue Paramètres reste une page à part.
-- **v83 (10 déc. 2026)** : profil réparé — la ligne « Nom affiché » ne serre plus le texte (retour à la ligne, contrôles en dessous), le menu ne montre plus « Se connecter » quand on est connecté (règle `[hidden]` qui gagne sur les `display` en CSS — c'est aussi ce qui laissait le formulaire e-mail visible quand on était connecté), photo de profil changeable (tape sur la photo, image recadrée en 128 px et synchronisée dans le cloud, bouton « Retirer ma photo »).
-- **v82 (10 déc. 2026)** : mise en page ordinateur plus large (colonne 1200 px, 4 cartes par ligne, logo plus grand, fiche détail en fenêtre centrée) ; bouton « Se connecter » et profil modifiable (nom affiché) en haut à droite, avec menu déroulant (Mon profil, Paramètres, Personnalisation, Se déconnecter) sur téléphone et ordinateur ; la couleur passe dans la nouvelle vue Personnalisation, le compte dans la vue Profil ; barres de défilement fines et assorties au thème (plus de grosse barre blanche sous Tendances et dans Suivis).
+Quand un épisode d'un anime suivi sort, YumeCal envoie une notification push (même appli fermée) : Firebase Cloud Messaging + un robot GitHub Actions qui vérifie les sorties toutes les 15 minutes. Active-les avec la cloche 🔔 ou dans Paramètres. Le rappel 15 min avant est activé par défaut ; la cloche 🔕 sur chaque suivi coupe les notifications pour cet anime seulement.
 
-## Fichiers
+## 📊 D'où viennent les données
 
-- `index.html` — page principale
-- `app.js` — récupération des données, suivis, recherche, filtres
-- `styles.css` — interface sombre, mobile d'abord
-- `manifest.json` — PWA, avec icônes PNG 192 et 512 (`assets/icons/`)
-- `assets/icons/icon-192.png`, `assets/icons/icon-512.png` — icône de l'appli (lune + calendrier)
-- `sw.js` — service worker (cache de l'appli, pas des données)
-- `firebase-messaging-sw.js` — service worker Firebase Cloud Messaging (notifications push en arrière-plan)
-- `.github/workflows/notify-releases.yml` — robot GitHub Actions : envoi des notifications toutes les 15 min
-- `.github/scripts/notify.js` (+ `package.json`, `package-lock.json`) — script du robot (sorties du jour, suivis Firestore, envoi FCM, anti-doublon)
-- `data.json` — données enregistrées (référence quand elles sont fraîches, repli si l'API ne répond pas)
+- **Sorties de la semaine** : relevé hebdomadaire (`data.json`, avec la langue VF / VOSTFR / Multi), puis l'API AniList quand il est périmé.
+- **Résumés & saisons** : TMDB, préparés côté serveur et livrés dans `tmdb.json` (résumés officiels en français).
+- **Recommandations & recherche** : AniList. **Covers** : jamais d'Adkami — TMDB, AniList et les autres sources vérifiées.
 
-## Activer le site (GitHub Pages)
+## 🛠️ Technique
 
-Settings → Pages → Source : « Deploy from a branch », branche `main`, dossier `/ (root)`.
+HTML / CSS / JS (aucun framework), PWA avec service worker, Firebase (Auth + Firestore + Cloud Messaging), GitHub Actions pour les notifications, GitHub Pages pour l'hébergement. Les données sont dans `data.json`, `tmdb.json` et `plex.json`.
+
+## 🆕 Nouveautés
+
+- **v111 (11 déc. 2026)** — correctif du regroupement des arcs : les marques déplacées sont bien enregistrées.
+- **v110 (11 déc. 2026)** — les arcs « Seiya Kessen-hen » et « Tenjiku-hen » sont regroupés avec Tokyo Revengers (une seule carte, 4 saisons).
+- **v109 (11 déc. 2026)** — les marques utilisent la clé de base de la série : plus de carte « Tokyo Revengers S4 » survivante ni de marque comptée deux fois.
+- **v108 (11 déc. 2026)** — titres sans « : » restant, fusion des saisons sans double comptage.
+- **v107 (11 déc. 2026)** — anti-doublons dans les Suivis (un anime suivi depuis l'agenda et depuis les Tendances est reconnu), titres « S2 » / « II »… regroupés avec leur série.
+- **v106 (11 déc. 2026)** — les titres « 2nd Season » / « 3rd Season »… sont regroupés avec leur série.
+
+Historique complet dans les commits.
+
+---
+
+<p align="center">
+  <a href="https://mikey1234552525.github.io/agenda-anime/">▶ Ouvrir YumeCal</a> · Yume = rêve 🌙
+</p>
