@@ -49,7 +49,7 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v109 — toute l'appli en français ou en anglais (sauf les titres des anime), les marques faites dans une fiche utilisent la clé de base de la série (plus de carte « Tokyo Revengers S4 » survivante ni de marque comptée deux fois) ; titres de collection sans « : » restant (« Fruits Basket: » devient « Fruits Basket »), fusion des saisons sans double comptage quand une série est en une seule saison cumulative chez TMDB ; plus de doublons dans les suivis : un anime suivi depuis l'agenda et depuis les Tendances est reconnu comme déjà suivi, et les suivis en double sont signalés en haut de la liste ; les titres « S2 », « Season 2 », « II »… sont regroupés avec leur série ; la fiche d'une série regroupée affiche les bons compteurs (épisode cumulé) et retrouve les épisodes vus quelle que soit la langue du titre ; les titres « 2nd Season » / « 3rd Season »… sont regroupés avec leur série (la fiche de la saison 2 affiche les saisons 1 et 2), fiche détail avec les vraies saisons même quand elles viennent de l'import AniList (plus seulement TMDB), total d'épisodes corrigé quand deux entrées AniList partagent le même titre, import AniList encore plus fiable (3 tentatives), import AniList avec le total d'épisodes juste quand une série a plusieurs saisons, boutons Suivis réorganisés (Tout, Prochaine sortie, Sortis, Par jour, Nom), import de ta liste AniList dans « Ma collection » (anime seulement, avec ta progression), tri « Prochaine sortie » sans les épisodes déjà sortis, bouton « Tout » pour voir tous ses suivis, n° de l'épisode à venir sur les cartes Suivis, nouvelle page « Ma collection » : les anime vus avec leurs saisons et épisodes, des statistiques (nombre d'anime, épisodes vus, saisons terminées) et une recherche pour ajouter un anime (AniList, avec sa cover), progression par saison et épisode dans la fiche (saisons dépliantes, épisodes à cocher, saison vue d'un bloc), marquer un épisode comme vu et voir le dernier épisode vu sur la carte, rappel 15 min avant la sortie, notifications coupées par anime avec tout couper / tout activer, photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v110 — toute l'appli en français ou en anglais (sauf les titres des anime), les arcs « Seiya Kessen-hen » et « Tenjiku-hen » sont regroupés avec Tokyo Revengers (une seule carte, 4 saisons, la marque cumulative ép. 61 devient l'ép. 11 de la saison 4) ; les marques faites dans une fiche utilisent la clé de base de la série (plus de carte « Tokyo Revengers S4 » survivante ni de marque comptée deux fois) ; titres de collection sans « : » restant (« Fruits Basket: » devient « Fruits Basket »), fusion des saisons sans double comptage quand une série est en une seule saison cumulative chez TMDB ; plus de doublons dans les suivis : un anime suivi depuis l'agenda et depuis les Tendances est reconnu comme déjà suivi, et les suivis en double sont signalés en haut de la liste ; les titres « S2 », « Season 2 », « II »… sont regroupés avec leur série ; la fiche d'une série regroupée affiche les bons compteurs (épisode cumulé) et retrouve les épisodes vus quelle que soit la langue du titre ; les titres « 2nd Season » / « 3rd Season »… sont regroupés avec leur série (la fiche de la saison 2 affiche les saisons 1 et 2), fiche détail avec les vraies saisons même quand elles viennent de l'import AniList (plus seulement TMDB), total d'épisodes corrigé quand deux entrées AniList partagent le même titre, import AniList encore plus fiable (3 tentatives), import AniList avec le total d'épisodes juste quand une série a plusieurs saisons, boutons Suivis réorganisés (Tout, Prochaine sortie, Sortis, Par jour, Nom), import de ta liste AniList dans « Ma collection » (anime seulement, avec ta progression), tri « Prochaine sortie » sans les épisodes déjà sortis, bouton « Tout » pour voir tous ses suivis, n° de l'épisode à venir sur les cartes Suivis, nouvelle page « Ma collection » : les anime vus avec leurs saisons et épisodes, des statistiques (nombre d'anime, épisodes vus, saisons terminées) et une recherche pour ajouter un anime (AniList, avec sa cover), progression par saison et épisode dans la fiche (saisons dépliantes, épisodes à cocher, saison vue d'un bloc), marquer un épisode comme vu et voir le dernier épisode vu sur la carte, rappel 15 min avant la sortie, notifications coupées par anime avec tout couper / tout activer, photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
@@ -133,7 +133,7 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v109 — the whole app in French or English (except anime titles), marks made in a sheet now use the series’ base key (no more surviving “Tokyo Revengers S4” card or double-counted mark); collection titles without a leftover “:” (“Fruits Basket:” becomes “Fruits Basket”), season merging without double counting when a series is a single cumulative season on TMDB; no more duplicate follows: an anime followed from the schedule and from Trends is recognised as already followed, and duplicate follows are flagged at the top of the list; “S2”, “Season 2”, “II”… titles are grouped with their series; a grouped series’ sheet shows the right counters (cumulative episode) and finds watched episodes whatever the title language; “2nd Season” / “3rd Season”… titles are grouped with their series (the season 2 sheet shows seasons 1 and 2), detail sheet with the real seasons even when they come from the AniList import (not only TMDB), episode total fixed when two AniList entries share the same title, sturdier AniList import (3 attempts), import with the right episode total for multi-season series, Following sort buttons reordered (All, Next release, Aired, By day, Name), import your AniList list into “My collection” (anime only, with your progress), “Next release” sort without already-aired episodes, “All” button to see all followed anime, upcoming episode number on Following cards, new “My collection” page: watched anime with their seasons and episodes, stats (anime count, episodes seen, seasons finished) and a search to add an anime (AniList, with its cover), per-season and per-episode progress in the detail sheet (expandable seasons, episodes to check off, whole-season toggle), mark an episode as seen and see the last seen episode on the card, reminder 15 min before airing, per-anime notification mute with mute/unmute all, profile photo properly round at the top right (44 px, neither oval nor ring), direct Plex links to the show page when Plex knows it, White and Black colors in Personalization, separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v110 — the whole app in French or English (except anime titles), the “Seiya Kessen-hen” and “Tenjiku-hen” arcs are grouped with Tokyo Revengers (one card, 4 seasons, the cumulative ep. 61 mark becomes ep. 11 of season 4); marks made in a sheet now use the series’ base key (no more surviving “Tokyo Revengers S4” card or double-counted mark); collection titles without a leftover “:” (“Fruits Basket:” becomes “Fruits Basket”), season merging without double counting when a series is a single cumulative season on TMDB; no more duplicate follows: an anime followed from the schedule and from Trends is recognised as already followed, and duplicate follows are flagged at the top of the list; “S2”, “Season 2”, “II”… titles are grouped with their series; a grouped series’ sheet shows the right counters (cumulative episode) and finds watched episodes whatever the title language; “2nd Season” / “3rd Season”… titles are grouped with their series (the season 2 sheet shows seasons 1 and 2), detail sheet with the real seasons even when they come from the AniList import (not only TMDB), episode total fixed when two AniList entries share the same title, sturdier AniList import (3 attempts), import with the right episode total for multi-season series, Following sort buttons reordered (All, Next release, Aired, By day, Name), import your AniList list into “My collection” (anime only, with your progress), “Next release” sort without already-aired episodes, “All” button to see all followed anime, upcoming episode number on Following cards, new “My collection” page: watched anime with their seasons and episodes, stats (anime count, episodes seen, seasons finished) and a search to add an anime (AniList, with its cover), per-season and per-episode progress in the detail sheet (expandable seasons, episodes to check off, whole-season toggle), mark an episode as seen and see the last seen episode on the card, reminder 15 min before airing, per-anime notification mute with mute/unmute all, profile photo properly round at the top right (44 px, neither oval nor ring), direct Plex links to the show page when Plex knows it, White and Black colors in Personalization, separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
@@ -645,7 +645,9 @@ function getWatched() {
 // par la migration à chaque affichage — d'où la carte « Tokyo Revengers
 // S4 » survivante et la marque comptée deux fois.
 function showKeyFor(anime) {
-  return dupKeyFor((anime && (anime.title_english || anime.title)) || '');
+  const title = (anime && (anime.title_english || anime.title)) || '';
+  const arc = arcAliasFor(title);
+  return arc ? arc.base : dupKeyFor(title);
 }
 const ANILIST_IMPORT_QUERY = 'query ($name: String) { MediaListCollection(userName: $name, type: ANIME, status_in: [CURRENT, COMPLETED, PAUSED]) { lists { entries { progress status media { id title { romaji english native } coverImage { large } episodes format } } } } }';
 // Décrit ce que l'import AniList ferait d'une entrée, sans rien écrire :
@@ -661,7 +663,8 @@ function buildAnilistImport(entry, seasonsFor) {
   // est retiré par cleanTitleForSearch) et changerait la clé de collection.
   const title = (m.title && (m.title.romaji || m.title.english)) || '';
   if (!title) return null;
-  const slug = dupKeyFor(title);
+  const arc = arcAliasFor(title);
+  const slug = arc ? arc.base : dupKeyFor(title);
   if (!slug) return null;
   const totalEps = m.episodes != null ? Number(m.episodes) : null;
   let p = Number(entry.progress) || 0;
@@ -692,7 +695,7 @@ function buildAnilistImport(entry, seasonsFor) {
   return {
     slug,
     marker,
-    title: baseTitleFor(title),
+    title: arc ? arc.baseTitle : baseTitleFor(title),
     cover: (m.coverImage && m.coverImage.large) || '',
     anilistId: m.id || null,
     totalEps,
@@ -1065,6 +1068,75 @@ function migrateOrdinalSeasonKeys() {
     scheduleCloudSave();
   }
 }
+// Regroupement des arcs AniList sous leur série (v110) : les entrées
+// « Tokyo Revengers: Seiya Kessen-hen » (saison 2) et « Tenjiku-hen »
+// (saison 3) sont fusionnées dans « Tokyo Revengers ». Leurs marques,
+// stockées en saison 1 (l'import ne connaissait pas le n° de saison),
+// sont déplacées dans leur saison ; les marques cumulatives de la
+// saison 4 (ex. ép. 61 stocké tel quel) sont converties en n° relatif
+// grâce au découpage détaillé de tmdb.json (S1 24 + S2 13 + S3 13 = 50,
+// donc ép. 61 -> ép. 11 de la saison 4). Idempotente : sans entrée
+// d'arc, ne fait rien (la conversion ne retouche pas une marque déjà
+// relative).
+function migrateSeriesArcs() {
+  const watched = getWatched();
+  const coll = getCollection();
+  let changed = false;
+  for (const [arcSlug, arc] of Object.entries(SERIES_ARC_ALIASES)) {
+    const baseEntry = coll[arc.base];
+    const arcEntry = coll[arcSlug];
+    if (arcEntry) {
+      if (!baseEntry) {
+        // Pas d'entrée de base : l'arc devient l'entrée de base.
+        arcEntry.title = arc.baseTitle;
+        coll[arc.base] = arcEntry;
+        delete coll[arcSlug];
+        changed = true;
+      } else {
+        // Fusion des saisons : le découpage détaillé est préféré.
+        const detailed = tmdbSeasonsFor(baseEntry.title);
+        if (detailed && detailed.length > 1) {
+          baseEntry.seasons = detailed;
+          baseEntry.totalEps = detailed.reduce((a, x) => a + (x.eps || 0), 0);
+        }
+        delete coll[arcSlug];
+        changed = true;
+      }
+    }
+    // Marques de l'arc (saison 1) -> saison de l'arc sous la clé de base.
+    const arcMarks = watched[arcSlug];
+    if (arcMarks) {
+      const baseMarks = watched[arc.base] || (watched[arc.base] = {});
+      for (const [sNo, eps] of Object.entries(arcMarks)) {
+        const target = (Number(sNo) === 1) ? arc.season : Number(sNo);
+        const cur = baseMarks[target] || (baseMarks[target] = []);
+        for (const ep of eps || []) {
+          if (typeof ep === 'number' && ep > 0 && !cur.includes(ep)) cur.push(ep);
+        }
+        if (cur.length) cur.sort((a, b) => a - b);
+      }
+      delete watched[arcSlug];
+      changed = true;
+    }
+  }
+  // Conversion des marques cumulatives de la saison 4 de Tokyo
+  // Revengers (ép. 61 = 11e de la saison 4) en n° relatif.
+  const tr = coll['tokyo-revengers'];
+  const trSeasons = tr && tmdbSeasonsFor(tr.title);
+  if (tr && trSeasons && trSeasons.length > 1) {
+    const s4 = trSeasons.find((x) => x.n === 4);
+    const offset = trSeasons.filter((x) => x.n < 4).reduce((a, x) => a + (x.eps || 0), 0);
+    const marks = watched['tokyo-revengers'];
+    if (s4 && s4.eps != null && marks && Array.isArray(marks[4])) {
+      const fixed = marks[4].map((ep) => (typeof ep === 'number' && ep > s4.eps ? ep - offset : ep));
+      if (JSON.stringify(fixed) !== JSON.stringify(marks[4])) {
+        marks[4] = Array.from(new Set(fixed)).filter((n) => typeof n === 'number' && n > 0).sort((a, b) => a - b);
+        changed = true;
+      }
+    }
+  }
+  if (changed) saveCollection(coll);
+}
 function migrateWatchedToCollection() {
   // D'abord, les marques « Vu jusqu'à » (v90) : l'épisode vu est reporté
   // dans la carte des épisodes (v96), sinon un anime marqué seulement avec
@@ -1082,7 +1154,7 @@ function migrateWatchedToCollection() {
     if (!title) continue;
     const slug = showKeyFor({ title });
     if (getRemovedCollection().includes(slug)) continue;
-    const prog = resolveSeasons(item || { title, episodes: Number(ep) }, tmdbSeasonsFor(title));
+    const prog = resolveSeasons(item || { title, episodes: Number(ep) }, tmdbSeasonsFor(title) || tmdbSeasonsFor(baseTitleFor(title)));
     if (prog.currentEp != null) {
       const rel = Number(ep) - prog.currentOffset;
       const cur = prog.seasons.find((x) => x.n === prog.currentSeason);
@@ -1331,10 +1403,28 @@ function baseTitleFor(title) {
 function dupKeyFor(title) {
   return slugify(baseTitleFor(title));
 }
+// Arcs listés séparément sur AniList mais qui sont des saisons de la
+// même série (v110) : regroupés sous la clé de base, avec leur n° de
+// saison. Ex. « Tokyo Revengers: Seiya Kessen-hen » (saison 2) et
+// « Tenjiku-hen » (saison 3) rejoignent « Tokyo Revengers » (saison 1
+// + « S4 » = saison 4). Table explicite : un titre « : <sous-titre> »
+// n'est pas toujours une saison (ex. « Fruits Basket: The Final » est
+// bien une saison, mais un sous-titre peut aussi être un film ou un
+// spin-off), donc on ne devine pas, on liste.
+const SERIES_ARC_ALIASES = {
+  'tokyo-revengers-seiya-kessen-hen': { base: 'tokyo-revengers', baseTitle: 'Tokyo Revengers', season: 2 },
+  'tokyo-revengers-tenjiku-hen': { base: 'tokyo-revengers', baseTitle: 'Tokyo Revengers', season: 3 },
+};
+function arcAliasFor(title) {
+  const k = dupKeyFor(title || '');
+  return (k && SERIES_ARC_ALIASES[k]) || null;
+}
 
 // Numéro de saison dans un titre : « (saison 2) », « S2 », « season 2 ».
 function parseSeasonFromTitle(title) {
   const t = String(title || '');
+  const arc = arcAliasFor(t);
+  if (arc) return arc.season;
   const m = /\(\s*saison\s+(\d+)\s*\)\s*$/i.exec(t)
     || /\s+saison\s+(\d+)\s*$/i.exec(t)
     || /\s+S(\d+)\s*$/i.exec(t)
@@ -1524,14 +1614,17 @@ async function loadBakedTmdbMap() {
 }
 // Saisons TMDB d'un anime [{n, eps, air}] ou null (tmdb.json, v92).
 function tmdbSeasonsFor(title) {
-  const entry = bakedTmdbMap && bakedTmdbMap[slugify(cleanTitleForSearch(title || ''))];
+  const arc = arcAliasFor(title || '');
+  const key = arc ? arc.base : slugify(cleanTitleForSearch(title || ''));
+  const entry = bakedTmdbMap && bakedTmdbMap[key];
   return (entry && Array.isArray(entry.seasons) && entry.seasons.length) ? entry.seasons : null;
 }
 async function fetchBakedTmdb(searchTitle) {
   try {
     const map = await loadBakedTmdbMap();
     if (!map) return null;
-    const entry = map[slugify(searchTitle || '')];
+    const arc = arcAliasFor(searchTitle || '');
+    const entry = map[arc ? arc.base : slugify(searchTitle || '')];
     if (!entry || !entry.text) return null;
     return { text: entry.text, lang: entry.lang || getSummaryLang() };
   } catch (_) {
@@ -3254,6 +3347,7 @@ function renderCollection() {
   if (!collectionListEl) return;
   refreshAnilistImportBtn();
   migrateOrdinalSeasonKeys();
+  migrateSeriesArcs();
   migrateWatchedToCollection();
   const entries = getCollection();
   const stats = collectionStats();
