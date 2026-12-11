@@ -47,7 +47,7 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v92 — toute l'appli en français ou en anglais (sauf les titres des anime), progression par saison et épisode dans la fiche (saisons dépliantes, épisodes à cocher, saison vue d'un bloc), marquer un épisode comme vu et voir le dernier épisode vu sur la carte, rappel 15 min avant la sortie, notifications coupées par anime avec tout couper / tout activer, photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v93 — toute l'appli en français ou en anglais (sauf les titres des anime), progression par saison et épisode dans la fiche (saisons dépliantes, épisodes à cocher, saison vue d'un bloc), marquer un épisode comme vu et voir le dernier épisode vu sur la carte, rappel 15 min avant la sortie, notifications coupées par anime avec tout couper / tout activer, photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Source des données : sorties de la semaine récupérées automatiquement via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
     footerP2: "🔔 La cloche en haut active ou coupe les notifications push.",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
@@ -129,7 +129,7 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v92 — the whole app in French or English (except anime titles), per-season and per-episode progress in the detail sheet (expandable seasons, episodes to check off, whole-season toggle), mark an episode as seen and see the last seen episode on the card, reminder 15 min before airing, per-anime notification mute with mute/unmute all, profile photo properly round at the top right (44 px, neither oval nor ring), direct Plex links to the show page when Plex knows it, White and Black colors in Personalization, separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v93 — the whole app in French or English (except anime titles), per-season and per-episode progress in the detail sheet (expandable seasons, episodes to check off, whole-season toggle), mark an episode as seen and see the last seen episode on the card, reminder 15 min before airing, per-anime notification mute with mute/unmute all, profile photo properly round at the top right (44 px, neither oval nor ring), direct Plex links to the show page when Plex knows it, White and Black colors in Personalization, separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Data source: this week's releases fetched automatically via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
     footerP2: "🔔 The bell at the top turns push notifications on or off.",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
@@ -573,6 +573,27 @@ function setLastSeen(id, ep) {
   const prev = map[String(id)];
   if (typeof prev === 'number' && prev >= ep) return;
   map[String(id)] = ep;
+  try { localStorage.setItem(LAST_SEEN_KEY, JSON.stringify(map)); } catch { /* stockage indisponible */ }
+  scheduleCloudSave();
+}
+function clearLastSeen(id) {
+  const map = getLastSeen();
+  if (!(String(id) in map)) return;
+  delete map[String(id)];
+  try { localStorage.setItem(LAST_SEEN_KEY, JSON.stringify(map)); } catch { /* stockage indisponible */ }
+  scheduleCloudSave();
+}
+// Recalcule « Vu jusqu'à l'ép. X » depuis la carte des épisodes vus
+// (v93) : la ligne reflète le plus grand épisode vu de la saison en cours,
+// et disparaît quand on décoche tout (avant, elle ne faisait qu'avancer
+// et ne pouvait plus s'effacer).
+function recomputeLastSeen(id, prog, showKey) {
+  const seenList = watchedEps(showKey, prog.currentSeason).filter((x) => x > 0);
+  if (!seenList.length) { clearLastSeen(id); return; }
+  const maxRel = Math.max.apply(null, seenList);
+  const n = appEpNumber(prog, prog.currentSeason, maxRel);
+  const map = getLastSeen();
+  map[String(id)] = n;
   try { localStorage.setItem(LAST_SEEN_KEY, JSON.stringify(map)); } catch { /* stockage indisponible */ }
   scheduleCloudSave();
 }
@@ -2496,10 +2517,19 @@ function renderFollowedSection() {
       const next = !isEpisodeSeen(seenKey);
       if (weekEp != null) {
         // La fiche « Ma progression » (v92) partage la même marque :
-        // l'épisode de la semaine est coché/décoché dans sa saison.
+        // l'épisode de la semaine est coché/décoché dans sa saison, et la
+        // ligne « Vu jusqu'à » est recalculée (v93) : elle s'efface quand
+        // on décoche tout.
         const prog = resolveSeasons(weekHit || { title: info.title, episodes: weekEp }, tmdbSeasonsFor(info.title));
-        if (prog.currentEp != null) setEpWatched(showKeyFor({ title: info.title }), prog.currentSeason, prog.currentEp, next);
-        if (next) setLastSeen(id, weekEp);
+        const showKey = showKeyFor({ title: info.title });
+        if (prog.currentEp != null) {
+          setEpWatched(showKey, prog.currentSeason, prog.currentEp, next);
+          recomputeLastSeen(id, prog, showKey);
+        } else if (next) {
+          setLastSeen(id, weekEp);
+        } else if (lastSeenEp(id) === weekEp) {
+          clearLastSeen(id);
+        }
       }
       setEpisodeSeen(seenKey, next);
     });
@@ -2512,7 +2542,10 @@ function renderFollowedSection() {
         title_english: info.title,
         images: { jpg: { image_url: info.image || '' } },
         broadcast: { time: airTime },
-        episodes: null,
+        // N° de l'épisode de la semaine (v93) : sans lui, la fiche ne
+        // connaît pas l'épisode en cours et la saison en cours n'a pas
+        // de liste d'épisodes (bug v92 sur Koori).
+        episodes: weekEp,
         genres: [],
         synopsis: '',
         url: info.url || '',
@@ -2930,6 +2963,19 @@ function progressHtml(anime) {
   const key = showKeyFor(anime);
   const prog = resolveSeasons(anime, tmdbSeasonsFor((anime && (anime.title_english || anime.title)) || ''));
   if (detailProgressKey !== key) { detailProgressKey = key; detailProgressOpen = prog.currentSeason; }
+  // Migration v90 -> v92 : une marque « Vu jusqu'à » antérieure (sans
+  // entrée dans la carte des épisodes) est reportée dans la saison en
+  // cours, pour que la fiche et la carte disent la même chose.
+  if (isFollowedItem(anime)) {
+    const last = lastSeenEp(anime.mal_id);
+    const cur = prog.seasons.find((x) => x.n === prog.currentSeason);
+    if (last != null && cur && cur.eps != null) {
+      const rel = last - (prog.currentOffset || 0);
+      if (rel >= 1 && rel <= cur.eps && !isEpWatched(key, prog.currentSeason, rel)) {
+        setEpWatched(key, prog.currentSeason, rel, true);
+      }
+    }
+  }
   const rows = prog.seasons.map((sn) => {
     const eps = sn.eps;
     const seenList = watchedEps(key, sn.n);
@@ -3052,13 +3098,9 @@ function renderDetailSheet() {
         const ep = Number(b.getAttribute('data-prog-ep'));
         const next = !isEpWatched(key, n, ep);
         setEpWatched(key, n, ep, next);
-        // Si c'est la saison en cours et qu'on vient d'avancer, la carte
-        // Suivis « Vu jusqu'à l'ép. X » avance aussi (n° des cartes).
-        if (next && isFollowedItem(anime) && n === prog.currentSeason) {
-          const seenList = watchedEps(key, n).filter((x) => x > 0);
-          const maxRel = seenList.length ? Math.max.apply(null, seenList) : 0;
-          if (maxRel > 0) setLastSeen(anime.mal_id, appEpNumber(prog, n, maxRel));
-        }
+        // La carte Suivis « Vu jusqu'à l'ép. X » suit (v93) : elle avance
+        // quand on coche, recule ou s'efface quand on décoche.
+        if (isFollowedItem(anime) && n === prog.currentSeason) recomputeLastSeen(anime.mal_id, prog, key);
         renderDetailSheet();
       });
     });
@@ -3069,9 +3111,7 @@ function renderDetailSheet() {
         const count = countAttr ? Number(countAttr) : null;
         const wasAll = isSeasonWatched(key, n, count);
         setSeasonWatched(key, n, count, !wasAll);
-        if (!wasAll && isFollowedItem(anime) && n === prog.currentSeason && count != null) {
-          setLastSeen(anime.mal_id, appEpNumber(prog, n, count));
-        }
+        if (isFollowedItem(anime) && n === prog.currentSeason && count != null) recomputeLastSeen(anime.mal_id, prog, key);
         renderDetailSheet();
       });
     });
