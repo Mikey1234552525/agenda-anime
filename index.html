@@ -21,7 +21,7 @@
 <title>YumeCal</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=94">
+<link rel="stylesheet" href="styles.css?v=95">
 </head>
 <body>
 <header class="header">
@@ -104,6 +104,20 @@
       <div id="recsRow" class="trend-row"></div>
       <p id="recsLoading" class="empty" hidden data-i18n="recsLoading">Recommandations en cours…</p>
     </section>
+  </section>
+  </div>
+
+  <div id="collectionView" hidden>
+  <section class="collection-section">
+    <h2 data-i18n="collectionH2">📚 Ma collection</h2>
+    <div id="collectionStats" class="collection-stats"></div>
+    <div class="collection-search">
+      <input id="collectionSearchInput" class="collection-search-input" type="search" autocomplete="off" data-i18n-placeholder="collectionSearchPh" placeholder="Rechercher un anime à ajouter…">
+      <p id="collectionSearchStatus" class="empty" hidden></p>
+      <ul id="collectionSearchResults" class="collection-search-results"></ul>
+    </div>
+    <ul id="collectionList" class="followed-list"></ul>
+    <p id="collectionEmpty" class="empty" hidden data-i18n="collectionEmpty">Aucun anime dans ta collection pour l'instant. Marque des épisodes comme vus dans une fiche, ou ajoute un anime avec la recherche ci-dessus.</p>
   </section>
   </div>
 
@@ -199,7 +213,7 @@
   <section class="settings-section">
     <h2 data-i18n="aboutH2">ℹ️ À propos</h2>
     <div class="setting-row">
-      <div class="setting-text"><h3 data-i18n="aboutH3">ℹ️ À propos</h3><p data-i18n-html="aboutP">YumeCal v94 — toute l'appli en français ou en anglais (sauf les titres des anime), progression par saison et épisode dans la fiche (saisons dépliantes, épisodes à cocher, saison vue d'un bloc), marquer un épisode comme vu et voir le dernier épisode vu sur la carte, rappel 15 min avant la sortie, notifications coupées par anime avec tout couper / tout activer, photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+      <div class="setting-text"><h3 data-i18n="aboutH3">ℹ️ À propos</h3><p data-i18n-html="aboutP">YumeCal v95 — toute l'appli en français ou en anglais (sauf les titres des anime), nouvelle page « Ma collection » : les anime vus avec leurs saisons et épisodes, des statistiques (nombre d'anime, épisodes vus, saisons terminées) et une recherche pour ajouter un anime (AniList, avec sa cover), progression par saison et épisode dans la fiche (saisons dépliantes, épisodes à cocher, saison vue d'un bloc), marquer un épisode comme vu et voir le dernier épisode vu sur la carte, rappel 15 min avant la sortie, notifications coupées par anime avec tout couper / tout activer, photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
     </div>
   </section>
   </div>
@@ -208,6 +222,7 @@
 <nav class="bottom-nav" aria-label="Navigation principale" data-i18n-aria="bottomNavAria">
   <button id="navHome" type="button" class="active" aria-label="Agenda" data-i18n-aria="navHomeAria"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg></button>
   <button id="navSuivis" type="button" aria-label="Mes suivis" data-i18n-aria="navSuivisAria"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L5.8 21l1.6-7L2 9.2l7.1-.6L12 2z"/></svg></button>
+  <button id="navCollection" type="button" aria-label="Ma collection" data-i18n-aria="navCollectionAria"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 2h12a2 2 0 0 1 2 2v18l-8-5-8 5V4a2 2 0 0 1 2-2z"/></svg></button>
 </nav>
 
 <button id="topBtn" class="top-btn" type="button" aria-label="Remonter en haut" data-i18n-aria="topBtnAria">↑</button>
@@ -222,6 +237,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
-<script src="app.js?v=94"></script>
+<script src="app.js?v=95"></script>
 </body>
 </html>

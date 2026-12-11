@@ -223,6 +223,20 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 .prog-ep.seen { background: var(--ok); border-color: var(--ok); color: #fff; }
 .prog-all { margin: 4px 12px 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; align-self: flex-start; }
 
+.collection-stats { margin: 4px 0 12px; }
+.collection-stats-row { display: flex; gap: 8px; }
+.collection-stat { flex: 1; text-align: center; border: 1px solid var(--border); border-radius: 12px; padding: 10px 4px; }
+.collection-stat b { display: block; font-size: 1.4rem; color: var(--accent2); }
+.collection-stat span { color: var(--muted); font-size: 0.85em; }
+.collection-bar { display: block; height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; margin-top: 8px; }
+.collection-bar > span { display: block; height: 100%; background: var(--ok); border-radius: 999px; }
+.collection-search { margin: 4px 0 12px; }
+.collection-search-input { width: 100%; box-sizing: border-box; padding: 11px 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-card); color: var(--text); font-size: 1rem; }
+.collection-search-results { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.collection-search-result { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; background: transparent; border: 1px solid var(--border); border-radius: 12px; padding: 8px; color: var(--text); font: inherit; cursor: pointer; }
+.collection-search-result img { width: 40px; height: 56px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+.collection-search-result small { color: var(--muted); }
+
 .last-seen {
   color: var(--ok);
   font-weight: 700;
