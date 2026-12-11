@@ -49,7 +49,7 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v105 — toute l'appli en français ou en anglais (sauf les titres des anime), fiche détail avec les vraies saisons même quand elles viennent de l'import AniList (plus seulement TMDB), total d'épisodes corrigé quand deux entrées AniList partagent le même titre, import AniList encore plus fiable (3 tentatives), import AniList avec le total d'épisodes juste quand une série a plusieurs saisons, boutons Suivis réorganisés (Tout, Prochaine sortie, Sortis, Par jour, Nom), import de ta liste AniList dans « Ma collection » (anime seulement, avec ta progression), tri « Prochaine sortie » sans les épisodes déjà sortis, bouton « Tout » pour voir tous ses suivis, n° de l'épisode à venir sur les cartes Suivis, nouvelle page « Ma collection » : les anime vus avec leurs saisons et épisodes, des statistiques (nombre d'anime, épisodes vus, saisons terminées) et une recherche pour ajouter un anime (AniList, avec sa cover), progression par saison et épisode dans la fiche (saisons dépliantes, épisodes à cocher, saison vue d'un bloc), marquer un épisode comme vu et voir le dernier épisode vu sur la carte, rappel 15 min avant la sortie, notifications coupées par anime avec tout couper / tout activer, photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v106 — toute l'appli en français ou en anglais (sauf les titres des anime), les titres « 2nd Season » / « 3rd Season »… sont regroupés avec leur série (la fiche de la saison 2 affiche les saisons 1 et 2), fiche détail avec les vraies saisons même quand elles viennent de l'import AniList (plus seulement TMDB), total d'épisodes corrigé quand deux entrées AniList partagent le même titre, import AniList encore plus fiable (3 tentatives), import AniList avec le total d'épisodes juste quand une série a plusieurs saisons, boutons Suivis réorganisés (Tout, Prochaine sortie, Sortis, Par jour, Nom), import de ta liste AniList dans « Ma collection » (anime seulement, avec ta progression), tri « Prochaine sortie » sans les épisodes déjà sortis, bouton « Tout » pour voir tous ses suivis, n° de l'épisode à venir sur les cartes Suivis, nouvelle page « Ma collection » : les anime vus avec leurs saisons et épisodes, des statistiques (nombre d'anime, épisodes vus, saisons terminées) et une recherche pour ajouter un anime (AniList, avec sa cover), progression par saison et épisode dans la fiche (saisons dépliantes, épisodes à cocher, saison vue d'un bloc), marquer un épisode comme vu et voir le dernier épisode vu sur la carte, rappel 15 min avant la sortie, notifications coupées par anime avec tout couper / tout activer, photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
@@ -132,7 +132,7 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v105 — the whole app in French or English (except anime titles), detail sheet with the real seasons even when they come from the AniList import (not only TMDB), episode total fixed when two AniList entries share the same title, sturdier AniList import (3 attempts), import with the right episode total for multi-season series, Following sort buttons reordered (All, Next release, Aired, By day, Name), import your AniList list into “My collection” (anime only, with your progress), “Next release” sort without already-aired episodes, “All” button to see all followed anime, upcoming episode number on Following cards, new “My collection” page: watched anime with their seasons and episodes, stats (anime count, episodes seen, seasons finished) and a search to add an anime (AniList, with its cover), per-season and per-episode progress in the detail sheet (expandable seasons, episodes to check off, whole-season toggle), mark an episode as seen and see the last seen episode on the card, reminder 15 min before airing, per-anime notification mute with mute/unmute all, profile photo properly round at the top right (44 px, neither oval nor ring), direct Plex links to the show page when Plex knows it, White and Black colors in Personalization, separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v106 — the whole app in French or English (except anime titles), “2nd Season” / “3rd Season”… titles are grouped with their series (the season 2 sheet shows seasons 1 and 2), detail sheet with the real seasons even when they come from the AniList import (not only TMDB), episode total fixed when two AniList entries share the same title, sturdier AniList import (3 attempts), import with the right episode total for multi-season series, Following sort buttons reordered (All, Next release, Aired, By day, Name), import your AniList list into “My collection” (anime only, with your progress), “Next release” sort without already-aired episodes, “All” button to see all followed anime, upcoming episode number on Following cards, new “My collection” page: watched anime with their seasons and episodes, stats (anime count, episodes seen, seasons finished) and a search to add an anime (AniList, with its cover), per-season and per-episode progress in the detail sheet (expandable seasons, episodes to check off, whole-season toggle), mark an episode as seen and see the last seen episode on the card, reminder 15 min before airing, per-anime notification mute with mute/unmute all, profile photo properly round at the top right (44 px, neither oval nor ring), direct Plex links to the show page when Plex knows it, White and Black colors in Personalization, separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
@@ -956,6 +956,72 @@ function removeCollectionEntry(slug) {
 // Anime déjà vus (carte des épisodes) sans entrée : on les ajoute à la
 // collection à partir des meilleures infos disponibles (tmdb.json pour le
 // titre et les saisons, la semaine en cours ou les suivis pour l'affiche).
+// Migration v106 : les titres « 2nd Season » / « 3rd Season »… (romaji
+// AniList) avaient leur propre clé (« x-2nd-season ») au lieu de la clé
+// de base (« x », saison N) — la fiche de la saison 2 n'affichait donc
+// que la saison 1. On regroupe : les marques de la saison 1 de
+// l'ancienne clé vont dans la saison N de la clé de base, et l'entrée
+// de collection est fusionnée (saisons + total). Idempotente : après
+// un passage, plus aucune clé ne correspond au motif.
+function migrateOrdinalSeasonKeys() {
+  const re = /-(\d+)(?:st|nd|rd|th)-season$/;
+  const watched = getWatched();
+  const coll = getCollection();
+  let changed = false;
+  for (const oldKey of Object.keys(watched)) {
+    const m = re.exec(oldKey);
+    if (!m) continue;
+    const n = parseInt(m[1], 10);
+    const base = oldKey.slice(0, m.index);
+    if (!base || n < 2) continue;
+    if (!watched[base]) watched[base] = {};
+    for (const [s, arr] of Object.entries(watched[oldKey])) {
+      const target = String(s === '1' ? n : Number(s));
+      const cur = Array.isArray(watched[base][target]) ? watched[base][target] : [];
+      const merged = Array.from(new Set([...cur, ...(Array.isArray(arr) ? arr : [])])).sort((a, b) => a - b);
+      if (merged.length !== cur.length) { watched[base][target] = merged; changed = true; }
+    }
+    delete watched[oldKey];
+    changed = true;
+  }
+  for (const oldSlug of Object.keys(coll)) {
+    const m = re.exec(oldSlug);
+    if (!m) continue;
+    const n = parseInt(m[1], 10);
+    const base = oldSlug.slice(0, m.index);
+    if (!base || n < 2) continue;
+    const oldEntry = coll[oldSlug];
+    const baseEntry = coll[base];
+    if (baseEntry) {
+      const oldSeasons = Array.isArray(oldEntry.seasons) ? oldEntry.seasons : (oldEntry.totalEps != null ? [{ n: 1, eps: oldEntry.totalEps }] : []);
+      const mergedSeasons = Array.isArray(baseEntry.seasons) ? baseEntry.seasons.slice() : (baseEntry.totalEps != null ? [{ n: 1, eps: baseEntry.totalEps }] : []);
+      for (const s of oldSeasons) {
+        const target = s.n === 1 ? n : s.n;
+        const ex = mergedSeasons.find((x) => x.n === target);
+        if (ex) ex.eps = Math.max(ex.eps || 0, s.eps || 0);
+        else mergedSeasons.push({ n: target, eps: s.eps });
+      }
+      mergedSeasons.sort((a, b) => a.n - b.n);
+      baseEntry.seasons = mergedSeasons;
+      baseEntry.totalEps = mergedSeasons.reduce((a, x) => a + (x.eps || 0), 0);
+      if (!baseEntry.cover && oldEntry.cover) baseEntry.cover = oldEntry.cover;
+      if (!baseEntry.anilistId && oldEntry.anilistId) baseEntry.anilistId = oldEntry.anilistId;
+      delete coll[oldSlug];
+      changed = true;
+    } else {
+      // Pas d'entrée de base : on renomme (la saison N est explicite).
+      oldEntry.seasons = [{ n, eps: oldEntry.totalEps != null ? oldEntry.totalEps : null }];
+      coll[base] = oldEntry;
+      delete coll[oldSlug];
+      changed = true;
+    }
+  }
+  if (changed) {
+    try { localStorage.setItem(WATCHED_KEY, JSON.stringify(watched)); } catch { /* stockage indisponible */ }
+    saveCollection(coll);
+    scheduleCloudSave();
+  }
+}
 function migrateWatchedToCollection() {
   // D'abord, les marques « Vu jusqu'à » (v90) : l'épisode vu est reporté
   // dans la carte des épisodes (v96), sinon un anime marqué seulement avec
@@ -1201,6 +1267,10 @@ function cleanTitleForSearch(title) {
     .replace(/\s*\(\s*season\s+\s*\d+\s*\)\s*$/i, '')
     .replace(/\s+saison\s+\d+\s*$/i, '')
     .replace(/\s+season\s+\d+\s*$/i, '')
+    // « 2nd Season », « 3rd Season »… (romaji AniList) : même traitement
+    // que « Season 2 » (v106) — sinon la saison 2 n'est jamais trouvée.
+    .replace(/\s*\(\s*\d+(?:st|nd|rd|th)\s+season\s*\)\s*$/i, '')
+    .replace(/\s+\d+(?:st|nd|rd|th)\s+season\s*$/i, '')
     .trim();
 }
 
@@ -1211,7 +1281,9 @@ function parseSeasonFromTitle(title) {
     || /\s+saison\s+(\d+)\s*$/i.exec(t)
     || /\s+S(\d+)\s*$/i.exec(t)
     || /\(\s*season\s+(\d+)\s*\)\s*$/i.exec(t)
-    || /\s+season\s+(\d+)\s*$/i.exec(t);
+    || /\s+season\s+(\d+)\s*$/i.exec(t)
+    || /\(\s*(\d+)(?:st|nd|rd|th)\s+season\s*\)\s*$/i.exec(t)
+    || /\s+(\d+)(?:st|nd|rd|th)\s+season\s*$/i.exec(t);
   return m ? parseInt(m[1], 10) : null;
 }
 // Saisons d'un anime et saison en cours, pour la progression par
@@ -3066,6 +3138,7 @@ function collectionPseudo(slug, entry) {
 function renderCollection() {
   if (!collectionListEl) return;
   refreshAnilistImportBtn();
+  migrateOrdinalSeasonKeys();
   migrateWatchedToCollection();
   const entries = getCollection();
   const stats = collectionStats();
@@ -3800,6 +3873,7 @@ if (topBtn) {
 navHome.addEventListener('click', () => showView('agenda'));
 navSuivis.addEventListener('click', () => showView('suivis'));
 if (navCollection) navCollection.addEventListener('click', () => showView('collection'));
+migrateOrdinalSeasonKeys();
 bindCollectionSearch();
 bindAnilistImport();
 refreshAnilistImportBtn();
