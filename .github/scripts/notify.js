@@ -213,6 +213,34 @@ try {
   const parsedPlex = JSON.parse(rawPlex);
   if (parsedPlex && parsedPlex.items) plexDirect = parsedPlex.items;
 } catch (_) { /* plex.json absent : recherche Plex en repli */ }
+// Titres français (tmdb.json, préparé côté Muse) : la notification
+// affiche le titre français quand TMDB le connaît, sinon le titre
+// d'origine. L'URL de la plateforme garde le titre d'origine (le
+// comportement du clic ne change pas).
+let tmdbFr = {};
+try {
+  const rawTmdb = fs.readFileSync(path.join(__dirname, '..', '..', 'tmdb.json'), 'utf8');
+  const parsedTmdb = JSON.parse(rawTmdb);
+  if (parsedTmdb && parsedTmdb.items) tmdbFr = parsedTmdb.items;
+} catch (_) { /* tmdb.json absent : titre d'origine en repli */ }
+// Titre français d'un anime (ou le titre d'origine en repli). La clé
+// est le slug du titre nettoyé, comme dans tmdb.json ; pour les arcs
+// (« Tokyo Revengers: Seiya Kessen-hen »), on essaie aussi le titre
+// de base. Seul title_fr compte : un nom anglais dans l'entrée ne
+// doit jamais être pris pour un titre français.
+function frenchTitleFor(title, map) {
+  const m = map || tmdbFr;
+  const keys = [slugify(cleanTitleForSearch(title || ''))];
+  const base = String(title || '').replace(/\s*:\s*[^:]*$/, '').trim();
+  const baseKey = slugify(cleanTitleForSearch(base));
+  if (baseKey && baseKey !== keys[0]) keys.push(baseKey);
+  for (const k of keys) {
+    const entry = m && m[k];
+    const fr = entry && typeof entry.title_fr === 'string' ? entry.title_fr.trim() : '';
+    if (fr) return fr;
+  }
+  return title;
+}
 function platformUrlFor(title, platform) {
   const p = PLATFORMS[platform] || PLATFORMS.crunchyroll;
   return p.search(title || '');
@@ -233,13 +261,13 @@ function platformForUser(user) {
   return 'crunchyroll';
 }
 
-function buildMessageData(n, platform) {
+function buildMessageData(n, platform, frMap) {
   const body = n.kind === 'remind'
     ? 'Ép. ' + n.episode + ' · sort dans ' + n.mins + ' min (' + n.timeStr + ')'
     : n.episode
       ? 'Ép. ' + n.episode + ' · ' + n.timeStr + ' — l’épisode vient de sortir !'
       : 'L’épisode vient de sortir ! (' + n.timeStr + ')';
-  return { title: n.title, body, url: platformUrlFor(n.title, platform), tag: n.key };
+  return { title: frenchTitleFor(n.title, frMap), body, url: platformUrlFor(n.title, platform), tag: n.key };
 }
 
 // On ne garde que les alertes de moins de 7 jours (100 maximum).
@@ -394,8 +422,23 @@ function selfTest() {
   check('message rappel : épisode + minutes + heure', msgRemind.body.indexOf('Ép. 10') === 0 && msgRemind.body.indexOf('20 min') > 0 && msgRemind.body.indexOf('18:20') > 0);
   const pruned = pruneLastNotified({ 'a|1': 1700000000, 'b|2': 1700000000 - 8 * 86400 }, nowMs);
   check('prune : garde les alertes récentes, jette les vieilles', !!pruned['a|1'] && !pruned['b|2']);
-  const msg = buildMessageData({ title: 'Juuou Mujin Dandivine', episode: 10, timeStr: '18:00', key: 'x|1' }, 'crunchyroll');
+  const msg = buildMessageData({ title: 'Juuou Mujin Dandivine', episode: 10, timeStr: '18:00', key: 'x|1' }, 'crunchyroll', {});
   check('message : titre + épisode + heure', msg.title === 'Juuou Mujin Dandivine' && msg.body.indexOf('Ép. 10') === 0 && msg.body.indexOf('18:00') > 0);
+  console.log('[self-test] Titres français (v114) :');
+  const frMap = {
+    'kusuriya-no-hitorigoto': { title: 'Kusuriya no Hitorigoto', title_fr: 'Les Carnets de l’apothicaire' },
+    'koori-no-jouheki': { title: 'Koori no Jouheki' },
+    'tokyo-revengers': { title: 'Tokyo Revengers', title_fr: 'Tokyo Revengers' },
+    'shingeki-no-kyojin': { title: 'Shingeki no Kyojin', title_fr: 'L’Attaque des Titans' },
+  };
+  check('titre français connu', frenchTitleFor('Kusuriya no Hitorigoto', frMap) === 'Les Carnets de l’apothicaire');
+  check('sans titre français → titre d’origine', frenchTitleFor('Koori no Jouheki', frMap) === 'Koori no Jouheki');
+  check('titre inconnu → titre d’origine', frenchTitleFor('One Piece', frMap) === 'One Piece');
+  check('arc → titre français de la série', frenchTitleFor('Tokyo Revengers: Seiya Kessen-hen', frMap) === 'Tokyo Revengers');
+  check('arc Shingeki → titre français', frenchTitleFor('Shingeki no Kyojin: The Final Season', frMap) === 'L’Attaque des Titans');
+  check('le nom anglais de repli n’est jamais un titre français', frenchTitleFor('Koori no Jouheki', { 'koori-no-jouheki': { title: 'The Ramparts of Ice' } }) === 'Koori no Jouheki');
+  const msgFr = buildMessageData({ title: 'Kusuriya no Hitorigoto', episode: 59, timeStr: '16:00', key: 'z|3' }, 'crunchyroll', frMap);
+  check('message : titre français, url en titre d’origine', msgFr.title === 'Les Carnets de l’apothicaire' && msgFr.url === 'https://www.crunchyroll.com/fr/search?q=Kusuriya%20no%20Hitorigoto');
   console.log('[self-test] Liens plateforme (clic sur la notification) :');
   check('Crunchyroll : recherche de l’anime', platformUrlFor('Juuou Mujin Dandivine', 'crunchyroll') === 'https://www.crunchyroll.com/fr/search?q=Juuou%20Mujin%20Dandivine');
   check('ADN : recherche de l’anime', platformUrlFor('Naruto', 'adn') === 'https://animationdigitalnetwork.com/video?search=Naruto');
@@ -426,4 +469,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { slugify, parisParts, parisTimeToEpoch, todayInParis, findReleaseForFollow, decideNotificationsForUser, buildMessageData, pruneLastNotified, platformUrlFor, platformName, platformForUser, selfTest };
+module.exports = { slugify, parisParts, parisTimeToEpoch, todayInParis, findReleaseForFollow, decideNotificationsForUser, buildMessageData, pruneLastNotified, platformUrlFor, platformName, platformForUser, frenchTitleFor, selfTest };
