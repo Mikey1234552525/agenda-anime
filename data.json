@@ -750,28 +750,6 @@
     }
    },
    {
-    "broadcast": {
-     "time": "17:10"
-    },
-    "episodes": 1,
-    "genres": [
-     {
-      "name": "VOSTFR"
-     }
-    ],
-    "images": {
-     "jpg": {
-      "image_url": "https://mikey1234552525.github.io/agenda-anime/assets/icons/logo.webp"
-     }
-    },
-    "mal_id": "test-notif-ep1",
-    "score": null,
-    "synopsis": "Épisode 1 — test de notification",
-    "title": "Test notif",
-    "title_english": "Test notif",
-    "url": ""
-   },
-   {
     "mal_id": "adkami-uchi-no-otouto-domo-ga-sumimasen-ep23-vostfr",
     "title": "Uchi no Otouto-domo ga Sumimasen",
     "title_english": "Uchi no Otouto-domo ga Sumimasen",
