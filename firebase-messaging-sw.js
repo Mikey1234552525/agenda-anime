@@ -1,3 +1,12 @@
+// ATTENTION (v116) : ce fichier n'est PLUS utilise.
+// Depuis la v116, c'est le service worker de l'appli (sw.js) qui gere les
+// messages Firebase (importScripts + onBackgroundMessage + notificationclick).
+// Raison : le SDK Firebase, appele sans serviceWorkerRegistration, cherche ce
+// fichier aux chemins ABSOLUS racine du domaine (/firebase-messaging-sw.js),
+// qui n'existent pas — YumeCal est heberge dans un sous-dossier
+// (/agenda-anime/) — et getToken() echouait avec
+// « messaging/failed-service-worker-registration ». Le fichier est garde ici
+// pour reference, ne pas le supprimer.
 // YumeCal — service worker Firebase Cloud Messaging (notifications push
 // en arrière-plan). Fichier séparé du service worker de cache (sw.js) :
 // Firebase l'enregistre sous le scope « firebase-cloud-messaging-push-scope »,
