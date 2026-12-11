@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://mikey1234552525.github.io/agenda-anime/"><img alt="Ouvrir l'appli" src="https://img.shields.io/badge/Ouvrir_l%27appli-YumeCal-ef8fa3?style=for-the-badge" /></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-v113-ef8fa3" />
+  <img alt="Version" src="https://img.shields.io/badge/version-v114-ef8fa3" />
   <img alt="PWA" src="https://img.shields.io/badge/PWA-installable-3fbf7f" />
 </p>
 
@@ -58,12 +58,13 @@ HTML / CSS / JS (aucun framework), PWA avec service worker, Firebase (Auth + Fir
 
 ## 🆕 Nouveautés
 
+- **v114 (11 déc. 2026)** — titres français : les anime connus en France sous un autre nom portent leur bon nom français (titre original en petit en dessous), partout dans l’appli et dans les notifications.
+
 - **v113 (11 déc. 2026)** — couleur « Non classé » distincte dans le camembert des stats (elle reprenait le bleu d'Action).
 - **v112 (11 déc. 2026)** — nouvel onglet « 📊 Stats » : camembert par genre, barres par public (Shonen, Seinen, Shojo, Josei), genres et démographie récupérés depuis AniList.
 - **v111 (11 déc. 2026)** — correctif du regroupement des arcs : les marques déplacées sont bien enregistrées.
 - **v110 (11 déc. 2026)** — les arcs « Seiya Kessen-hen » et « Tenjiku-hen » sont regroupés avec Tokyo Revengers (une seule carte, 4 saisons).
 - **v109 (11 déc. 2026)** — les marques utilisent la clé de base de la série : plus de carte « Tokyo Revengers S4 » survivante ni de marque comptée deux fois.
-- **v108 (11 déc. 2026)** — titres sans « : » restant, fusion des saisons sans double comptage.
 
 Historique complet dans les commits.
 
