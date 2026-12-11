@@ -1,4 +1,4 @@
-const CACHE_NAME = 'agenda-anime-v94';
+const CACHE_NAME = 'agenda-anime-v95';
 const APP_SHELL = ['.', 'index.html', 'styles.css?v=88', 'app.js?v=88', 'manifest.json', 'data.json', 'tmdb.json', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {

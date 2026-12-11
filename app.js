@@ -47,14 +47,14 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v94 — toute l'appli en français ou en anglais (sauf les titres des anime), progression par saison et épisode dans la fiche (saisons dépliantes, épisodes à cocher, saison vue d'un bloc), marquer un épisode comme vu et voir le dernier épisode vu sur la carte, rappel 15 min avant la sortie, notifications coupées par anime avec tout couper / tout activer, photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v95 — toute l'appli en français ou en anglais (sauf les titres des anime), nouvelle page « Ma collection » : les anime vus avec leurs saisons et épisodes, des statistiques (nombre d'anime, épisodes vus, saisons terminées) et une recherche pour ajouter un anime (AniList, avec sa cover), progression par saison et épisode dans la fiche (saisons dépliantes, épisodes à cocher, saison vue d'un bloc), marquer un épisode comme vu et voir le dernier épisode vu sur la carte, rappel 15 min avant la sortie, notifications coupées par anime avec tout couper / tout activer, photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Source des données : sorties de la semaine récupérées automatiquement via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
     footerP2: "🔔 La cloche en haut active ou coupe les notifications push.",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
     colorOrange: "Orange", colorRed: "Rouge", colorWhite: "Blanc", colorBlack: "Noir",
-    remind15H3: "⏰ Rappel 15 min avant", remind15P: "Une notification en plus, environ 15 min avant la sortie d'un épisode suivi.", muteAnime: "Couper les notifications pour cet anime", unmuteAnime: "Réactiver les notifications pour cet anime", muteAllOff: "🔕 Tout couper", muteAllOn: "🔔 Tout activer", markSeen: "Marquer cet épisode comme vu", markUnseen: "Retirer la marque « vu » de cet épisode", seenBtn: "✓ Vu", seenUntilEp: "Vu jusqu'à l'ép.", progressH: "📺 Ma progression", seasonLabel: "Saison", seenCount: "vus", seasonSeen: "vue", seasonAll: "✓ Toute la saison", seasonClear: "Tout retirer", bottomNavAria: "Navigation principale", navHomeAria: "Agenda", navSuivisAria: "Mes suivis",
+    remind15H3: "⏰ Rappel 15 min avant", remind15P: "Une notification en plus, environ 15 min avant la sortie d'un épisode suivi.", muteAnime: "Couper les notifications pour cet anime", unmuteAnime: "Réactiver les notifications pour cet anime", muteAllOff: "🔕 Tout couper", muteAllOn: "🔔 Tout activer", markSeen: "Marquer cet épisode comme vu", markUnseen: "Retirer la marque « vu » de cet épisode", seenBtn: "✓ Vu", seenUntilEp: "Vu jusqu'à l'ép.", progressH: "📺 Ma progression", seasonLabel: "Saison", seenCount: "vus", seasonSeen: "vue", seasonAll: "✓ Toute la saison", seasonClear: "Tout retirer", bottomNavAria: "Navigation principale", navHomeAria: "Agenda", navSuivisAria: "Mes suivis", navCollectionAria: "Ma collection", collectionH2: "📚 Ma collection", collectionSearchPh: "Rechercher un anime à ajouter…", collectionSearchHint: "Tape au moins 2 lettres pour chercher un anime (AniList).", collectionSearching: "Recherche en cours…", collectionNoResult: "Aucun anime trouvé pour cette recherche.", collectionSearchError: "La recherche n'a pas abouti, réessaie.", collectionAlready: "Déjà dans ta collection.", collectionAdded: "ajouté à ta collection", collectionRemoved: "retiré de ta collection", collectionEmpty: "Aucun anime dans ta collection pour l'instant. Marque des épisodes comme vus dans une fiche, ou ajoute un anime avec la recherche ci-dessus.", collectionStatsAnime: "anime", collectionStatsEps: "épisodes vus", collectionStatsSeasons: "saisons terminées", collectionSeason: "saison", collectionSeasons: "saisons", collectionEpisode: "épisode", collectionEpisodes: "épisodes", collectionWatched: "vus", collectionRemove: "✕ Retirer",
     topBtnAria: "Remonter en haut",
     todayWord: "Aujourd'hui", untitled: "Sans titre", timeNotGiven: "Heure non indiquée", scoreDash: "Score : —",
     episodesDash: "Épisodes : —", episodesCount: "{n} ép.", followBtn: "☆ Suivre", followingBtn: "★ Suivi",
@@ -129,14 +129,14 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v94 — the whole app in French or English (except anime titles), per-season and per-episode progress in the detail sheet (expandable seasons, episodes to check off, whole-season toggle), mark an episode as seen and see the last seen episode on the card, reminder 15 min before airing, per-anime notification mute with mute/unmute all, profile photo properly round at the top right (44 px, neither oval nor ring), direct Plex links to the show page when Plex knows it, White and Black colors in Personalization, separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v95 — the whole app in French or English (except anime titles), new “My collection” page: watched anime with their seasons and episodes, stats (anime count, episodes seen, seasons finished) and a search to add an anime (AniList, with its cover), per-season and per-episode progress in the detail sheet (expandable seasons, episodes to check off, whole-season toggle), mark an episode as seen and see the last seen episode on the card, reminder 15 min before airing, per-anime notification mute with mute/unmute all, profile photo properly round at the top right (44 px, neither oval nor ring), direct Plex links to the show page when Plex knows it, White and Black colors in Personalization, separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Data source: this week's releases fetched automatically via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
     footerP2: "🔔 The bell at the top turns push notifications on or off.",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
     colorOrange: "Orange", colorRed: "Red", colorWhite: "White", colorBlack: "Black",
-    remind15H3: "⏰ Reminder 15 min before", remind15P: "One extra notification, about 15 min before a followed episode airs.", muteAnime: "Mute notifications for this anime", unmuteAnime: "Unmute notifications for this anime", muteAllOff: "🔕 Mute all", muteAllOn: "🔔 Unmute all", markSeen: "Mark this episode as seen", markUnseen: "Unmark this episode as seen", seenBtn: "✓ Seen", seenUntilEp: "Seen up to ep.", progressH: "📺 My progress", seasonLabel: "Season", seenCount: "seen", seasonSeen: "seen", seasonAll: "✓ Whole season", seasonClear: "Clear all", bottomNavAria: "Main navigation", navHomeAria: "Schedule", navSuivisAria: "My follows",
+    remind15H3: "⏰ Reminder 15 min before", remind15P: "One extra notification, about 15 min before a followed episode airs.", muteAnime: "Mute notifications for this anime", unmuteAnime: "Unmute notifications for this anime", muteAllOff: "🔕 Mute all", muteAllOn: "🔔 Unmute all", markSeen: "Mark this episode as seen", markUnseen: "Unmark this episode as seen", seenBtn: "✓ Seen", seenUntilEp: "Seen up to ep.", progressH: "📺 My progress", seasonLabel: "Season", seenCount: "seen", seasonSeen: "seen", seasonAll: "✓ Whole season", seasonClear: "Clear all", bottomNavAria: "Main navigation", navHomeAria: "Schedule", navSuivisAria: "My follows", navCollectionAria: "My collection", collectionH2: "📚 My collection", collectionSearchPh: "Search for an anime to add…", collectionSearchHint: "Type at least 2 letters to search for an anime (AniList).", collectionSearching: "Searching…", collectionNoResult: "No anime found for this search.", collectionSearchError: "Search failed, please retry.", collectionAlready: "Already in your collection.", collectionAdded: "added to your collection", collectionRemoved: "removed from your collection", collectionEmpty: "No anime in your collection yet. Mark episodes as seen in a detail sheet, or add an anime with the search above.", collectionStatsAnime: "anime", collectionStatsEps: "episodes seen", collectionStatsSeasons: "seasons finished", collectionSeason: "season", collectionSeasons: "seasons", collectionEpisode: "episode", collectionEpisodes: "episodes", collectionWatched: "seen", collectionRemove: "✕ Remove",
     topBtnAria: "Back to top",
     todayWord: "Today", untitled: "Untitled", timeNotGiven: "Time not given", scoreDash: "Score: —",
     episodesDash: "Episodes: —", episodesCount: "{n} ep.", followBtn: "☆ Follow", followingBtn: "★ Following",
@@ -234,6 +234,7 @@ function applyLang() {
   renderList();
   renderToday();
   renderFollowedSection();
+  if (currentView === 'collection') renderCollection();
   refreshCountdowns();
   renderPushStatus();
   renderAccount();
@@ -264,6 +265,7 @@ const notifBtn = document.getElementById('notifBtn');
 const notifToast = document.getElementById('notifToast');
 const agendaView = document.getElementById('agendaView');
 const suivisView = document.getElementById('suivisView');
+const collectionView = document.getElementById('collectionView');
 const tabAgenda = document.getElementById('tabAgenda');
 const tabToday = document.getElementById('tabToday');
 const tabSuivis = document.getElementById('tabSuivis');
@@ -301,11 +303,18 @@ const todayEmptyEl = document.getElementById('todayEmpty');
 const todayTitleEl = document.getElementById('todayTitle');
 const suivisCountEl = document.getElementById('suivisCount');
 const suivisEmptyEl = document.getElementById('suivisEmpty');
+const collectionStatsEl = document.getElementById('collectionStats');
+const collectionSearchInput = document.getElementById('collectionSearchInput');
+const collectionSearchStatusEl = document.getElementById('collectionSearchStatus');
+const collectionSearchResultsEl = document.getElementById('collectionSearchResults');
+const collectionListEl = document.getElementById('collectionList');
+const collectionEmptyEl = document.getElementById('collectionEmpty');
 const navHome = document.getElementById('navHome');
 const navSuivis = document.getElementById('navSuivis');
+const navCollection = document.getElementById('navCollection');
 const topBtn = document.getElementById('topBtn');
 
-let currentView = 'agenda'; // 'agenda' | 'today' | 'suivis' | 'settings' | 'profil' | 'custom' | 'about'
+let currentView = 'agenda'; // 'agenda' | 'today' | 'suivis' | 'collection' | 'settings' | 'profil' | 'custom' | 'about'
 
 // --- Vues Agenda / Sort aujourd'hui / Suivis ---
 function showView(view) {
@@ -314,6 +323,7 @@ function showView(view) {
   agendaView.hidden = view !== 'agenda';
   todayView.hidden = view !== 'today';
   suivisView.hidden = view !== 'suivis';
+  collectionView.hidden = view !== 'collection';
   settingsView.hidden = view !== 'settings';
   profileView.hidden = view !== 'profil';
   customView.hidden = view !== 'custom';
@@ -327,7 +337,9 @@ function showView(view) {
   if (profileBtn) profileBtn.classList.toggle('active', view === 'profil' || view === 'custom' || view === 'about');
   navHome.classList.toggle('active', view === 'agenda');
   navSuivis.classList.toggle('active', view === 'suivis');
+  if (navCollection) navCollection.classList.toggle('active', view === 'collection');
   if (view === 'today') renderToday();
+  if (view === 'collection') renderCollection();
   if (view === 'suivis') renderFollowedSection();
   if (view === 'settings') renderSettings();
   if (view === 'profil') renderProfile();
@@ -657,6 +669,137 @@ function isSeasonWatched(showKey, season, count) {
   const arr = watchedEps(showKey, season);
   if (count != null) return count > 0 && arr.filter((n) => n > 0).length >= count;
   return arr.includes(0);
+}
+
+// --- Ma collection (v95) ---
+// Les anime vus, avec leurs saisons et leurs épisodes, et les statistiques.
+// Clé = slug du titre nettoyé (même clé que tmdb.json, plex.json et la
+// carte des épisodes vus). Un anime entre dans la collection quand on
+// marque un épisode comme vu, ou quand on l'ajoute avec la recherche.
+const COLLECTION_KEY = 'agenda-anime-collection';
+const COLLECTION_REMOVED_KEY = 'agenda-anime-collection-removed';
+function getCollection() {
+  try {
+    const raw = localStorage.getItem(COLLECTION_KEY);
+    const obj = raw ? JSON.parse(raw) : {};
+    return (obj && typeof obj === 'object' && !Array.isArray(obj)) ? obj : {};
+  } catch { return {}; }
+}
+function saveCollection(map) {
+  try { localStorage.setItem(COLLECTION_KEY, JSON.stringify(map)); } catch { /* stockage indisponible */ }
+  scheduleCloudSave();
+}
+function getRemovedCollection() {
+  try {
+    const raw = localStorage.getItem(COLLECTION_REMOVED_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch { return []; }
+}
+function saveRemovedCollection(arr) {
+  try { localStorage.setItem(COLLECTION_REMOVED_KEY, JSON.stringify(arr)); } catch { /* stockage indisponible */ }
+  scheduleCloudSave();
+}
+// Ajoute un anime à la collection s'il n'y est pas déjà (sans rien
+// écraser). anime = fiche de l'appli (titre, affiche, mal_id, épisodes).
+function ensureCollectionEntry(anime) {
+  const slug = showKeyFor(anime);
+  if (!slug) return null;
+  const map = getCollection();
+  if (map[slug]) return map[slug];
+  const title = anime.title_english || anime.title;
+  const baked = bakedTmdbMap && bakedTmdbMap[slug];
+  const malId = String(anime.mal_id || '');
+  map[slug] = {
+    title,
+    cover: (anime.images && anime.images.jpg && anime.images.jpg.image_url) || '',
+    malId: anime.mal_id || null,
+    totalEps: anime.episodes != null ? Number(anime.episodes) : null,
+    anilistId: malId.startsWith('anilist-') ? Number(malId.slice(8)) : null,
+    tmdbId: (baked && baked.tmdb_id) || null,
+    seasons: tmdbSeasonsFor(title) || null,
+  };
+  saveCollection(map);
+  return map[slug];
+}
+function removeCollectionEntry(slug) {
+  const map = getCollection();
+  if (map[slug]) { delete map[slug]; saveCollection(map); }
+  const removed = getRemovedCollection();
+  if (!removed.includes(slug)) { removed.push(slug); saveRemovedCollection(removed); }
+}
+// Anime déjà vus (carte des épisodes) sans entrée : on les ajoute à la
+// collection à partir des meilleures infos disponibles (tmdb.json pour le
+// titre et les saisons, la semaine en cours ou les suivis pour l'affiche).
+function migrateWatchedToCollection() {
+  const watched = getWatched();
+  const map = getCollection();
+  const removed = getRemovedCollection();
+  let changed = false;
+  for (const slug of Object.keys(watched)) {
+    if (map[slug] || removed.includes(slug)) continue;
+    const seen = Object.values(watched[slug] || {}).flat().filter((n) => typeof n === 'number' && n > 0);
+    if (!seen.length) continue;
+    const baked = bakedTmdbMap && bakedTmdbMap[slug];
+    let weekItem = null;
+    for (const dayItems of Object.values(weekData.days || {})) {
+      weekItem = (dayItems || []).find((a) => showKeyFor(a) === slug) || null;
+      if (weekItem) break;
+    }
+    const snap = Object.entries(snapshots).find(([, sn]) => showKeyFor({ title: sn.title }) === slug);
+    // Le titre de la semaine d'abord : il porte le marqueur de saison
+    // (« (saison 2) »), que le titre TMDB n'a pas.
+    const title = (weekItem && (weekItem.title_english || weekItem.title)) || (snap && snap[1].title) || (baked && baked.title) || slug;
+    map[slug] = {
+      title,
+      cover: (weekItem && weekItem.images && weekItem.images.jpg && weekItem.images.jpg.image_url) || (snap && snap[1].image) || '',
+      malId: (weekItem && weekItem.mal_id) || (snap && snap[0]) || null,
+      totalEps: (weekItem && weekItem.episodes != null) ? Number(weekItem.episodes) : null,
+      anilistId: null,
+      tmdbId: (baked && baked.tmdb_id) || null,
+      seasons: (baked && baked.seasons) || null,
+    };
+    changed = true;
+  }
+  if (changed) saveCollection(map);
+}
+// Saisons et épisode en cours d'une entrée de la collection (même logique
+// que la fiche : les saisons suivent le modèle de l'appli, les comptes
+// TMDB ne servent que quand ils sont fiables).
+function resolveCollectionProg(slug, entry) {
+  const watched = getWatched()[slug] || {};
+  const maxSeen = Math.max.apply(null, [0].concat(Object.values(watched).flat().filter((n) => typeof n === 'number' && n > 0)));
+  let latestEp = null;
+  if (entry.malId) {
+    for (const dayItems of Object.values(weekData.days || {})) {
+      const hit = (dayItems || []).find((a) => String(a.mal_id) === String(entry.malId));
+      if (hit && hit.episodes != null) { latestEp = Number(hit.episodes); break; }
+    }
+  }
+  if (latestEp == null) latestEp = entry.totalEps != null ? entry.totalEps : (maxSeen || null);
+  const seasons = tmdbSeasonsFor(entry.title) || entry.seasons || null;
+  const prog = resolveSeasons({ title: entry.title, episodes: latestEp }, seasons);
+  return { prog, maxSeen };
+}
+// Statistiques de la collection : nombre d'anime, épisodes vus, saisons
+// terminées, épisodes connus au total.
+function collectionStats() {
+  const entries = getCollection();
+  let animeCount = 0, epsWatched = 0, seasonsDone = 0, epsTotal = 0;
+  for (const [slug, entry] of Object.entries(entries)) {
+    animeCount++;
+    const { prog } = resolveCollectionProg(slug, entry);
+    const watched = getWatched()[slug] || {};
+    epsWatched += Object.values(watched).flat().filter((n) => typeof n === 'number' && n > 0).length;
+    for (const sn of prog.seasons) {
+      if (sn.eps != null) epsTotal += sn.eps;
+      const arr = (watched[String(sn.n)] || []).filter((n) => typeof n === 'number');
+      const seen = arr.filter((n) => n > 0).length;
+      if (sn.eps != null && seen >= sn.eps) seasonsDone++;
+      else if (sn.eps == null && arr.includes(0)) seasonsDone++;
+    }
+  }
+  return { animeCount, epsWatched, seasonsDone, epsTotal };
 }
 
 // --- Rappel 15 min avant la sortie (réglage, activé par défaut) ---
@@ -1036,7 +1179,7 @@ function plexDirectUrl(title) {
   return (entry && entry.plex_slug) ? 'https://watch.plex.tv/show/' + entry.plex_slug : null;
 }
 fetchBakedPlex().then(() => { if (currentView === 'suivis') renderFollowedSection(); });
-loadBakedTmdbMap().then(() => { if (currentView === 'suivis') renderFollowedSection(); if (detailCurrent) renderDetailSheet(); });
+loadBakedTmdbMap().then(() => { if (currentView === 'suivis') renderFollowedSection(); if (currentView === 'collection') renderCollection(); if (detailCurrent) renderDetailSheet(); });
 
 async function fetchTmdbSynopsis(searchTitle) {
   const baked = await fetchBakedTmdb(searchTitle);
@@ -1521,6 +1664,8 @@ function collectLocalData() {
       seenEpisodes: getSeenEpisodes(),
       lastSeen: getLastSeen(),
       watched: getWatched(),
+      collection: getCollection(),
+      collectionRemoved: getRemovedCollection(),
     },
   };
 }
@@ -1598,6 +1743,12 @@ async function syncFromCloud(user) {
     }
     if (prefs.watched && typeof prefs.watched === 'object' && !Array.isArray(prefs.watched)) {
       try { localStorage.setItem(WATCHED_KEY, JSON.stringify(prefs.watched)); } catch { /* stockage indisponible */ }
+    }
+    if (prefs.collection && typeof prefs.collection === 'object' && !Array.isArray(prefs.collection)) {
+      try { localStorage.setItem(COLLECTION_KEY, JSON.stringify(prefs.collection)); } catch { /* stockage indisponible */ }
+    }
+    if (Array.isArray(prefs.collectionRemoved)) {
+      try { localStorage.setItem(COLLECTION_REMOVED_KEY, JSON.stringify(prefs.collectionRemoved)); } catch { /* stockage indisponible */ }
     }
     if (typeof prefs.lang === 'string' && (prefs.lang === 'fr' || prefs.lang === 'en')) {
       try { localStorage.setItem(LANG_KEY, prefs.lang); } catch { /* stockage indisponible */ }
@@ -2522,6 +2673,7 @@ function renderFollowedSection() {
         // on décoche tout.
         const prog = resolveSeasons(weekHit || { title: info.title, episodes: weekEp }, tmdbSeasonsFor(info.title));
         const showKey = showKeyFor({ title: info.title });
+        if (next) ensureCollectionEntry(weekHit || { mal_id: id, title: info.title, title_english: info.title, images: { jpg: { image_url: info.image || '' } }, episodes: weekEp, source: 'mal' });
         if (prog.currentEp != null) {
           setEpWatched(showKey, prog.currentSeason, prog.currentEp, next);
           recomputeLastSeen(id, prog, showKey);
@@ -2556,6 +2708,187 @@ function renderFollowedSection() {
     followedListEl.appendChild(li);
   });
   loadRecommendations();
+}
+
+// --- Page « Ma collection » (v95) ---
+// La page liste les anime vus (marqués dans une fiche ou ajoutés avec la
+// recherche), avec leurs saisons, leurs épisodes et les statistiques.
+// La recherche passe par AniList (gratuit, sans clé, comme les sorties de
+// la semaine) : on ne peut pas appeler TMDB depuis l'appli, la clé reste
+// côté Muse et les données TMDB sont préparées dans tmdb.json.
+const COLLECTION_SEARCH_QUERY = 'query ($s: String) { Page(page: 1, perPage: 8) { media(search: $s, type: ANIME, sort: SEARCH_MATCH) { id title { romaji english native } coverImage { large } episodes averageScore startDate { year } format } } }';
+let collectionSearchTimer = null;
+let collectionSearchSeq = 0;
+async function searchCollectionAnimes(query) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    const res = await fetch(ANILIST_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ query: COLLECTION_SEARCH_QUERY, variables: { s: query } }),
+      signal: controller.signal,
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
+    const list = (json.data && json.data.Page && json.data.Page.media) || [];
+    return list.map((m) => ({
+      anilistId: m.id,
+      title: (m.title && (m.title.romaji || m.title.english)) || '',
+      titleEnglish: (m.title && (m.title.english || m.title.romaji)) || '',
+      cover: (m.coverImage && m.coverImage.large) || '',
+      episodes: m.episodes || null,
+      score: m.averageScore ? +(m.averageScore / 10).toFixed(1) : null,
+      year: (m.startDate && m.startDate.year) || null,
+      format: m.format || '',
+    })).filter((r) => r.title);
+  } catch { return null; }
+  finally { clearTimeout(timer); }
+}
+function collectionPseudo(slug, entry) {
+  const { prog } = resolveCollectionProg(slug, entry);
+  return {
+    mal_id: entry.malId || ('collection-' + slug),
+    title: entry.title,
+    title_english: entry.title,
+    images: { jpg: { image_url: entry.cover || '' } },
+    broadcast: { time: '' },
+    episodes: prog.currentEp,
+    genres: [],
+    synopsis: '',
+    url: entry.anilistId ? 'https://anilist.co/anime/' + entry.anilistId : '',
+    source: entry.anilistId ? 'anilist' : 'mal',
+  };
+}
+function renderCollection() {
+  if (!collectionListEl) return;
+  migrateWatchedToCollection();
+  const entries = getCollection();
+  const stats = collectionStats();
+  // Statistiques : nombre d'anime, épisodes vus, saisons terminées, et
+  // une barre de progression globale (vus / épisodes connus).
+  if (collectionStatsEl) {
+    const pct = stats.epsTotal > 0 ? Math.min(100, Math.round(stats.epsWatched / stats.epsTotal * 100)) : 0;
+    collectionStatsEl.innerHTML =
+      '<div class="collection-stats-row">' +
+        '<div class="collection-stat"><b>' + stats.animeCount + '</b><span>' + t('collectionStatsAnime') + '</span></div>' +
+        '<div class="collection-stat"><b>' + stats.epsWatched + '</b><span>' + t('collectionStatsEps') + '</span></div>' +
+        '<div class="collection-stat"><b>' + stats.seasonsDone + '</b><span>' + t('collectionStatsSeasons') + '</span></div>' +
+      '</div>' +
+      (stats.epsTotal > 0 ? '<div class="collection-bar"><span style="width:' + pct + '%"></span></div>' : '');
+  }
+  const slugs = Object.keys(entries).sort((a, b) => String(entries[a].title || '').localeCompare(String(entries[b].title || ''), 'fr'));
+  if (collectionEmptyEl) collectionEmptyEl.hidden = slugs.length > 0;
+  collectionListEl.innerHTML = '';
+  slugs.forEach((slug) => {
+    const entry = entries[slug];
+    const { prog } = resolveCollectionProg(slug, entry);
+    const watched = getWatched()[slug] || {};
+    const seenCount = Object.values(watched).flat().filter((n) => typeof n === 'number' && n > 0).length;
+    const totalKnown = prog.seasons.reduce((a, x) => a + (x.eps || 0), 0);
+    const pct = totalKnown > 0 ? Math.min(100, Math.round(seenCount / totalKnown * 100)) : 0;
+    const firstLetter = String(entry.title || 'A').trim().charAt(0).toUpperCase() || 'A';
+    const thumbStyle = 'width:48px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0;';
+    const thumb = entry.cover
+      ? '<img class="followed-thumb" style="' + thumbStyle + '" src="' + esc(entry.cover) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f){f.style.display=\'flex\';}">' +
+        '<div class="followed-thumb followed-thumb-fallback" style="' + thumbStyle + 'display:none" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>'
+      : '<div class="followed-thumb followed-thumb-fallback" style="' + thumbStyle + '" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>';
+    const li = document.createElement('li');
+    li.innerHTML =
+      thumb +
+      '<span class="followed-title-wrap" style="flex:1;min-width:0"><strong class="followed-title" title="' + esc(entry.title) + '">' + esc(entry.title) + '</strong>' +
+      ' <small>· ' + prog.seasons.length + ' ' + (prog.seasons.length === 1 ? t('collectionSeason') : t('collectionSeasons')) + ' · ' + (totalKnown > 0 ? totalKnown + ' ' + (totalKnown === 1 ? t('collectionEpisode') : t('collectionEpisodes')) : '—') + '</small>' +
+      '<br><small>' + seenCount + ' ' + t('collectionWatched') + '</small>' +
+      (totalKnown > 0 ? '<span class="collection-bar"><span style="width:' + pct + '%"></span></span>' : '') +
+      ' · <button class="unfollow-btn" type="button">' + t('collectionRemove') + '</button></span>';
+    li.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      openDetail(collectionPseudo(slug, entry));
+    });
+    li.querySelector('.unfollow-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      removeCollectionEntry(slug);
+      showToast('« ' + entry.title + ' » ' + t('collectionRemoved'));
+      renderCollection();
+    });
+    collectionListEl.appendChild(li);
+  });
+}
+function renderCollectionSearchResults(results) {
+  if (!collectionSearchResultsEl) return;
+  collectionSearchResultsEl.innerHTML = '';
+  (results || []).forEach((r) => {
+    const slug = slugify(cleanTitleForSearch(r.titleEnglish || r.title));
+    const already = !!getCollection()[slug];
+    const firstLetter = String(r.title || 'A').trim().charAt(0).toUpperCase() || 'A';
+    const meta = [r.episodes != null ? r.episodes + ' ' + (r.episodes === 1 ? t('collectionEpisode') : t('collectionEpisodes')) : null, r.year || null, r.score != null ? '★ ' + r.score : null].filter(Boolean).join(' · ');
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'collection-search-result';
+    btn.innerHTML =
+      (r.cover
+        ? '<img src="' + esc(r.cover) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+        : '<div class="followed-thumb-fallback" style="width:40px;height:56px;border-radius:6px;flex-shrink:0" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>') +
+      '<span style="flex:1;min-width:0"><strong>' + esc(r.titleEnglish || r.title) + '</strong>' +
+      (meta ? '<br><small>' + esc(meta) + '</small>' : '') +
+      (already ? '<br><small>✓ ' + t('collectionAlready') + '</small>' : '') +
+      '</span>';
+    btn.addEventListener('click', () => {
+      const map = getCollection();
+      if (map[slug]) {
+        openDetail(collectionPseudo(slug, map[slug]));
+        return;
+      }
+      const removed = getRemovedCollection();
+      if (removed.includes(slug)) saveRemovedCollection(removed.filter((x) => x !== slug));
+      map[slug] = {
+        title: r.titleEnglish || r.title,
+        cover: r.cover || '',
+        malId: 'anilist-' + r.anilistId,
+        totalEps: r.episodes,
+        anilistId: r.anilistId,
+        tmdbId: null,
+        seasons: null,
+      };
+      saveCollection(map);
+      showToast('« ' + (r.titleEnglish || r.title) + ' » ' + t('collectionAdded'));
+      if (collectionSearchInput) collectionSearchInput.value = '';
+      if (collectionSearchResultsEl) collectionSearchResultsEl.innerHTML = '';
+      if (collectionSearchStatusEl) collectionSearchStatusEl.hidden = true;
+      renderCollection();
+    });
+    li.appendChild(btn);
+    collectionSearchResultsEl.appendChild(li);
+  });
+}
+function bindCollectionSearch() {
+  if (!collectionSearchInput) return;
+  collectionSearchInput.addEventListener('input', () => {
+    clearTimeout(collectionSearchTimer);
+    const q = collectionSearchInput.value.trim();
+    if (collectionSearchResultsEl) collectionSearchResultsEl.innerHTML = '';
+    if (q.length < 2) {
+      if (collectionSearchStatusEl) { collectionSearchStatusEl.textContent = t('collectionSearchHint'); collectionSearchStatusEl.hidden = false; }
+      return;
+    }
+    if (collectionSearchStatusEl) { collectionSearchStatusEl.textContent = t('collectionSearching'); collectionSearchStatusEl.hidden = false; }
+    const seq = ++collectionSearchSeq;
+    collectionSearchTimer = setTimeout(async () => {
+      const results = await searchCollectionAnimes(q);
+      if (seq !== collectionSearchSeq) return;
+      if (results === null) {
+        if (collectionSearchStatusEl) { collectionSearchStatusEl.textContent = t('collectionSearchError'); collectionSearchStatusEl.hidden = false; }
+        return;
+      }
+      if (!results.length) {
+        if (collectionSearchStatusEl) { collectionSearchStatusEl.textContent = t('collectionNoResult'); collectionSearchStatusEl.hidden = false; }
+        return;
+      }
+      if (collectionSearchStatusEl) collectionSearchStatusEl.hidden = true;
+      renderCollectionSearchResults(results);
+    }, 400);
+  });
 }
 
 // Nombre d'anime affichés avec le filtre actuel (langue) — même logique
@@ -3035,6 +3368,7 @@ function bindProgress(anime) {
       const ep = Number(b.getAttribute('data-prog-ep'));
       const next = !isEpWatched(key, n, ep);
       setEpWatched(key, n, ep, next);
+      if (next) ensureCollectionEntry(anime);
       // La carte Suivis « Vu jusqu'à l'ép. X » suit (v93) : elle avance
       // quand on coche, recule ou s'efface quand on décoche.
       if (isFollowedItem(anime) && n === prog.currentSeason) recomputeLastSeen(anime.mal_id, prog, key);
@@ -3048,6 +3382,7 @@ function bindProgress(anime) {
       const count = countAttr ? Number(countAttr) : null;
       const wasAll = isSeasonWatched(key, n, count);
       setSeasonWatched(key, n, count, !wasAll);
+      if (!wasAll) ensureCollectionEntry(anime);
       if (isFollowedItem(anime) && n === prog.currentSeason && count != null) recomputeLastSeen(anime.mal_id, prog, key);
       refreshProgress();
     });
@@ -3144,6 +3479,8 @@ if (topBtn) {
 }
 navHome.addEventListener('click', () => showView('agenda'));
 navSuivis.addEventListener('click', () => showView('suivis'));
+if (navCollection) navCollection.addEventListener('click', () => showView('collection'));
+bindCollectionSearch();
 
 // Installation PWA
 let deferredPrompt = null;
