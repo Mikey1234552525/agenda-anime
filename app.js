@@ -49,7 +49,7 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v113 — couleur « Non classé » distincte dans le camembert des stats (elle reprenait le bleu d'Action) ; v112 — nouvel onglet « 📊 Stats » : camembert par genre, barres par public, genres et démographie récupérés depuis AniList ; v111 — toute l'appli en français ou en anglais (sauf les titres des anime), regroupement des arcs corrigé : les marques des arcs sont bien déplacées (l'enregistrement manquait, les cartes revenaient sous forme de slugs) ; les arcs « Seiya Kessen-hen » et « Tenjiku-hen » sont regroupés avec Tokyo Revengers (une seule carte, 4 saisons, la marque cumulative ép. 61 devient l'ép. 11 de la saison 4) ; les marques faites dans une fiche utilisent la clé de base de la série (plus de carte « Tokyo Revengers S4 » survivante ni de marque comptée deux fois) ; titres de collection sans « : » restant (« Fruits Basket: » devient « Fruits Basket »), fusion des saisons sans double comptage quand une série est en une seule saison cumulative chez TMDB ; plus de doublons dans les suivis : un anime suivi depuis l'agenda et depuis les Tendances est reconnu comme déjà suivi, et les suivis en double sont signalés en haut de la liste ; les titres « S2 », « Season 2 », « II »… sont regroupés avec leur série ; la fiche d'une série regroupée affiche les bons compteurs (épisode cumulé) et retrouve les épisodes vus quelle que soit la langue du titre ; les titres « 2nd Season » / « 3rd Season »… sont regroupés avec leur série (la fiche de la saison 2 affiche les saisons 1 et 2), fiche détail avec les vraies saisons même quand elles viennent de l'import AniList (plus seulement TMDB), total d'épisodes corrigé quand deux entrées AniList partagent le même titre, import AniList encore plus fiable (3 tentatives), import AniList avec le total d'épisodes juste quand une série a plusieurs saisons, boutons Suivis réorganisés (Tout, Prochaine sortie, Sortis, Par jour, Nom), import de ta liste AniList dans « Ma collection » (anime seulement, avec ta progression), tri « Prochaine sortie » sans les épisodes déjà sortis, bouton « Tout » pour voir tous ses suivis, n° de l'épisode à venir sur les cartes Suivis, nouvelle page « Ma collection » : les anime vus avec leurs saisons et épisodes, des statistiques (nombre d'anime, épisodes vus, saisons terminées) et une recherche pour ajouter un anime (AniList, avec sa cover), progression par saison et épisode dans la fiche (saisons dépliantes, épisodes à cocher, saison vue d'un bloc), marquer un épisode comme vu et voir le dernier épisode vu sur la carte, rappel 15 min avant la sortie, notifications coupées par anime avec tout couper / tout activer, photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v114 — titres français : les anime connus en France sous un autre nom portent leur bon nom français (titre original en petit en dessous), partout dans l'appli et dans les notifications ; v113 — couleur « Non classé » distincte dans le camembert des stats (elle reprenait le bleu d'Action) ; v112 — nouvel onglet « 📊 Stats » : camembert par genre, barres par public, genres et démographie récupérés depuis AniList ; v111 — toute l'appli en français ou en anglais (sauf les titres des anime), regroupement des arcs corrigé : les marques des arcs sont bien déplacées (l'enregistrement manquait, les cartes revenaient sous forme de slugs) ; les arcs « Seiya Kessen-hen » et « Tenjiku-hen » sont regroupés avec Tokyo Revengers (une seule carte, 4 saisons, la marque cumulative ép. 61 devient l'ép. 11 de la saison 4) ; les marques faites dans une fiche utilisent la clé de base de la série (plus de carte « Tokyo Revengers S4 » survivante ni de marque comptée deux fois) ; titres de collection sans « : » restant (« Fruits Basket: » devient « Fruits Basket »), fusion des saisons sans double comptage quand une série est en une seule saison cumulative chez TMDB ; plus de doublons dans les suivis : un anime suivi depuis l'agenda et depuis les Tendances est reconnu comme déjà suivi, et les suivis en double sont signalés en haut de la liste ; les titres « S2 », « Season 2 », « II »… sont regroupés avec leur série ; la fiche d'une série regroupée affiche les bons compteurs (épisode cumulé) et retrouve les épisodes vus quelle que soit la langue du titre ; les titres « 2nd Season » / « 3rd Season »… sont regroupés avec leur série (la fiche de la saison 2 affiche les saisons 1 et 2), fiche détail avec les vraies saisons même quand elles viennent de l'import AniList (plus seulement TMDB), total d'épisodes corrigé quand deux entrées AniList partagent le même titre, import AniList encore plus fiable (3 tentatives), import AniList avec le total d'épisodes juste quand une série a plusieurs saisons, boutons Suivis réorganisés (Tout, Prochaine sortie, Sortis, Par jour, Nom), import de ta liste AniList dans « Ma collection » (anime seulement, avec ta progression), tri « Prochaine sortie » sans les épisodes déjà sortis, bouton « Tout » pour voir tous ses suivis, n° de l'épisode à venir sur les cartes Suivis, nouvelle page « Ma collection » : les anime vus avec leurs saisons et épisodes, des statistiques (nombre d'anime, épisodes vus, saisons terminées) et une recherche pour ajouter un anime (AniList, avec sa cover), progression par saison et épisode dans la fiche (saisons dépliantes, épisodes à cocher, saison vue d'un bloc), marquer un épisode comme vu et voir le dernier épisode vu sur la carte, rappel 15 min avant la sortie, notifications coupées par anime avec tout couper / tout activer, photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
@@ -133,7 +133,7 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v113 — distinct “Non classé” color in the stats donut (it reused Action's blue) ; v112 — new “📊 Stats” tab (genre donut, audience bars, AniList genres and demographics) ; v111 — the whole app in French or English (except anime titles), arc grouping fixed: the arcs’ marks are now properly moved (the save was missing, so the cards came back as slugs); the “Seiya Kessen-hen” and “Tenjiku-hen” arcs are grouped with Tokyo Revengers (one card, 4 seasons, the cumulative ep. 61 mark becomes ep. 11 of season 4); marks made in a sheet now use the series’ base key (no more surviving “Tokyo Revengers S4” card or double-counted mark); collection titles without a leftover “:” (“Fruits Basket:” becomes “Fruits Basket”), season merging without double counting when a series is a single cumulative season on TMDB; no more duplicate follows: an anime followed from the schedule and from Trends is recognised as already followed, and duplicate follows are flagged at the top of the list; “S2”, “Season 2”, “II”… titles are grouped with their series; a grouped series’ sheet shows the right counters (cumulative episode) and finds watched episodes whatever the title language; “2nd Season” / “3rd Season”… titles are grouped with their series (the season 2 sheet shows seasons 1 and 2), detail sheet with the real seasons even when they come from the AniList import (not only TMDB), episode total fixed when two AniList entries share the same title, sturdier AniList import (3 attempts), import with the right episode total for multi-season series, Following sort buttons reordered (All, Next release, Aired, By day, Name), import your AniList list into “My collection” (anime only, with your progress), “Next release” sort without already-aired episodes, “All” button to see all followed anime, upcoming episode number on Following cards, new “My collection” page: watched anime with their seasons and episodes, stats (anime count, episodes seen, seasons finished) and a search to add an anime (AniList, with its cover), per-season and per-episode progress in the detail sheet (expandable seasons, episodes to check off, whole-season toggle), mark an episode as seen and see the last seen episode on the card, reminder 15 min before airing, per-anime notification mute with mute/unmute all, profile photo properly round at the top right (44 px, neither oval nor ring), direct Plex links to the show page when Plex knows it, White and Black colors in Personalization, separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v114 — French titles: anime known in France under another name now show their proper French title (original title in small below), everywhere in the app and in notifications ; v113 — distinct “Non classé” color in the stats donut (it reused Action's blue) ; v112 — new “📊 Stats” tab (genre donut, audience bars, AniList genres and demographics) ; v111 — the whole app in French or English (except anime titles), arc grouping fixed: the arcs’ marks are now properly moved (the save was missing, so the cards came back as slugs); the “Seiya Kessen-hen” and “Tenjiku-hen” arcs are grouped with Tokyo Revengers (one card, 4 seasons, the cumulative ep. 61 mark becomes ep. 11 of season 4); marks made in a sheet now use the series’ base key (no more surviving “Tokyo Revengers S4” card or double-counted mark); collection titles without a leftover “:” (“Fruits Basket:” becomes “Fruits Basket”), season merging without double counting when a series is a single cumulative season on TMDB; no more duplicate follows: an anime followed from the schedule and from Trends is recognised as already followed, and duplicate follows are flagged at the top of the list; “S2”, “Season 2”, “II”… titles are grouped with their series; a grouped series’ sheet shows the right counters (cumulative episode) and finds watched episodes whatever the title language; “2nd Season” / “3rd Season”… titles are grouped with their series (the season 2 sheet shows seasons 1 and 2), detail sheet with the real seasons even when they come from the AniList import (not only TMDB), episode total fixed when two AniList entries share the same title, sturdier AniList import (3 attempts), import with the right episode total for multi-season series, Following sort buttons reordered (All, Next release, Aired, By day, Name), import your AniList list into “My collection” (anime only, with your progress), “Next release” sort without already-aired episodes, “All” button to see all followed anime, upcoming episode number on Following cards, new “My collection” page: watched anime with their seasons and episodes, stats (anime count, episodes seen, seasons finished) and a search to add an anime (AniList, with its cover), per-season and per-episode progress in the detail sheet (expandable seasons, episodes to check off, whole-season toggle), mark an episode as seen and see the last seen episode on the card, reminder 15 min before airing, per-anime notification mute with mute/unmute all, profile photo properly round at the top right (44 px, neither oval nor ring), direct Plex links to the show page when Plex knows it, White and Black colors in Personalization, separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
@@ -239,6 +239,8 @@ function applyLang() {
   renderToday();
   renderFollowedSection();
   if (currentView === 'collection') renderCollection();
+  if (typeof trendingMem !== 'undefined' && trendingMem) renderTrending(trendingMem);
+  if (typeof recsMem !== 'undefined' && recsMem) renderRecs(recsMem.items);
   refreshCountdowns();
   renderPushStatus();
   renderAccount();
@@ -479,13 +481,14 @@ async function renderToday() {
   if (todayEmptyEl) todayEmptyEl.hidden = items.length > 0;
   items.forEach((a) => {
     const title = a.title_english || a.title || t('untitled');
+    const shown = shownTitle(a.title, title);
     const time = a.broadcast && a.broadcast.time ? a.broadcast.time : '—';
     const following = isFollowedItem(a);
     const li = document.createElement('li');
     li.className = 'today-row';
     // Mini-affiche à côté de l'heure ; repli dégradé + initiale si pas d'image.
     const img = a.images && a.images.jpg ? a.images.jpg.image_url : '';
-    const firstLetter = String(title).trim().charAt(0).toUpperCase() || 'A';
+    const firstLetter = String(shown.main).trim().charAt(0).toUpperCase() || 'A';
     const thumbStyle = 'width:32px;height:42px;object-fit:cover;border-radius:6px;flex-shrink:0;';
     const thumb = img
       ? '<img class="today-thumb" style="' + thumbStyle + '" src="' + esc(img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f){f.style.display=\'flex\';}">' +
@@ -494,7 +497,7 @@ async function renderToday() {
     li.innerHTML =
       '<span class="today-time">' + esc(time) + '</span>' +
       thumb +
-      '<span class="today-title" title="' + esc(title) + '">' + esc(title) + '</span>' +
+      '<span class="today-title" title="' + esc(shown.tip) + '">' + esc(shown.main) + '</span>' +
       '<span class="today-ep">' + (a.episodes ? epShort(a.episodes) : '') + '</span>' +
       (time !== '—' ? '<span class="today-countdown" data-short data-target="' + episodeDate(today, time).getTime() + '">⏳…</span>' : '') +
       '<button class="follow-btn' + (following ? ' following' : '') + '" type="button" aria-label="' + t('followAria') + '">' +
@@ -1390,6 +1393,47 @@ function applyGenreBackfill(coll, fetched) {
 }
 // --- Stats (v112) : fin ---
 
+// --- Titres français (v114) : début ---
+// Fonctions pures pour l'affichage des titres français : aucune ne
+// touche au DOM ni au stockage, elles ne lisent que ce qu'on leur passe.
+// Le test Node les extrait de ce bloc et les vérifie telles quelles.
+// Le titre français vient de tmdb.json (title_fr, récupéré depuis TMDB
+// seulement quand une vraie traduction fr-FR existe — le nom renvoyé
+// par /tv/{id}?language=fr-FR n'est pas fiable seul : TMDB y met le
+// nom anglais quand il n'y a pas de titre français).
+function frenchTitleForMap(map, title) {
+  // Même clé que tmdbSeasonsFor : alias d'arc + slug du titre nettoyé ;
+  // pour les titres en « : <sous-titre> » (« Shingeki no Kyojin: The
+  // Final Season »), on essaie aussi le titre de base.
+  const arc = arcAliasFor(title || '');
+  const keys = [arc ? arc.base : slugify(cleanTitleForSearch(title || ''))];
+  const base = String(title || '').replace(/\s*:\s*[^:]*$/, '').trim();
+  const baseKey = slugify(cleanTitleForSearch(base));
+  if (baseKey && baseKey !== keys[0]) keys.push(baseKey);
+  const cleanSlug = slugify(cleanTitleForSearch(title || ''));
+  for (const k of keys) {
+    const entry = map && map[k];
+    const fr = entry && typeof entry.title_fr === 'string' ? entry.title_fr.trim() : '';
+    // Un title_fr égal au titre romaji (à la casse et au marqueur de
+    // saison près) n'apporte rien : on le traite comme absent.
+    if (fr && slugify(fr) !== cleanSlug) return fr;
+  }
+  return null;
+}
+function shownTitleFor(displayTitle, romajiTitle, frenchTitle, lang) {
+  // {main, sub, tip} : main = titre affiché, sub = titre original en
+  // petit sous le titre français (vide quand aucun titre français n'est
+  // affiché), tip = texte de l'infobulle. En français, le titre
+  // français quand il existe ; en anglais, toujours le titre affiché
+  // aujourd'hui.
+  const disp = displayTitle || romajiTitle || '';
+  const fr = (lang === 'fr' && frenchTitle) ? frenchTitle : '';
+  const main = fr || disp;
+  const sub = (fr && romajiTitle && romajiTitle !== fr) ? romajiTitle : '';
+  return { main, sub, tip: sub ? main + ' (' + sub + ')' : main };
+}
+// --- Titres français (v114) : fin ---
+
 // --- Rappel 15 min avant la sortie (réglage, activé par défaut) ---
 const REMIND15_KEY = 'agenda-anime-remind15';
 function getRemind15() {
@@ -1776,6 +1820,14 @@ function tmdbSeasonsFor(title) {
   const entry = bakedTmdbMap && bakedTmdbMap[key];
   return (entry && Array.isArray(entry.seasons) && entry.seasons.length) ? entry.seasons : null;
 }
+// Titre à afficher pour un anime (v114) : en français, le titre
+// français TMDB quand tmdb.json le connaît, sinon le titre affiché
+// aujourd'hui. Le titre romaji sert à retrouver l'entrée (les clés de
+// tmdb.json sont en romaji). Renvoie {main, sub, tip}.
+function shownTitle(romajiTitle, displayTitle) {
+  const fr = getLang() === 'fr' ? frenchTitleForMap(bakedTmdbMap, romajiTitle) : null;
+  return shownTitleFor(displayTitle, romajiTitle, fr, getLang());
+}
 async function fetchBakedTmdb(searchTitle) {
   try {
     const map = await loadBakedTmdbMap();
@@ -1812,7 +1864,16 @@ function plexDirectUrl(title) {
   return (entry && entry.plex_slug) ? 'https://watch.plex.tv/show/' + entry.plex_slug : null;
 }
 fetchBakedPlex().then(() => { if (currentView === 'suivis') renderFollowedSection(); });
-loadBakedTmdbMap().then(() => { if (currentView === 'suivis') renderFollowedSection(); if (currentView === 'collection') renderCollection(); if (detailCurrent) renderDetailSheet(); });
+loadBakedTmdbMap().then(() => {
+  // Les titres français arrivent avec tmdb.json : on re-rend les vues
+  // qui affichent des titres (v114).
+  if (currentView === 'suivis') renderFollowedSection();
+  if (currentView === 'collection') renderCollection();
+  if (currentView === 'agenda' || currentView === 'today') { renderList(); renderToday(); }
+  if (detailCurrent) renderDetailSheet();
+  if (trendingMem) renderTrending(trendingMem);
+  if (recsMem) renderRecs(recsMem.items);
+});
 
 async function fetchTmdbSynopsis(searchTitle) {
   const baked = await fetchBakedTmdb(searchTitle);
@@ -2871,12 +2932,13 @@ async function fetchAnilistDetail(title) {
 // Recommandations et « Tu aimeras aussi » de la fiche. Un tap ouvre la
 // fiche détail de l'anime.
 function miniCardHtml(it) {
-  const t = it.title || '';
+  const shown = shownTitle(it.title);
+  const t = shown.main;
   const img = it.image || '';
   const firstLetter = String(t).trim().charAt(0).toUpperCase() || 'A';
   return '<div class="trend-card" data-mini-id="' + esc(it.id || '') + '" role="button" tabindex="0">' +
     (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '<div class="trend-card-fallback"><span>' + esc(firstLetter) + '</span></div>') +
-    '<p class="trend-card-title" title="' + esc(t) + '">' + esc(t) + '</p>' +
+    '<p class="trend-card-title" title="' + esc(shown.tip) + '">' + esc(t) + '</p>' +
     (it.score ? '<p class="trend-card-score">⭐ ' + it.score + '</p>' : '') +
   '</div>';
 }
@@ -3097,6 +3159,7 @@ function renderList() {
     li.style.animationDelay = Math.min(i, 12) * 40 + 'ms';
     const img = a.images && a.images.jpg ? a.images.jpg.image_url : '';
     const title = a.title_english || a.title || t('untitled');
+    const shown = shownTitle(a.title, title);
     const timeRaw = a.broadcast && a.broadcast.time ? a.broadcast.time : '';
     const epPill = (a.episodes && timeRaw)
       ? epShort(a.episodes) + ' • ' + timeRaw
@@ -3113,8 +3176,8 @@ function renderList() {
     li.tabIndex = 0;
     li.setAttribute('role', 'button');
     li.setAttribute('aria-pressed', String(following));
-    li.setAttribute('aria-label', t(following ? 'cardAriaFollowed' : 'cardAriaNotFollowed', { title }));
-    const firstLetter = title.trim().charAt(0).toUpperCase() || 'A';
+    li.setAttribute('aria-label', t(following ? 'cardAriaFollowed' : 'cardAriaNotFollowed', { title: shown.main }));
+    const firstLetter = shown.main.trim().charAt(0).toUpperCase() || 'A';
     // Fallback onerror : si la cover ne charge pas (ex. image.adkami.com
     // protégé par Cloudflare côté navigateur), on masque l'image cassée et
     // on affiche le dégradé + initiale — jamais de carte vide.
@@ -3127,7 +3190,8 @@ function renderList() {
       '<span class="follow-badge" aria-hidden="true">' + t('followingBtn') + '</span>' +
       cover +
       '<div class="card-body">' +
-        '<h3>' + esc(title) + '</h3>' +
+        '<h3>' + esc(shown.main) + '</h3>' +
+        (shown.sub ? '<p class="card-title-sub">' + esc(shown.sub) + '</p>' : '') +
         '<p class="meta">' + esc(epPill) + '</p>' +
         (genres ? '<p class="genres">' + esc(genres) + '</p>' : '') +
         (a.synopsis ? '<p class="synopsis">' + esc(shortSynopsis(a.synopsis)) + '</p>' : '') +
@@ -3345,9 +3409,10 @@ function renderFollowedSection() {
   }
   sortedIds.forEach((id) => {
     const info = snapshots[id] || { title: 'Anime #' + id };
+    const shown = shownTitle(info.titleRomaji || info.title, info.title);
     const muted = isNotifMuted(id);
     const li = document.createElement('li');
-    const firstLetter = String(info.title || 'A').trim().charAt(0).toUpperCase() || 'A';
+    const firstLetter = String(shown.main || 'A').trim().charAt(0).toUpperCase() || 'A';
     // Petit compte à rebours sous le titre : prochaine diffusion de l'anime.
     const airTime = info.day ? findAirTime(info, id) : '';
     // Épisode de la semaine pour ce suivi (numéro + horaire) : c'est lui
@@ -3383,7 +3448,8 @@ function renderFollowedSection() {
       : '<div class="followed-thumb followed-thumb-fallback" style="' + thumbStyle + '" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>';
     li.innerHTML =
       thumb +
-      '<span class="followed-title-wrap" style="flex:1;min-width:0"><strong class="followed-title" title="' + esc(info.title) + '">' + esc(info.title) + '</strong>' +
+      '<span class="followed-title-wrap" style="flex:1;min-width:0"><strong class="followed-title" title="' + esc(shown.tip) + '">' + esc(shown.main) + '</strong>' +
+      (shown.sub ? '<br><small class="title-sub">' + esc(shown.sub) + '</small>' : '') +
       (info.day ? ' <small>· ' + esc(dayLabel(info.day)) + '</small>' : '') +
       (weekEp != null ? ' <small>· ' + epShort(weekEp) + '</small>' : '') +
       (info.manual ? ' <small>' + t('addedManually') + '</small>' : '') +
@@ -3492,6 +3558,7 @@ function collectionPseudo(slug, entry) {
   return {
     mal_id: entry.malId || ('collection-' + slug),
     title: entry.title,
+    titleRomaji: entry.titleRomaji || entry.title,
     title_english: entry.title,
     images: { jpg: { image_url: entry.cover || '' } },
     broadcast: { time: '' },
@@ -3527,12 +3594,13 @@ function renderCollection() {
   collectionListEl.innerHTML = '';
   slugs.forEach((slug) => {
     const entry = entries[slug];
+    const shown = shownTitle(entry.titleRomaji || entry.title, entry.title);
     const { prog } = resolveCollectionProg(slug, entry);
     const watched = getWatched()[slug] || {};
     const seenCount = Object.values(watched).flat().filter((n) => typeof n === 'number' && n > 0).length;
     const totalKnown = prog.seasons.reduce((a, x) => a + (x.eps || 0), 0);
     const pct = totalKnown > 0 ? Math.min(100, Math.round(seenCount / totalKnown * 100)) : 0;
-    const firstLetter = String(entry.title || 'A').trim().charAt(0).toUpperCase() || 'A';
+    const firstLetter = String(shown.main || 'A').trim().charAt(0).toUpperCase() || 'A';
     const thumbStyle = 'width:48px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0;';
     const thumb = entry.cover
       ? '<img class="followed-thumb" style="' + thumbStyle + '" src="' + esc(entry.cover) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f){f.style.display=\'flex\';}">' +
@@ -3541,7 +3609,8 @@ function renderCollection() {
     const li = document.createElement('li');
     li.innerHTML =
       thumb +
-      '<span class="followed-title-wrap" style="flex:1;min-width:0"><strong class="followed-title" title="' + esc(entry.title) + '">' + esc(entry.title) + '</strong>' +
+      '<span class="followed-title-wrap" style="flex:1;min-width:0"><strong class="followed-title" title="' + esc(shown.tip) + '">' + esc(shown.main) + '</strong>' +
+      (shown.sub ? '<br><small class="title-sub">' + esc(shown.sub) + '</small>' : '') +
       ' <small>· ' + prog.seasons.length + ' ' + (prog.seasons.length === 1 ? t('collectionSeason') : t('collectionSeasons')) + ' · ' + (totalKnown > 0 ? totalKnown + ' ' + (totalKnown === 1 ? t('collectionEpisode') : t('collectionEpisodes')) : '—') + '</small>' +
       '<br><small>' + seenCount + ' ' + (seenCount === 1 ? t('collectionWatchedOne') : t('collectionWatched')) + '</small>' +
       (totalKnown > 0 ? '<span class="collection-bar"><span style="width:' + pct + '%"></span></span>' : '') +
@@ -3661,7 +3730,8 @@ function renderCollectionSearchResults(results) {
   (results || []).forEach((r) => {
     const slug = slugify(cleanTitleForSearch(r.titleEnglish || r.title));
     const already = !!getCollection()[slug];
-    const firstLetter = String(r.title || 'A').trim().charAt(0).toUpperCase() || 'A';
+    const shown = shownTitle(r.title, r.titleEnglish || r.title);
+    const firstLetter = String(shown.main || 'A').trim().charAt(0).toUpperCase() || 'A';
     const meta = [r.episodes != null ? r.episodes + ' ' + (r.episodes === 1 ? t('collectionEpisode') : t('collectionEpisodes')) : null, r.year || null, r.score != null ? '★ ' + r.score : null].filter(Boolean).join(' · ');
     const li = document.createElement('li');
     const btn = document.createElement('button');
@@ -3671,7 +3741,8 @@ function renderCollectionSearchResults(results) {
       (r.cover
         ? '<img src="' + esc(r.cover) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
         : '<div class="followed-thumb-fallback" style="width:40px;height:56px;border-radius:6px;flex-shrink:0" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>') +
-      '<span style="flex:1;min-width:0"><strong>' + esc(r.titleEnglish || r.title) + '</strong>' +
+      '<span style="flex:1;min-width:0"><strong title="' + esc(shown.tip) + '">' + esc(shown.main) + '</strong>' +
+      (shown.sub ? '<br><small class="title-sub">' + esc(shown.sub) + '</small>' : '') +
       (meta ? '<br><small>' + esc(meta) + '</small>' : '') +
       (already ? '<br><small>✓ ' + t('collectionAlready') + '</small>' : '') +
       '</span>';
@@ -3685,6 +3756,7 @@ function renderCollectionSearchResults(results) {
       if (removed.includes(slug)) saveRemovedCollection(removed.filter((x) => x !== slug));
       map[slug] = {
         title: r.titleEnglish || r.title,
+        titleRomaji: r.title,
         cover: r.cover || '',
         malId: 'anilist-' + r.anilistId,
         totalEps: r.episodes,
@@ -4273,9 +4345,10 @@ function renderDetailSheet() {
   const anime = detailCurrent.anime;
   const dayKey = detailCurrent.dayKey;
   const title = anime.title_english || anime.title || t('untitled');
+  const shown = shownTitle(anime.titleRomaji || anime.title, title);
   const detail = detailFor(anime);
   const img = anime.images && anime.images.jpg ? anime.images.jpg.image_url : '';
-  const firstLetter = String(title).trim().charAt(0).toUpperCase() || 'A';
+  const firstLetter = String(shown.main).trim().charAt(0).toUpperCase() || 'A';
   const coverStyle = 'width:108px;height:152px;object-fit:cover;border-radius:12px;flex-shrink:0;';
   const cover = img
     ? '<img class="detail-cover" style="' + coverStyle + '" width="108" height="152" src="' + esc(img) + '" alt="" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f){f.style.display=\'flex\';}">' +
@@ -4311,7 +4384,8 @@ function renderDetailSheet() {
   detailContentEl.innerHTML =
     '<div class="detail-head">' + cover +
       '<div class="detail-head-text">' +
-        '<h2>' + esc(title) + '</h2>' +
+        '<h2>' + esc(shown.main) + '</h2>' +
+        (shown.sub ? '<p class="detail-sub">' + esc(shown.sub) + '</p>' : '') +
         (anime.title_japanese ? '<p class="detail-sub">' + esc(anime.title_japanese) + '</p>' : '') +
         (meta ? '<p class="detail-meta">' + esc(meta) + '</p>' : '') +
         (genres.length ? '<p class="detail-genres">' + genres.map((g) => '<span class="chip">' + esc(g) + '</span>').join('') + '</p>' : '') +
