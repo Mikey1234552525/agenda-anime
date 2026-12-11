@@ -1011,6 +1011,202 @@
      "air": null
     }
    ]
+  },
+  "ao-ashi": {
+   "title": "Ao Ashi S2",
+   "tmdb_id": 126437,
+   "text": "Ashito Aoi vit dans la préfecture d’Ehime, dans le sud du Japon. Il est le meilleur joueur d'un club de football ordinaire. Le jour où ils perdent le tournoi intercollèges, Ashito croise la route d’un homme qui l’a observé. C’est Tatsuya Fukuda, l'entraîneur des jeunes de la J-League du Tokyo City Esperion FC. À la recherche de talents pour constituer la meilleure équipe du monde, il propose à Ashito de le rejoindre à Tokyo.",
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 24,
+     "air": "2022-04-09"
+    },
+    {
+     "n": 2,
+     "eps": 24,
+     "air": "2026-10-04"
+    }
+   ]
+  },
+  "ao-no-hako": {
+   "title": "Ao no Hako S2",
+   "tmdb_id": 207347,
+   "text": "Le joueur de badminton Taiki a toujours admiré de loin la star du basket Chinatsu. Jusqu'à un beau jour de printemps, où la vie les rapproche de façon inattendue.",
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 37,
+     "air": "2024-10-03"
+    }
+   ]
+  },
+  "black-clover": {
+   "title": "Black Clover S2",
+   "tmdb_id": 73223,
+   "text": "Dans un monde régi par la magie, Yuno et Asta ont grandi ensemble avec un seul but en tête : devenir le prochain Empereur-Mage du royaume de Clover. Mais si le premier est naturellement doué, le deuxième, quant à lui, ne sait pas manipuler la magie. C'est ainsi que lors de la cérémonie d'attribution de leur grimoire, Yuno reçoit le légendaire grimoire au trèfle à quatre feuilles tandis qu'Asta, lui, repart bredouille. Or, plus tard, un ancien et mystérieux ouvrage noir décoré d'un trèfle à cinq feuilles surgit devant lui ! Un grimoire d’anti-magie…",
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 170,
+     "air": "2017-10-03"
+    },
+    {
+     "n": 2,
+     "eps": 26,
+     "air": "2026-10-03"
+    }
+   ]
+  },
+  "diamond-no-ace": {
+   "title": "Diamond no Ace S4",
+   "tmdb_id": 60761,
+   "text": "L'équipe de baseball du collège Takagi termine sa saison sans une seule victoire. Son lanceur, Eijun Sawamura, a à coeur de prendre sa revanche avec ses coéquipiers, une fois au lycée.",
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 75,
+     "air": "2013-10-06"
+    },
+    {
+     "n": 2,
+     "eps": 51,
+     "air": "2015-04-06"
+    },
+    {
+     "n": 3,
+     "eps": 52,
+     "air": "2019-04-02"
+    },
+    {
+     "n": 4,
+     "eps": 25,
+     "air": "2026-04-05"
+    }
+   ]
+  },
+  "hotel-inhumans": {
+   "title": "Hotel Inhumans S2",
+   "tmdb_id": 276288,
+   "text": "Les meilleurs hôtels doivent répondre à un certain standing, notamment une cuisine raffinée, un confort irréprochable et des divertissements variés. Bien sûr, ils doivent aussi disposer des dernières armes de pointe, offrir de fausses identités et faciliter l’élimination de preuves. Dans cet hôtel aux frontières de la mort se trouvent deux concierges, Ikuro Hoshi et Sara Haizaki. Ils sont toujours aux petits soins pour leurs clients assassins.",
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 13,
+     "air": "2025-07-06"
+    },
+    {
+     "n": 2,
+     "eps": 13,
+     "air": "2026-10-04"
+    }
+   ]
+  },
+  "kusuriya-no-hitorigoto": {
+   "title": "Kusuriya no Hitorigoto S3",
+   "tmdb_id": 220542,
+   "text": "Formée dès son plus jeune âge par son père apothicaire, Mao Mao est un jour vendue comme servante au palais de l'empereur. Prisonnière dans les arcanes du pouvoir, elle attire l’attention de Jinshi, un séduisant haut fonctionnaire qui la promeut lorsqu’il découvre son talent pour confectionner des potions. Désormais goûteuse, Mao Mao met ses connaissances au service des gens du palais pour les soigner, mais aussi pour déjouer les mystères et les complots qui se trament…",
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 60,
+     "air": "2023-10-22"
+    }
+   ]
+  },
+  "ranma-2024": {
+   "title": "Ranma ½ (2024) S3",
+   "tmdb_id": 259140,
+   "text": "Akane Tendo fait la connaissance de son nouveau fiancé, Ranma Saotomé, prodige des arts martiaux qui possède une particularité : il se transforme en fille au contact de l'eau froide.",
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 36,
+     "air": "2024-10-06"
+    }
+   ]
+  },
+  "tensei-kizoku-kantei-skill-de-nariagaru": {
+   "title": "Tensei Kizoku, Kantei Skill de Nariagaru S3",
+   "tmdb_id": 237150,
+   "text": "Dans un pays où les nobles manient généralement leurs épées, Ars Louvent utilise sa compétence qui lui permet d'évaluer avec précision le potentiel latent des gens ! Ce jeune garçon réincarné en un fils de nobles œuvre à faire fructifier le modeste domaine de sa famille. Mais ce pouvoir apparemment anodin lui permettra de construire un territoire puissant lorsqu’il s’engage dans un voyage rempli de surprises.",
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 36,
+     "air": "2024-04-07"
+    }
+   ]
+  },
+  "tokyo-revengers": {
+   "title": "Tokyo Revengers S4",
+   "tmdb_id": 105009,
+   "text": "Takemichi Hanagaki n'a pas vraiment réussi sa vie. Il fait des petits boulots sans intérêt et lorsqu'il apprend que la seule petite amie qu'il ait jamais eu au collège, Hinata Tachibana, a été tuée par l'impitoyable gang Tokyo Manji-kai, il est anéanti. Le lendemain, toujours sous le choc, il est poussé sur les rails de la gare lors d'un mouvement de foule. Mais Takemichi ne meurt pas et quand il se réveille, il est revenu douze ans en arrière. Il va ainsi retrouver ses meilleures années, mais aussi tenter de sauver celle qui l'aime et prendre sa revanche sur la vie…",
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 63,
+     "air": "2021-04-11"
+    }
+   ]
+  },
+  "tougen-anki": {
+   "title": "Tougen Anki S2",
+   "tmdb_id": 253811,
+   "text": "Les lignées « Oni » et « Momotaro » ont été transmises de génération en génération chez certains humains. Il y a longtemps, les ogres étaient conscients de leur nature féroce et vivaient reclus. Cependant, leur paix a été brisée par des envahisseurs menés par Momotaro. Pendant des milliers d'années, ces deux factions ont formé respectivement l'« Organisation Momotaro » et l'« Organisation Oni », et sont en guerre depuis lors. La protagoniste, Shiki Ichinose, apprend soudain qu'elle est de la lignée des Oni à la suite d'une attaque inattendue de Momotaro. Cette révélation met Shiki sur la voie de la découverte du destin dans son sang - la rencontre avec le démon qui réside en lui. - L'histoire d'une nouvelle génération de héros et de démons sombres commence ici !",
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 24,
+     "air": "2025-07-10"
+    },
+    {
+     "n": 2,
+     "eps": 24,
+     "air": "2026-10-01"
+    }
+   ]
+  },
+  "yasei-no-last-boss-ga-arawareta": {
+   "title": "Yasei no Last Boss ga Arawareta! S2",
+   "tmdb_id": 280042,
+   "text": "Une joueuse de MMO se réveille sous les traits du tyran aux ailes noires, Lufas Maphaahl, échappant ainsi à son destin scellé, pour découvrir que tout cela est bien réel. Sa défaite il y a 200 ans a libéré des monstres mortels, et la légende est terrifiante. Piégé dans le corps du conquérant le plus redouté de l'histoire, il doit désormais survivre dans un monde qui veut sa mort... et découvrir pourquoi il est là.",
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 24,
+     "air": "2025-10-04"
+    }
+   ]
+  },
+  "yozakura-san-chi-no-daisakusen": {
+   "title": "Yozakura-san Chi no Daisakusen S2",
+   "tmdb_id": 216467,
+   "text": "Taiyô Asano est un lycéen à la timidité maladive. La seule personne avec qui il arrive à parler normalement est son amie d'enfance Mutsumi Yozakura. Mais cette dernière est la fille d'une famille d'espions qui oeuvre depuis plusieurs générations, et son grand frère, qui lui voue une affection excessive, a décidé d'éliminer Taiyô !",
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 27,
+     "air": "2024-04-07"
+    },
+    {
+     "n": 2,
+     "eps": 24,
+     "air": "2026-04-12"
+    }
+   ]
   }
  }
 }
