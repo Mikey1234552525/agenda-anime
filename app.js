@@ -47,14 +47,14 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v88 — toute l'appli en français ou en anglais (sauf les titres des anime), rappel 15 min avant la sortie, notifications coupées par anime avec tout couper / tout activer, photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v90 — toute l'appli en français ou en anglais (sauf les titres des anime), marquer un épisode comme vu et voir le dernier épisode vu sur la carte, rappel 15 min avant la sortie, notifications coupées par anime avec tout couper / tout activer, photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Source des données : sorties de la semaine récupérées automatiquement via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
     footerP2: "🔔 La cloche en haut active ou coupe les notifications push.",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
     colorOrange: "Orange", colorRed: "Rouge", colorWhite: "Blanc", colorBlack: "Noir",
-    remind15H3: "⏰ Rappel 15 min avant", remind15P: "Une notification en plus, environ 15 min avant la sortie d'un épisode suivi.", muteAnime: "Couper les notifications pour cet anime", unmuteAnime: "Réactiver les notifications pour cet anime", muteAllOff: "🔕 Tout couper", muteAllOn: "🔔 Tout activer", bottomNavAria: "Navigation principale", navHomeAria: "Agenda", navSuivisAria: "Mes suivis",
+    remind15H3: "⏰ Rappel 15 min avant", remind15P: "Une notification en plus, environ 15 min avant la sortie d'un épisode suivi.", muteAnime: "Couper les notifications pour cet anime", unmuteAnime: "Réactiver les notifications pour cet anime", muteAllOff: "🔕 Tout couper", muteAllOn: "🔔 Tout activer", markSeen: "Marquer cet épisode comme vu", markUnseen: "Retirer la marque « vu » de cet épisode", seenBtn: "✓ Vu", seenUntilEp: "Vu jusqu'à l'ép.", bottomNavAria: "Navigation principale", navHomeAria: "Agenda", navSuivisAria: "Mes suivis",
     topBtnAria: "Remonter en haut",
     todayWord: "Aujourd'hui", untitled: "Sans titre", timeNotGiven: "Heure non indiquée", scoreDash: "Score : —",
     episodesDash: "Épisodes : —", episodesCount: "{n} ép.", followBtn: "☆ Suivre", followingBtn: "★ Suivi",
@@ -129,14 +129,14 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v88 — the whole app in French or English (except anime titles), reminder 15 min before airing, per-anime notification mute with mute/unmute all, profile photo properly round at the top right (44 px, neither oval nor ring), direct Plex links to the show page when Plex knows it, White and Black colors in Personalization, separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v90 — the whole app in French or English (except anime titles), mark an episode as seen and see the last seen episode on the card, reminder 15 min before airing, per-anime notification mute with mute/unmute all, profile photo properly round at the top right (44 px, neither oval nor ring), direct Plex links to the show page when Plex knows it, White and Black colors in Personalization, separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     footerP1: "Data source: this week's releases fetched automatically via <a href=\"https://anilist.co/\" target=\"_blank\" rel=\"noopener\">AniList</a>.",
     footerP2: "🔔 The bell at the top turns push notifications on or off.",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
     colorOrange: "Orange", colorRed: "Red", colorWhite: "White", colorBlack: "Black",
-    remind15H3: "⏰ Reminder 15 min before", remind15P: "One extra notification, about 15 min before a followed episode airs.", muteAnime: "Mute notifications for this anime", unmuteAnime: "Unmute notifications for this anime", muteAllOff: "🔕 Mute all", muteAllOn: "🔔 Unmute all", bottomNavAria: "Main navigation", navHomeAria: "Schedule", navSuivisAria: "My follows",
+    remind15H3: "⏰ Reminder 15 min before", remind15P: "One extra notification, about 15 min before a followed episode airs.", muteAnime: "Mute notifications for this anime", unmuteAnime: "Unmute notifications for this anime", muteAllOff: "🔕 Mute all", muteAllOn: "🔔 Unmute all", markSeen: "Mark this episode as seen", markUnseen: "Unmark this episode as seen", seenBtn: "✓ Seen", seenUntilEp: "Seen up to ep.", bottomNavAria: "Main navigation", navHomeAria: "Schedule", navSuivisAria: "My follows",
     topBtnAria: "Back to top",
     todayWord: "Today", untitled: "Untitled", timeNotGiven: "Time not given", scoreDash: "Score: —",
     episodesDash: "Episodes: —", episodesCount: "{n} ep.", followBtn: "☆ Follow", followingBtn: "★ Following",
@@ -499,6 +499,84 @@ function setNotifMuted(id, muted) {
   scheduleCloudSave();
   renderFollowedSection();
 }
+// --- Marquer un épisode comme vu (v89) ---
+// L'état « vu » est attaché à l'épisode précis de la semaine, pas à
+// l'anime : clé = identifiant du suivi + numéro de l'épisode de la
+// semaine + date/heure de diffusion de CETTE semaine (lundi-dimanche).
+// Quand la semaine suivante arrive (nouvelle date, nouvel épisode), la
+// clé change toute seule : la carte n'est plus marquée vue.
+const SEEN_EPISODES_KEY = 'agenda-anime-seen-episodes';
+function getSeenEpisodes() {
+  try {
+    const raw = localStorage.getItem(SEEN_EPISODES_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr.filter((x) => typeof x === 'string') : [];
+  } catch { return []; }
+}
+// Date/heure de diffusion de l'épisode de CETTE semaine (lundi-dimanche),
+// stable du lundi au dimanche : c'est elle qui fait expirer la marque « vu »
+// à l'épisode suivant (contrairement à episodeDate, qui donne la PROCHAINE
+// diffusion et basculerait dès le lendemain de la sortie).
+function thisWeekAirMs(dayKey, timeStr) {
+  const dayIdx = DAYS.findIndex((d) => d.key === dayKey);
+  if (dayIdx < 0) return 0;
+  const today = new Date();
+  const todayIdx = JS_DAY_TO_INDEX[today.getDay()];
+  const monday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - todayIdx);
+  const date = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + dayIdx);
+  const m = /^(\d{1,2}):(\d{2})/.exec(timeStr || '');
+  if (m) date.setHours(+m[1], +m[2], 0, 0);
+  return date.getTime();
+}
+function seenKeyFor(id, info, airTime, weekEp) {
+  const ep = (weekEp != null && weekEp !== '') ? weekEp : '?';
+  const airMs = (info && info.day && airTime) ? thisWeekAirMs(info.day, airTime) : 0;
+  return String(id) + '|ep' + String(ep) + '|' + airMs;
+}
+function isEpisodeSeen(key) { return getSeenEpisodes().includes(String(key)); }
+function setEpisodeSeen(key, seen) {
+  const k = String(key);
+  // On ne garde que les marques récentes (moins de 4 semaines) : les
+  // anciennes clés ne serviront plus jamais, la semaine ayant changé.
+  const cutoff = Date.now() - 28 * 86400000;
+  const arr = getSeenEpisodes().filter((x) => {
+    if (x === k) return false;
+    const parts = x.split('|');
+    const ms = parts.length === 3 ? Number(parts[2]) : 0;
+    return !ms || ms >= cutoff;
+  });
+  if (seen) arr.push(k);
+  try { localStorage.setItem(SEEN_EPISODES_KEY, JSON.stringify(arr)); } catch { /* stockage indisponible */ }
+  scheduleCloudSave();
+  renderFollowedSection();
+}
+// --- Dernier épisode vu par suivi (v90) ---
+// Quand on marque l'épisode de la semaine comme vu, on retient aussi son
+// numéro : la carte affiche « Vu jusqu'à l'ép. X », et ça reste affiché
+// même quand la semaine suivante arrive (contrairement à la marque « vu »
+// de la semaine, qui expire). On n'avance que vers l'avant : marquer un
+// épisode plus ancien ne fait pas reculer le compteur.
+const LAST_SEEN_KEY = 'agenda-anime-last-seen';
+function getLastSeen() {
+  try {
+    const raw = localStorage.getItem(LAST_SEEN_KEY);
+    const obj = raw ? JSON.parse(raw) : {};
+    return (obj && typeof obj === 'object' && !Array.isArray(obj)) ? obj : {};
+  } catch { return {}; }
+}
+function lastSeenEp(id) {
+  const n = getLastSeen()[String(id)];
+  return (typeof n === 'number' && n > 0) ? n : null;
+}
+function setLastSeen(id, ep) {
+  const map = getLastSeen();
+  const prev = map[String(id)];
+  if (typeof prev === 'number' && prev >= ep) return;
+  map[String(id)] = ep;
+  try { localStorage.setItem(LAST_SEEN_KEY, JSON.stringify(map)); } catch { /* stockage indisponible */ }
+  scheduleCloudSave();
+}
+
 // --- Rappel 15 min avant la sortie (réglage, activé par défaut) ---
 const REMIND15_KEY = 'agenda-anime-remind15';
 function getRemind15() {
@@ -1255,6 +1333,8 @@ function collectLocalData() {
       lang: getLang(),
       remind15: getRemind15(),
       mutedNotifs: getMutedNotifs(),
+      seenEpisodes: getSeenEpisodes(),
+      lastSeen: getLastSeen(),
     },
   };
 }
@@ -1323,6 +1403,12 @@ async function syncFromCloud(user) {
     }
     if (Array.isArray(prefs.mutedNotifs)) {
       try { localStorage.setItem(MUTED_NOTIFS_KEY, JSON.stringify(prefs.mutedNotifs.filter((x) => typeof x === 'string'))); } catch { /* stockage indisponible */ }
+    }
+    if (Array.isArray(prefs.seenEpisodes)) {
+      try { localStorage.setItem(SEEN_EPISODES_KEY, JSON.stringify(prefs.seenEpisodes.filter((x) => typeof x === 'string'))); } catch { /* stockage indisponible */ }
+    }
+    if (prefs.lastSeen && typeof prefs.lastSeen === 'object' && !Array.isArray(prefs.lastSeen)) {
+      try { localStorage.setItem(LAST_SEEN_KEY, JSON.stringify(prefs.lastSeen)); } catch { /* stockage indisponible */ }
     }
     if (typeof prefs.lang === 'string' && (prefs.lang === 'fr' || prefs.lang === 'en')) {
       try { localStorage.setItem(LANG_KEY, prefs.lang); } catch { /* stockage indisponible */ }
@@ -2195,6 +2281,19 @@ function renderFollowedSection() {
     const countdownLine = (getCountdowns() && airTime)
       ? '<br><span class="followed-countdown" data-hybrid data-target="' + nextAirDate(info.day, airTime).getTime() + '">⏳…</span>'
       : '';
+    // Dernier épisode vu (v90) : reste affiché même après le changement de
+    // semaine, pour savoir quel épisode on a regardé en dernier.
+    const lastEp = lastSeenEp(id);
+    const lastSeenText = (lastEp != null)
+      ? '<br><small class="last-seen">✓ ' + t('seenUntilEp') + ' ' + lastEp + '</small>'
+      : '';
+    // Épisode de la semaine pour ce suivi (numéro + horaire) : c'est lui
+    // que le bouton « ✓ Vu » marque, pas l'anime en général.
+    const weekHit = info.day ? (weekData.days[info.day] || []).find((a) => String(a.mal_id) === String(id)) : null;
+    const weekEp = (weekHit && weekHit.episodes != null) ? Number(weekHit.episodes) : null;
+    const seenKey = seenKeyFor(id, info, airTime, weekEp);
+    const seen = isEpisodeSeen(seenKey);
+    if (seen) li.classList.add('seen');
     // Mini-affiche à côté du titre ; repli dégradé + initiale si pas d'image.
     // Taille en style inline aussi, pour que l'image reste petite même si
     // le téléphone a encore une vieille feuille de style en cache.
@@ -2210,10 +2309,11 @@ function renderFollowedSection() {
       (info.manual ? ' <small>' + t('addedManually') + '</small>' : '') +
       (notifsOn && info.day === today ? ' <small class="today-badge">🔔 Sort aujourd\'hui</small>' : '') +
       airedText +
-      countdownLine + '</span>' +
+      countdownLine + lastSeenText + '</span>' +
       '<span class="followed-actions">' + platformLinksFor(info.title).join(' · ') +
       (info.url ? ' · <a href="' + esc(info.url) + '" target="_blank" rel="noopener">MAL ↗</a>' : '') +
       ' · <button class="mute-btn' + (muted ? ' muted' : '') + '" type="button" aria-pressed="' + String(!muted) + '" title="' + esc(muted ? t('unmuteAnime') : t('muteAnime')) + '">' + (muted ? '🔕' : '🔔') + '</button>' +
+      ' · <button class="seen-btn' + (seen ? ' seen' : '') + '" type="button" aria-pressed="' + String(seen) + '" title="' + esc(seen ? t('markUnseen') : t('markSeen')) + '">' + esc(t('seenBtn')) + '</button>' +
       ' · <button class="unfollow-btn" type="button">✕ Retirer</button></span>';
     li.querySelector('.unfollow-btn').addEventListener('click', (e) => {
       e.stopPropagation();
@@ -2222,6 +2322,12 @@ function renderFollowedSection() {
     li.querySelector('.mute-btn').addEventListener('click', (e) => {
       e.stopPropagation();
       setNotifMuted(id, !isNotifMuted(id));
+    });
+    li.querySelector('.seen-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const next = !isEpisodeSeen(seenKey);
+      setEpisodeSeen(seenKey, next);
+      if (next && weekEp != null) setLastSeen(id, weekEp);
     });
     // Taper sur l'anime suivi ouvre sa fiche (détails + bouton Suivre).
     li.addEventListener('click', (e) => {
