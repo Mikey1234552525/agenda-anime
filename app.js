@@ -49,7 +49,7 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v114 — titres français : les anime connus en France sous un autre nom portent leur bon nom français (titre original en petit en dessous), partout dans l'appli et dans les notifications ; v113 — couleur « Non classé » distincte dans le camembert des stats (elle reprenait le bleu d'Action) ; v112 — nouvel onglet « 📊 Stats » : camembert par genre, barres par public, genres et démographie récupérés depuis AniList ; v111 — toute l'appli en français ou en anglais (sauf les titres des anime), regroupement des arcs corrigé : les marques des arcs sont bien déplacées (l'enregistrement manquait, les cartes revenaient sous forme de slugs) ; les arcs « Seiya Kessen-hen » et « Tenjiku-hen » sont regroupés avec Tokyo Revengers (une seule carte, 4 saisons, la marque cumulative ép. 61 devient l'ép. 11 de la saison 4) ; les marques faites dans une fiche utilisent la clé de base de la série (plus de carte « Tokyo Revengers S4 » survivante ni de marque comptée deux fois) ; titres de collection sans « : » restant (« Fruits Basket: » devient « Fruits Basket »), fusion des saisons sans double comptage quand une série est en une seule saison cumulative chez TMDB ; plus de doublons dans les suivis : un anime suivi depuis l'agenda et depuis les Tendances est reconnu comme déjà suivi, et les suivis en double sont signalés en haut de la liste ; les titres « S2 », « Season 2 », « II »… sont regroupés avec leur série ; la fiche d'une série regroupée affiche les bons compteurs (épisode cumulé) et retrouve les épisodes vus quelle que soit la langue du titre ; les titres « 2nd Season » / « 3rd Season »… sont regroupés avec leur série (la fiche de la saison 2 affiche les saisons 1 et 2), fiche détail avec les vraies saisons même quand elles viennent de l'import AniList (plus seulement TMDB), total d'épisodes corrigé quand deux entrées AniList partagent le même titre, import AniList encore plus fiable (3 tentatives), import AniList avec le total d'épisodes juste quand une série a plusieurs saisons, boutons Suivis réorganisés (Tout, Prochaine sortie, Sortis, Par jour, Nom), import de ta liste AniList dans « Ma collection » (anime seulement, avec ta progression), tri « Prochaine sortie » sans les épisodes déjà sortis, bouton « Tout » pour voir tous ses suivis, n° de l'épisode à venir sur les cartes Suivis, nouvelle page « Ma collection » : les anime vus avec leurs saisons et épisodes, des statistiques (nombre d'anime, épisodes vus, saisons terminées) et une recherche pour ajouter un anime (AniList, avec sa cover), progression par saison et épisode dans la fiche (saisons dépliantes, épisodes à cocher, saison vue d'un bloc), marquer un épisode comme vu et voir le dernier épisode vu sur la carte, rappel 15 min avant la sortie, notifications coupées par anime avec tout couper / tout activer, photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v115 — diagnostic des notifications push : la ligne d2019état affiche la vraie raison quand le jeton n2019est pas créé (erreur du SDK affichée) et un bouton « 🔄 Réessayer l2019inscription push » permet de relancer l2019inscription ; v114 — titres français : les anime connus en France sous un autre nom portent leur bon nom français (titre original en petit en dessous), partout dans l'appli et dans les notifications ; v113 — couleur « Non classé » distincte dans le camembert des stats (elle reprenait le bleu d'Action) ; v112 — nouvel onglet « 📊 Stats » : camembert par genre, barres par public, genres et démographie récupérés depuis AniList ; v111 — toute l'appli en français ou en anglais (sauf les titres des anime), regroupement des arcs corrigé : les marques des arcs sont bien déplacées (l'enregistrement manquait, les cartes revenaient sous forme de slugs) ; les arcs « Seiya Kessen-hen » et « Tenjiku-hen » sont regroupés avec Tokyo Revengers (une seule carte, 4 saisons, la marque cumulative ép. 61 devient l'ép. 11 de la saison 4) ; les marques faites dans une fiche utilisent la clé de base de la série (plus de carte « Tokyo Revengers S4 » survivante ni de marque comptée deux fois) ; titres de collection sans « : » restant (« Fruits Basket: » devient « Fruits Basket »), fusion des saisons sans double comptage quand une série est en une seule saison cumulative chez TMDB ; plus de doublons dans les suivis : un anime suivi depuis l'agenda et depuis les Tendances est reconnu comme déjà suivi, et les suivis en double sont signalés en haut de la liste ; les titres « S2 », « Season 2 », « II »… sont regroupés avec leur série ; la fiche d'une série regroupée affiche les bons compteurs (épisode cumulé) et retrouve les épisodes vus quelle que soit la langue du titre ; les titres « 2nd Season » / « 3rd Season »… sont regroupés avec leur série (la fiche de la saison 2 affiche les saisons 1 et 2), fiche détail avec les vraies saisons même quand elles viennent de l'import AniList (plus seulement TMDB), total d'épisodes corrigé quand deux entrées AniList partagent le même titre, import AniList encore plus fiable (3 tentatives), import AniList avec le total d'épisodes juste quand une série a plusieurs saisons, boutons Suivis réorganisés (Tout, Prochaine sortie, Sortis, Par jour, Nom), import de ta liste AniList dans « Ma collection » (anime seulement, avec ta progression), tri « Prochaine sortie » sans les épisodes déjà sortis, bouton « Tout » pour voir tous ses suivis, n° de l'épisode à venir sur les cartes Suivis, nouvelle page « Ma collection » : les anime vus avec leurs saisons et épisodes, des statistiques (nombre d'anime, épisodes vus, saisons terminées) et une recherche pour ajouter un anime (AniList, avec sa cover), progression par saison et épisode dans la fiche (saisons dépliantes, épisodes à cocher, saison vue d'un bloc), marquer un épisode comme vu et voir le dernier épisode vu sur la carte, rappel 15 min avant la sortie, notifications coupées par anime avec tout couper / tout activer, photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
@@ -83,6 +83,9 @@ const STRINGS = {
     pushOffSetting: "Notifications coupées (réglage) — réactive-les avec la cloche 🔔.",
     pushOn: "Notifications push activées sur ce téléphone ✅",
     pushReady: "Notifications push prêtes : touche la cloche 🔔 pour les autoriser.",
+    pushTokenError: "Autorisation accordée, mais le jeton n'a pas pu être créé : {err}.",
+    pushTokenPending: "Autorisation accordée, jeton en attente : touche 🔄 Réessayer.",
+    pushRetry: "🔄 Réessayer l'inscription push",
     authInvalidEmail: "Adresse e-mail invalide.", authUserDisabled: "Ce compte est désactivé.",
     authUserNotFound: "Aucun compte avec cette adresse e-mail.", authWrongPassword: "Mot de passe incorrect.",
     authWrongCreds: "Adresse e-mail ou mot de passe incorrect.",
@@ -133,7 +136,7 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v114 — French titles: anime known in France under another name now show their proper French title (original title in small below), everywhere in the app and in notifications ; v113 — distinct “Non classé” color in the stats donut (it reused Action's blue) ; v112 — new “📊 Stats” tab (genre donut, audience bars, AniList genres and demographics) ; v111 — the whole app in French or English (except anime titles), arc grouping fixed: the arcs’ marks are now properly moved (the save was missing, so the cards came back as slugs); the “Seiya Kessen-hen” and “Tenjiku-hen” arcs are grouped with Tokyo Revengers (one card, 4 seasons, the cumulative ep. 61 mark becomes ep. 11 of season 4); marks made in a sheet now use the series’ base key (no more surviving “Tokyo Revengers S4” card or double-counted mark); collection titles without a leftover “:” (“Fruits Basket:” becomes “Fruits Basket”), season merging without double counting when a series is a single cumulative season on TMDB; no more duplicate follows: an anime followed from the schedule and from Trends is recognised as already followed, and duplicate follows are flagged at the top of the list; “S2”, “Season 2”, “II”… titles are grouped with their series; a grouped series’ sheet shows the right counters (cumulative episode) and finds watched episodes whatever the title language; “2nd Season” / “3rd Season”… titles are grouped with their series (the season 2 sheet shows seasons 1 and 2), detail sheet with the real seasons even when they come from the AniList import (not only TMDB), episode total fixed when two AniList entries share the same title, sturdier AniList import (3 attempts), import with the right episode total for multi-season series, Following sort buttons reordered (All, Next release, Aired, By day, Name), import your AniList list into “My collection” (anime only, with your progress), “Next release” sort without already-aired episodes, “All” button to see all followed anime, upcoming episode number on Following cards, new “My collection” page: watched anime with their seasons and episodes, stats (anime count, episodes seen, seasons finished) and a search to add an anime (AniList, with its cover), per-season and per-episode progress in the detail sheet (expandable seasons, episodes to check off, whole-season toggle), mark an episode as seen and see the last seen episode on the card, reminder 15 min before airing, per-anime notification mute with mute/unmute all, profile photo properly round at the top right (44 px, neither oval nor ring), direct Plex links to the show page when Plex knows it, White and Black colors in Personalization, separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v115 — push notification diagnostics: the status line shows the real reason when the token cannot be created (SDK error shown) and a '🔄 Retry push registration' button retries the registration ; v114 — French titles: anime known in France under another name now show their proper French title (original title in small below), everywhere in the app and in notifications ; v113 — distinct “Non classé” color in the stats donut (it reused Action's blue) ; v112 — new “📊 Stats” tab (genre donut, audience bars, AniList genres and demographics) ; v111 — the whole app in French or English (except anime titles), arc grouping fixed: the arcs’ marks are now properly moved (the save was missing, so the cards came back as slugs); the “Seiya Kessen-hen” and “Tenjiku-hen” arcs are grouped with Tokyo Revengers (one card, 4 seasons, the cumulative ep. 61 mark becomes ep. 11 of season 4); marks made in a sheet now use the series’ base key (no more surviving “Tokyo Revengers S4” card or double-counted mark); collection titles without a leftover “:” (“Fruits Basket:” becomes “Fruits Basket”), season merging without double counting when a series is a single cumulative season on TMDB; no more duplicate follows: an anime followed from the schedule and from Trends is recognised as already followed, and duplicate follows are flagged at the top of the list; “S2”, “Season 2”, “II”… titles are grouped with their series; a grouped series’ sheet shows the right counters (cumulative episode) and finds watched episodes whatever the title language; “2nd Season” / “3rd Season”… titles are grouped with their series (the season 2 sheet shows seasons 1 and 2), detail sheet with the real seasons even when they come from the AniList import (not only TMDB), episode total fixed when two AniList entries share the same title, sturdier AniList import (3 attempts), import with the right episode total for multi-season series, Following sort buttons reordered (All, Next release, Aired, By day, Name), import your AniList list into “My collection” (anime only, with your progress), “Next release” sort without already-aired episodes, “All” button to see all followed anime, upcoming episode number on Following cards, new “My collection” page: watched anime with their seasons and episodes, stats (anime count, episodes seen, seasons finished) and a search to add an anime (AniList, with its cover), per-season and per-episode progress in the detail sheet (expandable seasons, episodes to check off, whole-season toggle), mark an episode as seen and see the last seen episode on the card, reminder 15 min before airing, per-anime notification mute with mute/unmute all, profile photo properly round at the top right (44 px, neither oval nor ring), direct Plex links to the show page when Plex knows it, White and Black colors in Personalization, separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
@@ -167,6 +170,9 @@ const STRINGS = {
     pushOffSetting: "Notifications off (setting) — turn them back on with the bell 🔔.",
     pushOn: "Push notifications on for this phone ✅",
     pushReady: "Push notifications ready: tap the bell 🔔 to allow them.",
+    pushTokenError: "Permission granted, but the token could not be created: {err}.",
+    pushTokenPending: "Permission granted, token pending: tap 🔄 Retry.",
+    pushRetry: "🔄 Retry push registration",
     authInvalidEmail: "Invalid email address.", authUserDisabled: "This account is disabled.",
     authUserNotFound: "No account with this email address.", authWrongPassword: "Wrong password.",
     authWrongCreds: "Incorrect email address or password.",
@@ -2096,6 +2102,43 @@ async function removePushTokenFromCloud(token) {
   } catch { /* hors ligne : le token restera dans le cloud jusqu'à la prochaine synchro */ }
 }
 
+// --- Diagnostic push (v115) : début ---
+// Le jeton FCM ne se créait pas sur le téléphone d'Alix (autorisation
+// accordée, interrupteur ON, mais ligne d'état bloquée sur « prêtes ») et
+// l'erreur de getToken() était avalée silencieusement. On mémorise donc
+// l'erreur réelle (code ou message du SDK, jamais inventée) et la ligne
+// d'état l'affiche ; la décision du texte est une fonction pure testable.
+const PUSH_ERROR_KEY = 'agenda-anime-push-error';
+let pushLastError = '';
+try { pushLastError = localStorage.getItem(PUSH_ERROR_KEY) || ''; } catch { /* stockage indisponible */ }
+function pushErrorText(err) {
+  if (!err) return '';
+  const raw = (err.code || err.message || String(err) || '').toString();
+  return raw.slice(0, 200);
+}
+function setPushLastError(err) {
+  pushLastError = pushErrorText(err);
+  try {
+    if (pushLastError) localStorage.setItem(PUSH_ERROR_KEY, pushLastError);
+    else localStorage.removeItem(PUSH_ERROR_KEY);
+  } catch { /* stockage indisponible */ }
+}
+// Décision pure du texte de statut push : retourne { key, vars? } où key
+// est une clé i18n. L'erreur n'est montrée que quand l'autorisation est
+// accordée : sinon c'est elle qu'il faut d'abord obtenir.
+function pushStatusDecision({ supported, configured, signedIn, permission, notifsOn, token, error }) {
+  if (!supported) return { key: 'pushNoBrowser' };
+  if (!configured) return { key: 'pushSettingUp' };
+  if (!signedIn) return { key: 'pushNeedAccount' };
+  if (permission === 'denied') return { key: 'pushBlocked' };
+  if (!notifsOn) return { key: 'pushOffSetting' };
+  if (permission === 'granted' && token) return { key: 'pushOn' };
+  if (permission === 'granted' && error) return { key: 'pushTokenError', vars: { err: error } };
+  if (permission === 'granted') return { key: 'pushTokenPending' };
+  return { key: 'pushReady' };
+}
+// --- Diagnostic push (v115) : fin ---
+
 // Récupère (ou renouvelle) le token push de ce téléphone et l'enregistre
 // dans le document cloud de l'utilisateur. allowPrompt = vrai seulement
 // quand l'utilisateur vient de toucher la cloche ou l'interrupteur :
@@ -2112,16 +2155,23 @@ async function ensurePushToken(allowPrompt) {
     }
     if (Notification.permission !== 'granted') { renderPushStatus(); return null; }
     const token = await firebaseMessaging.getToken({ vapidKey: FCM_VAPID_KEY });
-    if (!token) return null;
+    if (!token) {
+      setPushLastError({ message: 'getToken a renvoyé un jeton vide' });
+      renderPushStatus();
+      return null;
+    }
+    setPushLastError(null); // succès : on efface l'erreur mémorisée
     const previous = getStoredFcmToken();
     if (previous && previous !== token) await removePushTokenFromCloud(previous);
     storeFcmTokenLocally(token);
     await savePushTokenToCloud(token);
     renderPushStatus();
     return token;
-  } catch {
-    // ex. clé VAPID invalide, service worker indisponible : on reste en
-    // notifications dans l'appli uniquement, sans rien casser.
+  } catch (err) {
+    // v115 : on mémorise l'erreur réelle au lieu de l'avaler — la ligne
+    // d'état l'affiche pour comprendre pourquoi le jeton n'arrive pas
+    // (clé VAPID, service worker, navigateur, réseau…).
+    setPushLastError(err);
     renderPushStatus();
     return null;
   }
@@ -2162,33 +2212,29 @@ if (firebaseMessaging && typeof firebaseMessaging.onTokenRefresh === 'function')
 }
 
 const pushStatusEl = document.getElementById('pushStatus');
+const pushRetryBtn = document.getElementById('pushRetryBtn');
 function renderPushStatus() {
   if (!pushStatusEl) return;
-  if (!pushSupported()) {
-    pushStatusEl.textContent = t('pushNoBrowser');
-    return;
+  const decision = pushStatusDecision({
+    supported: pushSupported(),
+    configured: fcmConfigured(),
+    signedIn: !!cloudUser,
+    permission: (typeof Notification !== 'undefined' && Notification.permission) || 'default',
+    notifsOn: getNotifs(),
+    token: getStoredFcmToken(),
+    error: pushLastError,
+  });
+  pushStatusEl.textContent = t(decision.key, decision.vars);
+  // Bouton « Réessayer » (v115) : visible seulement quand les notifications
+  // sont activées mais qu'aucun jeton n'est enregistré et qu'un nouvel
+  // essai peut aider (autorisation à obtenir ou jeton à recréer).
+  if (pushRetryBtn) {
+    pushRetryBtn.hidden = !(
+      decision.key === 'pushReady' ||
+      decision.key === 'pushTokenPending' ||
+      decision.key === 'pushTokenError'
+    );
   }
-  if (!fcmConfigured()) {
-    pushStatusEl.textContent = t('pushSettingUp');
-    return;
-  }
-  if (!cloudUser) {
-    pushStatusEl.textContent = t('pushNeedAccount');
-    return;
-  }
-  if (Notification.permission === 'denied') {
-    pushStatusEl.textContent = t('pushBlocked');
-    return;
-  }
-  if (!getNotifs()) {
-    pushStatusEl.textContent = t('pushOffSetting');
-    return;
-  }
-  if (Notification.permission === 'granted' && getStoredFcmToken()) {
-    pushStatusEl.textContent = t('pushOn');
-    return;
-  }
-  pushStatusEl.textContent = t('pushReady');
 }
 
 function firebaseReady() {
@@ -4006,6 +4052,14 @@ if (setNotifs) setNotifs.addEventListener('change', () => {
   scheduleCloudSave();
   // Geste utilisateur : on peut demander l'autorisation push ici.
   if (setNotifs.checked) syncPushWithSetting(true);
+});
+// Bouton « Réessayer l'inscription push » (v115) : relance la demande de
+// jeton sur un geste utilisateur, puis la ligne d'état affiche le résultat
+// (✅ si le jeton est créé, sinon l'erreur réelle du SDK).
+if (pushRetryBtn) pushRetryBtn.addEventListener('click', async () => {
+  pushRetryBtn.disabled = true;
+  try { await ensurePushToken(true); } finally { pushRetryBtn.disabled = false; }
+  renderPushStatus();
 });
 if (setRemind15) setRemind15.addEventListener('change', () => {
   try { localStorage.setItem(REMIND15_KEY, setRemind15.checked ? 'on' : 'off'); } catch { /* stockage indisponible */ }
