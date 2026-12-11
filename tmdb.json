@@ -958,8 +958,20 @@
    "seasons": [
     {
      "n": 1,
-     "eps": 63,
+     "eps": 24,
      "air": "2021-04-11"
+    },
+    {
+     "n": 2,
+     "eps": 13
+    },
+    {
+     "n": 3,
+     "eps": 13
+    },
+    {
+     "n": 4,
+     "eps": 12
     }
    ]
   },
@@ -4491,32 +4503,6 @@
      "n": 4,
      "eps": 12,
      "air": "2018-10-09"
-    }
-   ]
-  },
-  "tokyo-revengers-seiya-kessen-hen": {
-   "title": "Tokyo Revengers: Seiya Kessen-hen",
-   "tmdb_id": 105009,
-   "text": "Takemichi Hanagaki n'a pas vraiment réussi sa vie. Il fait des petits boulots sans intérêt et lorsqu'il apprend que la seule petite amie qu'il ait jamais eu au collège, Hinata Tachibana, a été tuée par l'impitoyable gang Tokyo Manji-kai, il est anéanti. Le lendemain, toujours sous le choc, il est poussé sur les rails de la gare lors d'un mouvement de foule. Mais Takemichi ne meurt pas et quand il se réveille, il est revenu douze ans en arrière. Il va ainsi retrouver ses meilleures années, mais aussi tenter de sauver celle qui l'aime et prendre sa revanche sur la vie…",
-   "lang": "fr",
-   "seasons": [
-    {
-     "n": 1,
-     "eps": 63,
-     "air": "2021-04-11"
-    }
-   ]
-  },
-  "tokyo-revengers-tenjiku-hen": {
-   "title": "Tokyo Revengers: Tenjiku-hen",
-   "tmdb_id": 105009,
-   "text": "Takemichi Hanagaki n'a pas vraiment réussi sa vie. Il fait des petits boulots sans intérêt et lorsqu'il apprend que la seule petite amie qu'il ait jamais eu au collège, Hinata Tachibana, a été tuée par l'impitoyable gang Tokyo Manji-kai, il est anéanti. Le lendemain, toujours sous le choc, il est poussé sur les rails de la gare lors d'un mouvement de foule. Mais Takemichi ne meurt pas et quand il se réveille, il est revenu douze ans en arrière. Il va ainsi retrouver ses meilleures années, mais aussi tenter de sauver celle qui l'aime et prendre sa revanche sur la vie…",
-   "lang": "fr",
-   "seasons": [
-    {
-     "n": 1,
-     "eps": 63,
-     "air": "2021-04-11"
     }
    ]
   },
