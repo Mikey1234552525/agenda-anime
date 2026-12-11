@@ -49,7 +49,7 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v119 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v119 — À propos allégé.<br>v118 — titres français corrigés pour les titres avec « S3 ».<br>v117 — icône de notification monochrome.<br>v116 — notifications push réparées.<br>v115 — diagnostic des notifications push.<br>v114 — titres français.<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v120 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v120 — langue affichée sur les cartes de l'agenda (VOSTFR, VF ou Multi).<br>v119 — À propos allégé.<br>v118 — titres français corrigés pour les titres avec « S3 ».<br>v117 — icône de notification monochrome.<br>v116 — notifications push réparées.<br>v115 — diagnostic des notifications push.<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
@@ -136,7 +136,7 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v119 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v119 — About page slimmed down.<br>v118 — French titles fixed for titles ending in S3.<br>v117 — monochrome notification icon.<br>v116 — push notifications fixed.<br>v115 — push notification diagnostics.<br>v114 — French titles.<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v120 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v120 — language shown on schedule cards (VOSTFR, VF or Multi).<br>v119 — About page slimmed down.<br>v118 — French titles fixed for titles ending in S3.<br>v117 — monochrome notification icon.<br>v116 — push notifications fixed.<br>v115 — push notification diagnostics.<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
@@ -3236,8 +3236,10 @@ function renderList() {
     const title = a.title_english || a.title || t('untitled');
     const shown = shownTitle(a.title, title);
     const timeRaw = a.broadcast && a.broadcast.time ? a.broadcast.time : '';
+    const lang = itemLang(a);
+    const langTxt = lang === 'MULTI' ? 'Multi' : lang;
     const epPill = (a.episodes && timeRaw)
-      ? epShort(a.episodes) + ' • ' + timeRaw
+      ? epShort(a.episodes) + ' • ' + timeRaw + (langTxt ? ' • ' + langTxt : '')
       : (timeRaw || t('timeNotGiven'));
     const score = a.score ? '⭐ ' + a.score : t('scoreDash');
     const eps = a.episodes ? t('episodesCount', { n: a.episodes }) : t('episodesDash');
