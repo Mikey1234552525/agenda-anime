@@ -216,11 +216,11 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 .prog-season { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
 .prog-season-head { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 12px; background: transparent; color: var(--text); font: inherit; font-weight: 700; cursor: pointer; border: 0; text-align: left; }
 .prog-season-head.open { background: rgba(128, 128, 128, 0.1); }
-.prog-count { margin-left: auto; color: var(--muted); font-weight: 600; font-size: 0.9em; }
+.prog-count { margin-left: auto; min-width: 64px; text-align: right; color: var(--muted); font-weight: 600; font-size: 0.9em; font-variant-numeric: tabular-nums; }
 .prog-chev { color: var(--muted); }
 .prog-eps { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px 4px; }
-.prog-ep { padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); font: inherit; font-size: 0.9em; cursor: pointer; }
-.prog-ep.seen { background: var(--ok); border-color: var(--ok); color: #fff; font-weight: 700; }
+.prog-ep { min-width: 62px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); font: inherit; font-size: 0.9em; text-align: center; cursor: pointer; }
+.prog-ep.seen { background: var(--ok); border-color: var(--ok); color: #fff; }
 .prog-all { margin: 4px 12px 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; align-self: flex-start; }
 
 .last-seen {
