@@ -49,12 +49,12 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v111 — toute l'appli en français ou en anglais (sauf les titres des anime), regroupement des arcs corrigé : les marques des arcs sont bien déplacées (l'enregistrement manquait, les cartes revenaient sous forme de slugs) ; les arcs « Seiya Kessen-hen » et « Tenjiku-hen » sont regroupés avec Tokyo Revengers (une seule carte, 4 saisons, la marque cumulative ép. 61 devient l'ép. 11 de la saison 4) ; les marques faites dans une fiche utilisent la clé de base de la série (plus de carte « Tokyo Revengers S4 » survivante ni de marque comptée deux fois) ; titres de collection sans « : » restant (« Fruits Basket: » devient « Fruits Basket »), fusion des saisons sans double comptage quand une série est en une seule saison cumulative chez TMDB ; plus de doublons dans les suivis : un anime suivi depuis l'agenda et depuis les Tendances est reconnu comme déjà suivi, et les suivis en double sont signalés en haut de la liste ; les titres « S2 », « Season 2 », « II »… sont regroupés avec leur série ; la fiche d'une série regroupée affiche les bons compteurs (épisode cumulé) et retrouve les épisodes vus quelle que soit la langue du titre ; les titres « 2nd Season » / « 3rd Season »… sont regroupés avec leur série (la fiche de la saison 2 affiche les saisons 1 et 2), fiche détail avec les vraies saisons même quand elles viennent de l'import AniList (plus seulement TMDB), total d'épisodes corrigé quand deux entrées AniList partagent le même titre, import AniList encore plus fiable (3 tentatives), import AniList avec le total d'épisodes juste quand une série a plusieurs saisons, boutons Suivis réorganisés (Tout, Prochaine sortie, Sortis, Par jour, Nom), import de ta liste AniList dans « Ma collection » (anime seulement, avec ta progression), tri « Prochaine sortie » sans les épisodes déjà sortis, bouton « Tout » pour voir tous ses suivis, n° de l'épisode à venir sur les cartes Suivis, nouvelle page « Ma collection » : les anime vus avec leurs saisons et épisodes, des statistiques (nombre d'anime, épisodes vus, saisons terminées) et une recherche pour ajouter un anime (AniList, avec sa cover), progression par saison et épisode dans la fiche (saisons dépliantes, épisodes à cocher, saison vue d'un bloc), marquer un épisode comme vu et voir le dernier épisode vu sur la carte, rappel 15 min avant la sortie, notifications coupées par anime avec tout couper / tout activer, photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v112 — nouvel onglet « 📊 Stats » : camembert par genre, barres par public, genres et démographie récupérés depuis AniList ; v111 — toute l'appli en français ou en anglais (sauf les titres des anime), regroupement des arcs corrigé : les marques des arcs sont bien déplacées (l'enregistrement manquait, les cartes revenaient sous forme de slugs) ; les arcs « Seiya Kessen-hen » et « Tenjiku-hen » sont regroupés avec Tokyo Revengers (une seule carte, 4 saisons, la marque cumulative ép. 61 devient l'ép. 11 de la saison 4) ; les marques faites dans une fiche utilisent la clé de base de la série (plus de carte « Tokyo Revengers S4 » survivante ni de marque comptée deux fois) ; titres de collection sans « : » restant (« Fruits Basket: » devient « Fruits Basket »), fusion des saisons sans double comptage quand une série est en une seule saison cumulative chez TMDB ; plus de doublons dans les suivis : un anime suivi depuis l'agenda et depuis les Tendances est reconnu comme déjà suivi, et les suivis en double sont signalés en haut de la liste ; les titres « S2 », « Season 2 », « II »… sont regroupés avec leur série ; la fiche d'une série regroupée affiche les bons compteurs (épisode cumulé) et retrouve les épisodes vus quelle que soit la langue du titre ; les titres « 2nd Season » / « 3rd Season »… sont regroupés avec leur série (la fiche de la saison 2 affiche les saisons 1 et 2), fiche détail avec les vraies saisons même quand elles viennent de l'import AniList (plus seulement TMDB), total d'épisodes corrigé quand deux entrées AniList partagent le même titre, import AniList encore plus fiable (3 tentatives), import AniList avec le total d'épisodes juste quand une série a plusieurs saisons, boutons Suivis réorganisés (Tout, Prochaine sortie, Sortis, Par jour, Nom), import de ta liste AniList dans « Ma collection » (anime seulement, avec ta progression), tri « Prochaine sortie » sans les épisodes déjà sortis, bouton « Tout » pour voir tous ses suivis, n° de l'épisode à venir sur les cartes Suivis, nouvelle page « Ma collection » : les anime vus avec leurs saisons et épisodes, des statistiques (nombre d'anime, épisodes vus, saisons terminées) et une recherche pour ajouter un anime (AniList, avec sa cover), progression par saison et épisode dans la fiche (saisons dépliantes, épisodes à cocher, saison vue d'un bloc), marquer un épisode comme vu et voir le dernier épisode vu sur la carte, rappel 15 min avant la sortie, notifications coupées par anime avec tout couper / tout activer, photo de profil bien ronde en haut à droite (44 px, ni ovale ni anneau), liens Plex directs sur la page de l'anime quand Plex le connaît, couleurs Blanc et Noir dans Personnalisation, page À propos séparée, engrenage retiré (tout passe par le menu du profil), profil réparé (nom et photo bien placés, photo changeable, menu correct), mise en page ordinateur plus large (4 cartes par ligne, fiche centrée, logo plus grand), profil modifiable et connexion en haut à droite, barres de défilement assorties au thème, mini-cartes Tendances un peu plus larges pour que les noms tiennent, barre de recherche et filtre « Mes suivis » retirés de l'Agenda, plus de carré bleu au tap sur les boutons, fiches enrichies avec tous les personnages principaux, tendances de la semaine, recommandations pour tes suivis, texte vert « Épisode sorti », compte à rebours hybride, tri par épisode sorti ou par jour, résumés officiels via TMDB pour (presque) tous les anime, Plex, résumés en français, liens plateforme retirés des cartes, fiche détail corrigée (plus de dézoom), fiche détail quand on tape sur un anime, plusieurs plateformes au choix, bel aperçu quand on partage le lien, lignes « Aujourd'hui » propres sur une seule ligne, tri des suivis par prochaine sortie ou par nom, notifications push pour tes suivis, sorties de la semaine automatiques via AniList, données Adkami en repli. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
     colorOrange: "Orange", colorRed: "Rouge", colorWhite: "Blanc", colorBlack: "Noir",
-    remind15H3: "⏰ Rappel 15 min avant", remind15P: "Une notification en plus, environ 15 min avant la sortie d'un épisode suivi.", muteAnime: "Couper les notifications pour cet anime", unmuteAnime: "Réactiver les notifications pour cet anime", muteAllOff: "🔕 Tout couper", muteAllOn: "🔔 Tout activer", markSeen: "Marquer cet épisode comme vu", markUnseen: "Retirer la marque « vu » de cet épisode", seenBtn: "✓ Vu", seenUntilEp: "Vu jusqu'à l'ép.", progressH: "📺 Ma progression", seasonLabel: "Saison", seenCount: "vus", seasonSeen: "vue", seasonAll: "✓ Toute la saison", seasonClear: "Tout retirer", bottomNavAria: "Navigation principale", navHomeAria: "Agenda", navSuivisAria: "Mes suivis", navCollectionAria: "Ma collection", collectionH2: "📚 Ma collection", collectionSearchPh: "Rechercher un anime à ajouter…", collectionSearchHint: "Tape au moins 2 lettres pour chercher un anime (AniList).", collectionSearching: "Recherche en cours…", collectionNoResult: "Aucun anime trouvé pour cette recherche.", collectionSearchError: "La recherche n'a pas abouti, réessaie.", collectionAlready: "Déjà dans ta collection.", collectionAdded: "ajouté à ta collection", collectionRemoved: "retiré de ta collection", collectionEmpty: "Aucun anime dans ta collection pour l'instant. Marque des épisodes comme vus dans une fiche, ou ajoute un anime avec la recherche ci-dessus.", collectionStatsAnime: "anime", collectionStatsEps: "épisodes vus", collectionStatsSeasons: "saisons terminées", collectionSeason: "saison", collectionSeasons: "saisons", collectionEpisode: "épisode", collectionEpisodes: "épisodes", collectionWatched: "vus", collectionWatchedOne: "vu", collectionRemove: "✕ Retirer",
+    remind15H3: "⏰ Rappel 15 min avant", remind15P: "Une notification en plus, environ 15 min avant la sortie d'un épisode suivi.", muteAnime: "Couper les notifications pour cet anime", unmuteAnime: "Réactiver les notifications pour cet anime", muteAllOff: "🔕 Tout couper", muteAllOn: "🔔 Tout activer", markSeen: "Marquer cet épisode comme vu", markUnseen: "Retirer la marque « vu » de cet épisode", seenBtn: "✓ Vu", seenUntilEp: "Vu jusqu'à l'ép.", progressH: "📺 Ma progression", seasonLabel: "Saison", seenCount: "vus", seasonSeen: "vue", seasonAll: "✓ Toute la saison", seasonClear: "Tout retirer", bottomNavAria: "Navigation principale", navHomeAria: "Agenda", navSuivisAria: "Mes suivis", navCollectionAria: "Ma collection", collectionH2: "📚 Ma collection", collectionSearchPh: "Rechercher un anime à ajouter…", collectionSearchHint: "Tape au moins 2 lettres pour chercher un anime (AniList).", collectionSearching: "Recherche en cours…", collectionNoResult: "Aucun anime trouvé pour cette recherche.", collectionSearchError: "La recherche n'a pas abouti, réessaie.", collectionAlready: "Déjà dans ta collection.", collectionAdded: "ajouté à ta collection", collectionRemoved: "retiré de ta collection", collectionEmpty: "Aucun anime dans ta collection pour l'instant. Marque des épisodes comme vus dans une fiche, ou ajoute un anime avec la recherche ci-dessus.", collectionStatsAnime: "anime", collectionStatsEps: "épisodes vus", collectionStatsSeasons: "saisons terminées", collectionSeason: "saison", collectionSeasons: "saisons", collectionEpisode: "épisode", collectionEpisodes: "épisodes", collectionWatched: "vus", collectionWatchedOne: "vu", collectionRemove: "✕ Retirer", statsH2: "📊 Mes stats", navStatsAria: "Mes stats", statsByGenre: "Par genre", statsByDemo: "Par public", statsOther: "Autres", statsUnclassified: "Non classé", statsDemoOther: "Autre", statsLoading: "Récupération des genres…", statsEmpty: "Aucun anime dans ta collection pour l'instant. Ajoute des anime depuis « Ma collection » pour voir tes stats.",
     anilistImportBtn: "📥 Importer depuis AniList", anilistImportAgain: "🔄 Resynchroniser AniList", anilistImportUserPh: "Ton pseudo AniList", anilistImportGo: "Importer", anilistImportEditUser: "✎ Pseudo", anilistImporting: "Import en cours…", anilistImportDone: "Import terminé", anilistImportNew: "nouveaux", anilistImportUpdated: "mis à jour", anilistImportSkipped: "ignorés", anilistImportNotFound: "Pseudo introuvable ou liste privée — vérifie ton pseudo AniList (la liste doit être publique).", anilistImportError: "L'import n'a pas abouti, réessaie.", anilistImportEmpty: "Aucun anime à importer (liste vide, ou que des manga / webtoons / films).",
     topBtnAria: "Remonter en haut",
     todayWord: "Aujourd'hui", untitled: "Sans titre", timeNotGiven: "Heure non indiquée", scoreDash: "Score : —",
@@ -133,12 +133,12 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v111 — the whole app in French or English (except anime titles), arc grouping fixed: the arcs’ marks are now properly moved (the save was missing, so the cards came back as slugs); the “Seiya Kessen-hen” and “Tenjiku-hen” arcs are grouped with Tokyo Revengers (one card, 4 seasons, the cumulative ep. 61 mark becomes ep. 11 of season 4); marks made in a sheet now use the series’ base key (no more surviving “Tokyo Revengers S4” card or double-counted mark); collection titles without a leftover “:” (“Fruits Basket:” becomes “Fruits Basket”), season merging without double counting when a series is a single cumulative season on TMDB; no more duplicate follows: an anime followed from the schedule and from Trends is recognised as already followed, and duplicate follows are flagged at the top of the list; “S2”, “Season 2”, “II”… titles are grouped with their series; a grouped series’ sheet shows the right counters (cumulative episode) and finds watched episodes whatever the title language; “2nd Season” / “3rd Season”… titles are grouped with their series (the season 2 sheet shows seasons 1 and 2), detail sheet with the real seasons even when they come from the AniList import (not only TMDB), episode total fixed when two AniList entries share the same title, sturdier AniList import (3 attempts), import with the right episode total for multi-season series, Following sort buttons reordered (All, Next release, Aired, By day, Name), import your AniList list into “My collection” (anime only, with your progress), “Next release” sort without already-aired episodes, “All” button to see all followed anime, upcoming episode number on Following cards, new “My collection” page: watched anime with their seasons and episodes, stats (anime count, episodes seen, seasons finished) and a search to add an anime (AniList, with its cover), per-season and per-episode progress in the detail sheet (expandable seasons, episodes to check off, whole-season toggle), mark an episode as seen and see the last seen episode on the card, reminder 15 min before airing, per-anime notification mute with mute/unmute all, profile photo properly round at the top right (44 px, neither oval nor ring), direct Plex links to the show page when Plex knows it, White and Black colors in Personalization, separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v112 — new “📊 Stats” tab (genre donut, audience bars, AniList genres and demographics) ; v111 — the whole app in French or English (except anime titles), arc grouping fixed: the arcs’ marks are now properly moved (the save was missing, so the cards came back as slugs); the “Seiya Kessen-hen” and “Tenjiku-hen” arcs are grouped with Tokyo Revengers (one card, 4 seasons, the cumulative ep. 61 mark becomes ep. 11 of season 4); marks made in a sheet now use the series’ base key (no more surviving “Tokyo Revengers S4” card or double-counted mark); collection titles without a leftover “:” (“Fruits Basket:” becomes “Fruits Basket”), season merging without double counting when a series is a single cumulative season on TMDB; no more duplicate follows: an anime followed from the schedule and from Trends is recognised as already followed, and duplicate follows are flagged at the top of the list; “S2”, “Season 2”, “II”… titles are grouped with their series; a grouped series’ sheet shows the right counters (cumulative episode) and finds watched episodes whatever the title language; “2nd Season” / “3rd Season”… titles are grouped with their series (the season 2 sheet shows seasons 1 and 2), detail sheet with the real seasons even when they come from the AniList import (not only TMDB), episode total fixed when two AniList entries share the same title, sturdier AniList import (3 attempts), import with the right episode total for multi-season series, Following sort buttons reordered (All, Next release, Aired, By day, Name), import your AniList list into “My collection” (anime only, with your progress), “Next release” sort without already-aired episodes, “All” button to see all followed anime, upcoming episode number on Following cards, new “My collection” page: watched anime with their seasons and episodes, stats (anime count, episodes seen, seasons finished) and a search to add an anime (AniList, with its cover), per-season and per-episode progress in the detail sheet (expandable seasons, episodes to check off, whole-season toggle), mark an episode as seen and see the last seen episode on the card, reminder 15 min before airing, per-anime notification mute with mute/unmute all, profile photo properly round at the top right (44 px, neither oval nor ring), direct Plex links to the show page when Plex knows it, White and Black colors in Personalization, separate About page, gear button removed (everything goes through the profile menu), profile fixed (name and photo placed properly, changeable photo, correct menu), wider desktop layout (4 cards per row, centered detail sheet, bigger logo), editable profile and sign-in at the top right, theme-matched scrollbars, slightly wider Trending mini-cards so names fit, search bar and 'My follows' filter removed from the Schedule, no more blue square when tapping buttons, enriched detail sheets with all main characters, trending this week, recommendations for your follows, green 'Episode out' text, hybrid countdown, sort by aired episode or by day, official summaries via TMDB for (almost) every anime, Plex, French summaries, platform links removed from cards, detail sheet fixed (no more zoom-out), detail sheet when you tap an anime, several platforms to pick from, a nice preview when you share the link, clean single-line 'Today' rows, follows sorted by next release or by name, push notifications for your follows, weekly releases fetched automatically via AniList, saved Adkami data as fallback. <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
     colorOrange: "Orange", colorRed: "Red", colorWhite: "White", colorBlack: "Black",
-    remind15H3: "⏰ Reminder 15 min before", remind15P: "One extra notification, about 15 min before a followed episode airs.", muteAnime: "Mute notifications for this anime", unmuteAnime: "Unmute notifications for this anime", muteAllOff: "🔕 Mute all", muteAllOn: "🔔 Unmute all", markSeen: "Mark this episode as seen", markUnseen: "Unmark this episode as seen", seenBtn: "✓ Seen", seenUntilEp: "Seen up to ep.", progressH: "📺 My progress", seasonLabel: "Season", seenCount: "seen", seasonSeen: "seen", seasonAll: "✓ Whole season", seasonClear: "Clear all", bottomNavAria: "Main navigation", navHomeAria: "Schedule", navSuivisAria: "My follows", navCollectionAria: "My collection", collectionH2: "📚 My collection", collectionSearchPh: "Search for an anime to add…", collectionSearchHint: "Type at least 2 letters to search for an anime (AniList).", collectionSearching: "Searching…", collectionNoResult: "No anime found for this search.", collectionSearchError: "Search failed, please retry.", collectionAlready: "Already in your collection.", collectionAdded: "added to your collection", collectionRemoved: "removed from your collection", collectionEmpty: "No anime in your collection yet. Mark episodes as seen in a detail sheet, or add an anime with the search above.", collectionStatsAnime: "anime", collectionStatsEps: "episodes seen", collectionStatsSeasons: "seasons finished", collectionSeason: "season", collectionSeasons: "seasons", collectionEpisode: "episode", collectionEpisodes: "episodes", collectionWatched: "seen", collectionWatchedOne: "seen", collectionRemove: "✕ Remove",
+    remind15H3: "⏰ Reminder 15 min before", remind15P: "One extra notification, about 15 min before a followed episode airs.", muteAnime: "Mute notifications for this anime", unmuteAnime: "Unmute notifications for this anime", muteAllOff: "🔕 Mute all", muteAllOn: "🔔 Unmute all", markSeen: "Mark this episode as seen", markUnseen: "Unmark this episode as seen", seenBtn: "✓ Seen", seenUntilEp: "Seen up to ep.", progressH: "📺 My progress", seasonLabel: "Season", seenCount: "seen", seasonSeen: "seen", seasonAll: "✓ Whole season", seasonClear: "Clear all", bottomNavAria: "Main navigation", navHomeAria: "Schedule", navSuivisAria: "My follows", navCollectionAria: "My collection", collectionH2: "📚 My collection", collectionSearchPh: "Search for an anime to add…", collectionSearchHint: "Type at least 2 letters to search for an anime (AniList).", collectionSearching: "Searching…", collectionNoResult: "No anime found for this search.", collectionSearchError: "Search failed, please retry.", collectionAlready: "Already in your collection.", collectionAdded: "added to your collection", collectionRemoved: "removed from your collection", collectionEmpty: "No anime in your collection yet. Mark episodes as seen in a detail sheet, or add an anime with the search above.", collectionStatsAnime: "anime", collectionStatsEps: "episodes seen", collectionStatsSeasons: "seasons finished", collectionSeason: "season", collectionSeasons: "seasons", collectionEpisode: "episode", collectionEpisodes: "episodes", collectionWatched: "seen", collectionWatchedOne: "seen", collectionRemove: "✕ Remove", statsH2: "📊 My stats", navStatsAria: "My stats", statsByGenre: "By genre", statsByDemo: "By audience", statsOther: "Other", statsUnclassified: "Unclassified", statsDemoOther: "Other", statsLoading: "Fetching genres…", statsEmpty: "No anime in your collection yet. Add some from “My collection” to see your stats.",
     anilistImportBtn: "📥 Import from AniList", anilistImportAgain: "🔄 Sync AniList again", anilistImportUserPh: "Your AniList username", anilistImportGo: "Import", anilistImportEditUser: "✎ Username", anilistImporting: "Importing…", anilistImportDone: "Import done", anilistImportNew: "new", anilistImportUpdated: "updated", anilistImportSkipped: "skipped", anilistImportNotFound: "Username not found or list is private — check your AniList username (the list must be public).", anilistImportError: "Import failed, please retry.", anilistImportEmpty: "No anime to import (empty list, or only manga / webtoons / movies).",
     topBtnAria: "Back to top",
     todayWord: "Today", untitled: "Untitled", timeNotGiven: "Time not given", scoreDash: "Score: —",
@@ -271,6 +271,7 @@ const notifToast = document.getElementById('notifToast');
 const agendaView = document.getElementById('agendaView');
 const suivisView = document.getElementById('suivisView');
 const collectionView = document.getElementById('collectionView');
+const statsView = document.getElementById('statsView');
 const tabAgenda = document.getElementById('tabAgenda');
 const tabToday = document.getElementById('tabToday');
 const tabSuivis = document.getElementById('tabSuivis');
@@ -324,9 +325,10 @@ const collectionEmptyEl = document.getElementById('collectionEmpty');
 const navHome = document.getElementById('navHome');
 const navSuivis = document.getElementById('navSuivis');
 const navCollection = document.getElementById('navCollection');
+const navStats = document.getElementById('navStats');
 const topBtn = document.getElementById('topBtn');
 
-let currentView = 'agenda'; // 'agenda' | 'today' | 'suivis' | 'collection' | 'settings' | 'profil' | 'custom' | 'about'
+let currentView = 'agenda'; // 'agenda' | 'today' | 'suivis' | 'collection' | 'stats' | 'settings' | 'profil' | 'custom' | 'about'
 
 // --- Vues Agenda / Sort aujourd'hui / Suivis ---
 function showView(view) {
@@ -336,6 +338,7 @@ function showView(view) {
   todayView.hidden = view !== 'today';
   suivisView.hidden = view !== 'suivis';
   collectionView.hidden = view !== 'collection';
+  statsView.hidden = view !== 'stats';
   settingsView.hidden = view !== 'settings';
   profileView.hidden = view !== 'profil';
   customView.hidden = view !== 'custom';
@@ -350,8 +353,10 @@ function showView(view) {
   navHome.classList.toggle('active', view === 'agenda');
   navSuivis.classList.toggle('active', view === 'suivis');
   if (navCollection) navCollection.classList.toggle('active', view === 'collection');
+  if (navStats) navStats.classList.toggle('active', view === 'stats');
   if (view === 'today') renderToday();
   if (view === 'collection') renderCollection();
+  if (view === 'stats') renderStats();
   if (view === 'suivis') renderFollowedSection();
   if (view === 'settings') renderSettings();
   if (view === 'profil') renderProfile();
@@ -649,7 +654,7 @@ function showKeyFor(anime) {
   const arc = arcAliasFor(title);
   return arc ? arc.base : dupKeyFor(title);
 }
-const ANILIST_IMPORT_QUERY = 'query ($name: String) { MediaListCollection(userName: $name, type: ANIME, status_in: [CURRENT, COMPLETED, PAUSED]) { lists { entries { progress status media { id title { romaji english native } coverImage { large } episodes format } } } } }';
+const ANILIST_IMPORT_QUERY = 'query ($name: String) { MediaListCollection(userName: $name, type: ANIME, status_in: [CURRENT, COMPLETED, PAUSED]) { lists { entries { progress status media { id title { romaji english native } coverImage { large } episodes format genres tags { name } } } } } }';
 // Décrit ce que l'import AniList ferait d'une entrée, sans rien écrire :
 // la clé de collection, les infos de l'entrée, et les épisodes à cocher
 // (numéros relatifs à leur saison). Les films et les entrées sans média
@@ -700,6 +705,8 @@ function buildAnilistImport(entry, seasonsFor) {
     anilistId: m.id || null,
     totalEps,
     seasons: (typeof seasonsFor === 'function' ? seasonsFor(title) : null) || null,
+    genres: Array.isArray(m.genres) ? m.genres.filter((g) => typeof g === 'string' && g) : [],
+    tags: Array.isArray(m.tags) ? m.tags.map((tg) => tg && tg.name).filter((n) => typeof n === 'string' && n) : [],
     marks,
   };
 }
@@ -779,12 +786,18 @@ async function importAnilistList(userName) {
         anilistId: item.anilistId,
         tmdbId: (bakedTmdbMap && bakedTmdbMap[item.slug] && bakedTmdbMap[item.slug].tmdb_id) || null,
         seasons: item.seasons,
+        genres: item.genres || [],
+        tags: item.tags || [],
       };
       added++;
     } else {
       if (!existing.cover && item.cover) { existing.cover = item.cover; entryUpdated = true; }
       if (existing.totalEps == null && item.totalEps != null) { existing.totalEps = item.totalEps; entryUpdated = true; }
       if (!existing.anilistId && item.anilistId != null) { existing.anilistId = item.anilistId; }
+      // Genres et tags pour les stats (v112) : on complète quand l'entrée
+      // n'en a pas encore (anciennes importations).
+      if ((!Array.isArray(existing.genres) || !existing.genres.length) && item.genres && item.genres.length) { existing.genres = item.genres; entryUpdated = true; }
+      if ((!Array.isArray(existing.tags) || !existing.tags.length) && item.tags && item.tags.length) { existing.tags = item.tags; entryUpdated = true; }
     }
     // Progression : on ne fait qu'ajouter (jamais retirer).
     for (const mk of item.marks) {
@@ -939,11 +952,27 @@ function saveRemovedCollection(arr) {
 }
 // Ajoute un anime à la collection s'il n'y est pas déjà (sans rien
 // écraser). anime = fiche de l'appli (titre, affiche, mal_id, épisodes).
+// Les genres et tags (AniList) sont conservés quand ils sont présents
+// (v112, pour les stats) ; sinon la fiche « Stats » les récupère ensuite.
+function normalizeGenreList(value) {
+  if (!Array.isArray(value)) return [];
+  return value.map((g) => (typeof g === 'string' ? g : (g && g.name) || '')).filter((g) => typeof g === 'string' && g);
+}
 function ensureCollectionEntry(anime) {
   const slug = showKeyFor(anime);
   if (!slug) return null;
   const map = getCollection();
-  if (map[slug]) return map[slug];
+  const genres = normalizeGenreList(anime && anime.genres);
+  const tags = normalizeGenreList(anime && anime.tags);
+  if (map[slug]) {
+    // L'entrée existe déjà : on complète juste les genres/tags manquants.
+    const ex = map[slug];
+    let filled = false;
+    if ((!Array.isArray(ex.genres) || !ex.genres.length) && genres.length) { ex.genres = genres; filled = true; }
+    if ((!Array.isArray(ex.tags) || !ex.tags.length) && tags.length) { ex.tags = tags; filled = true; }
+    if (filled) saveCollection(map);
+    return ex;
+  }
   const title = anime.title_english || anime.title;
   const baked = bakedTmdbMap && bakedTmdbMap[slug];
   const malId = String(anime.mal_id || '');
@@ -955,6 +984,8 @@ function ensureCollectionEntry(anime) {
     anilistId: malId.startsWith('anilist-') ? Number(malId.slice(8)) : null,
     tmdbId: (baked && baked.tmdb_id) || null,
     seasons: tmdbSeasonsFor(title) || null,
+    genres,
+    tags,
   };
   saveCollection(map);
   return map[slug];
@@ -1240,6 +1271,114 @@ function collectionStats() {
   }
   return { animeCount, epsWatched, seasonsDone, epsTotal };
 }
+
+// --- Stats (v112) : début ---
+// Fonctions pures pour l'onglet « 📊 Stats » : aucune ne touche au DOM ni
+// au stockage, elles ne lisent que les entrées qu'on leur passe. Le test
+// Node les extrait de ce bloc et les vérifie telles quelles.
+const GENRE_FR = {
+  Action: 'Action', Adventure: 'Aventure', Comedy: 'Comédie', Drama: 'Drame',
+  Fantasy: 'Fantastique', Horror: 'Horreur', Mystery: 'Mystère',
+  Psychological: 'Psychologique', Romance: 'Romance', 'Sci-Fi': 'Science-fiction',
+  'Slice of Life': 'Tranche de vie', Sports: 'Sport', Supernatural: 'Surnaturel',
+  Thriller: 'Thriller', Ecchi: 'Ecchi', Mecha: 'Mecha', Music: 'Musique',
+};
+const STATS_DEMO_ORDER = ['Shounen', 'Seinen', 'Shojo', 'Josei'];
+const STATS_TOP_GENRES = 6;
+function translateGenre(genre, lang) {
+  if (lang === 'fr') return GENRE_FR[genre] || genre;
+  return genre;
+}
+function primaryGenre(entry) {
+  const g = entry && Array.isArray(entry.genres) ? entry.genres.filter((x) => typeof x === 'string' && x) : [];
+  return g.length ? g[0] : null;
+}
+function demographicOf(entry) {
+  const tags = entry && Array.isArray(entry.tags) ? entry.tags.filter((x) => typeof x === 'string' && x) : [];
+  // AniList écrit « Shounen » / « Shoujo », d'autres sources « Shonen » /
+  // « Shojo » : on compare en minuscules sans le « u » de « ou ».
+  const norm = (s) => s.toLowerCase().replace(/ou/g, 'o');
+  const normalized = tags.map(norm);
+  for (const d of STATS_DEMO_ORDER) {
+    if (normalized.includes(norm(d))) return d;
+  }
+  return 'Autre';
+}
+// Compte les anime par genre principal : les 6 premiers, puis « Autres »
+// pour les genres rares, et « Non classé » pour les anime sans genre.
+function computeGenreStats(entries) {
+  const counts = {};
+  let unclassified = 0, total = 0;
+  for (const entry of Object.values(entries || {})) {
+    total++;
+    const g = primaryGenre(entry);
+    if (!g) { unclassified++; continue; }
+    counts[g] = (counts[g] || 0) + 1;
+  }
+  const ranked = Object.keys(counts).map((genre) => ({ genre, count: counts[genre] })).sort((a, b) => b.count - a.count || String(a.genre).localeCompare(String(b.genre)));
+  const top = ranked.slice(0, STATS_TOP_GENRES);
+  const rest = ranked.slice(STATS_TOP_GENRES);
+  const slices = top.map((x) => ({ key: x.genre, count: x.count }));
+  const restCount = rest.reduce((a, x) => a + x.count, 0);
+  if (restCount > 0) slices.push({ key: '__autres__', count: restCount });
+  if (unclassified > 0) slices.push({ key: '__non-classe__', count: unclassified });
+  return { total, slices, unclassified };
+}
+// Compte les anime par public (démographie AniList) : Shonen, Seinen,
+// Shojo, Josei, puis « Autre » pour ceux sans tag démographique. Trié par
+// effectif décroissant, « Autre » toujours en dernier.
+function computeDemoStats(entries) {
+  const counts = { Shounen: 0, Seinen: 0, Shojo: 0, Josei: 0, Autre: 0 };
+  let total = 0;
+  for (const entry of Object.values(entries || {})) {
+    total++;
+    const d = demographicOf(entry);
+    counts[d] = (counts[d] || 0) + 1;
+  }
+  const rows = STATS_DEMO_ORDER.map((d) => ({ demo: d, count: counts[d] || 0 })).sort((a, b) => b.count - a.count);
+  rows.push({ demo: 'Autre', count: counts.Autre || 0 });
+  return { total, rows };
+}
+// Segments du camembert SVG : pour chaque part, la longueur de l'arc et
+// son décalage, sur un cercle de rayon r (circonférence C = 2πr).
+// La somme des longueurs vaut C quand les parts couvrent tout le total.
+function donutSegments(counts, radius) {
+  const total = counts.reduce((a, n) => a + n, 0);
+  const C = 2 * Math.PI * radius;
+  let start = 0;
+  return counts.map((n) => {
+    const len = total > 0 ? (n / total) * C : 0;
+    const seg = { len, offset: -start };
+    start += len;
+    return seg;
+  });
+}
+// Fusionne les genres/tags récupérés depuis AniList dans la carte de
+// collection (fraîchement relue) : ne touche que les entrées concernées,
+// n'écrase jamais des genres déjà présents. Retourne le nombre d'entrées
+// complétées. L'appelant enregistre ensuite avec saveCollection.
+function applyGenreBackfill(coll, fetched) {
+  let changed = 0;
+  const byId = {};
+  for (const f of fetched || []) {
+    if (f && f.anilistId != null) byId[f.anilistId] = f;
+  }
+  for (const entry of Object.values(coll || {})) {
+    if (!entry || entry.anilistId == null) continue;
+    const f = byId[entry.anilistId];
+    if (!f) continue;
+    const hasGenres = Array.isArray(entry.genres) && entry.genres.length > 0;
+    const hasTags = Array.isArray(entry.tags) && entry.tags.length > 0;
+    const newGenres = Array.isArray(f.genres) ? f.genres.filter((g) => typeof g === 'string' && g) : [];
+    const newTags = Array.isArray(f.tags) ? f.tags.filter((tg) => typeof tg === 'string' && tg) : [];
+    let entryChanged = false;
+    if (!hasGenres && newGenres.length) { entry.genres = newGenres; entryChanged = true; }
+    if (!hasTags && newTags.length) { entry.tags = newTags; entryChanged = true; }
+    if (entryChanged) changed++;
+  }
+  return changed;
+}
+// --- Stats (v112) : fin ---
 
 // --- Rappel 15 min avant la sortie (réglage, activé par défaut) ---
 const REMIND15_KEY = 'agenda-anime-remind15';
@@ -3307,7 +3446,7 @@ function renderFollowedSection() {
 // La recherche passe par AniList (gratuit, sans clé, comme les sorties de
 // la semaine) : on ne peut pas appeler TMDB depuis l'appli, la clé reste
 // côté Muse et les données TMDB sont préparées dans tmdb.json.
-const COLLECTION_SEARCH_QUERY = 'query ($s: String) { Page(page: 1, perPage: 8) { media(search: $s, type: ANIME, sort: SEARCH_MATCH) { id title { romaji english native } coverImage { large } episodes averageScore startDate { year } format } } }';
+const COLLECTION_SEARCH_QUERY = 'query ($s: String) { Page(page: 1, perPage: 8) { media(search: $s, type: ANIME, sort: SEARCH_MATCH) { id title { romaji english native } coverImage { large } episodes averageScore startDate { year } format genres tags { name } } } }';
 let collectionSearchTimer = null;
 let collectionSearchSeq = 0;
 async function searchCollectionAnimes(query) {
@@ -3332,6 +3471,8 @@ async function searchCollectionAnimes(query) {
       score: m.averageScore ? +(m.averageScore / 10).toFixed(1) : null,
       year: (m.startDate && m.startDate.year) || null,
       format: m.format || '',
+      genres: Array.isArray(m.genres) ? m.genres.filter((g) => typeof g === 'string' && g) : [],
+      tags: Array.isArray(m.tags) ? m.tags.map((tg) => tg && tg.name).filter((n) => typeof n === 'string' && n) : [],
     })).filter((r) => r.title);
   } catch { return null; }
   finally { clearTimeout(timer); }
@@ -3408,6 +3549,103 @@ function renderCollection() {
     collectionListEl.appendChild(li);
   });
 }
+// --- Vue « 📊 Stats » (v112) ---
+// Camembert par genre, barres par public, totaux de la collection.
+// Les genres manquants sont récupérés depuis AniList (par lots de 50)
+// puis la vue est re-rendue : la première ouverture peut donc montrer
+// des « Non classé » qui se remplissent ensuite.
+const STATS_COLORS = ['#5b8def', '#ef8fa3', '#ff9f43', '#3fbf7f', '#9b7ede', '#ff6b6b', '#8a8f98'];
+let statsGenresLoading = false;
+async function fetchAnilistGenres(ids) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    const res = await fetch(ANILIST_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ query: 'query ($ids: [Int]) { Page(page: 1, perPage: 50) { media(id_in: $ids, type: ANIME) { id genres tags { name } } } }', variables: { ids } }),
+      signal: controller.signal,
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
+    const list = (json.data && json.data.Page && json.data.Page.media) || [];
+    return list.map((m) => ({
+      anilistId: m.id,
+      genres: Array.isArray(m.genres) ? m.genres.filter((g) => typeof g === 'string' && g) : [],
+      tags: Array.isArray(m.tags) ? m.tags.map((tg) => tg && tg.name).filter((n) => typeof n === 'string' && n) : [],
+    }));
+  } catch { return null; }
+  finally { clearTimeout(timer); }
+}
+async function ensureStatsGenres() {
+  if (statsGenresLoading) return;
+  const entries = getCollection();
+  const ids = Object.values(entries).filter((e) => e && e.anilistId != null && !(Array.isArray(e.genres) && e.genres.length)).map((e) => e.anilistId);
+  if (!ids.length) return;
+  statsGenresLoading = true;
+  try {
+    const fetched = [];
+    for (let i = 0; i < ids.length; i += 50) {
+      const batch = await fetchAnilistGenres(ids.slice(i, i + 50));
+      if (batch) fetched.push(...batch);
+    }
+    if (fetched.length) {
+      // Relecture fraîche avant d'écrire (leçon v110/v111).
+      const map = getCollection();
+      if (applyGenreBackfill(map, fetched) > 0) saveCollection(map);
+    }
+  } finally { statsGenresLoading = false; }
+  if (currentView === 'stats') renderStats();
+}
+function statsGenreLabel(key) {
+  if (key === '__autres__') return t('statsOther');
+  if (key === '__non-classe__') return t('statsUnclassified');
+  return translateGenre(key, getLang());
+}
+function renderStats() {
+  const statsEl = document.getElementById('statsContent');
+  if (!statsEl) return;
+  const totals = collectionStats();
+  const entries = getCollection();
+  if (!totals.animeCount) {
+    statsEl.innerHTML = '<p class="empty">' + esc(t('statsEmpty')) + '</p>';
+    return;
+  }
+  const genre = computeGenreStats(entries);
+  const demo = computeDemoStats(entries);
+  const missing = Object.values(entries).filter((e) => e && e.anilistId != null && !(Array.isArray(e.genres) && e.genres.length)).length;
+  const radius = 52, C = 2 * Math.PI * radius;
+  const segs = donutSegments(genre.slices.map((s) => s.count), radius);
+  const donut = '<svg class="stats-donut" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="' + esc(t('statsByGenre')) + '">' +
+    '<circle cx="75" cy="75" r="52" fill="none" class="stats-donut-bg" stroke-width="24"/>' +
+    genre.slices.map((s, i) => {
+      const seg = segs[i];
+      if (!seg || seg.len <= 0) return '';
+      return '<circle cx="75" cy="75" r="52" fill="none" stroke="' + STATS_COLORS[i % STATS_COLORS.length] + '" stroke-width="24" stroke-dasharray="' + seg.len.toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="' + seg.offset.toFixed(1) + '" transform="rotate(-90 75 75)"/>';
+    }).join('') +
+    '<text x="75" y="72" text-anchor="middle" class="stats-donut-total">' + genre.total + '</text>' +
+    '<text x="75" y="92" text-anchor="middle" class="stats-donut-label">' + esc(t('collectionStatsAnime')) + '</text></svg>';
+  const legend = '<ul class="stats-legend">' + genre.slices.map((s, i) =>
+    '<li><span class="stats-dot" style="background:' + STATS_COLORS[i % STATS_COLORS.length] + '"></span>' + esc(statsGenreLabel(s.key)) + ' · <b>' + s.count + '</b></li>'
+  ).join('') + '</ul>';
+  const maxDemo = Math.max.apply(null, demo.rows.map((r) => r.count).concat([1]));
+  const bars = '<ul class="stats-bars">' + demo.rows.map((r, i) =>
+    '<li><span class="stats-bar-label">' + esc(r.demo === 'Autre' ? t('statsDemoOther') : r.demo) + '</span>' +
+    '<span class="stats-bar-track"><span class="stats-bar-fill" style="width:' + Math.round(r.count / maxDemo * 100) + '%;background:' + STATS_COLORS[i % STATS_COLORS.length] + '"></span></span>' +
+    '<b>' + r.count + '</b></li>'
+  ).join('') + '</ul>';
+  statsEl.innerHTML =
+    '<div class="collection-stats-row">' +
+      '<div class="collection-stat"><b>' + totals.animeCount + '</b><span>' + esc(t('collectionStatsAnime')) + '</span></div>' +
+      '<div class="collection-stat"><b>' + totals.epsWatched + '</b><span>' + esc(t('collectionStatsEps')) + '</span></div>' +
+      '<div class="collection-stat"><b>' + totals.seasonsDone + '</b><span>' + esc(t('collectionStatsSeasons')) + '</span></div>' +
+    '</div>' +
+    '<h3 class="stats-sub">' + esc(t('statsByGenre')) + '</h3>' +
+    '<div class="stats-donut-wrap">' + donut + legend + '</div>' +
+    '<h3 class="stats-sub">' + esc(t('statsByDemo')) + '</h3>' + bars +
+    (missing > 0 ? '<p class="empty">' + esc(t('statsLoading')) + '</p>' : '');
+  if (missing > 0) ensureStatsGenres();
+}
 function renderCollectionSearchResults(results) {
   if (!collectionSearchResultsEl) return;
   collectionSearchResultsEl.innerHTML = '';
@@ -3444,6 +3682,8 @@ function renderCollectionSearchResults(results) {
         anilistId: r.anilistId,
         tmdbId: null,
         seasons: null,
+        genres: r.genres || [],
+        tags: r.tags || [],
       };
       saveCollection(map);
       showToast('« ' + (r.titleEnglish || r.title) + ' » ' + t('collectionAdded'));
@@ -4111,6 +4351,7 @@ if (topBtn) {
 navHome.addEventListener('click', () => showView('agenda'));
 navSuivis.addEventListener('click', () => showView('suivis'));
 if (navCollection) navCollection.addEventListener('click', () => showView('collection'));
+if (navStats) navStats.addEventListener('click', () => showView('stats'));
 migrateOrdinalSeasonKeys();
 bindCollectionSearch();
 bindAnilistImport();
