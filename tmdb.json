@@ -1,379 +1,893 @@
 {
  "version": 1,
- "generated_at": "2026-12-10",
+ "generated_at": "2026-12-11",
  "source": "TMDB",
  "items": {
   "ao-ashi-s2": {
    "title": "Ao Ashi S2",
    "tmdb_id": 126437,
    "text": "Ashito Aoi vit dans la préfecture d’Ehime, dans le sud du Japon. Il est le meilleur joueur d'un club de football ordinaire. Le jour où ils perdent le tournoi intercollèges, Ashito croise la route d’un homme qui l’a observé. C’est Tatsuya Fukuda, l'entraîneur des jeunes de la J-League du Tokyo City Esperion FC. À la recherche de talents pour constituer la meilleure équipe du monde, il propose à Ashito de le rejoindre à Tokyo.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 24,
+     "air": "2022-04-09"
+    },
+    {
+     "n": 2,
+     "eps": 24,
+     "air": "2026-10-04"
+    }
+   ]
   },
   "ao-no-hako-s2": {
    "title": "Ao no Hako S2",
    "tmdb_id": 207347,
    "text": "Le joueur de badminton Taiki a toujours admiré de loin la star du basket Chinatsu. Jusqu'à un beau jour de printemps, où la vie les rapproche de façon inattendue.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 37,
+     "air": "2024-10-03"
+    }
+   ]
   },
   "black-clover-s2": {
    "title": "Black Clover S2",
    "tmdb_id": 73223,
    "text": "Dans un monde régi par la magie, Yuno et Asta ont grandi ensemble avec un seul but en tête : devenir le prochain Empereur-Mage du royaume de Clover. Mais si le premier est naturellement doué, le deuxième, quant à lui, ne sait pas manipuler la magie. C'est ainsi que lors de la cérémonie d'attribution de leur grimoire, Yuno reçoit le légendaire grimoire au trèfle à quatre feuilles tandis qu'Asta, lui, repart bredouille. Or, plus tard, un ancien et mystérieux ouvrage noir décoré d'un trèfle à cinq feuilles surgit devant lui ! Un grimoire d’anti-magie…",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 170,
+     "air": "2017-10-03"
+    },
+    {
+     "n": 2,
+     "eps": 26,
+     "air": "2026-10-03"
+    }
+   ]
   },
   "chitose-kun-wa-ramune-bin-no-naka": {
    "title": "Chitose-kun wa Ramune Bin no Naka",
    "tmdb_id": 261343,
    "text": "Il n'est pas facile d'être populaire et dans ce domaine, c'est difficile de battre Saku Chitose, l'élève le plus populaire de son lycée. Ce jeune lycéen a une réputation à toute épreuve qui résiste même aux attaques en ligne les plus virulentes. Il a aussi un groupe d'amis autant séduisants à l'extérieur qu'à l'intérieur. Cependant, lorsqu'un professeur lui demande de l'aider à réhabiliter une élève enfermée dans sa chambre depuis des mois, le monde parfait de Saku ne sera plus jamais le même.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 25,
+     "air": "2025-10-07"
+    }
+   ]
   },
   "choujun-choujou-senpai": {
    "title": "Choujun! Choujou-senpai",
    "tmdb_id": 327765,
    "text": "Dès son premier jour au commissariat de Shinjuku, Ippongi se rend compte qu’elle a tiré le mauvais numéro : son nouveau partenaire, Chojo, utilise ses pouvoirs psychiques pour tout, sauf travailler. Mais lorsque des yakuza menacent de s'emparer du dojo de la famille d'Ippongi, Chojo prend son travail plus au sérieux.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-06"
+    }
+   ]
   },
   "dark-machine-the-animation": {
    "title": "Dark Machine: The Animation",
    "tmdb_id": 306565,
    "text": "DARK MACHINE est un jeu vidéo si populaire qu'une ville entière lui est consacré : Golden Valley. Kairi n'est pas un joueur, mais il arrive ici suite aux derniers mots de son grand-père lui demandant de trouver \"Senki\". Senki est le titre donné aux meilleurs joueurs, notamment Ajima qui règne sur ce lieu. Entraîné par une jeune fille qu'il a rencontré, Kairi commence à s'intéresser à ce jeu...",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 11,
+     "air": "2026-10-14"
+    }
+   ]
   },
   "demons-crest": {
    "title": "Demons' Crest",
    "tmdb_id": 328010,
    "text": "Une nouvelle série par Reki Kawahara, auteur de \"Accel World\" and \"Sword Art Online\". \"Sword Art Online\" abordait la réalité virtuelle, \"Sword Art Online the Movie: Ordinal Scale\" explorait la réalité augmentée, et \"Devils' Crest\" s'attaque à la réalité mélangée. Quand Actual Magic, le 1er VRMMORPG fusionne avec le monde réel, un nouveau jeu mortel commence. Un jeu aussi ancré dans la réalité.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 10,
+     "air": "2026-11-06"
+    }
+   ]
   },
   "diamond-no-ace-s4": {
    "title": "Diamond no Ace S4",
    "tmdb_id": 60761,
    "text": "L'équipe de baseball du collège Takagi termine sa saison sans une seule victoire. Son lanceur, Eijun Sawamura, a à coeur de prendre sa revanche avec ses coéquipiers, une fois au lycée.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 75,
+     "air": "2013-10-06"
+    },
+    {
+     "n": 2,
+     "eps": 51,
+     "air": "2015-04-06"
+    },
+    {
+     "n": 3,
+     "eps": 52,
+     "air": "2019-04-02"
+    },
+    {
+     "n": 4,
+     "eps": 25,
+     "air": "2026-04-05"
+    }
+   ]
   },
   "doumo-suki-na-hito-ni-horegusuri-wo-irai-sareta-majo-desu": {
    "title": "Doumo, Suki na Hito ni Horegusuri wo Irai sareta Majo desu.",
    "tmdb_id": 313068,
    "text": "Rose, une sorcière solitaire vivant recluse au bord d'un lac, est sollicitée par le chevalier qu’elle aime en secret. Mais ce dernier lui demande de concocter un philtre d’amour ! Le cœur brisé, elle ne peut pourtant lui refuser cette faveur. En attendant le jour fatidique où le philtre sera prêt, elle profite de passer du temps avec lui en l'envoyant chercher toutes sortes d'ingrédients.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-05"
+    }
+   ]
   },
   "dragon-ball-super-beerus": {
    "title": "Dragon Ball Super: Beerus",
    "tmdb_id": 312359,
    "text": "Des années après la défaite de Majin Buu, la paix est revenue sur Terre. Mais lorsque Beerus, le Dieu de la Destruction, se réveille, cette tranquillité vole en éclats. Attiré sur Terre par des rumeurs concernant le Saiyan qui a vaincu Freezer, Beerus cherche à défier Goku en déployant une puissance capable de détruire des planètes entières. Goku et ses alliés doivent désormais affronter Beerus dans un combat qui fera trembler l'univers.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 19,
+     "air": "2026-10-10"
+    }
+   ]
   },
   "dreamland": {
    "title": "Dreamland",
    "tmdb_id": 204084,
    "text": "Terrence, un adolescent de 18 ans, est élève en terminale STT au lycée du Mas de Tesse (Jules Guesde). Sa mère est morte dans un incendie alors qu'il n'était âgé que de 7 ans et depuis, il a une peur panique du feu. Mais un soir, alors qu'il rêve de sa mère prisonnière des flammes, il surmonte sa peur en contrôlant le feu. Il rencontre alors un homme mystérieux qui lui annonce qu'il est devenu un Voyageur. Et c'est à partir de cet instant que tous les soirs, lors de son sommeil, il se retrouve transporté à Dreamland, le monde des rêves, où il y mène de nombreuses aventures.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 10,
+     "air": "2026-10-17"
+    }
+   ]
   },
   "fx-senshi-kurumi-chan": {
    "title": "FX Senshi Kurumi-chan",
    "tmdb_id": 311842,
    "text": "De jeunes étudiantes insouciantes se lancent dans le trading de devises dans l’espoir de gagner facilement de l’argent. Mais à mesure que les graphiques fluctuent, elles découvrent que la spéculation peut devenir une aventure aussi grisante que dangereuse.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-01"
+    }
+   ]
   },
   "gensou-suikoden": {
    "title": "Gensou Suikoden",
    "tmdb_id": 285710,
    "text": "Alors que la guerre fait rage aux confins du Royaume de Highland, Riliu et son meilleur ami Jowy aspirent à retrouver la quiétude des temps passés. Mais lorsqu’une attaque les sépare et les contraint à traverser le territoire ennemi, ils découvrent que le conflit pourrait être le fruit d’une machination soigneusement orchestrée. Déterminés à faire éclater la vérité, les deux soldats entreprennent…",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 23,
+     "air": "2026-10-03"
+    }
+   ]
   },
   "hotaru-no-yomeiri": {
    "title": "Hotaru no Yomeiri",
    "tmdb_id": 320909,
    "text": "Durant l'ère Meiji, Satoko Kirigaya n’a qu’un seul souhait : se marier pour l'honneur de sa famille et ce, même si ses jours sont comptés. Mais alors qu'un assassin tente de la tuer, elle lui offre de l’épouser ! Une proposition que Shinpei Goto accepte, mais qui pourrait bien se retourner contre elle…",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-09"
+    }
+   ]
   },
   "hotel-inhumans-s2": {
    "title": "Hotel Inhumans S2",
    "tmdb_id": 276288,
    "text": "Les meilleurs hôtels doivent répondre à un certain standing, notamment une cuisine raffinée, un confort irréprochable et des divertissements variés. Bien sûr, ils doivent aussi disposer des dernières armes de pointe, offrir de fausses identités et faciliter l’élimination de preuves. Dans cet hôtel aux frontières de la mort se trouvent deux concierges, Ikuro Hoshi et Sara Haizaki. Ils sont toujours aux petits soins pour leurs clients assassins.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 13,
+     "air": "2025-07-06"
+    },
+    {
+     "n": 2,
+     "eps": 13,
+     "air": "2026-10-04"
+    }
+   ]
   },
   "hyouken-no-majutsushi-ga-sekai-wo-suberu": {
    "title": "Hyouken no Majutsushi ga Sekai wo Suberu",
    "tmdb_id": 200777,
    "text": "Ray White est un jeune homme venant d'entrer dans la populaire académie de magie Arnold. En tant que premier élève inscrit n'étant pas d'origine noble, il est rejeté par un certain nombre de ses camarades. Néanmoins, il se lie rapidement d'amitié avec Amelia Rose, la représentante des élèves de première année et la fille ainée d'une des 3 grandes familles aristocratiques, ainsi que d'autres élèves. Toutefois, Ray White cache un énorme secret à ses amis : il est le magicien des lames de glace et l'un des sept grands magiciens de ce monde.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2023-01-06"
+    },
+    {
+     "n": 2,
+     "eps": 12,
+     "air": "2026-10-09"
+    }
+   ]
   },
   "juuou-mujin-dandivine": {
    "title": "Juuou Mujin Dandivine",
    "tmdb_id": 323937,
    "text": "Vingt ans se sont écoulés depuis que le robot Dandivine a vaincu de mystérieux envahisseurs, les Aposdoll. Dandivine est devenu si populaire qu'il fait l'objet de jouets, mais les ventes baissent au grand damne de son fabricant. Jusqu'au jour où un Aposdoll réapparaît à Tokyo, semant la panique. Pourquoi est-il ici ? Les ventes de jouets vont-elles repartir ? Une nouvelle bataille commence !",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-08"
+    }
+   ]
   },
   "kanata-kara": {
    "title": "Kanata kara",
    "tmdb_id": 329096,
    "text": "Noriko est une lycéenne comme les autres, jusqu’à ce qu’une explosion l’entraîne dans un monde de magie où personne ne parle sa langue. Complètement perdue, Noriko est secourue par Izark, un épéiste mis au ban de la société, déterminé à tuer « l’Éveil » : un personnage prophétisé qui contrôlerait le Démon du Ciel. Alors qu’Izark et Noriko se rapprochent, il se rend compte qu’elle pourrait bien être celle qu’il traque.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 24,
+     "air": "2026-10-05"
+    }
+   ]
   },
   "kanojo-no-tomodachi": {
    "title": "Kanojo no Tomodachi",
    "tmdb_id": 336654,
    "text": "Un jeune homme vit sa première relation amoureuse, mais son bonheur est perturbé par l'amie de sa petite amie. Cette dernière tente de le séduire de manière insistante par des approches provocantes. Il se retrouve tiraillé entre sa loyauté et un désir interdit.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-05"
+    }
+   ]
   },
   "kashita-maryoku-wa-revo-barai-de-kyousei-choushuu": {
    "title": "Kashita Maryoku wa \"Revo Barai\" de Kyousei Choushuu",
    "tmdb_id": 333622,
    "text": "Lent fait partie du groupe « Skypiercers ». Grâce à son don unique, il peut prêter une importante quantité de magie à ses partenaires. Cependant, il est viré du jour au lendemain du groupe par ses compagnons, tous devenus puissants grâce à son talent, ne le jugeant désormais plus utile au groupe. Furieux, Lent est bien décidé à récupérer jusqu'à la dernière goutte de magie qu'il a prêté à ses anciens compagnons, avec les intérêts, grâce au pouvoir caché de son don.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-04"
+    }
+   ]
   },
   "keroro-gunsou": {
    "title": "Keroro Gunsou☆",
    "tmdb_id": 308977,
    "text": "Le sergent Keroro est une grenouille extraterrestre, chef d’un peloton de guerriers envoyés pour conquérir la Terre. Mais lorsque ces envahisseurs amphibiens ont découvert que les humains aimaient disséquer leurs camarades, ils sont repartis aussitôt et Keroro a été abandonné. Ce soldat autrefois si fier a dû s'adapter à la vie au Japon, mais il n'a pas renoncé à rassembler ses troupes.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-03"
+    }
+   ]
   },
   "kikansha-no-mahou-wa-tokubetsu-desu": {
    "title": "Kikansha no Mahou wa Tokubetsu desu",
    "tmdb_id": 230050,
    "text": "Sur une terre dominée par le redoutable Labyrinthe des Ombres, la majeure partie de l'humanité a été anéantie. Pour sauver leur planète d'une catastrophe imminente, six courageux héros livrent une bataille périlleuse... et échouent. Mais une lueur d'espoir apparaît lorsque Désir, l'un des derniers mages, est soudain renvoyé treize ans en arrière ! Désormais armé de la connaissance de ce sinistre futur, pourra-t-il changer le cours de l'histoire et ainsi sauver le monde ?",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2023-10-08"
+    },
+    {
+     "n": 2,
+     "eps": 12,
+     "air": "2026-10-08"
+    }
+   ]
   },
   "koori-no-jouheki": {
    "title": "Koori no Jouheki",
    "tmdb_id": 283428,
    "text": "Hantée par des souvenirs envahissants, Koyuki Hikawa préfère rester dans sa bulle jusqu'au jour où trois camarades de lycée décident de l'aider à s'ouvrir aux autres.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 28,
+     "air": "2026-04-02"
+    }
+   ]
   },
   "kusuriya-no-hitorigoto-s3": {
    "title": "Kusuriya no Hitorigoto S3",
    "tmdb_id": 220542,
    "text": "Formée dès son plus jeune âge par son père apothicaire, Mao Mao est un jour vendue comme servante au palais de l'empereur. Prisonnière dans les arcanes du pouvoir, elle attire l’attention de Jinshi, un séduisant haut fonctionnaire qui la promeut lorsqu’il découvre son talent pour confectionner des potions. Désormais goûteuse, Mao Mao met ses connaissances au service des gens du palais pour les soigner, mais aussi pour déjouer les mystères et les complots qui se trament…",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 60,
+     "air": "2023-10-22"
+    }
+   ]
   },
   "kyoufu-collector": {
    "title": "Kyoufu Collector",
    "tmdb_id": 307903,
    "text": "Et si des légendes urbaines devenaient réalité ? Fushigi, un garçon vêtu d'une capuche rouge, parcourt le pays pour rassembler ces rumeurs dans son carnet. Son objectif est d'attraper Himitsu, la jeune fille qui donne vie à ces légendes. Accompagné de son partenaire Jimmy, un chien au visage humain, plus il se rapproche de Himitsu, plus Fushigi est confronté à des phénomènes surnaturels.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-10"
+    }
+   ]
   },
   "kyouran-reijou-nia-liston": {
    "title": "Kyouran Reijou Nia Liston",
    "tmdb_id": 312850,
    "text": "Aux portes de la mort, une guerrière intrépide et invaincue, succombe à ses blessures et se réincarne dans le corps frêle et maladif de Nia Liston. À la recherche d’un adversaire capable de se hisser à sa hauteur, la jeune fille entreprend de recouvrer sa force, en dépit de ce nouveau corps dont elle va devoir percer les secrets si elle souhaite retrouver sa splendeur d’antan.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 25,
+     "air": "2026-10-06"
+    }
+   ]
   },
   "magic-knight-rayearth": {
    "title": "Magic Knight Rayearth",
    "tmdb_id": 34158,
    "text": "Lors d'une visite scolaire dans la Tour de Tokyo, Hikaru, Fuu et Umi, collégiennes de quatorze ans, se retrouvent soudainement dans un monde mystérieux appelé Céphiro. Ce monde de Céphiro, dans lequel tout est déterminé par la volonté, est menacé de destruction. La princesse Émeraude, pilier du monde, a été séquestrée par Zagato, et ne peut plus prier pour la paix de Céphiro. Utilisant sa magie, la princesse Émeraude a donc appelé d'un autre monde trois personnes, qui devront devenir les légendaires Magic Knights et sauver le monde de la destruction en utilisant les Epées d'Escudo de Presea et les pouvoirs des Dieux-Runes ou demo-robot dans le manga, de gigantesques robots géants dotés d'une vie et d'une conscience propres.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 20,
+     "air": "1994-10-17"
+    },
+    {
+     "n": 2,
+     "eps": 29,
+     "air": "1995-04-10"
+    }
+   ]
   },
   "magical-explorer": {
    "title": "Magical★Explorer",
    "tmdb_id": 335194,
    "text": "Réincarné dans son jeu « bishojo » préféré, Kousuke se retrouve affublé du pire rôle qui soit : celui d’un acolyte insignifiant. Mais fort de sa connaissance du jeu et de la plus grande réserve de mana de ce monde, il pourrait bien finir par surpasser le héros ! Kousuke doit désormais réécrire son destin et se frayer un chemin à coups d’épée vers les fins heureuses des héroïnes !",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 13,
+     "air": "2026-10-04"
+    }
+   ]
   },
   "marronnier-oukoku-no-shichinin-no-kishi": {
    "title": "Marronnier Oukoku no Shichinin no Kishi",
    "tmdb_id": 324326,
    "text": "Au cœur d'un continent composé de huit royaumes se trouve le royaume des Marronniers. Son général, Baribara, a sept fils, chacun doté d'un don et occupant le poste de chevalier commandant. Unis par le noble espoir de sauver une princesse un jour, les frères partent en bons samaritains vers les sept royaumes voisins. Quelles rencontres et quelles épreuves les attendent dans ces contrées inconnues ?",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 20,
+     "air": "2026-10-03"
+    }
+   ]
   },
   "meitantei-precure": {
    "title": "Meitantei Precure!",
    "tmdb_id": 306721,
    "text": "Le jour de son 14e anniversaire, Anna Akechi rencontre une fée magique et se retrouve soudainement transportée de 2027 à 1999 ! Elle se lie d'amitié avec Mikuru, une jeune fille pleine d'entrain qui rêve de devenir détective. Lorsque de mystérieux vols font naître des rumeurs sur les Voleurs Fantômes, les deux jeunes filles se transforment en Detective Precure et utilisent leur courage, leur esprit de déduction et leur amitié pour résoudre des affaires et découvrir le secret du voyage dans le temps d'Anna.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 50,
+     "air": "2026-02-01"
+    }
+   ]
   },
   "mezametara-saikyou-soubi-to-uchuusenmochi-datta-node-ikkodat": {
    "title": "Mezametara Saikyou Soubi to Uchuusenmochi Datta node, Ikkodate Mezashite Youhei toshite Jiyuu ni Ikitai",
    "tmdb_id": 283692,
    "text": "Takahiro Satô est arraché à son quotidien lorsqu’il se réincarne dans l'univers de son jeu vidéo préféré : un monde galactique où se jouent des batailles spatiales, peuplé de colonies interstellaires mais aussi jonché de dangers. Très vite, il devient « Hiro », un mercenaire équipé d'un vaisseau spatial ultrasophistiqué et accompagné de deux beautés !",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 13,
+     "air": "2026-10-04"
+    }
+   ]
   },
   "psyren": {
    "title": "Psyren",
    "tmdb_id": 297903,
    "text": "Ageha est dégoûté par notre monde et rêve d’une vie meilleure. Un soir, il trouve une étrange carte rouge sur laquelle il est écrit Psyren. Il s’agirait d’une société secrète à l’origine de nombreux enlèvements. Peu après, l’une de ses camarades, qui semblait connaître cette société, disparaît devant ses yeux. Ageha décide alors de la sauver : il utilise la carte rouge et se retrouve soudainement projeté dans un monde parallèle. A présent, Ageha doit lutter pour survivre et arriver jusqu’au bout du jeu, car c’est le seul moyen pour lui de retrouver son monde originel, qui n’est peut-être pas si horrible que ça finalement. Dans cette entreprise, il n’est pas seul. D’autres personnes sont dans la même galère. Et c’est ensemble, qu’ils vont affronter le danger et peut-être même le vaincre…",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 13,
+     "air": "2026-10-05"
+    }
+   ]
   },
   "ranma-2024-s3": {
    "title": "Ranma ½ (2024) S3",
    "tmdb_id": 259140,
    "text": "Akane Tendo fait la connaissance de son nouveau fiancé, Ranma Saotomé, prodige des arts martiaux qui possède une particularité : il se transforme en fille au contact de l'eau froide.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 36,
+     "air": "2024-10-06"
+    }
+   ]
   },
   "rilakkuma": {
    "title": "Rilakkuma",
    "tmdb_id": 299144,
    "text": "Suivez le quotidien du plus adorable et célèbre des oursons japonais !",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 36,
+     "air": "2026-04-04"
+    }
+   ]
   },
   "romelia-senki": {
    "title": "Romelia Senki",
    "tmdb_id": 305313,
    "text": "Sa victoire sur le Roi-Démon aurait dû être le triomphe de Romélia. Au lieu de cela, son fiancé, le prince Henri, rompt leurs fiançailles et la renvoie dans une province en ruines. Mais Romélia ne se laisse pas abattre. Elle jure de lever une armée, de reconstruire le royaume et ce, malgré des conflits qui continuent. Son histoire ne fait que commencer…",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 24,
+     "air": "2026-10-05"
+    }
+   ]
   },
   "sasaki-to-pii-chan": {
    "title": "Sasaki to Pii-chan",
    "tmdb_id": 206630,
    "text": "Employé de bureau dans une entreprise japonaise où il exerce un travail insipide, Sasaki décide de se rendre dans une animalerie pour trouver un compagnon afin d'égayer sa vie. Il jette alors son dévolu sur un adorable oiseau nommé Peeps. Mais Sasaki découvre rapidement que Peeps n'est pas un animal comme les autres : c'est un puissant mage venu d'un autre monde ! Ce dernier l’entraîne alors dans une grande aventure remplie d'épées et de sorcellerie.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2024-01-05"
+    },
+    {
+     "n": 2,
+     "eps": 12,
+     "air": "2026-10-07"
+    }
+   ]
   },
   "seitokai-ni-mo-ana-wa-aru": {
    "title": "Seitokai ni mo Ana wa Aru!",
    "tmdb_id": 283938,
    "text": "Bienvenue à l’Académie Fujinari, un prestigieux établissement privé situé aux abords de la capitale ! Excellant en littérature, Ume Mizunoe peine pourtant à obtenir la moyenne dans les matières scientifiques. Alors que ses notes menacent de le faire redoubler, il rejoint le conseil des élèves, dans l’espoir d’améliorer son dossier scolaire. Cependant, l’adolescent déchante rapidement lorsqu’il prend conscience que l’institution rassemble des membres aux personnalités pour le moins excentriques. Entre une présidente aussi charismatique que maladroite, une trésorière intimidante mais attentionnée, et des camarades hauts en couleur, Ume s’apprête à vivre une année bien plus mouvementée que prévu.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-04"
+    }
+   ]
   },
   "sekai-saikyou-no-majo-hajimemashita": {
    "title": "Sekai Saikyou no Majo, Hajimemashita",
    "tmdb_id": 321518,
    "text": "Rejetée par sa famille après l'éveil de son pouvoir jugé inutile, Lorna se retrouve seule, sans ressources et au bord du désespoir. Mais elle découvre bientôt que sa compétence de rang SSS, \"Internet\", est en réalité un don extraordinaire. Grâce au savoir illimité que ce pouvoir lui apporte, elle peut mettre la main sur des objets de grande valeur, acquérir sans effort des équipements rares et ainsi changer le cours de sa vie.",
-   "lang": "fr"
-  },
-  "shin-tennis-no-ouji-sama-u-17-world-cup-semifinal": {
-   "title": "Shin Tennis no Ouji-sama: U-17 WORLD CUP SEMIFINAL",
-   "tmdb_id": 205493,
-   "text": "Lorsque le prodige du tennis, Ryoma Echizen, est expulsé du camp d'entraînement de l'élite des moins de 17 ans du Japon pour avoir enfreint les règles, il est désemparé. Mais la chance lui sourit quand il apprend qu’il peut tenter sa chance dans l'équipe américaine. Faire ses preuves face à leurs vétérans endurcis ne sera pas facile et, s'il est accepté, il devra jouer contre ses anciens amis. Pourra-t-il aider ses nouveaux équipiers à se frayer un chemin vers la victoire ?",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-07"
+    }
+   ]
   },
   "shinja-zero-no-megami-sama-to-hajimeru-isekai-kouryaku": {
    "title": "Shinja Zero no Megami-sama to Hajimeru Isekai Kouryaku",
    "tmdb_id": 288588,
    "text": "Takatsuki Makoto, un lycéen accro aux jeux vidéo, est transporté dans un autre monde avec ses camarades de classe après une mésaventure sur le chemin du retour d'un camp d'entraînement. Les dieux de l'autre monde leur ont tous donné des capacités de triche, mais pour une raison qui lui échappe, Makoto est le seul qui soit inférieur à la moyenne, un apprenti magicien. Leur objectif est de sauver Noa, une déesse mineure qui est piégée dans un donjon inaccessible à l'humanité. Avec la bénédiction de Noa et les artefacts divins en main, Makoto se met en route pour devenir le plus fort d'une manière peu orthodoxe.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-11"
+    }
+   ]
   },
   "shiotaiou-no-satou-san-ga-ore-ni-dake-amai": {
    "title": "Shiotaiou no Satou-san ga Ore ni dake Amai",
    "tmdb_id": 316891,
    "text": "Sato Koharu est une jeune fille dont la beauté est appréciée par tous ses camarades de classe. Mais elle est aussi réputée pour se montrer toujours très froide avec eux. D'innombrables personnes ont été brisées par sa froideur alors qu'elles essayaient de la connaître. Mais un jour, Oshio, un garçon de sa classe, tombe sur elle par hasard lors de son travail à temps partiel, et la sauve des avances de dragueurs un peu trop insistants. Depuis, elle semble s'être prise d'affection pour lui. Oshio se retrouve alors à l'aider à prendre de belles photos pour ses réseaux sociaux. L'impassible Sato devient ainsi avec lui une douce et adorable personne au sourire enchanteur.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-06"
+    }
+   ]
   },
   "shuiro-no-kamen": {
    "title": "Shuiro no Kamen",
    "tmdb_id": 295420,
    "text": "Apprenti fabricant de masques, Peru aurait dû connaître les dangers liés à ces artefacts. Possédé par le Masque du Dieu Guerrier, il tue involontairement ses amis et son maître, le légendaire Gaston Roux. Rongé par la culpabilité, Peru jure de détruire tous les masques créés par son maître avant qu’une nouvelle tragédie ne se produise.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-10"
+    }
+   ]
   },
   "sora-wa-akai-kawa-no-hotori": {
    "title": "Sora wa Akai Kawa no Hotori",
    "tmdb_id": 314054,
    "text": "Yuri Suzuki est une jeune femme comblée : non seulement elle a réussi ses examens d'entrée à l'université, mais elle a aussi enfin échangé son premier baiser avec l'élu de son coeur. Malheureusement, ce bonheur ne dure pas. Un jour, elle est mystérieusement entrainée dans une flaque d'eau et est transportée dans le passé, au cœur de l'Empire Hittite, des millénaires avant sa naissance. Celle qui l'a invoquée, la reine Nakia, a l'intention de l'utiliser à des fins sacrificielles. Heureusement, la jeune femme déboussolée peut compter sur un allié inattendu.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 24,
+     "air": "2026-07-08"
+    }
+   ]
   },
   "tank-chair": {
    "title": "Tank Chair",
    "tmdb_id": 320377,
    "text": "Nagi Taira, l'assassin ultime, s'est retrouvé dans le coma après avoir protégé sa petite sœur d'une balle. Seule une \"pulsion meurtrière\" peut le réveiller ! Estimant que la \"pulsion meurtrière ultime\" est la clé qui permettra de réveiller Nagi pour de bon, sa petite sœur Shizuka l'emmène commencer sa \"rééducation\" contre de redoutables ennemis !",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-04"
+    }
+   ]
   },
   "tantei-wa-mou-shindeiru": {
    "title": "Tantei wa mou, Shindeiru.",
    "tmdb_id": 117061,
    "text": "\"Deviens mon assistant\". À 10 000 mètres d'altitude, Kimizuka Kimihiko, un collégien, qui a le don de toujours se retrouver au mauvais endroit, rencontre Siesta, une jolie jeune fille aux allures d'ange se disant détective. C'est ainsi que commence une aventure de trois ans où notre duo déjoue des complots à travers le monde entier. Et ce jusqu'à ce que la mort les sépare. Un an plus tard, Kimihiko, maintenant en terminale, ne cherche plus qu'à vivre un quotidien paisible. Mais un jour, un client l'interpelle : \"C'est toi, le détective\" ?",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2021-07-04"
+    },
+    {
+     "n": 2,
+     "eps": 13,
+     "air": "2026-10-07"
+    }
+   ]
   },
   "tempal-item-no-chikara": {
    "title": "Tempal: Item no Chikara",
    "tmdb_id": 324502,
    "text": "Grid, un homme malchanceux dans la vie et joueur de bas niveau dans le célèbre jeu vidéo Satisfy, trouve un objet puissant qui lui vaut un titre légendaire rare : L'Héritier de Pagma. Il est désormais un forgeron talentueux doté d’armes uniques, mais il se rend compte que sa réputation lui cause quelques soucis.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-02"
+    }
+   ]
   },
   "tensei-goblin-dakedo-shitsumon-aru": {
    "title": "Tensei Goblin dakedo Shitsumon Aru?",
    "tmdb_id": 316694,
    "text": "Les gentils finissent toujours derniers : personne ne le sait mieux qu'Akira Yagami, un employé de bureau qui perd la vie après avoir sauvé un enfant. Mais il se réincarne dans un autre monde en tant que gobelin ! Normalement, ces créatures ne vivent que sept jours, mais Akira possède un pouvoir lui offrant quatre-vingts ans pour laisser son empreinte sur ce monde !",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-05"
+    }
+   ]
   },
   "tensei-kizoku-kantei-skill-de-nariagaru-s3": {
    "title": "Tensei Kizoku, Kantei Skill de Nariagaru S3",
    "tmdb_id": 237150,
    "text": "Dans un pays où les nobles manient généralement leurs épées, Ars Louvent utilise sa compétence qui lui permet d'évaluer avec précision le potentiel latent des gens ! Ce jeune garçon réincarné en un fils de nobles œuvre à faire fructifier le modeste domaine de sa famille. Mais ce pouvoir apparemment anodin lui permettra de construire un territoire puissant lorsqu’il s’engage dans un voyage rempli de surprises.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 36,
+     "air": "2024-04-07"
+    }
+   ]
   },
   "tensei-shita-daiseijo-wa-seijo-de-aru-koto-wo-hitakakusu": {
    "title": "Tensei shita Daiseijo wa, Seijo de Aru Koto wo Hitakakusu",
    "tmdb_id": 285899,
    "text": "Fia a toujours rêvé de devenir une grande chevalière, même si elle ne manie pas très bien l'épée. Mais tandis qu'elle est à l'article de la mort, un combat réveille en elle des souvenirs de sa vie antérieure : celle de la sainte légendaire qui avait vaincu le roi des démons. Ses pouvoirs lui reviennent, mais ses anciens ennemis refont également surface.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 13,
+     "air": "2026-10-03"
+    }
+   ]
   },
   "tensei-shitara-ken-deshita": {
    "title": "Tensei shitara Ken deshita",
    "tmdb_id": 134667,
    "text": "Bien qu’elle soit une jeune fille-chat fougueuse, Fran, orpheline, mène une vie de labeur depuis qu’elle a été réduite en esclavage. Pensant que ses derniers jours sont arrivés à la suite d’une attaque d’un monstre, son chemin croise alors celui d’une mystérieuse épée qui lui permet d’abattre son adversaire. Il s’avère que celle-ci était auparavant un jeune homme qui, à la suite d’un tragique accident de voiture, s’est réincarné dans un nouveau monde. Liés désormais par un pacte, nos deux héros sont fin prêts à se frayer un chemin vers la liberté et à vivre une vie d’aventure !",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2022-10-05"
+    },
+    {
+     "n": 2,
+     "eps": 12,
+     "air": "2026-10-08"
+    }
+   ]
   },
   "toaru-anbu-no-item": {
    "title": "Toaru Anbu no Item",
    "tmdb_id": 284580,
    "text": "La Cité Académique est un lieu où le meilleur de la science et de la technologie sont rassemblés tout en favorisant le développement des capacités surnaturelles. Derrière cette atmosphère en apparence paisible et séduisante, se cache ce que l'on appelle le « côté obscur ». Les filles connues sous le nom de code « Item » font partie de ce groupe d'élite, composé de spécialistes dans divers domaines et dirigé par Mugino Shizuri, une esper de niveau 5. Lorsqu'un nouveau membre les rejoint, le groupe se retrouve impliqué dans une histoire de conspiration qui se trame dans les souterrains de la ville…",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 11,
+     "air": "2026-10-09"
+    }
+   ]
   },
   "tokyo-revengers-s4": {
    "title": "Tokyo Revengers S4",
    "tmdb_id": 105009,
    "text": "Takemichi Hanagaki n'a pas vraiment réussi sa vie. Il fait des petits boulots sans intérêt et lorsqu'il apprend que la seule petite amie qu'il ait jamais eu au collège, Hinata Tachibana, a été tuée par l'impitoyable gang Tokyo Manji-kai, il est anéanti. Le lendemain, toujours sous le choc, il est poussé sur les rails de la gare lors d'un mouvement de foule. Mais Takemichi ne meurt pas et quand il se réveille, il est revenu douze ans en arrière. Il va ainsi retrouver ses meilleures années, mais aussi tenter de sauver celle qui l'aime et prendre sa revanche sur la vie…",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 63,
+     "air": "2021-04-11"
+    }
+   ]
   },
   "tougen-anki-s2": {
    "title": "Tougen Anki S2",
    "tmdb_id": 253811,
    "text": "Les lignées « Oni » et « Momotaro » ont été transmises de génération en génération chez certains humains. Il y a longtemps, les ogres étaient conscients de leur nature féroce et vivaient reclus. Cependant, leur paix a été brisée par des envahisseurs menés par Momotaro. Pendant des milliers d'années, ces deux factions ont formé respectivement l'« Organisation Momotaro » et l'« Organisation Oni », et sont en guerre depuis lors. La protagoniste, Shiki Ichinose, apprend soudain qu'elle est de la lignée des Oni à la suite d'une attaque inattendue de Momotaro. Cette révélation met Shiki sur la voie de la découverte du destin dans son sang - la rencontre avec le démon qui réside en lui. - L'histoire d'une nouvelle génération de héros et de démons sombres commence ici !",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 24,
+     "air": "2025-07-10"
+    },
+    {
+     "n": 2,
+     "eps": 24,
+     "air": "2026-10-01"
+    }
+   ]
   },
   "tsuihou-sareta-cheat-fuyo-majutsushi-wa-kimama-na-second-lif": {
    "title": "Tsuihou sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka suru. Ore wa Buki dake ja Naku, Arayuru Mono ni Fukyou suru Hito da",
    "tmdb_id": 313346,
    "text": "Rein l'Enchanteur est un mage capable d'améliorer les armes et les armures. Mais lorsqu'il se fait renvoyer de sa guilde pour la simple raison qu'il a déjà enchanté tout ce qu'elle possède, il décide de reprendre tous les sorts qu’il a transmis à ses ex-compagnons et les affecte à son propre équipement. En chemin, Rein rassemble une bande de parias comme lui et, ensemble, ils explorent le monde.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-07"
+    }
+   ]
   },
   "tsuihou-sareta-tensei-juukishi-wa-game-chishiki-de-musou-sur": {
    "title": "Tsuihou sareta Tensei Juukishi wa Game Chishiki de Musou suru",
    "tmdb_id": 270603,
    "text": "Issu d’une prestigieuse famille de maîtres épéistes, Elymas Edvaughn est renié et banni lorsqu’il s’affirme en tant que “Chevalier Lourd”, une classe inférieure et complètement dénigrée. En réalité, le monde d’Elymas est similaire à celui d’un jeu qu’il maîtrisait dans une autre vie. Et il sait parfaitement que les Chevaliers Lourds sont en fait les plus puissants…",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 26,
+     "air": "2026-07-03"
+    }
+   ]
   },
   "uchi-no-otouto-domo-ga-sumimasen": {
    "title": "Uchi no Otouto-domo ga Sumimasen",
    "tmdb_id": 307585,
    "text": "Ito Narita découvre une nouvelle famille lorsque sa mère se remarie. En effet, son beau-père a quatre fils : Gen, l'aîné, mais aussi Raku, Shu et enfin Rui, plus jeune. Du jour au lendemain, elle devient leur grande sœur mais elle a du mal à se faire accepter en tant que tel.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 24,
+     "air": "2026-07-04"
+    }
+   ]
   },
   "vertex-force": {
    "title": "Vertex Force",
    "tmdb_id": 317259,
    "text": "La famille Tôdô, composée d'Akira, Haruka et de leur mère, est en apparence tout à fait ordinaire. Mais Haruka, l'aînée, possède un pouvoir qu'elle dissimule aux autres et qu'elle a hérité de son père. Un fait qui complexe grandement Akira, puisque lui-même ne possède aucun pouvoir. Jusqu'au jour où les deux enfants sont victimes d'une attaque étrange.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-03"
+    }
+   ]
   },
   "yasei-no-last-boss-ga-arawareta-s2": {
    "title": "Yasei no Last Boss ga Arawareta! S2",
    "tmdb_id": 280042,
    "text": "Une joueuse de MMO se réveille sous les traits du tyran aux ailes noires, Lufas Maphaahl, échappant ainsi à son destin scellé, pour découvrir que tout cela est bien réel. Sa défaite il y a 200 ans a libéré des monstres mortels, et la légende est terrifiante. Piégé dans le corps du conquérant le plus redouté de l'histoire, il doit désormais survivre dans un monde qui veut sa mort... et découvrir pourquoi il est là.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 24,
+     "air": "2025-10-04"
+    }
+   ]
   },
   "yowaki-max-reijou-nanoni-ratsuwan-konyakusha-sama-no-kake-ni": {
    "title": "Yowaki Max Reijou nanoni, Ratsuwan Konyakusha-sama no Kake ni Notte Shimatta",
    "tmdb_id": 303060,
    "text": "Pia Rockwell est une méchante secondaire dans le jeu « Caroline and the Rainbow Magic Sweets ». À la fin du jeu, elle est vouée à être jugée lors de sa fête de fin d’études, à voir ses fiançailles rompues et à être bannie du royaume. Consciente de son sort, Pia propose de rompre ses fiançailles avec Rufus Stan… mais cela ne fait qu’inciter le fils du fier chancelier à faire un pari avec elle sur leur avenir !",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-04"
+    }
+   ]
   },
   "yozakura-san-chi-no-daisakusen-s2": {
    "title": "Yozakura-san Chi no Daisakusen S2",
    "tmdb_id": 216467,
    "text": "Taiyô Asano est un lycéen à la timidité maladive. La seule personne avec qui il arrive à parler normalement est son amie d'enfance Mutsumi Yozakura. Mais cette dernière est la fille d'une famille d'espions qui oeuvre depuis plusieurs générations, et son grand frère, qui lui voue une affection excessive, a décidé d'éliminer Taiyô !",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 27,
+     "air": "2024-04-07"
+    },
+    {
+     "n": 2,
+     "eps": 24,
+     "air": "2026-04-12"
+    }
+   ]
   },
   "zi-jin-yu-miao-fang": {
    "title": "Zi Jin: Yu Miao Fang",
    "tmdb_id": 306296,
    "text": "Dans la Cité interdite, riche d’une longue histoire et d’un patrimoine culturel profond, vivent de nombreux chats adorables. Du point de vue des humains, ils mènent une vie enviable et paisible. Parmi eux, six chats royaux occupent une place particulière. Ils ont pour mission de protéger la mémoire des vestiges culturels de « Wuhua ». Ils ont pénétré dans le monde de Wuhua et ont vaincu à maintes reprises le destructeur Black Owl, remettant ainsi le monde de Wuhua sur la bonne voie et protégeant ainsi les vestiges culturels. Ces six chats impériaux sont Luban et Momo, issus de la classe littéraire, ainsi que Shuangmei, Aobai, Pingan et Xiaozai, issus de la classe martiale. Non seulement ils sont intelligents et courageux, mais ils sont également en parfaite entente. Ils forment la « Chambre des chats impériaux de la Cité interdite », qui protège les trésors nationaux du monde.",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 16,
+     "air": "2025-12-03"
+    }
+   ]
   },
   "zombie-sagashitemasu": {
    "title": "#Zombie Sagashitemasu",
    "tmdb_id": 301139,
    "text": "Certes, Aki vit dans une ville en ruines ravagée par les zombies, mais elle n'a rien connu d’autre que ce monde décimé jadis par une mystérieuse épidémie ! Avec deux amis d'enfance, elle décide pourtant de quitter son tranquille petit village pour rechercher son père disparu. Leur périple se transforme vite en une lutte pour la survie…",
-   "lang": "fr"
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 12,
+     "air": "2026-10-03"
+    }
+   ]
+  },
+  "shin-tennis-no-ouji-sama-u-17-world-cup-semifinal": {
+   "title": "Shin Tennis no Ouji-sama: U-17 WORLD CUP SEMIFINAL",
+   "tmdb_id": 205493,
+   "text": "Lorsque le prodige du tennis, Ryoma Echizen, est expulsé du camp d'entraînement de l'élite des moins de 17 ans du Japon pour avoir enfreint les règles, il est désemparé. Mais la chance lui sourit quand il apprend qu’il peut tenter sa chance dans l'équipe américaine. Faire ses preuves face à leurs vétérans endurcis ne sera pas facile et, s'il est accepté, il devra jouer contre ses anciens amis. Pourra-t-il aider ses nouveaux équipiers à se frayer un chemin vers la victoire ?",
+   "lang": "fr",
+   "seasons": [
+    {
+     "n": 1,
+     "eps": 13,
+     "air": "2022-07-07"
+    },
+    {
+     "n": 2,
+     "eps": 13,
+     "air": "2024-10-03"
+    },
+    {
+     "n": 3,
+     "eps": 13,
+     "air": "2026-10-01"
+    }
+   ]
   }
  }
 }
