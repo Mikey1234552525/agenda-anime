@@ -1,3 +1,4 @@
+# Planification : toutes les 15 minutes — re-enregistré le 11 déc. 2026 pour relancer le déclencheur planifié.
 name: Notifier les sorties d'anime suivis
 
 # Toutes les 15 minutes (heure UTC — les crons GitHub sont en UTC).
