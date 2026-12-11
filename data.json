@@ -684,28 +684,6 @@
     }
    },
    {
-    "broadcast": {
-     "time": "16:25"
-    },
-    "episodes": 1,
-    "genres": [
-     {
-      "name": "VOSTFR"
-     }
-    ],
-    "images": {
-     "jpg": {
-      "image_url": "https://mikey1234552525.github.io/agenda-anime/assets/icons/logo.webp"
-     }
-    },
-    "mal_id": "test-notif-ep1",
-    "score": null,
-    "synopsis": "Épisode 1 — test de notification",
-    "title": "Test notif",
-    "title_english": "Test notif",
-    "url": ""
-   },
-   {
     "mal_id": "adkami-toaru-anbu-no-item-ep10-vostfr",
     "title": "Toaru Anbu no Item",
     "title_english": "Toaru Anbu no Item",
@@ -770,6 +748,28 @@
     "broadcast": {
      "time": "17:00"
     }
+   },
+   {
+    "broadcast": {
+     "time": "17:15"
+    },
+    "episodes": 1,
+    "genres": [
+     {
+      "name": "VOSTFR"
+     }
+    ],
+    "images": {
+     "jpg": {
+      "image_url": "https://mikey1234552525.github.io/agenda-anime/assets/icons/logo.webp"
+     }
+    },
+    "mal_id": "test-notif-ep1",
+    "score": null,
+    "synopsis": "Épisode 1 — test de notification",
+    "title": "Test notif",
+    "title_english": "Test notif",
+    "url": ""
    },
    {
     "mal_id": "adkami-uchi-no-otouto-domo-ga-sumimasen-ep23-vostfr",
