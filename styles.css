@@ -212,6 +212,12 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
   white-space: nowrap;
 }
 
+.last-seen {
+  color: var(--ok);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .aired-badge {
   color: var(--ok);
   font-weight: 700;
@@ -653,6 +659,22 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 110px; }
 
 .mute-btn { background: none; border: none; cursor: pointer; font-size: 1rem; padding: 0 2px; line-height: 1; }
 .mute-btn.muted { opacity: 0.5; }
+/* Bouton « ✓ Vu » d'un suivi (v89) : même gabarit que « ✕ Retirer », vert
+   (le même que le texte « Épisode sorti ») quand l'épisode de la semaine
+   est marqué vu. */
+.seen-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.seen-btn.seen { border-color: var(--ok); color: var(--ok); font-weight: 700; }
+/* Carte d'un épisode marqué vu : légèrement estompée, sans rien masquer
+   (le texte vert « ✅ Épisode sorti » reste lisible). */
+.followed-list li.seen { opacity: 0.65; }
 .followed-tools { margin: 2px 0 10px; }
 .mute-all-btn { background: none; border: none; color: var(--muted); font-size: 0.85rem; font-weight: 700; cursor: pointer; padding: 4px 0; }
 .unfollow-btn {
