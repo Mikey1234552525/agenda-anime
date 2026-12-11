@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://mikey1234552525.github.io/agenda-anime/"><img alt="Ouvrir l'appli" src="https://img.shields.io/badge/Ouvrir_l%27appli-YumeCal-ef8fa3?style=for-the-badge" /></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-v114-ef8fa3" />
+  <img alt="Version" src="https://img.shields.io/badge/version-v115-ef8fa3" />
   <img alt="PWA" src="https://img.shields.io/badge/PWA-installable-3fbf7f" />
 </p>
 
@@ -57,6 +57,8 @@ Quand un épisode d'un anime suivi sort, YumeCal envoie une notification push (m
 HTML / CSS / JS (aucun framework), PWA avec service worker, Firebase (Auth + Firestore + Cloud Messaging), GitHub Actions pour les notifications, GitHub Pages pour l'hébergement. Les données sont dans `data.json`, `tmdb.json` et `plex.json`.
 
 ## 🆕 Nouveautés
+
+- **v115 (11 déc. 2026)** — diagnostic des notifications push : la ligne d'état affiche la vraie raison quand le jeton n'est pas créé (erreur du SDK affichée) et un bouton « 🔄 Réessayer l'inscription push » permet de relancer l'inscription.
 
 - **v114 (11 déc. 2026)** — titres français : les anime connus en France sous un autre nom portent leur bon nom français (titre original en petit en dessous), partout dans l’appli et dans les notifications.
 
