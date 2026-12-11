@@ -40,7 +40,7 @@ if (typeof importScripts === 'function') {
       return self.registration.showNotification(title, {
         body,
         icon: 'assets/icons/icon-192.png',
-        badge: 'assets/icons/icon-192.png',
+        badge: 'assets/icons/badge-192.png',
         tag,
         data: { url },
       });
@@ -64,8 +64,8 @@ if (typeof importScripts === 'function') {
   } catch { /* Firebase indisponible : le cache de l'appli fonctionne quand meme */ }
 }
 
-const CACHE_NAME = 'agenda-anime-v116';
-const APP_SHELL = ['.', 'index.html', 'styles.css?v=116', 'app.js?v=116', 'manifest.json', 'data.json', 'tmdb.json', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png'];
+const CACHE_NAME = 'agenda-anime-v117';
+const APP_SHELL = ['.', 'index.html', 'styles.css?v=117', 'app.js?v=117', 'manifest.json', 'data.json', 'tmdb.json', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/badge-192.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

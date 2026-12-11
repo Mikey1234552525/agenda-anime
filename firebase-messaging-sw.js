@@ -43,7 +43,7 @@ if (typeof importScripts === 'function') {
     return self.registration.showNotification(title, {
       body,
       icon: 'assets/icons/icon-192.png',
-      badge: 'assets/icons/icon-192.png',
+      badge: 'assets/icons/badge-192.png',
       tag,
       data: { url },
     });
