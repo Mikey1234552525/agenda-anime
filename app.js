@@ -49,7 +49,7 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v122 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v122 — correctifs d'affichage : cartes manga, stats AniList, numéros des génériques et recherche manga.<br>v121 — où regarder en streaming, génériques, reconnaissance d'anime par capture, mangas suivis, actus et stats AniList.<br>v120 — langue affichée sur les cartes de l'agenda (VOSTFR, VF ou Multi).<br>v119 — À propos allégé.<br>v118 — titres français corrigés pour les titres avec « S3 ».<br>v117 — icône de notification monochrome.<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v123 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v123 — génériques intégrés : les openings et endings se lisent directement dans la fiche.<br>v122 — correctifs d'affichage : cartes manga, stats AniList, numéros des génériques et recherche manga.<br>v121 — où regarder en streaming, génériques, reconnaissance d'anime par capture, mangas suivis, actus et stats AniList.<br>v120 — langue affichée sur les cartes de l'agenda (VOSTFR, VF ou Multi).<br>v119 — À propos allégé.<br>v118 — titres français corrigés pour les titres avec « S3 ».<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
@@ -112,7 +112,7 @@ const STRINGS = {
     releasesDay: "Sorties — {day}", unknownError: "erreur inconnue",
     countdownIn: "⏳ Dans {dur}", countdownAired: "✅ Sorti", followAria: "Suivre ou ne plus suivre",
     streamingH: "▶️ Où regarder", streamingOn: "En streaming", streamingNone: "Aucune plateforme d'abonnement trouvée en France pour cet anime.",
-    themesH: "🎵 Génériques", themesLoading: "Génériques en cours de chargement…", themesWatch: "▶ Voir", themesListen: "♪ Écouter",
+    themesH: "🎵 Génériques", themesLoading: "Génériques en cours de chargement…", themesWatch: "▶ Voir", themesListen: "♪ Écouter", themesPlayError: "Lecture impossible ici.", themesOpenExternal: "Ouvrir sur AnimeThemes ↗",
     menuIdentify: "🔍 Reconnaître un anime", identifyH2: "🔍 Reconnaître un anime", identifyP: "Choisis une capture d'écran d'un anime : on retrouve l'anime, l'épisode et le moment exact. Ta capture est envoyée à trace.moe pour l'analyse, elle n'est pas conservée.", identifyBtn: "🔍 Identifier", identifySearching: "Recherche en cours…", identifyPick: "Choisis d'abord une image.", identifyNoResult: "Aucun anime reconnu sur cette image. Essaie une autre capture, plus nette.", identifyQuota: "Quota trace.moe du jour épuisé (100 recherches par jour) ou recherche déjà en cours. Réessaie plus tard.", identifyTooBig: "Image trop lourde (25 Mo max).", identifyError: "La recherche n'a pas abouti, réessaie.", identifyUncertain: "Résultat incertain", identifyEpisode: "Épisode", identifyEpisodeUnknown: "Épisode inconnu", identifySimilarity: "Similarité",
     navMangaAria: "Mes mangas", mangaH2: "📖 Mes mangas", mangaSearchPh: "Rechercher un manga…", mangaSearchHint: "Tape au moins 2 lettres pour chercher un manga (MangaDex).", mangaSearching: "Recherche en cours…", mangaNoResult: "Aucun manga trouvé pour cette recherche.", mangaSearchError: "La recherche n'a pas abouti, réessaie.", mangaEmpty: "Tu ne suis encore aucun manga. Cherche un titre ci-dessus et tape sur « Suivre ».", mangaFollow: "Suivre", mangaAdded: "ajouté à tes mangas suivis", mangaRemoved: "retiré de tes mangas suivis", mangaLatest: "Dernier chapitre", mangaNoChapter: "Aucun chapitre en français ou en anglais sur MangaDex pour le moment.", mangaChaptersLoading: "Chapitres en cours de récupération…", mangaCredit: "Données : MangaDex", mangaRead: "Lire ↗", mangaStatusOngoing: "En cours", mangaStatusCompleted: "Terminé", mangaStatusHiatus: "En pause", mangaStatusCancelled: "Annulé",
     menuNews: "📰 Actus anime", newsH2: "📰 Actus anime", newsLoading: "Actus en cours de chargement…", newsError: "Actus indisponibles pour le moment.", newsFresh: "Actus du {date}", newsCached: "Dernière mise à jour : {date}",
@@ -142,7 +142,7 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v122 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v122 — display fixes: manga cards, AniList stats, theme numbers and manga search.<br>v121 — where to watch, themes, screenshot recognition, followed manga, news and AniList stats.<br>v120 — language shown on schedule cards (VOSTFR, VF or Multi).<br>v119 — About page slimmed down.<br>v118 — French titles fixed for titles ending in S3.<br>v117 — monochrome notification icon.<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v123 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v123 — embedded themes: openings and endings play right in the detail sheet.<br>v122 — display fixes: manga cards, AniList stats, theme numbers and manga search.<br>v121 — where to watch, themes, screenshot recognition, followed manga, news and AniList stats.<br>v120 — language shown on schedule cards (VOSTFR, VF or Multi).<br>v119 — About page slimmed down.<br>v118 — French titles fixed for titles ending in S3.<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
@@ -205,7 +205,7 @@ const STRINGS = {
     releasesDay: "Releases — {day}", unknownError: "unknown error",
     countdownIn: "⏳ In {dur}", countdownAired: "✅ Aired", followAria: "Follow or unfollow",
     streamingH: "▶️ Where to watch", streamingOn: "Streaming on", streamingNone: "No subscription streaming found in France for this anime.",
-    themesH: "🎵 Themes", themesLoading: "Loading themes…", themesWatch: "▶ Watch", themesListen: "♪ Listen",
+    themesH: "🎵 Themes", themesLoading: "Loading themes…", themesWatch: "▶ Watch", themesListen: "♪ Listen", themesPlayError: "Playback failed here.", themesOpenExternal: "Open on AnimeThemes ↗",
     menuIdentify: "🔍 Identify an anime", identifyH2: "🔍 Identify an anime", identifyP: "Pick a screenshot of an anime: we find the anime, the episode and the exact moment. Your screenshot is sent to trace.moe for analysis and is not kept.", identifyBtn: "🔍 Identify", identifySearching: "Searching…", identifyPick: "Pick an image first.", identifyNoResult: "No anime recognized in this image. Try another, clearer screenshot.", identifyQuota: "Today's trace.moe quota is used up (100 searches a day) or a search is already running. Try again later.", identifyTooBig: "Image too large (25 MB max).", identifyError: "Search failed, please retry.", identifyUncertain: "Uncertain result", identifyEpisode: "Episode", identifyEpisodeUnknown: "Unknown episode", identifySimilarity: "Similarity",
     navMangaAria: "My manga", mangaH2: "📖 My manga", mangaSearchPh: "Search for a manga…", mangaSearchHint: "Type at least 2 letters to search for a manga (MangaDex).", mangaSearching: "Searching…", mangaNoResult: "No manga found for this search.", mangaSearchError: "Search failed, please retry.", mangaEmpty: "You don't follow any manga yet. Search for a title above and tap “Follow”.", mangaFollow: "Follow", mangaAdded: "added to your followed manga", mangaRemoved: "removed from your followed manga", mangaLatest: "Latest chapter", mangaNoChapter: "No French or English chapter on MangaDex for now.", mangaChaptersLoading: "Fetching chapters…", mangaCredit: "Data: MangaDex", mangaRead: "Read ↗", mangaStatusOngoing: "Ongoing", mangaStatusCompleted: "Completed", mangaStatusHiatus: "On hiatus", mangaStatusCancelled: "Cancelled",
     menuNews: "📰 Anime news", newsH2: "📰 Anime news", newsLoading: "Loading news…", newsError: "News unavailable for now.", newsFresh: "News from {date}", newsCached: "Last updated: {date}",
@@ -4238,6 +4238,7 @@ let summaryLoading = false;
 let extraLoading = false;
 let tmdbLoading = false;
 let themesLoading = false;
+let themePlayer = null; // lecteur générique intégré (v123) : { anime, index, kind, media, slot }
 
 const DETAIL_MONTHS = {
   fr: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
@@ -4279,6 +4280,7 @@ function descriptionFor(anime, detail) {
   return { text: '', lang: '' };
 }
 function openDetail(anime, dayKey) {
+  stopThemePlayer(); // ouvrir une fiche arrête le générique de la précédente
   detailCurrent = { anime, dayKey: dayKey || '' };
   detailLoading = false;
   summaryLoading = false;
@@ -4340,6 +4342,7 @@ function openDetail(anime, dayKey) {
   });
 }
 function closeDetail() {
+  stopThemePlayer(); // fermer la fiche arrête toute lecture de générique
   detailCurrent = null;
   detailOverlay.hidden = true;
   detailOverlay.style.display = 'none';
@@ -4528,6 +4531,9 @@ function renderDetailSheet() {
   if (nextEp) infoRows.push('<div><span>' + t('detailNextEp') + '</span><b>' + esc(nextEp) + '</b></div>');
   const providers = tmdbProvidersFor(anime.titleRomaji || anime.title);
   if (providers) infoRows.push('<div><span>' + t('streamingOn') + '</span><b>' + (providers.link ? '<a href="' + esc(providers.link) + '" target="_blank" rel="noopener">' + esc(providers.providers.join(' · ')) + ' ↗</a>' : esc(providers.providers.join(' · '))) + '</b></div>');
+  // Lecteur générique (v123) : on note si une lecture est en cours avant
+  // le re-rendu (arrivées async, bouton Suivre…) pour la reprendre après.
+  const themeWasPlaying = !!(themePlayer && themePlayer.anime === anime && !themePlayer.media.paused && !themePlayer.media.ended);
   detailContentEl.innerHTML =
     '<div class="detail-head">' + cover +
       '<div class="detail-head-text">' +
@@ -4549,7 +4555,7 @@ function renderDetailSheet() {
     progressHtml(anime) +
     (chars.length ? '<h3 class="detail-sub-h">' + t('detailCharacters') + '</h3><div class="detail-chars">' + chars.map((c) => '<div class="detail-char">' + (c.image ? '<img src="' + esc(c.image) + '" alt="" loading="lazy">' : '<div class="detail-char-fallback"><span>' + esc(String(c.name).trim().charAt(0).toUpperCase() || '?') + '</span></div>') + '<span>' + esc(c.name) + '</span></div>').join('') + '</div>' : '') +
     (similar.length ? '<h3 class="detail-sub-h">' + t('detailSimilar') + '</h3><div class="trend-row detail-similar-row">' + similar.map(miniCardHtml).join('') + '</div>' : '') +
-    (anime.themes && anime.themes.length ? '<h3 class="detail-sub-h">' + t('themesH') + '</h3><div class="detail-themes">' + anime.themes.map((th) => '<div class="detail-theme"><span>' + esc((th.type || '') + (th.sequence ? th.sequence : '') + (th.song ? ' « ' + th.song + ' »' : '') + (th.artist ? ' — ' + th.artist : '')) + '</span>' + (th.video ? '<a href="' + esc(th.video) + '" target="_blank" rel="noopener">' + t('themesWatch') + '</a>' : '') + (th.audio ? '<a href="' + esc(th.audio) + '" target="_blank" rel="noopener">' + t('themesListen') + '</a>' : '') + '</div>').join('') + '</div>' : '') +
+    themesHtml(anime) +
     (themesLoading ? '<p class="detail-loading">' + t('themesLoading') + '</p>' : '') +
     '<div class="detail-links">' +
       trailerLink +
@@ -4564,6 +4570,8 @@ function renderDetailSheet() {
     renderDetailSheet();
   });
   bindProgress(anime);
+  bindThemePlayers(anime);
+  restoreThemePlayer(anime, themeWasPlaying);
 }
 detailOverlay.addEventListener('click', (e) => {
   if (e.target === detailOverlay) closeDetail();
@@ -4685,6 +4693,116 @@ function resolveAnilistId(anime) {
   const m = /^anilist-(\d+)$/.exec(String(anime.mal_id || ''));
   if (m) return parseInt(m[1], 10);
   return null;
+}
+// Libellé d'un générique, ex. « OP1 « Yuusha » — YOASOBI » (v123).
+function themeLabel(th) {
+  return (th.type || '') + (th.sequence ? th.sequence : '') +
+    (th.song ? ' « ' + th.song + ' »' : '') + (th.artist ? ' — ' + th.artist : '');
+}
+// URL média d'un générique selon le lecteur demandé (v123).
+function themeMediaUrl(th, kind) {
+  if (!th) return '';
+  return kind === 'audio' ? (th.audio || '') : (th.video || '');
+}
+// Bascule du lecteur intégré (v123) : retaper le même bouton referme,
+// tout autre tap ouvre le nouveau lecteur (un seul actif à la fois).
+function themePlayerNext(current, index, kind) {
+  if (current && current.index === index && current.kind === kind) return null;
+  return { index, kind };
+}
+// Section « Génériques » de la fiche : une ligne par générique avec les
+// boutons Voir / Écouter qui ouvrent le lecteur intégré (v123) au lieu
+// d'ouvrir AnimeThemes dans un nouvel onglet.
+function themesHtml(anime) {
+  if (!anime.themes || !anime.themes.length) return '';
+  const btn = (i, kind, url, label) => {
+    if (!url) return '';
+    const active = !!(themePlayer && themePlayer.anime === anime && themePlayer.index === i && themePlayer.kind === kind);
+    return '<button class="detail-theme-btn' + (active ? ' active' : '') + '" type="button" data-theme-index="' + i +
+      '" data-theme-kind="' + kind + '" aria-expanded="' + active + '">' + label + '</button>';
+  };
+  return '<h3 class="detail-sub-h">' + t('themesH') + '</h3><div class="detail-themes">' +
+    anime.themes.map((th, i) => '<div class="detail-theme-wrap"><div class="detail-theme"><span>' + esc(themeLabel(th)) + '</span>' +
+      btn(i, 'video', th.video, t('themesWatch')) + btn(i, 'audio', th.audio, t('themesListen')) +
+      '</div></div>').join('') + '</div>';
+}
+function updateThemeButtons() {
+  detailContentEl.querySelectorAll('.detail-theme-btn').forEach((b) => {
+    const active = !!(themePlayer && detailCurrent && themePlayer.anime === detailCurrent.anime &&
+      themePlayer.index === Number(b.dataset.themeIndex) && themePlayer.kind === b.dataset.themeKind);
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-expanded', String(active));
+  });
+}
+// Arrête et referme le lecteur intégré, s'il y en a un (v123).
+function stopThemePlayer() {
+  if (!themePlayer) return;
+  const media = themePlayer.media;
+  const slot = themePlayer.slot;
+  themePlayer = null;
+  try { media.pause(); } catch { /* déjà arrêté */ }
+  media.removeAttribute('src');
+  try { media.load(); } catch { /* rien à décharger */ }
+  if (slot && slot.parentNode) slot.parentNode.removeChild(slot);
+  updateThemeButtons();
+}
+// Tap sur Voir / Écouter : ouvre le lecteur sous la ligne du générique
+// et lance la lecture ; retaper le même bouton referme (v123). Le src
+// n'est posé qu'au tap : aucun préchargement à l'ouverture de la fiche.
+function toggleThemePlayer(anime, index, kind) {
+  const current = (themePlayer && themePlayer.anime === anime) ? themePlayer : null;
+  const next = themePlayerNext(current, index, kind);
+  stopThemePlayer();
+  if (!next) return;
+  const th = (anime.themes || [])[index];
+  const url = themeMediaUrl(th, kind);
+  const wrap = detailContentEl.querySelectorAll('.detail-theme-wrap')[index];
+  if (!url || !wrap) return;
+  const slot = document.createElement('div');
+  slot.className = 'detail-theme-player';
+  const media = document.createElement(kind);
+  media.className = 'detail-theme-media';
+  media.controls = true;
+  if (kind === 'video') { media.playsInline = true; media.setAttribute('playsinline', ''); }
+  media.preload = 'auto';
+  const err = document.createElement('p');
+  err.className = 'detail-theme-error';
+  err.hidden = true;
+  err.textContent = t('themesPlayError');
+  // Secours : le lien AnimeThemes reste accessible si la lecture échoue.
+  const ext = document.createElement('a');
+  ext.className = 'detail-theme-external';
+  ext.href = url;
+  ext.target = '_blank';
+  ext.rel = 'noopener';
+  ext.textContent = t('themesOpenExternal');
+  media.addEventListener('error', () => { media.hidden = true; err.hidden = false; }, true);
+  slot.append(media, err, ext);
+  wrap.appendChild(slot);
+  themePlayer = { anime, index, kind, media, slot };
+  media.src = url;
+  updateThemeButtons();
+  const p = media.play();
+  if (p && p.catch) p.catch(() => { /* lecture refusée : les contrôles restent là */ });
+}
+function bindThemePlayers(anime) {
+  detailContentEl.querySelectorAll('.detail-theme-btn').forEach((b) => {
+    b.addEventListener('click', () => toggleThemePlayer(anime, Number(b.dataset.themeIndex), b.dataset.themeKind));
+  });
+}
+// Après un re-rendu de la fiche (données async, bouton Suivre…), le
+// lecteur ouvert est replacé sous sa ligne sans perdre son état ; si la
+// lecture était en cours et que le re-rendu l'a mise en pause, on reprend.
+function restoreThemePlayer(anime, wasPlaying) {
+  if (!themePlayer || themePlayer.anime !== anime) return;
+  const wrap = detailContentEl.querySelectorAll('.detail-theme-wrap')[themePlayer.index];
+  if (!wrap) { stopThemePlayer(); return; }
+  wrap.appendChild(themePlayer.slot);
+  updateThemeButtons();
+  if (wasPlaying && themePlayer.media.paused && !themePlayer.media.ended) {
+    const p = themePlayer.media.play();
+    if (p && p.catch) p.catch(() => { /* reprise refusée : contrôles visibles */ });
+  }
 }
 // --- Génériques AnimeThemes (v121) : fin ---
 

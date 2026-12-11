@@ -954,3 +954,12 @@ html { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
 .detail-themes { display: flex; flex-direction: column; gap: 8px; }
 .detail-theme { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 0.95rem; }
 .detail-theme a { color: var(--accent2); font-weight: 700; text-decoration: none; font-size: 0.9rem; }
+/* v123 : lecteur intégré des génériques (vidéo 16:9 / audio) */
+.detail-theme-btn { background: none; border: none; padding: 2px 4px; margin: 0; color: var(--accent2); font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+.detail-theme-btn.active { text-decoration: underline; }
+.detail-theme-player { margin: 6px 0 10px; }
+.detail-theme-media { display: block; width: 100%; border-radius: 12px; background: #000; }
+video.detail-theme-media { aspect-ratio: 16 / 9; }
+audio.detail-theme-media { background: transparent; }
+.detail-theme-error { color: var(--muted); margin: 6px 0; font-size: 0.9rem; }
+.detail-theme-external { display: inline-block; margin-top: 6px; color: var(--accent2); font-weight: 700; text-decoration: none; font-size: 0.85rem; }
