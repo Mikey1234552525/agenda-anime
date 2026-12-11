@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://mikey1234552525.github.io/agenda-anime/"><img alt="Ouvrir l'appli" src="https://img.shields.io/badge/Ouvrir_l%27appli-YumeCal-ef8fa3?style=for-the-badge" /></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-v111-ef8fa3" />
+  <img alt="Version" src="https://img.shields.io/badge/version-v112-ef8fa3" />
   <img alt="PWA" src="https://img.shields.io/badge/PWA-installable-3fbf7f" />
 </p>
 
@@ -58,12 +58,12 @@ HTML / CSS / JS (aucun framework), PWA avec service worker, Firebase (Auth + Fir
 
 ## 🆕 Nouveautés
 
+- **v112 (11 déc. 2026)** — nouvel onglet « 📊 Stats » : camembert par genre, barres par public (Shonen, Seinen, Shojo, Josei), genres et démographie récupérés depuis AniList.
 - **v111 (11 déc. 2026)** — correctif du regroupement des arcs : les marques déplacées sont bien enregistrées.
 - **v110 (11 déc. 2026)** — les arcs « Seiya Kessen-hen » et « Tenjiku-hen » sont regroupés avec Tokyo Revengers (une seule carte, 4 saisons).
 - **v109 (11 déc. 2026)** — les marques utilisent la clé de base de la série : plus de carte « Tokyo Revengers S4 » survivante ni de marque comptée deux fois.
 - **v108 (11 déc. 2026)** — titres sans « : » restant, fusion des saisons sans double comptage.
 - **v107 (11 déc. 2026)** — anti-doublons dans les Suivis (un anime suivi depuis l'agenda et depuis les Tendances est reconnu), titres « S2 » / « II »… regroupés avec leur série.
-- **v106 (11 déc. 2026)** — les titres « 2nd Season » / « 3rd Season »… sont regroupés avec leur série.
 
 Historique complet dans les commits.
 
