@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://mikey1234552525.github.io/agenda-anime/"><img alt="Ouvrir l'appli" src="https://img.shields.io/badge/Ouvrir_l%27appli-YumeCal-ef8fa3?style=for-the-badge" /></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-v117-ef8fa3" />
+  <img alt="Version" src="https://img.shields.io/badge/version-v118-ef8fa3" />
   <img alt="PWA" src="https://img.shields.io/badge/PWA-installable-3fbf7f" />
 </p>
 
@@ -58,6 +58,7 @@ HTML / CSS / JS (aucun framework), PWA avec service worker, Firebase (Auth + Fir
 
 ## 🆕 Nouveautés
 
+- **v118 (11 déc. 2026)** — titres français corrigés pour les titres avec « S3 » : « Les Carnets de l'apothicaire » s'affiche désormais au lieu de « Kusuriya no Hitorigoto S3 » (pareil pour les notifications).
 - **v117 (11 déc. 2026)** — icône de notification monochrome : la barre de statut Android affiche la silhouette du logo (lune + calendrier en blanc) au lieu d'un carré blanc.
 - **v116 (11 déc. 2026)** — notifications push réparées : le service worker de l'appli gère les messages Firebase (le SDK cherchait son fichier à la racine du domaine, introuvable depuis le sous-dossier /agenda-anime/).
 
