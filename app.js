@@ -49,7 +49,7 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v131 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v131 — historique des notifications dans le menu profil : épisodes sortis et nouveaux chapitres des 7 derniers jours, pastille de nouveautés et filtres par type (anime, manga, webtoon) dans les Paramètres.<br>v130 — zoom bloqué sur le site : plus de pincement ni de double-tap qui zoome, et plus de zoom automatique quand tu tapes dans une recherche.<br>v129 — stats manga corrigées : genres comptés en entier, vrais comptes manga/webtoon/manhua, total de chapitres cohérent dans la fiche (Jujutsu Kaisen 271 partout).<br>v128 — stats manga & webtoons enrichies (camembert des genres, manga ou webtoon, séries terminées), grille de chapitres bornée au dernier chapitre réel, fusion cloud par entrée qui ne perd plus les progressions entre appareils, et espacements aérés.<br>v127 — grille de chapitres dans la fiche manga & webtoons (tranches de 100, bornée au total connu), bouton Lire bien visible, descriptions nettoyées et libellés manga & webtoons.<br>v126 — fiche manga complète (chapitre lu réglable, bouton vers l'anime adapté, recommandations), tri et filtre des mangas, stats de lecture, notification quand un nouveau chapitre sort et boutons Suivre alignés dans l'agenda.<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v132 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v132 — heures alignées sur la vraie diffusion : l'appli récupère les heures AniList en arrière-plan et les applique à l'agenda, aux suivis et au compte à rebours, comme les notifications (fini le décalage avec l'agenda Adkami, par exemple Seitokai à 16:30 et non 18:00).<br>v131 — historique des notifications dans le menu profil : épisodes sortis et nouveaux chapitres des 7 derniers jours, pastille de nouveautés et filtres par type (anime, manga, webtoon) dans les Paramètres.<br>v130 — zoom bloqué sur le site : plus de pincement ni de double-tap qui zoome, et plus de zoom automatique quand tu tapes dans une recherche.<br>v129 — stats manga corrigées : genres comptés en entier, vrais comptes manga/webtoon/manhua, total de chapitres cohérent dans la fiche (Jujutsu Kaisen 271 partout).<br>v128 — stats manga & webtoons enrichies (camembert des genres, manga ou webtoon, séries terminées), grille de chapitres bornée au dernier chapitre réel, fusion cloud par entrée qui ne perd plus les progressions entre appareils, et espacements aérés.<br>v127 — grille de chapitres dans la fiche manga & webtoons (tranches de 100, bornée au total connu), bouton Lire bien visible, descriptions nettoyées et libellés manga & webtoons.<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
@@ -143,7 +143,7 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v131 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v131 — notification history in the profile menu: released episodes and new chapters from the last 7 days, a new-items badge and per-type filters (anime, manga, webtoon) in Settings.<br>v130 — zoom locked on the site: no more pinch or double-tap zoom, and no auto-zoom when you tap into a search field.<br>v129 — fixed manga stats: all genres counted, real manga/webtoon/manhua counts, consistent chapter total in the sheet (Jujutsu Kaisen 271 everywhere).<br>v128 — richer manga & webtoon stats (genre donut, manga or webtoon, finished series), chapter grid capped at the real last chapter, per-entry cloud merge that no longer loses progress between devices, and airier spacing.<br>v127 — chapter grid in the manga & webtoon sheet (ranges of 100, capped at the known total), prominent Read button, cleaned descriptions and manga & webtoon labels.<br>v126 — full manga detail sheet (adjustable chapter read, button to the anime adaptation, recommendations), manga sorting and filters, reading stats, new chapter notifications and aligned Follow buttons in the schedule.<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v132 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v132 — times aligned with the real broadcast: the app fetches AniList airing times in the background and applies them to the schedule, your follows and the countdown, just like the notifications (no more Adkami schedule offset, e.g. Seitokai at 16:30 instead of 18:00).<br>v131 — notification history in the profile menu: released episodes and new chapters from the last 7 days, a new-items badge and per-type filters (anime, manga, webtoon) in Settings.<br>v130 — zoom locked on the site: no more pinch or double-tap zoom, and no auto-zoom when you tap into a search field.<br>v129 — fixed manga stats: all genres counted, real manga/webtoon/manhua counts, consistent chapter total in the sheet (Jujutsu Kaisen 271 everywhere).<br>v128 — richer manga & webtoon stats (genre donut, manga or webtoon, finished series), chapter grid capped at the real last chapter, per-entry cloud merge that no longer loses progress between devices, and airier spacing.<br>v127 — chapter grid in the manga & webtoon sheet (ranges of 100, capped at the known total), prominent Read button, cleaned descriptions and manga & webtoon labels.<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
@@ -4002,6 +4002,133 @@ async function fetchAnilistWeek() {
   return { days };
 }
 
+// --- Heures AniList (v132) : début ---
+// Les heures de data.json (agenda Adkami) sont parfois en retard sur la
+// vraie diffusion (ex. Seitokai ni mo Ana wa Aru! ép. 10 annoncé 18:00
+// alors qu'il sort à 16:30 heure de Paris). Le robot notifications suit
+// déjà AniList : on fusionne donc les heures réelles AniList dans la
+// semaine data.json, sans rien changer d'autre (titres, covers, langue
+// VF/VOSTFR/Multi et mal_id Adkami conservés, aucune entrée ajoutée).
+const AIRING_DAY_ORDER = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+
+function normalizeAiringTitle(title) {
+  return String(title || '')
+    .replace(/½/g, ' 1/2 ')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\b\d+(st|nd|rd|th) season\b/g, ' ')
+    .replace(/\bseason \d+\b/g, ' ')
+    .replace(/\bs\d+\b/g, ' ')
+    .replace(/\s+(ii|iii|iv)$/, '')
+    .replace(/\s+/g, ' ').trim();
+}
+
+function airingTitleKeys(item) {
+  const keys = new Set();
+  [item && item.title, item && item.title_english].forEach((title) => {
+    const key = normalizeAiringTitle(title);
+    if (key) keys.add(key);
+  });
+  return keys;
+}
+
+// Fusion pure : semaine data.json + semaine AniList (même format d'items,
+// broadcast.time déjà en heure locale) -> { days, changed }. Appariement
+// par titre normalisé (romaji ou anglais) et numéro d'épisode quand les
+// deux sources le donnent ; épisodes différents = pas de remplacement.
+// Si la diffusion AniList tombe un autre jour, l'entrée est déplacée
+// (une seule fois, sans doublon). Sans correspondance, l'entrée Adkami
+// est inchangée. Les entrées d'origine ne sont pas modifiées.
+function mergeAiringTimes(dataDays, anilistDays) {
+  const data = dataDays || {};
+  const anilist = anilistDays || {};
+  const candidates = [];
+  AIRING_DAY_ORDER.forEach((day) => {
+    (Array.isArray(anilist[day]) ? anilist[day] : []).forEach((item) => {
+      const time = item && item.broadcast && item.broadcast.time ? String(item.broadcast.time) : '';
+      if (!time) return;
+      candidates.push({
+        day,
+        time,
+        episode: item.episodes != null ? Number(item.episodes) : null,
+        keys: airingTitleKeys(item),
+      });
+    });
+  });
+  const days = {};
+  AIRING_DAY_ORDER.forEach((day) => { days[day] = []; });
+  Object.keys(data).forEach((day) => { if (!days[day]) days[day] = []; });
+  let changed = 0;
+  AIRING_DAY_ORDER.concat(Object.keys(data).filter((d) => !AIRING_DAY_ORDER.includes(d))).forEach((day) => {
+    (Array.isArray(data[day]) ? data[day] : []).forEach((item) => {
+      const keys = airingTitleKeys(item);
+      const episode = item && item.episodes != null ? Number(item.episodes) : null;
+      let best = null;
+      let bestScore = -1;
+      candidates.forEach((cand) => {
+        let titleMatch = false;
+        keys.forEach((key) => { if (cand.keys.has(key)) titleMatch = true; });
+        if (!titleMatch) return;
+        let score;
+        if (episode != null && cand.episode != null) {
+          if (episode !== cand.episode) return; // autre épisode : jamais
+          score = 2;
+        } else {
+          score = 1; // épisode inconnu d'un côté : titre seul
+        }
+        if (cand.day === day) score += 0.5;
+        if (score > bestScore) { best = cand; bestScore = score; }
+      });
+      const oldTime = item && item.broadcast && item.broadcast.time ? String(item.broadcast.time) : '';
+      if (best && (best.time !== oldTime || best.day !== day)) {
+        days[best.day].push(Object.assign({}, item, {
+          broadcast: Object.assign({}, item.broadcast || {}, { time: best.time }),
+        }));
+        changed += 1;
+      } else {
+        days[day].push(item);
+      }
+    });
+  });
+  return { days, changed };
+}
+// --- Heures AniList (v132) : fin ---
+
+let alignedWeekCache = null; // { key, days } : semaine data.json déjà alignée sur AniList
+let airingAlignAttemptedKey = '';
+let weekSource = ''; // 'data' (data.json) ou 'anilist' (semaine AniList complète)
+
+function airingAlignKey(dataJson) {
+  return currentWeekBounds().mondayKey + '|' + ((dataJson && dataJson.generated_at) || '');
+}
+
+// En arrière-plan, une fois par semaine/session : récupère la semaine
+// AniList (cache 6 h existant) et applique ses heures réelles à la
+// semaine data.json affichée. Échec AniList = silence total, heures
+// Adkami conservées. Re-rend les vues sans toucher à la navigation.
+async function alignWeekTimesWithAnilist(dataJson) {
+  const key = airingAlignKey(dataJson);
+  if (airingAlignAttemptedKey === key) return;
+  airingAlignAttemptedKey = key;
+  try {
+    const week = await fetchAnilistWeek();
+    const merged = mergeAiringTimes(dataJson.days || {}, week.days || {});
+    alignedWeekCache = { key, days: merged.days };
+    if (!merged.changed || weekSource !== 'data') return;
+    weekData = { days: merged.days, generated_at: dataJson.generated_at || '' };
+    currentItems = mergeItems(
+      Array.isArray(weekData.days[currentDay]) ? weekData.days[currentDay] : [],
+      manualItemsForDay(currentDay));
+    renderList();
+    renderToday();
+    renderFollowedSection();
+    refreshCountdowns();
+    updateHistoryBadge();
+    if (currentView === 'history' && typeof renderHistory === 'function') renderHistory({ noFetch: true });
+  } catch { /* AniList injoignable : comportement actuel inchangé */ }
+}
+
 // data.json est la source de secours, chargée D'ABORD : l'appli affiche
 // ses données immédiatement, même si l'API Jikan ne répond pas.
 async function fetchDataJson() {
@@ -4122,12 +4249,18 @@ function renderList() {
 // change, ex. « Tensei Ken » corrigé en « Tensei shitara Ken deshita » en
 // v67), puis par titre comme avant.
 function findAirTime(info, id) {
-  if (info.time) return info.time;
-  const items = (weekData.days[info.day] || []);
+  // L'heure de la semaine en cours d'abord (alignée sur AniList, v132) :
+  // celle figée dans le suivi au moment du « Suivre » peut être l'ancienne
+  // heure Adkami. Recherche par id sur toute la semaine, l'entrée a pu
+  // changer de jour après alignement.
+  const days = weekData.days || {};
   if (id) {
-    const byId = items.find((a) => String(a.mal_id) === String(id));
-    if (byId && byId.broadcast && byId.broadcast.time) return byId.broadcast.time;
+    for (const d of DAYS) {
+      const byId = (days[d.key] || []).find((a) => String(a.mal_id) === String(id));
+      if (byId && byId.broadcast && byId.broadcast.time) return byId.broadcast.time;
+    }
   }
+  const items = (days[info.day] || []);
   // Titre exact d'abord, puis titre normalisé (les titres AniList en romaji
   // peuvent différer légèrement des titres Adkami).
   const slug = slugify(info.title);
@@ -4137,7 +4270,8 @@ function findAirTime(info, id) {
       const s = slugify(a.title_english || a.title);
       return s !== 'anime' && slug !== 'anime' && (s.includes(slug) || slug.includes(s));
     });
-  return hit && hit.broadcast && hit.broadcast.time ? hit.broadcast.time : '';
+  if (hit && hit.broadcast && hit.broadcast.time) return hit.broadcast.time;
+  return info.time || '';
 }
 
 // Tri des suivis : 'time' (prochaine sortie, défaut) ou 'name' (A → Z).
@@ -4197,11 +4331,19 @@ function renderFollowedSection() {
   ids.forEach((id) => {
     const info = snapshots[id];
     if (!info || !info.day) return;
-    const hit = (weekData.days[info.day] || []).find((a) => String(a.mal_id) === String(id));
+    // Recherche sur toute la semaine : après alignement AniList (v132),
+    // l'entrée a pu changer de jour et d'heure ; le suivi suit.
+    let hit = null;
+    let hitDay = '';
+    for (const d of DAYS) {
+      const found = (weekData.days[d.key] || []).find((a) => String(a.mal_id) === String(id));
+      if (found) { hit = found; hitDay = d.key; break; }
+    }
     if (!hit) return;
     const newTitle = hit.title_english || hit.title;
     if (newTitle && newTitle !== info.title) { info.title = newTitle; healedSnapshots = true; }
-    if (!info.time && hit.broadcast && hit.broadcast.time) { info.time = hit.broadcast.time; healedSnapshots = true; }
+    if (hitDay && info.day !== hitDay) { info.day = hitDay; healedSnapshots = true; }
+    if (hit.broadcast && hit.broadcast.time && info.time !== hit.broadcast.time) { info.time = hit.broadcast.time; healedSnapshots = true; }
   });
   if (healedSnapshots) saveFollowed(ids, snapshots);
   // Tri des suivis (v102) : « Prochaine sortie » ne montre que les
@@ -4888,9 +5030,19 @@ async function loadDay() {
 
   if (fresh) {
     // Données enregistrées à jour : ce sont elles la référence (titres
-    // Adkami, langue VF/VOSTFR/Multi). AniList n'est pas nécessaire.
-    weekData = dataJson;
-    currentItems = mergeItems(localItems, manualItemsForDay(dayKey));
+    // Adkami, langue VF/VOSTFR/Multi). En arrière-plan, on aligne leurs
+    // heures sur la vraie diffusion AniList (v132), comme le robot
+    // notifications ; si AniList ne répond pas, rien ne change.
+    weekSource = 'data';
+    if (alignedWeekCache && alignedWeekCache.key === airingAlignKey(dataJson)) {
+      weekData = { days: alignedWeekCache.days, generated_at: dataJson.generated_at || '' };
+    } else {
+      weekData = dataJson;
+      alignWeekTimesWithAnilist(dataJson);
+    }
+    currentItems = mergeItems(
+      Array.isArray(weekData.days[dayKey]) ? weekData.days[dayKey] : [],
+      manualItemsForDay(dayKey));
     renderList();
     if (currentItems.length > 0) {
       baseStatusFn = () => '';
@@ -4912,6 +5064,7 @@ async function loadDay() {
     try {
       const week = await fetchAnilistWeek();
       if (dayKey !== currentDay) return;
+      weekSource = 'anilist';
       weekData = week;
       const apiItems = Array.isArray(week.days[dayKey]) ? week.days[dayKey] : [];
       currentItems = mergeItems(apiItems, manualItemsForDay(dayKey));
@@ -4925,6 +5078,7 @@ async function loadDay() {
       if (dayKey !== currentDay) return;
       // AniList ne répond pas : repli sur les données enregistrées, même
       // périmées, puis Jikan en dernier recours s'il n'y a vraiment rien.
+      weekSource = 'data';
       weekData = dataJson;
       currentItems = mergeItems(localItems, manualItemsForDay(dayKey));
       renderList();
