@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://mikey1234552525.github.io/agenda-anime/"><img alt="Ouvrir l'appli" src="https://img.shields.io/badge/Ouvrir_l%27appli-YumeCal-ef8fa3?style=for-the-badge" /></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-v129-ef8fa3" />
+  <img alt="Version" src="https://img.shields.io/badge/version-v130-ef8fa3" />
   <img alt="PWA" src="https://img.shields.io/badge/PWA-installable-3fbf7f" />
 </p>
 
@@ -58,6 +58,7 @@ HTML / CSS / JS (aucun framework), PWA avec service worker, Firebase (Auth + Fir
 
 ## 🆕 Nouveautés
 
+- **v130 (12 déc. 2026)** — zoom bloqué sur le site : meta viewport verrouillé (maximum-scale=1.0, user-scalable=no), touch-action manipulation sur html/body (fini le zoom double-tap, défilements horizontaux Tendances/recommandations préservés en pan-x pan-y) et champs de saisie à 16px minimum (plus de zoom automatique au focus sur iOS ; le champ chapitre lu héritait de 14,4px).
 - **v129 (12 déc. 2026)** — correctifs stats manga & webtoons : camembert des genres comptant tous les genres (fini « Action 83/86 », anime alignés), répartition manga/webtoon/manhua via le pays d'origine AniList (le format AniList vaut MANGA pour tout), total de chapitres corrigé aussi dans l'en-tête de la fiche et les « terminées lues en entier » (Jujutsu Kaisen 271 partout), texte central du camembert dans l'anneau, fusion cloud durcie (clés d'appariement périmées) et dernier chapitre MangaDex conservé par entrée.
 - **v128 (12 déc. 2026)** — stats manga & webtoons au niveau des stats anime (camembert des genres, répartition manga/webtoon/manhua, séries terminées et lues en entier, métadonnées AniList en cache local), grille de chapitres bornée au dernier chapitre réel quand AniList compte un chapitre extra (Jujutsu Kaisen 271, pas 272), fusion cloud par entrée des mangas suivis, de la collection et des épisodes vus (union, progression max, retirés respectés, à la connexion et à chaque sauvegarde), espacements aérés dans Stats et les cartes de liste.
 - **v127 (12 déc. 2026)** — grille de chapitres dans la fiche manga & webtoons (pastilles par chapitre en tranches de 100 dépliables, bornée au total officiel connu, saisie conservée et libre pour les séries en cours), bouton « Lire ↗ » pleine largeur, descriptions MangaDex/AniList nettoyées du markdown, emoji sur « Tu aimeras aussi » et libellés « manga & webtoons » (vue, stats, notifications).
@@ -67,8 +68,6 @@ HTML / CSS / JS (aucun framework), PWA avec service worker, Firebase (Auth + Fir
 - **v123 (12 déc. 2026)** — génériques intégrés : les openings et endings se lisent directement dans la fiche (lecteur vidéo/audio intégré, un seul à la fois), plus besoin d'ouvrir AnimeThemes.
 - **v122 (12 déc. 2026)** — correctifs d'affichage : cartes manga lisibles (fin du texte coupé mot par mot), stats AniList sur 2 colonnes avec libellés entiers, 2e ending numéroté ED2, recherche manga sans doujinshi ni anthologies, note moyenne affichée « — » quand elle est à zéro.
 - **v121 (11 déc. 2026)** — où regarder en streaming, génériques (openings/endings), reconnaissance d'un anime par capture, mangas suivis (MangaDex), actus anime et stats AniList.
-- **v120 (11 déc. 2026)** — langue affichée sur les cartes de l'agenda : chaque épisode indique VOSTFR, VF ou Multi.
-- **v119 (11 déc. 2026)** — À propos allégé : fini le pavé, seules les dernières nouveautés sont listées (historique complet sur GitHub).
 
 
 
