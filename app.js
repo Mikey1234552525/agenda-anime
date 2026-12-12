@@ -49,7 +49,7 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v132 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v132 — heures alignées sur la vraie diffusion : l'appli récupère les heures AniList en arrière-plan et les applique à l'agenda, aux suivis et au compte à rebours, comme les notifications (fini le décalage avec l'agenda Adkami, par exemple Seitokai à 16:30 et non 18:00).<br>v131 — historique des notifications dans le menu profil : épisodes sortis et nouveaux chapitres des 7 derniers jours, pastille de nouveautés et filtres par type (anime, manga, webtoon) dans les Paramètres.<br>v130 — zoom bloqué sur le site : plus de pincement ni de double-tap qui zoome, et plus de zoom automatique quand tu tapes dans une recherche.<br>v129 — stats manga corrigées : genres comptés en entier, vrais comptes manga/webtoon/manhua, total de chapitres cohérent dans la fiche (Jujutsu Kaisen 271 partout).<br>v128 — stats manga & webtoons enrichies (camembert des genres, manga ou webtoon, séries terminées), grille de chapitres bornée au dernier chapitre réel, fusion cloud par entrée qui ne perd plus les progressions entre appareils, et espacements aérés.<br>v127 — grille de chapitres dans la fiche manga & webtoons (tranches de 100, bornée au total connu), bouton Lire bien visible, descriptions nettoyées et libellés manga & webtoons.<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v133 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v133 — heures de diffusion encore plus justes : les anime dont Adkami compte les épisodes en cumulatif (ex. Ranma 1/2 S3 ép. 35) retrouvent aussi leur vraie heure AniList (16:55), comme Seitokai.<br>v132 — heures alignées sur la vraie diffusion : l'appli récupère les heures AniList en arrière-plan et les applique à l'agenda, aux suivis et au compte à rebours, comme les notifications (fini le décalage avec l'agenda Adkami, par exemple Seitokai à 16:30 et non 18:00).<br>v131 — historique des notifications dans le menu profil : épisodes sortis et nouveaux chapitres des 7 derniers jours, pastille de nouveautés et filtres par type (anime, manga, webtoon) dans les Paramètres.<br>v130 — zoom bloqué sur le site : plus de pincement ni de double-tap qui zoome, et plus de zoom automatique quand tu tapes dans une recherche.<br>v129 — stats manga corrigées : genres comptés en entier, vrais comptes manga/webtoon/manhua, total de chapitres cohérent dans la fiche (Jujutsu Kaisen 271 partout).<br>v128 — stats manga & webtoons enrichies (camembert des genres, manga ou webtoon, séries terminées), grille de chapitres bornée au dernier chapitre réel, fusion cloud par entrée qui ne perd plus les progressions entre appareils, et espacements aérés.<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
@@ -143,7 +143,7 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v132 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v132 — times aligned with the real broadcast: the app fetches AniList airing times in the background and applies them to the schedule, your follows and the countdown, just like the notifications (no more Adkami schedule offset, e.g. Seitokai at 16:30 instead of 18:00).<br>v131 — notification history in the profile menu: released episodes and new chapters from the last 7 days, a new-items badge and per-type filters (anime, manga, webtoon) in Settings.<br>v130 — zoom locked on the site: no more pinch or double-tap zoom, and no auto-zoom when you tap into a search field.<br>v129 — fixed manga stats: all genres counted, real manga/webtoon/manhua counts, consistent chapter total in the sheet (Jujutsu Kaisen 271 everywhere).<br>v128 — richer manga & webtoon stats (genre donut, manga or webtoon, finished series), chapter grid capped at the real last chapter, per-entry cloud merge that no longer loses progress between devices, and airier spacing.<br>v127 — chapter grid in the manga & webtoon sheet (ranges of 100, capped at the known total), prominent Read button, cleaned descriptions and manga & webtoon labels.<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v133 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v133 — even more accurate airing times: shows whose episodes Adkami counts cumulatively (e.g. Ranma 1/2 S3 ep. 35) now also get their real AniList time (16:55), just like Seitokai.<br>v132 — times aligned with the real broadcast: the app fetches AniList airing times in the background and applies them to the schedule, your follows and the countdown, just like the notifications (no more Adkami schedule offset, e.g. Seitokai at 16:30 instead of 18:00).<br>v131 — notification history in the profile menu: released episodes and new chapters from the last 7 days, a new-items badge and per-type filters (anime, manga, webtoon) in Settings.<br>v130 — zoom locked on the site: no more pinch or double-tap zoom, and no auto-zoom when you tap into a search field.<br>v129 — fixed manga stats: all genres counted, real manga/webtoon/manhua counts, consistent chapter total in the sheet (Jujutsu Kaisen 271 everywhere).<br>v128 — richer manga & webtoon stats (genre donut, manga or webtoon, finished series), chapter grid capped at the real last chapter, per-entry cloud merge that no longer loses progress between devices, and airier spacing.<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
@@ -4035,11 +4035,17 @@ function airingTitleKeys(item) {
 
 // Fusion pure : semaine data.json + semaine AniList (même format d'items,
 // broadcast.time déjà en heure locale) -> { days, changed }. Appariement
-// par titre normalisé (romaji ou anglais) et numéro d'épisode quand les
-// deux sources le donnent ; épisodes différents = pas de remplacement.
-// Si la diffusion AniList tombe un autre jour, l'entrée est déplacée
-// (une seule fois, sans doublon). Sans correspondance, l'entrée Adkami
-// est inchangée. Les entrées d'origine ne sont pas modifiées.
+// par titre normalisé (romaji ou anglais). Trois passes, de la plus sûre
+// à la plus tolérante : (1) numéro d'épisode identique des deux côtés ;
+// (2) épisode inconnu d'un côté, titre seul ; (3) numérotations
+// différentes (cumulatif Adkami contre relatif saison AniList, ex.
+// Ranma 1/2 S3 ép. 35 contre ép. 11) seulement si le titre correspond à
+// exactement UNE entrée data.json et UNE diffusion AniList dans la
+// semaine. Une diffusion AniList ne sert jamais à deux entrées. Si la
+// diffusion tombe un autre jour, l'entrée est déplacée (une seule fois,
+// sans doublon). Aucune entrée data.json n'est supprimée ni ajoutée :
+// le total de la semaine est conservé. Sans correspondance, l'entrée
+// Adkami est inchangée. Les entrées d'origine ne sont pas modifiées.
 function mergeAiringTimes(dataDays, anilistDays) {
   const data = dataDays || {};
   const anilist = anilistDays || {};
@@ -4053,43 +4059,79 @@ function mergeAiringTimes(dataDays, anilistDays) {
         time,
         episode: item.episodes != null ? Number(item.episodes) : null,
         keys: airingTitleKeys(item),
+        used: false,
       });
     });
   });
+  const dayOrder = AIRING_DAY_ORDER.concat(
+    Object.keys(data).filter((d) => !AIRING_DAY_ORDER.includes(d)));
+  const entries = [];
+  dayOrder.forEach((day) => {
+    (Array.isArray(data[day]) ? data[day] : []).forEach((item) => {
+      entries.push({
+        day,
+        item,
+        keys: airingTitleKeys(item),
+        episode: item && item.episodes != null ? Number(item.episodes) : null,
+        match: null,
+      });
+    });
+  });
+  const titleMatches = (entry, cand) => {
+    let hit = false;
+    entry.keys.forEach((key) => { if (cand.keys.has(key)) hit = true; });
+    return hit;
+  };
+  // Comptes d'unicité par titre, calculés avant toute passe : combien
+  // d'entrées data.json et de diffusions AniList partagent le titre.
+  entries.forEach((entry) => {
+    entry.candMatches = candidates.filter((cand) => titleMatches(entry, cand));
+  });
+  candidates.forEach((cand) => {
+    cand.entryMatches = entries.filter((entry) => titleMatches(entry, cand));
+  });
+  const runPass = (accept) => {
+    entries.forEach((entry) => {
+      if (entry.match) return;
+      let best = null;
+      let bestScore = -1;
+      entry.candMatches.forEach((cand) => {
+        if (cand.used || !accept(entry, cand)) return;
+        const score = cand.day === entry.day ? 1 : 0;
+        if (score > bestScore) { best = cand; bestScore = score; }
+      });
+      if (best) {
+        entry.match = best;
+        best.used = true;
+      }
+    });
+  };
+  // (1) Épisode identique des deux côtés.
+  runPass((entry, cand) => entry.episode != null && cand.episode != null
+    && entry.episode === cand.episode);
+  // (2) Épisode inconnu d'un côté : titre seul (comportement v132),
+  // seulement si l'appariement reste sans ambiguïté d'usage.
+  runPass((entry, cand) => entry.episode == null || cand.episode == null);
+  // (3) Numérotations différentes (cumulatif contre relatif saison) :
+  // titre unique des deux côtés, sinon on ne devine pas.
+  runPass((entry, cand) => entry.candMatches.length === 1
+    && cand.entryMatches.length === 1);
   const days = {};
   AIRING_DAY_ORDER.forEach((day) => { days[day] = []; });
   Object.keys(data).forEach((day) => { if (!days[day]) days[day] = []; });
   let changed = 0;
-  AIRING_DAY_ORDER.concat(Object.keys(data).filter((d) => !AIRING_DAY_ORDER.includes(d))).forEach((day) => {
-    (Array.isArray(data[day]) ? data[day] : []).forEach((item) => {
-      const keys = airingTitleKeys(item);
-      const episode = item && item.episodes != null ? Number(item.episodes) : null;
-      let best = null;
-      let bestScore = -1;
-      candidates.forEach((cand) => {
-        let titleMatch = false;
-        keys.forEach((key) => { if (cand.keys.has(key)) titleMatch = true; });
-        if (!titleMatch) return;
-        let score;
-        if (episode != null && cand.episode != null) {
-          if (episode !== cand.episode) return; // autre épisode : jamais
-          score = 2;
-        } else {
-          score = 1; // épisode inconnu d'un côté : titre seul
-        }
-        if (cand.day === day) score += 0.5;
-        if (score > bestScore) { best = cand; bestScore = score; }
-      });
-      const oldTime = item && item.broadcast && item.broadcast.time ? String(item.broadcast.time) : '';
-      if (best && (best.time !== oldTime || best.day !== day)) {
-        days[best.day].push(Object.assign({}, item, {
-          broadcast: Object.assign({}, item.broadcast || {}, { time: best.time }),
-        }));
-        changed += 1;
-      } else {
-        days[day].push(item);
-      }
-    });
+  entries.forEach((entry) => {
+    const best = entry.match;
+    const oldTime = entry.item && entry.item.broadcast && entry.item.broadcast.time
+      ? String(entry.item.broadcast.time) : '';
+    if (best && (best.time !== oldTime || best.day !== entry.day)) {
+      days[best.day].push(Object.assign({}, entry.item, {
+        broadcast: Object.assign({}, entry.item.broadcast || {}, { time: best.time }),
+      }));
+      changed += 1;
+    } else {
+      days[entry.day].push(entry.item);
+    }
   });
   return { days, changed };
 }
