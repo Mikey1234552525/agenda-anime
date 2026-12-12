@@ -20,13 +20,21 @@
 <meta name="twitter:image" content="https://mikey1234552525.github.io/agenda-anime/assets/icons/og-image.png">
 <title>YumeCal</title>
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=124">
+<link rel="stylesheet" href="styles.css?v=125">
 </head>
 <body>
 <header class="header">
   <div class="header-top">
     <h1 id="siteTitle" class="site-title" title="Retour à l'accueil" data-i18n-title="siteTitleTitle"><img src="assets/icons/logo.webp" alt="" class="site-logo"> YumeCal</h1>
+    <nav class="desktop-nav" aria-label="Navigation principale" data-i18n-aria="bottomNavAria">
+      <button type="button" data-desktop-view="agenda" class="active" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg><span data-i18n="navAgendaLabel">Agenda</span></button>
+      <button type="button" data-desktop-view="suivis" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L5.8 21l1.6-7L2 9.2l7.1-.6L12 2z"/></svg><span data-i18n="navSuivisLabel">Suivis</span></button>
+      <button type="button" data-desktop-view="collection" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 2h12a2 2 0 0 1 2 2v18l-8-5-8 5V4a2 2 0 0 1 2-2z"/></svg><span data-i18n="navCollectionLabel">Collection</span></button>
+      <button type="button" data-desktop-view="manga" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.45 0 3.45.3 4.75.7.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg><span data-i18n="navMangaLabel">Mangas</span></button>
+      <button type="button" data-desktop-view="stats" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4 20V10h3v10H4zm6.5 0V4h3v16h-3zM17 20v-7h3v7h-3z"/></svg><span data-i18n="navStatsLabel">Stats</span></button>
+    </nav>
     <div class="header-actions">
       <button id="notifBtn" class="notif-btn on" type="button" aria-pressed="true" aria-label="Activer ou couper les notifications" data-i18n-aria="notifAria">🔔</button>
       <button id="profileBtn" class="profile-btn" type="button" aria-label="Profil" data-i18n-aria="profileAria" aria-haspopup="true" aria-expanded="false"><span id="profileBtnContent">👤</span></button>
@@ -152,7 +160,6 @@
         <button id="mangaSyncGo" class="chip" type="button" data-i18n="anilistImportGo">Importer</button>
       </div>
       <p id="mangaSyncStatus" class="empty collection-import-status" hidden></p>
-      <p class="empty collection-import-status" data-i18n="mangaSyncNote">Synchro AniList → YumeCal uniquement (lecture seule).</p>
     </div>
     <div class="collection-search">
       <input id="mangaSearchInput" class="collection-search-input" type="search" autocomplete="off" data-i18n-placeholder="mangaSearchPh" placeholder="Rechercher un manga…">
@@ -161,7 +168,7 @@
     </div>
     <ul id="mangaList" class="followed-list"></ul>
     <p id="mangaEmpty" class="empty" hidden data-i18n="mangaEmpty">Tu ne suis encore aucun manga. Cherche un titre ci-dessus et tape sur « Suivre ».</p>
-    <p class="empty" data-i18n="mangaCredit">Données : MangaDex</p>
+    <p class="manga-credit" data-i18n="mangaCredit">Données : MangaDex</p>
   </section>
   </div>
 
@@ -178,7 +185,11 @@
     <p class="empty" data-i18n="identifyP">Choisis une capture d'écran d'un anime : on retrouve l'anime, l'épisode et le moment exact. Ta capture est envoyée à trace.moe pour l'analyse, elle n'est pas conservée.</p>
     <div class="identify-box">
       <div id="identifyPreview" class="identify-preview"></div>
-      <input type="file" id="identifyInput" accept="image/*" class="identify-input">
+      <div class="identify-file-row">
+        <label class="identify-file-btn" for="identifyInput"><span aria-hidden="true">🖼️</span> <span data-i18n="identifyChoose">Choisir une capture</span></label>
+        <span id="identifyFileName" class="identify-file-name" data-i18n="identifyNoFile">Aucun fichier choisi</span>
+        <input type="file" id="identifyInput" accept="image/*" class="identify-input">
+      </div>
       <button id="identifyGo" class="chip" type="button" data-i18n="identifyBtn">🔍 Identifier</button>
       <p id="identifyStatus" class="empty" hidden></p>
       <div id="identifyResults"></div>
@@ -278,7 +289,7 @@
   <section class="settings-section">
     <h2 data-i18n="aboutH2">ℹ️ À propos</h2>
     <div class="setting-row">
-      <div class="setting-text"><h3 data-i18n="aboutH3">ℹ️ À propos</h3><p data-i18n-html="aboutP">YumeCal v124 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v124 — synchro des mangas depuis AniList : progression lue, badge nouveau chapitre.<br>v123 — génériques intégrés : les openings et endings se lisent directement dans la fiche.<br>v122 — correctifs d'affichage : cartes manga, stats AniList, numéros des génériques et recherche manga.<br>v121 — où regarder en streaming, génériques, reconnaissance d'anime par capture, mangas suivis, actus et stats AniList.<br>v120 — langue affichée sur les cartes de l'agenda (VOSTFR, VF ou Multi).<br>v119 — À propos allégé.<br><br>L'historique complet est sur <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+      <div class="setting-text"><h3 data-i18n="aboutH3">ℹ️ À propos</h3><p data-i18n-html="aboutP">YumeCal v125 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v125 — navigation dans la barre du haut sur ordinateur, page gardée au rafraîchissement, images des actus ANN, thèmes blanc et noir lisibles, boutons des génériques en bas et synchro manga plus robuste.<br>v124 — synchro des mangas depuis AniList : progression lue, badge nouveau chapitre.<br>v123 — génériques intégrés : les openings et endings se lisent directement dans la fiche.<br>v122 — correctifs d'affichage : cartes manga, stats AniList, numéros des génériques et recherche manga.<br>v121 — où regarder en streaming, génériques, reconnaissance d'anime par capture, mangas suivis, actus et stats AniList.<br>v120 — langue affichée sur les cartes de l'agenda (VOSTFR, VF ou Multi).<br><br>L'historique complet est sur <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
     </div>
   </section>
   </div>
@@ -299,6 +310,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
-<script src="app.js?v=124"></script>
+<script src="app.js?v=125"></script>
 </body>
 </html>
