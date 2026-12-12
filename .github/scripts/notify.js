@@ -6,7 +6,11 @@ const path = require('path');
 // repli), compare avec les anime suivis de chaque utilisateur (Firestore),
 // et envoie une notification FCM à ceux dont un anime suivi vient de sortir.
 // Ne jamais envoyer deux fois la même alerte : chaque notification est
-// enregistrée dans le document utilisateur (lastNotified) et ignorée ensuite.
+// enregistrée dans l'état du robot (collection robotState, document par
+// utilisateur) et ignorée ensuite. L'état vit hors du document
+// utilisateur : celui-ci (collection, mangas, progression…) peut
+// dépasser la limite Firestore de 40 000 entrées d'index, et toute
+// écriture dedans échoue alors (« too many index entries »).
 // Les heures sont celles de Paris (Europe/Paris), comme dans l'appli.
 // Variables d'environnement : FIREBASE_SERVICE_ACCOUNT (JSON du compte de
 // service, secret GitHub — jamais dans le dépôt), DRY_RUN=1 pour tester
@@ -294,6 +298,23 @@ function pruneLastNotified(map, nowMs) {
   return Object.fromEntries(entries.slice(0, 100));
 }
 
+// État anti-doublon du robot, lu depuis robotState/{uid} et fusionné
+// avec l'ancien état encore présent dans le document utilisateur
+// (user.lastNotified, prefs.mangaNotified) : migration douce, aucune
+// notification déjà envoyée n'est renvoyée. En cas de conflit,
+// robotState gagne (c'est lui qui reçoit toutes les nouvelles
+// écritures). Fonction pure, testée en self-test.
+function mergeRobotState(user, robotState) {
+  const u = (user && typeof user === 'object') ? user : {};
+  const prefs = (u.prefs && typeof u.prefs === 'object') ? u.prefs : {};
+  const rs = (robotState && typeof robotState === 'object') ? robotState : {};
+  const asMap = (v) => (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+  return {
+    lastNotified: Object.assign({}, asMap(u.lastNotified), asMap(rs.lastNotified)),
+    mangaNotified: Object.assign({}, asMap(prefs.mangaNotified), asMap(rs.mangaNotified)),
+  };
+}
+
 // --- Nouveaux chapitres manga (v126) ---
 // Pour chaque utilisateur avec des mangas suivis appariés MangaDex, on
 // récupère le dernier chapitre FR/EN et on notifie seulement un chapitre
@@ -482,9 +503,11 @@ async function main() {
   console.log('[yumecal] ' + today.dateStr + ' (' + today.dayKey + ', Europe/Paris) — recherche des sorties du jour…');
   let releases = [];
   let source = '';
+  let sourceOk = false;
   try {
     releases = await fetchAnilistToday(new Date(nowMs));
     source = 'AniList';
+    sourceOk = true;
   } catch (e) {
     console.log('[yumecal] AniList indisponible : ' + e.message + ' — repli sur data.json.');
   }
@@ -492,9 +515,16 @@ async function main() {
     try {
       releases = await fetchDataJsonToday(new Date(nowMs));
       source = source ? source + ' + data.json' : 'data.json';
+      sourceOk = true;
     } catch (e) {
       console.log('[yumecal] data.json indisponible : ' + e.message);
     }
+  }
+  if (!sourceOk) {
+    // Échec global : aucune source de sorties, on ne peut rien décider.
+    console.error('[yumecal] ERREUR : AniList et data.json tous deux indisponibles.');
+    process.exitCode = 1;
+    return;
   }
   // Test de notification (test-notif.json à la racine du dépôt, facultatif) :
   // une sortie factice (ex. « Test notif ») qu'un utilisateur peut suivre
@@ -539,7 +569,15 @@ async function main() {
   const admin = require('firebase-admin');
   if (!admin.apps.length) admin.initializeApp({ credential: admin.credential.cert(serviceAccount) });
   const db = admin.firestore();
-  const snap = await db.collection('users').get();
+  let snap;
+  try {
+    snap = await db.collection('users').get();
+  } catch (e) {
+    // Échec global : sans la liste des comptes, rien à traiter.
+    console.error('[yumecal] ERREUR : liste des utilisateurs illisible : ' + e.message);
+    process.exitCode = 1;
+    return;
+  }
   console.log('[yumecal] ' + snap.size + ' compte(s) à vérifier.');
 
   // Nouveaux chapitres manga (v126) : derniers chapitres FR/EN des
@@ -571,76 +609,146 @@ async function main() {
   let toSend = 0;
   let sent = 0;
   let skippedOff = 0;
+  let accountErrors = 0;
   for (const doc of snap.docs) {
-    const user = doc.data() || {};
     usersChecked += 1;
-    if (user.prefs && user.prefs.notifs === 'off') { skippedOff += 1; continue; }
-    const tokens = Array.isArray(user.fcmTokens) ? user.fcmTokens.filter(Boolean) : [];
-    const planned = decideNotificationsForUser(user, releases, nowMs);
-    const mangaDecision = decideMangaNotificationsForUser(user, mangaLatestByDexId, nowMs);
-    if (!planned.length && !mangaDecision.notifications.length && !mangaDecision.changed) continue;
-    if (!tokens.length) {
-      // Sans token, on n'initialise pas non plus l'état manga : le
-      // premier passage avec token initialisera sans avalanche.
-      if (planned.length || mangaDecision.notifications.length) {
-        console.log('[yumecal] ' + doc.id + ' : ' + (planned.length + mangaDecision.notifications.length) + ' alerte(s) mais aucun token FCM.');
-      }
-      continue;
-    }
-    toSend += planned.length + mangaDecision.notifications.length;
-    const platform = platformForUser(user);
-    for (const n of planned) {
-      const data = buildMessageData(n, platform);
-      if (dryRun) {
-        console.log('[yumecal] [DRY RUN] ' + doc.id + ' → « ' + data.title + ' » : ' + data.body + ' → ' + data.url + ' (' + platformName(platform) + ')');
+    // Isolation par compte : une erreur sur un compte est journalisée
+    // et n'empêche ni les autres comptes ni la fin propre du run.
+    try {
+      const user = doc.data() || {};
+      if (user.prefs && user.prefs.notifs === 'off') { skippedOff += 1; continue; }
+      let tokens = Array.isArray(user.fcmTokens) ? user.fcmTokens.filter(Boolean) : [];
+      // État anti-doublon : robotState/{uid}, fusionné avec l'ancien
+      // état du document utilisateur (migration douce). Si la lecture
+      // échoue, on saute ce compte plutôt que risquer des doublons.
+      const stateRef = db.collection('robotState').doc(doc.id);
+      let robotState = {};
+      try {
+        const stateSnap = await stateRef.get();
+        robotState = (stateSnap.exists && stateSnap.data()) || {};
+      } catch (e) {
+        accountErrors += 1;
+        console.log('[yumecal] ' + doc.id + ' : état robot illisible, compte sauté ce passage : ' + e.message);
         continue;
       }
-      const res = await admin.messaging().sendEachForMulticast({ tokens, data });
-      const invalidTokens = [];
-      res.responses.forEach((r, i) => {
-        if (!r.success && r.error && ['messaging/registration-token-not-registered', 'messaging/invalid-registration-token'].includes(r.error.code)) invalidTokens.push(tokens[i]);
+      const state = mergeRobotState(user, robotState);
+      const effectiveUser = Object.assign({}, user, {
+        lastNotified: state.lastNotified,
+        prefs: Object.assign({}, user.prefs || {}, { mangaNotified: state.mangaNotified }),
       });
-      console.log('[yumecal] ' + doc.id + ' → « ' + data.title + ' » : ' + res.successCount + '/' + tokens.length + ' token(s) OK' + (res.failureCount ? ', ' + res.failureCount + ' échec(s)' : ''));
-      if (res.successCount > 0) sent += 1;
-      // Enregistre l'alerte pour ne pas la renvoyer + nettoie les tokens morts.
-      const updates = { lastNotified: pruneLastNotified(Object.assign({}, user.lastNotified || {}, { [n.key]: n.airingAt }), nowMs) };
-      if (invalidTokens.length) updates.fcmTokens = tokens.filter((t) => !invalidTokens.includes(t));
-      await doc.ref.set(updates, { merge: true });
-      user.lastNotified = updates.lastNotified;
-      if (updates.fcmTokens) user.fcmTokens = updates.fcmTokens;
-    }
-    // Notifications nouveaux chapitres manga + état anti-doublon.
-    if (mangaDecision.notifications.length || mangaDecision.changed) {
-      let mangaStateOk = true;
-      const invalidMangaTokens = [];
-      for (const n of mangaDecision.notifications) {
-        const data = buildMangaMessageData(n);
+      // Écriture de l'état complet (les deux cartes d'un coup, sans
+      // merge : le nettoyage des vieilles entrées doit vraiment
+      // s'appliquer). Jamais dans le document utilisateur.
+      const saveState = async () => {
+        if (dryRun) return;
+        await stateRef.set({
+          lastNotified: state.lastNotified,
+          mangaNotified: state.mangaNotified,
+          updatedAt: nowMs,
+        });
+      };
+      // Nettoyage des tokens FCM morts : il écrit dans le document
+      // utilisateur, qui peut refuser toute écriture (limite d'index).
+      // Isolé : un échec est journalisé, sans bloquer l'état
+      // anti-doublon ni faire échouer le run.
+      const cleanupTokens = async (invalidTokens) => {
+        if (dryRun || !invalidTokens.length) return;
+        const remaining = tokens.filter((t) => !invalidTokens.includes(t));
+        try {
+          await doc.ref.set({ fcmTokens: remaining }, { merge: true });
+          tokens = remaining;
+          console.log('[yumecal] ' + doc.id + ' : ' + invalidTokens.length + ' token(s) FCM mort(s) retiré(s).');
+        } catch (e) {
+          console.log('[yumecal] ' + doc.id + ' : nettoyage des tokens FCM impossible (document utilisateur), ignoré : ' + e.message);
+        }
+      };
+      const planned = decideNotificationsForUser(effectiveUser, releases, nowMs);
+      const mangaDecision = decideMangaNotificationsForUser(effectiveUser, mangaLatestByDexId, nowMs);
+      if (!planned.length && !mangaDecision.notifications.length && !mangaDecision.changed) continue;
+      if (!tokens.length) {
+        // Sans token, on n'initialise pas non plus l'état manga : le
+        // premier passage avec token initialisera sans avalanche.
+        if (planned.length || mangaDecision.notifications.length) {
+          console.log('[yumecal] ' + doc.id + ' : ' + (planned.length + mangaDecision.notifications.length) + ' alerte(s) mais aucun token FCM.');
+        }
+        continue;
+      }
+      toSend += planned.length + mangaDecision.notifications.length;
+      const platform = platformForUser(user);
+      for (const n of planned) {
+        const data = buildMessageData(n, platform);
         if (dryRun) {
-          console.log('[yumecal] [DRY RUN] ' + doc.id + ' → « ' + data.title + ' » : ' + data.body + ' → ' + data.url);
+          console.log('[yumecal] [DRY RUN] ' + doc.id + ' → « ' + data.title + ' » : ' + data.body + ' → ' + data.url + ' (' + platformName(platform) + ')');
           continue;
         }
+        let res;
         try {
-          const res = await admin.messaging().sendEachForMulticast({ tokens, data });
-          res.responses.forEach((r, i) => {
-            if (!r.success && r.error && ['messaging/registration-token-not-registered', 'messaging/invalid-registration-token'].includes(r.error.code)) invalidMangaTokens.push(tokens[i]);
-          });
-          console.log('[yumecal] ' + doc.id + ' → « ' + data.title + ' » : ' + data.body + ' (' + res.successCount + '/' + tokens.length + ' token(s) OK)');
-          if (res.successCount > 0) sent += 1;
+          res = await admin.messaging().sendEachForMulticast({ tokens, data });
         } catch (e) {
-          // Échec d'envoi : on n'avance pas l'état, on réessaiera au
-          // prochain passage plutôt que de perdre l'alerte.
-          mangaStateOk = false;
-          console.log('[yumecal] ' + doc.id + ' → échec envoi chapitre manga : ' + e.message);
+          // Échec d'envoi : on n'enregistre pas l'alerte, on
+          // réessaiera au prochain passage dans la fenêtre.
+          accountErrors += 1;
+          console.log('[yumecal] ' + doc.id + ' → échec envoi « ' + data.title + ' » : ' + e.message);
+          continue;
+        }
+        const invalidTokens = [];
+        res.responses.forEach((r, i) => {
+          if (!r.success && r.error && ['messaging/registration-token-not-registered', 'messaging/invalid-registration-token'].includes(r.error.code)) invalidTokens.push(tokens[i]);
+        });
+        console.log('[yumecal] ' + doc.id + ' → « ' + data.title + ' » : ' + res.successCount + '/' + tokens.length + ' token(s) OK' + (res.failureCount ? ', ' + res.failureCount + ' échec(s)' : ''));
+        if (res.successCount > 0) sent += 1;
+        // Enregistre l'alerte dans robotState pour ne pas la renvoyer.
+        state.lastNotified = pruneLastNotified(Object.assign({}, state.lastNotified, { [n.key]: n.airingAt }), nowMs);
+        try {
+          await saveState();
+        } catch (e) {
+          accountErrors += 1;
+          console.log('[yumecal] ' + doc.id + ' : enregistrement de l’état anti-doublon impossible : ' + e.message);
+        }
+        await cleanupTokens(invalidTokens);
+      }
+      // Notifications nouveaux chapitres manga + état anti-doublon.
+      if (mangaDecision.notifications.length || mangaDecision.changed) {
+        let mangaStateOk = true;
+        const invalidMangaTokens = [];
+        for (const n of mangaDecision.notifications) {
+          const data = buildMangaMessageData(n);
+          if (dryRun) {
+            console.log('[yumecal] [DRY RUN] ' + doc.id + ' → « ' + data.title + ' » : ' + data.body + ' → ' + data.url);
+            continue;
+          }
+          try {
+            const res = await admin.messaging().sendEachForMulticast({ tokens, data });
+            res.responses.forEach((r, i) => {
+              if (!r.success && r.error && ['messaging/registration-token-not-registered', 'messaging/invalid-registration-token'].includes(r.error.code)) invalidMangaTokens.push(tokens[i]);
+            });
+            console.log('[yumecal] ' + doc.id + ' → « ' + data.title + ' » : ' + data.body + ' (' + res.successCount + '/' + tokens.length + ' token(s) OK)');
+            if (res.successCount > 0) sent += 1;
+          } catch (e) {
+            // Échec d'envoi : on n'avance pas l'état, on réessaiera au
+            // prochain passage plutôt que de perdre l'alerte.
+            mangaStateOk = false;
+            accountErrors += 1;
+            console.log('[yumecal] ' + doc.id + ' → échec envoi chapitre manga : ' + e.message);
+          }
+        }
+        if (!dryRun && mangaStateOk) {
+          state.mangaNotified = mangaDecision.notified;
+          try {
+            await saveState();
+          } catch (e) {
+            accountErrors += 1;
+            console.log('[yumecal] ' + doc.id + ' : enregistrement de l’état manga impossible : ' + e.message);
+          }
+          await cleanupTokens(invalidMangaTokens);
         }
       }
-      if (!dryRun && mangaStateOk) {
-        const updates = { prefs: { mangaNotified: mangaDecision.notified } };
-        if (invalidMangaTokens.length) updates.fcmTokens = tokens.filter((t) => !invalidMangaTokens.includes(t));
-        await doc.ref.set(updates, { merge: true });
-      }
+    } catch (e) {
+      accountErrors += 1;
+      console.log('[yumecal] ' + doc.id + ' : erreur compte, passage au suivant : ' + e.message);
     }
   }
-  console.log('[yumecal] Terminé : ' + usersChecked + ' compte(s), ' + toSend + ' notification(s) prévue(s), ' + sent + ' envoyée(s)' + (dryRun ? ' (DRY RUN, rien envoyé)' : '') + ', ' + skippedOff + ' compte(s) avec les notifications coupées.');
+  console.log('[yumecal] Terminé : ' + usersChecked + ' compte(s), ' + toSend + ' notification(s) prévue(s), ' + sent + ' envoyée(s)' + (dryRun ? ' (DRY RUN, rien envoyé)' : '') + ', ' + skippedOff + ' compte(s) avec les notifications coupées' + (accountErrors ? ', ' + accountErrors + ' erreur(s) de compte journalisée(s)' : '') + '.');
 }
 
 // --- Tests hors ligne : node notify.js --self-test ---
@@ -772,6 +880,22 @@ function selfTest() {
   check('manga : pas d info fraîche → état gardé, rien envoyé', decNoInfo.notifications.length === 0 && decNoInfo.notified['dex-1'] === 100 && !decNoInfo.changed);
   const mangaMsg = buildMangaMessageData({ mangadexId: 'dex-1', title: 'One Piece', chapter: 101, chapterId: 'ch-101', externalUrl: null });
   check('manga : message titre + chapitre + lien MangaDex', mangaMsg.title === 'One Piece' && mangaMsg.body === 'Ch. 101 vient de sortir !' && mangaMsg.url === 'https://mangadex.org/chapter/ch-101');
+  console.log('[self-test] État robot hors document utilisateur (robotState) :');
+  const stOldOnly = mergeRobotState(
+    { lastNotified: { 'a|1': 111 }, prefs: { mangaNotified: { 'dex-1': 100 } } }, {});
+  check('état : ancien seul conservé (migration douce)', stOldOnly.lastNotified['a|1'] === 111 && stOldOnly.mangaNotified['dex-1'] === 100);
+  const stNewOnly = mergeRobotState({}, { lastNotified: { 'b|2': 222 }, mangaNotified: { 'dex-2': 5 } });
+  check('état : nouveau seul conservé', stNewOnly.lastNotified['b|2'] === 222 && stNewOnly.mangaNotified['dex-2'] === 5);
+  const stConflict = mergeRobotState(
+    { lastNotified: { 'a|1': 111, 'c|3': 333 }, prefs: { mangaNotified: { 'dex-1': 100, 'dex-3': 7 } } },
+    { lastNotified: { 'a|1': 999 }, mangaNotified: { 'dex-1': 101 } });
+  check('état : conflit = robotState gagne, le reste fusionné',
+    stConflict.lastNotified['a|1'] === 999 && stConflict.lastNotified['c|3'] === 333 &&
+    stConflict.mangaNotified['dex-1'] === 101 && stConflict.mangaNotified['dex-3'] === 7);
+  const stEmpty = mergeRobotState(null, null);
+  check('état : rien des deux côtés = cartes vides', Object.keys(stEmpty.lastNotified).length === 0 && Object.keys(stEmpty.mangaNotified).length === 0);
+  const stBad = mergeRobotState({ lastNotified: 'pas une carte', prefs: { mangaNotified: [1, 2] } }, { lastNotified: 42 });
+  check('état : valeurs invalides ignorées', Object.keys(stBad.lastNotified).length === 0 && Object.keys(stBad.mangaNotified).length === 0);
   console.log('[self-test] ' + pass + ' OK, ' + fail + ' échec(s).');
   return fail === 0;
 }
@@ -787,4 +911,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { slugify, parisParts, parisTimeToEpoch, todayInParis, findReleaseForFollow, decideNotificationsForUser, buildMessageData, pruneLastNotified, platformUrlFor, platformName, platformForUser, frenchTitleFor, mangaDexIdOfEntry, decideMangaNotificationsForUser, buildMangaMessageData, selfTest };
+module.exports = { slugify, parisParts, parisTimeToEpoch, todayInParis, findReleaseForFollow, decideNotificationsForUser, buildMessageData, pruneLastNotified, mergeRobotState, platformUrlFor, platformName, platformForUser, frenchTitleFor, mangaDexIdOfEntry, decideMangaNotificationsForUser, buildMangaMessageData, selfTest };
