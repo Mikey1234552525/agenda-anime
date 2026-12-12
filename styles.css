@@ -1047,3 +1047,73 @@ audio.detail-theme-media { background: transparent; }
 .followed-actions { gap: 8px; margin-top: 2px; }
 .followed-title-wrap { line-height: 1.45; }
 .manga-card-body .manga-new-badge { margin-left: 6px; }
+
+/* Historique des notifications (v131) : pastille du menu profil,
+   fil d'activité par jour et filtres dans les Paramètres. */
+.profile-menu-item { align-items: center; }
+.history-badge {
+  margin-left: auto;
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.5;
+}
+.history-day-title { margin: 22px 0 10px; font-size: 1.05rem; }
+.history-day-title:first-child { margin-top: 6px; }
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.history-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.history-row:hover { background: var(--bg-card2); }
+.history-thumb {
+  width: 40px;
+  height: 56px;
+  flex: 0 0 40px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.history-thumb-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--header-mid), var(--header-end) 60%, var(--header-accent));
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.history-row-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.history-row-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.history-row-sub { color: var(--muted); }
+.history-filters { flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.history-filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 2px;
+}
+.history-filter-row + .history-filter-row { border-top: 1px solid var(--border); }
