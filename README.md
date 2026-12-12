@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://mikey1234552525.github.io/agenda-anime/"><img alt="Ouvrir l'appli" src="https://img.shields.io/badge/Ouvrir_l%27appli-YumeCal-ef8fa3?style=for-the-badge" /></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-v132-ef8fa3" />
+  <img alt="Version" src="https://img.shields.io/badge/version-v133-ef8fa3" />
   <img alt="PWA" src="https://img.shields.io/badge/PWA-installable-3fbf7f" />
 </p>
 
@@ -58,6 +58,7 @@ HTML / CSS / JS (aucun framework), PWA avec service worker, Firebase (Auth + Fir
 
 ## 🆕 Nouveautés
 
+- **v133 (12 déc. 2026)** — appariement des heures AniList tolérant aux numérotations cumulatives : quand Adkami compte les épisodes depuis le début de la série (ex. Ranma ½ (2024) S3 ép. 35) alors qu'AniList compte par saison (ép. 11), l'heure réelle est quand même appliquée (16:55 au lieu de 18:30) si le titre correspond à exactement une entrée de la semaine et une diffusion AniList. Titre partagé (ex. Black Clover ép. 178 et 181) = numéro d'épisode identique toujours exigé, une diffusion AniList ne sert jamais à deux entrées, et la fusion conserve le nombre total d'entrées de la semaine (aucune carte supprimée).
 - **v132 (12 déc. 2026)** — heures alignées sur la vraie diffusion : quand la semaine vient de `data.json` (agenda Adkami, parfois en retard, ex. Seitokai ni mo Ana wa Aru! ép. 10 annoncé 18:00 pour une diffusion à 16:30 heure de Paris), l'appli récupère aussi la semaine AniList en arrière-plan (cache 6 h existant) et fusionne les heures réelles dans les données affichées — appariement par titre normalisé et numéro d'épisode, déplacement de jour si besoin, titres/covers/langue/mal_id Adkami conservés, aucune entrée ajoutée. Agenda, Aujourd'hui, Suivis (compte à rebours compris, heure figée du suivi corrigée) et historique re-rendus après fusion ; échec AniList = heures Adkami conservées, en silence. Le robot notifications suivait déjà AniList.
 - **v131 (12 déc. 2026)** — historique des notifications dans le menu profil (à côté de Paramètres, pastille de nouveautés) : fil des 7 derniers jours reconstruit depuis les données de l'appli — épisodes des suivis sortis (anime en sourdine masqués) et derniers chapitres FR/EN des mangas & webtoons suivis — regroupé par jour, tap vers la fiche, page gardée au rafraîchissement. Filtres par type dans les Paramètres (📺 épisodes anime / 📖 chapitres manga / 📱 chapitres webtoon, manhua regroupé avec webtoon, catégorie par pays d'origine AniList), synchronisés cloud, sans effet sur les notifications push.
 - **v130 (12 déc. 2026)** — zoom bloqué sur le site : meta viewport verrouillé (maximum-scale=1.0, user-scalable=no), touch-action manipulation sur html/body (fini le zoom double-tap, défilements horizontaux Tendances/recommandations préservés en pan-x pan-y) et champs de saisie à 16px minimum (plus de zoom automatique au focus sur iOS ; le champ chapitre lu héritait de 14,4px).
@@ -67,7 +68,6 @@ HTML / CSS / JS (aucun framework), PWA avec service worker, Firebase (Auth + Fir
 - **v126 (12 déc. 2026)** — fiche manga complète au tap sur une carte (description, genres, statut, chapitres/tomes, dernier chapitre, Lire), chapitre lu réglable au stepper, bouton « 📺 Voir l'anime » vers la fiche de l'adaptation, recommandations manga, tri/filtre de la liste (nouveaux chapitres, en cours, pas commencés, nom), stats de lecture dans Stats, notification push quand un nouveau chapitre FR/EN sort sur MangaDex (interrupteur dans Paramètres) et boutons Suivre alignés en bas des cartes agenda.
 - **v125 (12 déc. 2026)** — navigation dans la barre du haut sur ordinateur (barre du bas masquée), page gardée au rafraîchissement, images des actus ANN récupérées depuis l'article, thèmes blanc et noir lisibles (interrupteurs compris), boutons des génériques toujours en bas, synchro manga avec retries et échecs distingués des « pas trouvé », bouton fichier aux couleurs du site, favicon d'onglet, pseudo du menu profil aligné à gauche et moins de défilement vide en bas de page.
 - **v124 (12 déc. 2026)** — synchro des mangas depuis AniList : bouton dans Mes mangas, progression lue affichée, badge « 🆕 Nouveau chapitre » quand un chapitre dépasse la lecture, appariement MangaDex par titre exact (sens unique AniList → YumeCal).
-- **v123 (12 déc. 2026)** — génériques intégrés : les openings et endings se lisent directement dans la fiche (lecteur vidéo/audio intégré, un seul à la fois), plus besoin d'ouvrir AnimeThemes.
 
 
 
