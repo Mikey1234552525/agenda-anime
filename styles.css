@@ -23,6 +23,15 @@
 
 * { box-sizing: border-box; }
 
+/* Zoom bloqué (v130, demande d'Alix) : manipulation supprime le zoom
+   double-tap tout en gardant le défilement et les taps. Le pincement
+   est bloqué par le meta viewport (maximum-scale, user-scalable=no). */
+html, body { touch-action: manipulation; }
+
+/* Champs de saisie à 16px minimum : en dessous, iOS zoome tout seul
+   au focus dans le champ. */
+input:not([type="checkbox"]):not([type="file"]), textarea, select { font-size: 16px; }
+
 /* Pas de carré bleu au tap sur les boutons : la surbrillance de tap et le
    contour de focus du navigateur sont masqués après un tap, et le texte
    des boutons ne peut pas être sélectionné. Le contour reste visible
@@ -280,7 +289,7 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 88px; }
 /* Tendances, recommandations et « Tu aimeras aussi » : rangées à défilement
    horizontal de mini-cartes (cover + titre + note). */
 .trend-section, .recs-section { margin: 14px 0 4px; }
-.trend-row { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: thin; }
+.trend-row { display: flex; gap: 10px; overflow-x: auto; touch-action: pan-x pan-y; padding: 4px 2px 10px; scrollbar-width: thin; }
 .trend-card { flex: 0 0 auto; width: 104px; text-align: center; cursor: pointer; }
 .trend-card img { width: 104px; height: 145px; object-fit: cover; border-radius: 10px; display: block; }
 .trend-card-fallback { width: 104px; height: 145px; border-radius: 10px; background: linear-gradient(135deg, var(--bg-card2), var(--header-mid)); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; color: var(--accent2); }
@@ -289,7 +298,7 @@ main { max-width: 900px; margin: 0 auto; padding: 12px 12px 88px; }
 
 /* Fiche détail : sous-titres et personnages. */
 .detail-sub-h { font-size: 0.95rem; margin: 16px 0 8px; }
-.detail-chars { display: flex; gap: 12px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: thin; }
+.detail-chars { display: flex; gap: 12px; overflow-x: auto; touch-action: pan-x pan-y; padding: 2px 2px 8px; scrollbar-width: thin; }
 .detail-char { flex: 0 0 auto; width: 64px; text-align: center; }
 .detail-char img { width: 56px; height: 56px; object-fit: cover; border-radius: 50%; display: block; margin: 0 auto 4px; }
 .detail-char-fallback { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--bg-card2), var(--header-mid)); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 700; color: var(--accent2); margin: 0 auto 4px; }
@@ -1025,7 +1034,7 @@ audio.detail-theme-media { background: transparent; }
 .manga-chapter.current { outline: 2px solid var(--accent2); outline-offset: 1px; font-weight: 800; }
 .manga-progress-input-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 0 2px; }
 .manga-progress-input-row label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
-.manga-progress-input-row input { width: 84px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-card2); color: var(--text); font: inherit; font-weight: 700; text-align: center; }
+.manga-progress-input-row input { width: 84px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-card2); color: var(--text); font: inherit; font-size: 1rem; font-weight: 700; text-align: center; }
 .manga-progress-cap { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
 /* Bouton Lire de la fiche manga (v127) : pleine largeur, bien visible. */
 .manga-read-btn { display: block; margin-top: 14px; padding: 12px; border-radius: 999px; background: var(--accent2); color: #1a1a1a; font-weight: 800; font-size: 1rem; text-align: center; text-decoration: none; }
