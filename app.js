@@ -49,7 +49,7 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v128 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v128 — stats manga & webtoons enrichies (camembert des genres, manga ou webtoon, séries terminées), grille de chapitres bornée au dernier chapitre réel, fusion cloud par entrée qui ne perd plus les progressions entre appareils, et espacements aérés.<br>v127 — grille de chapitres dans la fiche manga & webtoons (tranches de 100, bornée au total connu), bouton Lire bien visible, descriptions nettoyées et libellés manga & webtoons.<br>v126 — fiche manga complète (chapitre lu réglable, bouton vers l'anime adapté, recommandations), tri et filtre des mangas, stats de lecture, notification quand un nouveau chapitre sort et boutons Suivre alignés dans l'agenda.<br>v125 — navigation dans la barre du haut sur ordinateur, page gardée au rafraîchissement, images des actus ANN, thèmes blanc et noir lisibles, boutons des génériques en bas et synchro manga plus robuste.<br>v124 — synchro des mangas depuis AniList : progression lue, badge nouveau chapitre.<br>v123 — génériques intégrés : les openings et endings se lisent directement dans la fiche.<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v129 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v129 — stats manga corrigées : genres comptés en entier, vrais comptes manga/webtoon/manhua, total de chapitres cohérent dans la fiche (Jujutsu Kaisen 271 partout).<br>v128 — stats manga & webtoons enrichies (camembert des genres, manga ou webtoon, séries terminées), grille de chapitres bornée au dernier chapitre réel, fusion cloud par entrée qui ne perd plus les progressions entre appareils, et espacements aérés.<br>v127 — grille de chapitres dans la fiche manga & webtoons (tranches de 100, bornée au total connu), bouton Lire bien visible, descriptions nettoyées et libellés manga & webtoons.<br>v126 — fiche manga complète (chapitre lu réglable, bouton vers l'anime adapté, recommandations), tri et filtre des mangas, stats de lecture, notification quand un nouveau chapitre sort et boutons Suivre alignés dans l'agenda.<br>v125 — navigation dans la barre du haut sur ordinateur, page gardée au rafraîchissement, images des actus ANN, thèmes blanc et noir lisibles, boutons des génériques en bas et synchro manga plus robuste.<br>v124 — synchro des mangas depuis AniList : progression lue, badge nouveau chapitre.<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
@@ -142,7 +142,7 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v128 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v128 — richer manga & webtoon stats (genre donut, manga or webtoon, finished series), chapter grid capped at the real last chapter, per-entry cloud merge that no longer loses progress between devices, and airier spacing.<br>v127 — chapter grid in the manga & webtoon sheet (ranges of 100, capped at the known total), prominent Read button, cleaned descriptions and manga & webtoon labels.<br>v126 — full manga detail sheet (adjustable chapter read, button to the anime adaptation, recommendations), manga sorting and filters, reading stats, new chapter notifications and aligned Follow buttons in the schedule.<br>v125 — top navigation on desktop, current page kept on refresh, ANN news images, readable white and black themes, theme buttons at the bottom and a more robust manga sync.<br>v124 — manga sync from AniList: reading progress, new chapter badge.<br>v123 — embedded themes: openings and endings play right in the detail sheet.<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v129 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v129 — fixed manga stats: all genres counted, real manga/webtoon/manhua counts, consistent chapter total in the sheet (Jujutsu Kaisen 271 everywhere).<br>v128 — richer manga & webtoon stats (genre donut, manga or webtoon, finished series), chapter grid capped at the real last chapter, per-entry cloud merge that no longer loses progress between devices, and airier spacing.<br>v127 — chapter grid in the manga & webtoon sheet (ranges of 100, capped at the known total), prominent Read button, cleaned descriptions and manga & webtoon labels.<br>v126 — full manga detail sheet (adjustable chapter read, button to the anime adaptation, recommendations), manga sorting and filters, reading stats, new chapter notifications and aligned Follow buttons in the schedule.<br>v125 — top navigation on desktop, current page kept on refresh, ANN news images, readable white and black themes, theme buttons at the bottom and a more robust manga sync.<br>v124 — manga sync from AniList: reading progress, new chapter badge.<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
@@ -1430,16 +1430,23 @@ function statsSliceColor(key, index) {
   if (key === '__non-classe__') return STATS_UNCLASSIFIED_COLOR;
   return STATS_COLORS[index % STATS_COLORS.length];
 }
-// Compte les anime par genre principal : les 6 premiers, puis « Autres »
-// pour les genres rares, et « Non classé » pour les anime sans genre.
+// Compte TOUS les genres de chaque entrée (v129) : l'ordre des genres
+// AniList n'est pas un ordre de pertinence (Action, premier par ordre
+// alphabétique, écrasait le camembert manga : 83/86). Chaque entrée
+// contribue donc à chacun de ses genres, dédupliqués ; les 6 premiers
+// genres, puis « Autres », et « Non classé » pour les entrées sans
+// genre. Le total central reste le nombre d'entrées, la somme des
+// parts peut le dépasser. Même comptage anime et manga.
 function computeGenreStats(entries) {
   const counts = {};
   let unclassified = 0, total = 0;
   for (const entry of Object.values(entries || {})) {
     total++;
-    const g = primaryGenre(entry);
-    if (!g) { unclassified++; continue; }
-    counts[g] = (counts[g] || 0) + 1;
+    const genres = Array.from(new Set(
+      (entry && Array.isArray(entry.genres) ? entry.genres : [])
+        .filter((x) => typeof x === 'string' && x)));
+    if (!genres.length) { unclassified++; continue; }
+    for (const g of genres) counts[g] = (counts[g] || 0) + 1;
   }
   const ranked = Object.keys(counts).map((genre) => ({ genre, count: counts[genre] })).sort((a, b) => b.count - a.count || String(a.genre).localeCompare(String(b.genre)));
   const top = ranked.slice(0, STATS_TOP_GENRES);
@@ -1518,14 +1525,23 @@ function computeMangaGenreStats(list, metaById) {
   }));
   return computeGenreStats(entries);
 }
-const MANGA_FORMAT_LABELS = { MANGA: 'Manga', MANHWA: 'Webtoon', MANHUA: 'Manhua' };
+// AniList n'a pas de format MANHWA/MANHUA : format vaut MANGA pour
+// tout, c'est countryOfOrigin qui distingue (JP manga, KR webtoon,
+// CN/TW manhua). Format ou pays inconnu : « Non classé », jamais
+// « Manga » par défaut (v129, avant : une seule barre « Manga 86 »).
+const MANGA_COUNTRY_LABELS = { JP: 'Manga', KR: 'Webtoon', CN: 'Manhua', TW: 'Manhua' };
+function mangaFormatLabel(meta) {
+  if (!meta) return null;
+  if (meta.format === 'MANHWA') return 'Webtoon';
+  if (meta.format === 'MANHUA') return 'Manhua';
+  return MANGA_COUNTRY_LABELS[meta.country] || null;
+}
 function computeMangaFormatStats(list, metaById) {
   const counts = { Manga: 0, Webtoon: 0, Manhua: 0, __non_classe__: 0 };
   let total = 0;
   for (const m of Array.isArray(list) ? list : []) {
     total++;
-    const meta = mangaMetaOf(m, metaById);
-    const label = meta ? MANGA_FORMAT_LABELS[meta.format] : null;
+    const label = mangaFormatLabel(mangaMetaOf(m, metaById));
     if (label) counts[label]++; else counts.__non_classe__++;
   }
   const rows = ['Manga', 'Webtoon', 'Manhua']
@@ -1536,8 +1552,12 @@ function computeMangaFormatStats(list, metaById) {
   return { total, rows };
 }
 // Series terminees (statut AniList FINISHED/CANCELLED) et terminees
-// lues en entier (progression >= total de chapitres connu).
-function computeMangaFinishedStats(list, metaById) {
+// lues en entier : progression >= borne corrigee v128/v129 (total
+// AniList ramene au dernier chapitre MangaDex quand l'ecart est un
+// simple comptage, Jujutsu Kaisen 272 -> 271 lu en entier), pas le
+// total brut. dexLatestById : dernier chapitre MangaDex connu par id
+// d'entree (cache feed / entree), en repli m.dexLatest.
+function computeMangaFinishedStats(list, metaById, dexLatestById) {
   let finished = 0, finishedRead = 0, known = 0;
   for (const m of Array.isArray(list) ? list : []) {
     const meta = mangaMetaOf(m, metaById);
@@ -1545,9 +1565,13 @@ function computeMangaFinishedStats(list, metaById) {
     known++;
     if (meta.status !== 'FINISHED' && meta.status !== 'CANCELLED') continue;
     finished++;
-    const total = Math.floor(Number(meta.chapters));
+    const dexLatest = (dexLatestById && m && dexLatestById[m.id] != null)
+      ? dexLatestById[m.id] : (m && m.dexLatest);
+    const bound = (typeof mangaChapterBoundTotal === 'function')
+      ? mangaChapterBoundTotal(meta.chapters, dexLatest)
+      : Math.floor(Number(meta.chapters));
     const progress = Math.max(0, Math.floor(Number(m && m.progress) || 0));
-    if (isFinite(total) && total > 0 && progress >= total) finishedRead++;
+    if (bound != null && isFinite(bound) && bound > 0 && progress >= bound) finishedRead++;
   }
   return { finished, finishedRead, known };
 }
@@ -2644,6 +2668,7 @@ function mergeTwoMangaEntries(a, b) {
     titleEnglish: pick(a.titleEnglish, b.titleEnglish) || '',
     cover: pick(a.cover, b.cover) || '',
     progress: Math.max(clampMangaProgress(a.progress), clampMangaProgress(b.progress)),
+    dexLatest: Math.max(Number(a.dexLatest) || 0, Number(b.dexLatest) || 0) || null,
     chapters: chapters.length ? Math.max(...chapters) : null,
     year: pick(a.year, b.year) || null,
     status: pick(a.status, b.status) || '',
@@ -2663,8 +2688,16 @@ function mergeMangaFollowedLists(localList, cloudList, removedKeys) {
     const found = keys.map((k) => byKey.get(k)).find(Boolean);
     if (found) {
       const merged = mergeTwoMangaEntries(found, entry);
-      out[out.indexOf(found)] = merged;
+      const idx = out.indexOf(found);
+      if (idx >= 0) out[idx] = merged; else out.push(merged);
+      // Toutes les clés qui pointaient sur l'ancien objet (id ou titre
+      // de l'autre entrée, perdus dans la fusion) doivent suivre vers
+      // l'entrée fusionnée, sinon une 3e entrée appariée par une de
+      // ces clés fusionnerait avec un objet périmé et sa progression
+      // pourrait être perdue (v129).
+      for (const [k, v] of byKey) if (v === found) byKey.set(k, merged);
       mangaEntryMergeKeys(merged).forEach((k) => byKey.set(k, merged));
+      keys.forEach((k) => byKey.set(k, merged));
     } else {
       const copy = { ...entry, progress: clampMangaProgress(entry.progress) };
       out.push(copy);
@@ -4154,7 +4187,7 @@ function mangaStatsMetaMissingIds(list, meta, nowMs) {
   for (const m of Array.isArray(list) ? list : []) {
     if (!m || m.anilistId == null || ids.includes(m.anilistId)) continue;
     const cached = (meta || {})[m.anilistId];
-    if (!cached || !cached.fetchedAt || now - cached.fetchedAt > MANGA_STATS_META_TTL) ids.push(m.anilistId);
+    if (!cached || !cached.fetchedAt || cached.country === undefined || now - cached.fetchedAt > MANGA_STATS_META_TTL) ids.push(m.anilistId);
   }
   return ids;
 }
@@ -4165,7 +4198,7 @@ async function fetchAnilistMangaMeta(ids) {
     const res = await fetch(ANILIST_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ query: 'query ($ids: [Int]) { Page(page: 1, perPage: 50) { media(id_in: $ids, type: MANGA) { id genres format status chapters } } }', variables: { ids } }),
+      body: JSON.stringify({ query: 'query ($ids: [Int]) { Page(page: 1, perPage: 50) { media(id_in: $ids, type: MANGA) { id genres format countryOfOrigin status chapters } } }', variables: { ids } }),
       signal: controller.signal,
     });
     if (!res.ok) return null;
@@ -4175,6 +4208,7 @@ async function fetchAnilistMangaMeta(ids) {
       anilistId: m.id,
       genres: Array.isArray(m.genres) ? m.genres.filter((g) => typeof g === 'string' && g) : [],
       format: m.format || '',
+      country: m.countryOfOrigin || null,
       status: m.status || '',
       chapters: m.chapters != null ? Number(m.chapters) : null,
     }));
@@ -4197,7 +4231,7 @@ async function ensureMangaStatsMeta() {
       const meta = getMangaStatsMeta();
       const now = Date.now();
       for (const f of fetched) {
-        meta[f.anilistId] = { genres: f.genres, format: f.format, status: f.status, chapters: f.chapters, fetchedAt: now };
+        meta[f.anilistId] = { genres: f.genres, format: f.format, country: f.country, status: f.status, chapters: f.chapters, fetchedAt: now };
       }
       try { localStorage.setItem(MANGA_STATS_META_KEY, JSON.stringify(meta)); } catch { /* stockage indisponible */ }
     }
@@ -4224,7 +4258,19 @@ function mangaStatsHtml() {
       '<div class="collection-stat"><b>' + stats.reading + '</b><span>' + esc(t('statsMangaReading')) + '</span></div>' +
       '<div class="collection-stat"><b>' + stats.notStarted + '</b><span>' + esc(t('statsMangaNotStarted')) + '</span></div>';
   if (hasMeta) {
-    const fin = computeMangaFinishedStats(list, meta);
+    const dexLatestById = {};
+    for (const m of list) {
+      let num = (m && m.dexLatest != null) ? Number(m.dexLatest) : null;
+      const dexId = mangaDexIdOfEntry(m);
+      if (dexId) {
+        const ch = mangaFeedCacheGet(dexId);
+        const cachedNum = ch && ch.attributes && ch.attributes.chapter != null
+          ? parseFloat(ch.attributes.chapter) : null;
+        if (isFinite(cachedNum) && cachedNum > 0) num = Math.max(num || 0, cachedNum);
+      }
+      if (num != null && isFinite(num) && num > 0) dexLatestById[m.id] = num;
+    }
+    const fin = computeMangaFinishedStats(list, meta, dexLatestById);
     html +=
       '<div class="collection-stat"><b>' + fin.finished + '</b><span>' + esc(t('statsMangaFinished')) + '</span></div>' +
       '<div class="collection-stat"><b>' + fin.finishedRead + '</b><span>' + esc(t('statsMangaFinishedRead')) + '</span></div>';
@@ -5478,6 +5524,24 @@ function mangaFeedCacheSet(id, chapter) {
     localStorage.setItem(MANGA_FEED_CACHE_KEY, JSON.stringify(cache));
   } catch { /* ignore */ }
 }
+// Dernier chapitre MangaDex connu, conserve dans l'entree (v129) :
+// sert a la borne corrigee des Stats (terminees lues en entier) meme
+// quand le cache feed (1 h) est expire. Max strict, jamais de baisse.
+function rememberMangaDexLatests(numByEntryId) {
+  const pairs = Object.entries(numByEntryId || {})
+    .filter(([, n]) => isFinite(Number(n)) && Number(n) > 0);
+  if (!pairs.length) return;
+  const list = getMangaFollowed();
+  let changed = false;
+  for (const [id, n] of pairs) {
+    const entry = list.find((x) => x.id === id);
+    if (entry && Number(n) > (Number(entry.dexLatest) || 0)) {
+      entry.dexLatest = Number(n);
+      changed = true;
+    }
+  }
+  if (changed) saveMangaFollowed(list);
+}
 const mangaLatestInFlight = new Map();
 async function fetchMangaLatest(mangaId) {
   const cached = mangaFeedCacheGet(mangaId);
@@ -6088,6 +6152,9 @@ function openMangaDetail(entry) {
     renderMangaDetail();
   });
   latestPromise.then((ch) => {
+    if (ch && ch.attributes && ch.attributes.chapter != null) {
+      rememberMangaDexLatests({ [entry.id]: parseFloat(ch.attributes.chapter) });
+    }
     if (!mangaDetailCurrent || mangaDetailCurrent.seq !== seq) return;
     mangaDetailCurrent.latest = ch;
     renderMangaDetail();
@@ -6128,8 +6195,22 @@ function renderMangaDetail() {
     detail && detail.year ? String(detail.year) : '',
   ].filter(Boolean).join(' · ');
   const genres = detail && detail.genres.length ? detail.genres : [];
+  // Borne corrigee (v128) calculee tot : l'en-tete affiche le total
+  // corrige (Jujutsu Kaisen 271), pas le total brut AniList (272).
+  const latestNum = latest && latest.attributes && latest.attributes.chapter != null
+    ? parseFloat(latest.attributes.chapter) : null;
+  const officialTotal = detail && detail.chaptersTotal != null ? detail.chaptersTotal : null;
+  const dexKnown = Math.max(
+    isFinite(latestNum) && latestNum > 0 ? latestNum : 0,
+    detail && detail.dexLastChapter != null ? detail.dexLastChapter : 0) || null;
+  const dexLatestForCap = (isFinite(latestNum) && latestNum > 0)
+    ? latestNum
+    : (detail && detail.dexLastChapter != null ? detail.dexLastChapter : null);
+  const chapterBound = mangaChapterBoundTotal(officialTotal, dexLatestForCap);
+  const displayChapters = chapterBound != null ? chapterBound
+    : (detail && detail.chapters != null ? detail.chapters : null);
   const infoRows = [];
-  if (detail && detail.chapters != null) infoRows.push('<div><span>' + (getLang() === 'en' ? 'Chapters' : 'Chapitres') + '</span><b>' + esc(t('mangaChaptersCount', { n: detail.chapters })) + '</b></div>');
+  if (displayChapters != null) infoRows.push('<div><span>' + (getLang() === 'en' ? 'Chapters' : 'Chapitres') + '</span><b>' + esc(t('mangaChaptersCount', { n: displayChapters })) + '</b></div>');
   if (detail && detail.volumes != null) infoRows.push('<div><span>' + (getLang() === 'en' ? 'Volumes' : 'Tomes') + '</span><b>' + esc(t('mangaVolumesCount', { n: detail.volumes })) + '</b></div>');
   const dexId = (detail && detail.mangadexId) || mangaDexIdOfEntry(entry);
   if (dexId) {
@@ -6149,19 +6230,8 @@ function renderMangaDetail() {
   const recos = detail && detail.recommendations.length ? detail.recommendations : [];
   // Grille de chapitres (v127) : borne dure si total officiel connu,
   // sinon jusqu'au dernier chapitre MangaDex connu ou a la progression.
-  const latestNum = latest && latest.attributes && latest.attributes.chapter != null
-    ? parseFloat(latest.attributes.chapter) : null;
-  const officialTotal = detail && detail.chaptersTotal != null ? detail.chaptersTotal : null;
-  const dexKnown = Math.max(
-    isFinite(latestNum) && latestNum > 0 ? latestNum : 0,
-    detail && detail.dexLastChapter != null ? detail.dexLastChapter : 0) || null;
-  // Dernier chapitre FR/EN pour la borne corrigee (v128) ; a defaut,
-  // le dernier chapitre MangaDex declare. La grille, elle, va jusqu'au
-  // plus grand des deux connus (dexKnown) quand il n'y a pas de borne.
-  const dexLatestForCap = (isFinite(latestNum) && latestNum > 0)
-    ? latestNum
-    : (detail && detail.dexLastChapter != null ? detail.dexLastChapter : null);
-  const chapterBound = mangaChapterBoundTotal(officialTotal, dexLatestForCap);
+  // La grille va jusqu'au plus grand des deux connus (dexKnown) quand
+  // il n'y a pas de borne.
   const chapterCap = mangaChapterHardCap(officialTotal, progress, dexLatestForCap);
   const gridMax = mangaChapterGridMax(officialTotal, dexKnown, progress, dexLatestForCap);
   const ranges = mangaChapterRanges(gridMax);
@@ -6526,6 +6596,8 @@ function renderManga(opts) {
       latestById[m.id] = { chapterNum: num, chapterDate: date, hasNew: mangaHasNewChapter(m.progress, num, date) };
     }
   });
+  rememberMangaDexLatests(Object.fromEntries(
+    Object.entries(latestById).map(([id, v]) => [id, v.chapterNum])));
   const shown = sortFilterManga(followed, mode, latestById);
   if (mangaFilteredEmptyEl) {
     mangaFilteredEmptyEl.hidden = !(followed.length > 0 && shown.length === 0);
@@ -6597,6 +6669,9 @@ function renderManga(opts) {
       if (!dexId || cachedChapter[m.id] !== undefined) continue;
       fetchedAny = true;
       const ch = await fetchMangaLatest(dexId);
+      if (ch && ch.attributes && ch.attributes.chapter != null) {
+        rememberMangaDexLatests({ [m.id]: parseFloat(ch.attributes.chapter) });
+      }
       if (seq !== mangaRenderSeq) return;
       const el = mangaListEl.querySelector('[data-manga-latest="' + CSS.escape(m.id) + '"]');
       if (el) {
