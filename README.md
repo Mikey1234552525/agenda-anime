@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://mikey1234552525.github.io/agenda-anime/"><img alt="Ouvrir l'appli" src="https://img.shields.io/badge/Ouvrir_l%27appli-YumeCal-ef8fa3?style=for-the-badge" /></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-v125-ef8fa3" />
+  <img alt="Version" src="https://img.shields.io/badge/version-v126-ef8fa3" />
   <img alt="PWA" src="https://img.shields.io/badge/PWA-installable-3fbf7f" />
 </p>
 
@@ -58,6 +58,7 @@ HTML / CSS / JS (aucun framework), PWA avec service worker, Firebase (Auth + Fir
 
 ## 🆕 Nouveautés
 
+- **v126 (12 déc. 2026)** — fiche manga complète au tap sur une carte (description, genres, statut, chapitres/tomes, dernier chapitre, Lire), chapitre lu réglable au stepper, bouton « 📺 Voir l'anime » vers la fiche de l'adaptation, recommandations manga, tri/filtre de la liste (nouveaux chapitres, en cours, pas commencés, nom), stats de lecture dans Stats, notification push quand un nouveau chapitre FR/EN sort sur MangaDex (interrupteur dans Paramètres) et boutons Suivre alignés en bas des cartes agenda.
 - **v125 (12 déc. 2026)** — navigation dans la barre du haut sur ordinateur (barre du bas masquée), page gardée au rafraîchissement, images des actus ANN récupérées depuis l'article, thèmes blanc et noir lisibles (interrupteurs compris), boutons des génériques toujours en bas, synchro manga avec retries et échecs distingués des « pas trouvé », bouton fichier aux couleurs du site, favicon d'onglet, pseudo du menu profil aligné à gauche et moins de défilement vide en bas de page.
 - **v124 (12 déc. 2026)** — synchro des mangas depuis AniList : bouton dans Mes mangas, progression lue affichée, badge « 🆕 Nouveau chapitre » quand un chapitre dépasse la lecture, appariement MangaDex par titre exact (sens unique AniList → YumeCal).
 - **v123 (12 déc. 2026)** — génériques intégrés : les openings et endings se lisent directement dans la fiche (lecteur vidéo/audio intégré, un seul à la fois), plus besoin d'ouvrir AnimeThemes.
@@ -67,7 +68,6 @@ HTML / CSS / JS (aucun framework), PWA avec service worker, Firebase (Auth + Fir
 - **v119 (11 déc. 2026)** — À propos allégé : fini le pavé, seules les dernières nouveautés sont listées (historique complet sur GitHub).
 - **v118 (11 déc. 2026)** — titres français corrigés pour les titres avec « S3 » : « Les Carnets de l'apothicaire » s'affiche désormais au lieu de « Kusuriya no Hitorigoto S3 » (pareil pour les notifications).
 - **v117 (11 déc. 2026)** — icône de notification monochrome : la barre de statut Android affiche la silhouette du logo (lune + calendrier en blanc) au lieu d'un carré blanc.
-- **v116 (11 déc. 2026)** — notifications push réparées : le service worker de l'appli gère les messages Firebase (le SDK cherchait son fichier à la racine du domaine, introuvable depuis le sous-dossier /agenda-anime/).
 
 
 

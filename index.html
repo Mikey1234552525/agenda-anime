@@ -22,7 +22,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=125">
+<link rel="stylesheet" href="styles.css?v=126">
 </head>
 <body>
 <header class="header">
@@ -166,7 +166,15 @@
       <p id="mangaSearchStatus" class="empty" hidden></p>
       <ul id="mangaSearchResults" class="collection-search-results"></ul>
     </div>
+    <div class="followed-sort manga-sort" role="group" aria-label="Trier mes mangas" data-i18n-aria="mangaSortAria">
+      <button class="chip" type="button" data-manga-sort="all" aria-pressed="true" data-i18n="mangaSortAll">📋 Tout</button>
+      <button class="chip" type="button" data-manga-sort="new" aria-pressed="false" data-i18n="mangaSortNew">🆕 Nouveaux chapitres</button>
+      <button class="chip" type="button" data-manga-sort="reading" aria-pressed="false" data-i18n="mangaSortReading">En cours</button>
+      <button class="chip" type="button" data-manga-sort="notstarted" aria-pressed="false" data-i18n="mangaSortNotStarted">Pas commencés</button>
+      <button class="chip" type="button" data-manga-sort="name" aria-pressed="false" data-i18n="mangaSortName">🔤 Nom</button>
+    </div>
     <ul id="mangaList" class="followed-list"></ul>
+    <p id="mangaFilteredEmpty" class="empty" hidden></p>
     <p id="mangaEmpty" class="empty" hidden data-i18n="mangaEmpty">Tu ne suis encore aucun manga. Cherche un titre ci-dessus et tape sur « Suivre ».</p>
     <p class="manga-credit" data-i18n="mangaCredit">Données : MangaDex</p>
   </section>
@@ -207,6 +215,10 @@
     <div class="setting-row">
       <div class="setting-text"><h3 data-i18n="remind15H3">⏰ Rappel 15 min avant</h3><p data-i18n="remind15P">Une notification en plus, environ 15 min avant la sortie d'un épisode suivi.</p></div>
       <label class="switch"><input type="checkbox" id="setRemind15" aria-label="Rappel 15 min avant la sortie" checked><span class="slider"></span></label>
+    </div>
+    <div class="setting-row">
+      <div class="setting-text"><h3 data-i18n="mangaNotifH3">📖 Nouveaux chapitres manga</h3><p data-i18n="mangaNotifP">Une notification quand un nouveau chapitre d'un manga suivi sort sur MangaDex (français ou anglais).</p></div>
+      <label class="switch"><input type="checkbox" id="setMangaNotifs" aria-label="Nouveaux chapitres manga" data-i18n-aria="mangaNotifAria" checked><span class="slider"></span></label>
     </div>
     <div class="setting-row">
       <div class="setting-text"><h3 data-i18n="countdownH3">⏳ Compte à rebours dans Suivis</h3><p data-i18n="countdownP">Petit compteur sous chaque anime suivi (« Dans 2 h 15 »).</p></div>
@@ -289,7 +301,7 @@
   <section class="settings-section">
     <h2 data-i18n="aboutH2">ℹ️ À propos</h2>
     <div class="setting-row">
-      <div class="setting-text"><h3 data-i18n="aboutH3">ℹ️ À propos</h3><p data-i18n-html="aboutP">YumeCal v125 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v125 — navigation dans la barre du haut sur ordinateur, page gardée au rafraîchissement, images des actus ANN, thèmes blanc et noir lisibles, boutons des génériques en bas et synchro manga plus robuste.<br>v124 — synchro des mangas depuis AniList : progression lue, badge nouveau chapitre.<br>v123 — génériques intégrés : les openings et endings se lisent directement dans la fiche.<br>v122 — correctifs d'affichage : cartes manga, stats AniList, numéros des génériques et recherche manga.<br>v121 — où regarder en streaming, génériques, reconnaissance d'anime par capture, mangas suivis, actus et stats AniList.<br>v120 — langue affichée sur les cartes de l'agenda (VOSTFR, VF ou Multi).<br><br>L'historique complet est sur <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+      <div class="setting-text"><h3 data-i18n="aboutH3">ℹ️ À propos</h3><p data-i18n-html="aboutP">YumeCal v126 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v126 — fiche manga complète (chapitre lu réglable, bouton vers l'anime adapté, recommandations), tri et filtre des mangas, stats de lecture, notification quand un nouveau chapitre sort et boutons Suivre alignés dans l'agenda.<br>v125 — navigation dans la barre du haut sur ordinateur, page gardée au rafraîchissement, images des actus ANN, thèmes blanc et noir lisibles, boutons des génériques en bas et synchro manga plus robuste.<br>v124 — synchro des mangas depuis AniList : progression lue, badge nouveau chapitre.<br>v123 — génériques intégrés : les openings et endings se lisent directement dans la fiche.<br>v122 — correctifs d'affichage : cartes manga, stats AniList, numéros des génériques et recherche manga.<br>v121 — où regarder en streaming, génériques, reconnaissance d'anime par capture, mangas suivis, actus et stats AniList.<br><br>L'historique complet est sur <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
     </div>
   </section>
   </div>
@@ -310,6 +322,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
-<script src="app.js?v=125"></script>
+<script src="app.js?v=126"></script>
 </body>
 </html>

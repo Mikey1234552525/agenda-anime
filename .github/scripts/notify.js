@@ -294,6 +294,186 @@ function pruneLastNotified(map, nowMs) {
   return Object.fromEntries(entries.slice(0, 100));
 }
 
+// --- Nouveaux chapitres manga (v126) ---
+// Pour chaque utilisateur avec des mangas suivis appariés MangaDex, on
+// récupère le dernier chapitre FR/EN et on notifie seulement un chapitre
+// récent (48 h), au-delà de la progression lue et du dernier chapitre
+// déjà notifié (prefs.mangaNotified { mangadexId: chapitre }). Premier
+// passage pour un manga : on initialise l'état sans notifier, pour ne
+// pas envoyer une avalanche d'anciens chapitres.
+// Requêtes groupées : GET /chapter?manga[]=... est refusé par l'API
+// MangaDex (400 vérifié, « manga » est un paramètre unique), donc on
+// groupe autrement : /manga?ids[]=... (100 par requête) donne le
+// dernier chapitre téléversé de chaque manga, /chapter?ids[]=...
+// (100 par requête) donne son détail. Si ce chapitre n'est ni FR ni EN,
+// repli ciblé sur le feed FR/EN du manga concerné seulement.
+const MANGADEX_API = 'https://api.mangadex.org';
+const MANGADEX_UA = 'YumeCal/1.0 (+https://mikey1234552525.github.io/agenda-anime/)';
+const MANGA_NOTIF_WINDOW_MS = 48 * 60 * 60 * 1000;
+function mangaDexIdOfEntry(entry) {
+  if (!entry) return null;
+  if (entry.mangadexId) return String(entry.mangadexId);
+  return (entry.id && String(entry.id).indexOf('anilist-') !== 0) ? String(entry.id) : null;
+}
+// Décision pure pour un utilisateur. latestByDexId : { dexId:
+// { chapter, readableAtMs, chapterId, externalUrl } }.
+function decideMangaNotificationsForUser(user, latestByDexId, nowMs) {
+  const prefs = (user && user.prefs && typeof user.prefs === 'object') ? user.prefs : {};
+  const followed = (prefs && Array.isArray(prefs.mangaFollowed)) ? prefs.mangaFollowed : [];
+  const previous = (prefs.mangaNotified && typeof prefs.mangaNotified === 'object' && !Array.isArray(prefs.mangaNotified))
+    ? prefs.mangaNotified : {};
+  const notifications = [];
+  const notified = {};
+  let changed = false;
+  if (prefs.notifs === 'off' || prefs.mangaNotifs === false) {
+    return { notifications, notified: previous, changed: false };
+  }
+  const followedDexIds = new Set();
+  for (const entry of followed) {
+    const dexId = mangaDexIdOfEntry(entry);
+    if (!dexId || followedDexIds.has(dexId)) continue;
+    followedDexIds.add(dexId);
+    const latest = latestByDexId ? latestByDexId[dexId] : null;
+    const prevRaw = previous[dexId];
+    const prev = (typeof prevRaw === 'number' && isFinite(prevRaw)) ? prevRaw : null;
+    if (!latest || latest.chapter == null || !isFinite(latest.chapter)) {
+      // Pas d'info fraîche (échec réseau, aucun chapitre FR/EN) : on
+      // garde l'état connu, on ne réinitialise pas.
+      if (prev != null) notified[dexId] = prev;
+      continue;
+    }
+    const progress = Math.max(0, Number(entry.progress) || 0);
+    if (prev == null) {
+      // Premier passage : initialiser sans notifier.
+      notified[dexId] = latest.chapter;
+      changed = true;
+      continue;
+    }
+    const recent = latest.readableAtMs != null && isFinite(latest.readableAtMs) &&
+      latest.readableAtMs <= nowMs + 5 * 60 * 1000 &&
+      nowMs - latest.readableAtMs <= MANGA_NOTIF_WINDOW_MS;
+    if (latest.chapter > progress && latest.chapter > prev && recent) {
+      notifications.push({
+        mangadexId: dexId,
+        title: entry.title || 'Manga',
+        chapter: latest.chapter,
+        chapterId: latest.chapterId || null,
+        externalUrl: latest.externalUrl || null,
+      });
+    }
+    // L'état avance dès qu'un chapitre plus récent est connu et déjà
+    // publié (notifié ou non : déjà lu, ou trop ancien pour alerter).
+    const published = latest.readableAtMs == null || latest.readableAtMs <= nowMs + 5 * 60 * 1000;
+    notified[dexId] = (latest.chapter > prev && published) ? latest.chapter : prev;
+    if (notified[dexId] !== prev) changed = true;
+  }
+  // Nettoyage : les mangas plus suivis sortent de l'état (comme
+  // lastNotified, on ne garde pas d'historique inutile).
+  for (const dexId of Object.keys(previous)) {
+    if (!followedDexIds.has(dexId)) changed = true;
+  }
+  return { notifications, notified, changed };
+}
+function buildMangaMessageData(n) {
+  const chapterLabel = Number.isInteger(n.chapter) ? String(n.chapter) : String(n.chapter);
+  return {
+    title: n.title,
+    body: 'Ch. ' + chapterLabel + ' vient de sortir !',
+    url: n.externalUrl || (n.chapterId ? 'https://mangadex.org/chapter/' + n.chapterId : 'https://mangadex.org/title/' + n.mangadexId),
+    tag: 'manga|' + n.mangadexId + '|' + chapterLabel,
+  };
+}
+async function mangadexGetJson(url) {
+  const res = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': MANGADEX_UA } });
+  if (res.status === 429) throw new Error('MangaDex rate-limit (HTTP 429)');
+  if (!res.ok) throw new Error('MangaDex indisponible (HTTP ' + res.status + ')');
+  return res.json();
+}
+function chunkArray(items, size) {
+  const out = [];
+  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
+  return out;
+}
+// Dernier chapitre FR/EN de chaque manga (voir l'en-tête de section
+// pour la stratégie de requêtes groupées). Les échecs partiels
+// laissent simplement les mangas concernés sans info fraîche.
+async function fetchMangaDexLatest(dexIds) {
+  const latestByDexId = {};
+  const unique = Array.from(new Set((dexIds || []).filter(Boolean).map(String)));
+  if (!unique.length) return latestByDexId;
+  const latestUploadedByManga = {};
+  for (const chunk of chunkArray(unique, 100)) {
+    const p = new URLSearchParams();
+    chunk.forEach((id) => p.append('ids[]', id));
+    p.append('limit', '100');
+    ['safe', 'suggestive', 'erotica', 'pornographic'].forEach((r) => p.append('contentRating[]', r));
+    const json = await mangadexGetJson(MANGADEX_API + '/manga?' + p.toString());
+    for (const m of (json && json.data) || []) {
+      const uploaded = m && m.attributes && m.attributes.latestUploadedChapter;
+      if (m && m.id && uploaded) latestUploadedByManga[m.id] = uploaded;
+    }
+  }
+  const chapterIds = Array.from(new Set(Object.values(latestUploadedByManga)));
+  const chapterById = {};
+  for (const chunk of chunkArray(chapterIds, 100)) {
+    const p = new URLSearchParams();
+    chunk.forEach((id) => p.append('ids[]', id));
+    p.append('limit', '100');
+    const json = await mangadexGetJson(MANGADEX_API + '/chapter?' + p.toString());
+    for (const c of (json && json.data) || []) {
+      if (c && c.id) chapterById[c.id] = c;
+    }
+  }
+  const needFeed = [];
+  for (const dexId of unique) {
+    const uploadedId = latestUploadedByManga[dexId];
+    const ch = uploadedId ? chapterById[uploadedId] : null;
+    const a = ch && ch.attributes;
+    const lang = a && a.translatedLanguage;
+    if (ch && (lang === 'fr' || lang === 'en') && a.chapter != null && isFinite(parseFloat(a.chapter))) {
+      // Dernier téléversé toutes langues confondues et il est FR/EN :
+      // c'est aussi le plus récent en FR/EN.
+      latestByDexId[dexId] = {
+        chapter: parseFloat(a.chapter),
+        readableAtMs: Date.parse(a.readableAt || a.publishAt || '') || null,
+        chapterId: ch.id,
+        externalUrl: a.externalUrl || null,
+      };
+    } else {
+      needFeed.push(dexId);
+    }
+  }
+  // Repli ciblé : dernier chapitre FR/EN via le feed du manga, rythmé
+  // pour rester loin des limites MangaDex (pas de rafale).
+  for (const dexId of needFeed) {
+    const p = new URLSearchParams();
+    p.append('translatedLanguage[]', 'fr');
+    p.append('translatedLanguage[]', 'en');
+    p.append('order[readableAt]', 'desc');
+    p.append('limit', '1');
+    p.append('contentRating[]', 'safe');
+    p.append('contentRating[]', 'suggestive');
+    try {
+      const json = await mangadexGetJson(MANGADEX_API + '/manga/' + dexId + '/feed?' + p.toString());
+      const ch = json && Array.isArray(json.data) ? json.data[0] : null;
+      const a = ch && ch.attributes;
+      if (ch && a && a.chapter != null && isFinite(parseFloat(a.chapter))) {
+        latestByDexId[dexId] = {
+          chapter: parseFloat(a.chapter),
+          readableAtMs: Date.parse(a.readableAt || a.publishAt || '') || null,
+          chapterId: ch.id,
+          externalUrl: a.externalUrl || null,
+        };
+      }
+    } catch (e) {
+      console.log('[yumecal] MangaDex feed ' + dexId + ' : ' + e.message);
+      if (/429/.test(e.message)) break; // rate-limit : arrêt net, on réessaiera au prochain passage
+    }
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  return latestByDexId;
+}
+
 async function main() {
   const dryRun = ['1', 'oui', 'true', 'yes'].includes(String(process.env.DRY_RUN || '').toLowerCase().trim()) ||
     process.argv.includes('--dry-run');
@@ -362,6 +542,31 @@ async function main() {
   const snap = await db.collection('users').get();
   console.log('[yumecal] ' + snap.size + ' compte(s) à vérifier.');
 
+  // Nouveaux chapitres manga (v126) : derniers chapitres FR/EN des
+  // mangas suivis par les comptes éligibles, en requêtes groupées.
+  // Un échec MangaDex ne bloque jamais les notifications d'épisodes.
+  let mangaLatestByDexId = {};
+  try {
+    const dexIds = new Set();
+    for (const doc of snap.docs) {
+      const u = doc.data() || {};
+      const prefs = u.prefs || {};
+      if (prefs.notifs === 'off' || prefs.mangaNotifs === false) continue;
+      if (!Array.isArray(u.fcmTokens) || !u.fcmTokens.filter(Boolean).length) continue;
+      for (const entry of (Array.isArray(prefs.mangaFollowed) ? prefs.mangaFollowed : [])) {
+        const dexId = mangaDexIdOfEntry(entry);
+        if (dexId) dexIds.add(dexId);
+      }
+    }
+    if (dexIds.size) {
+      mangaLatestByDexId = await fetchMangaDexLatest(Array.from(dexIds));
+      console.log('[yumecal] MangaDex : ' + Object.keys(mangaLatestByDexId).length + '/' + dexIds.size + ' manga(s) avec un dernier chapitre FR/EN connu.');
+    }
+  } catch (e) {
+    console.log('[yumecal] MangaDex indisponible : ' + e.message + ' — chapitres manga ignorés ce passage.');
+    mangaLatestByDexId = {};
+  }
+
   let usersChecked = 0;
   let toSend = 0;
   let sent = 0;
@@ -372,12 +577,17 @@ async function main() {
     if (user.prefs && user.prefs.notifs === 'off') { skippedOff += 1; continue; }
     const tokens = Array.isArray(user.fcmTokens) ? user.fcmTokens.filter(Boolean) : [];
     const planned = decideNotificationsForUser(user, releases, nowMs);
-    if (!planned.length) continue;
+    const mangaDecision = decideMangaNotificationsForUser(user, mangaLatestByDexId, nowMs);
+    if (!planned.length && !mangaDecision.notifications.length && !mangaDecision.changed) continue;
     if (!tokens.length) {
-      console.log('[yumecal] ' + doc.id + ' : ' + planned.length + ' sortie(s) mais aucun token FCM.');
+      // Sans token, on n'initialise pas non plus l'état manga : le
+      // premier passage avec token initialisera sans avalanche.
+      if (planned.length || mangaDecision.notifications.length) {
+        console.log('[yumecal] ' + doc.id + ' : ' + (planned.length + mangaDecision.notifications.length) + ' alerte(s) mais aucun token FCM.');
+      }
       continue;
     }
-    toSend += planned.length;
+    toSend += planned.length + mangaDecision.notifications.length;
     const platform = platformForUser(user);
     for (const n of planned) {
       const data = buildMessageData(n, platform);
@@ -398,6 +608,36 @@ async function main() {
       await doc.ref.set(updates, { merge: true });
       user.lastNotified = updates.lastNotified;
       if (updates.fcmTokens) user.fcmTokens = updates.fcmTokens;
+    }
+    // Notifications nouveaux chapitres manga + état anti-doublon.
+    if (mangaDecision.notifications.length || mangaDecision.changed) {
+      let mangaStateOk = true;
+      const invalidMangaTokens = [];
+      for (const n of mangaDecision.notifications) {
+        const data = buildMangaMessageData(n);
+        if (dryRun) {
+          console.log('[yumecal] [DRY RUN] ' + doc.id + ' → « ' + data.title + ' » : ' + data.body + ' → ' + data.url);
+          continue;
+        }
+        try {
+          const res = await admin.messaging().sendEachForMulticast({ tokens, data });
+          res.responses.forEach((r, i) => {
+            if (!r.success && r.error && ['messaging/registration-token-not-registered', 'messaging/invalid-registration-token'].includes(r.error.code)) invalidMangaTokens.push(tokens[i]);
+          });
+          console.log('[yumecal] ' + doc.id + ' → « ' + data.title + ' » : ' + data.body + ' (' + res.successCount + '/' + tokens.length + ' token(s) OK)');
+          if (res.successCount > 0) sent += 1;
+        } catch (e) {
+          // Échec d'envoi : on n'avance pas l'état, on réessaiera au
+          // prochain passage plutôt que de perdre l'alerte.
+          mangaStateOk = false;
+          console.log('[yumecal] ' + doc.id + ' → échec envoi chapitre manga : ' + e.message);
+        }
+      }
+      if (!dryRun && mangaStateOk) {
+        const updates = { prefs: { mangaNotified: mangaDecision.notified } };
+        if (invalidMangaTokens.length) updates.fcmTokens = tokens.filter((t) => !invalidMangaTokens.includes(t));
+        await doc.ref.set(updates, { merge: true });
+      }
     }
   }
   console.log('[yumecal] Terminé : ' + usersChecked + ' compte(s), ' + toSend + ' notification(s) prévue(s), ' + sent + ' envoyée(s)' + (dryRun ? ' (DRY RUN, rien envoyé)' : '') + ', ' + skippedOff + ' compte(s) avec les notifications coupées.');
@@ -497,6 +737,41 @@ function selfTest() {
   check('ancien réglage unique accepté', platformForUser({ prefs: { platform: 'prime' } }) === 'prime');
   check('aucun réglage → Crunchyroll', platformForUser({ prefs: {} }) === 'crunchyroll');
   check('plateforme inconnue ignorée', platformForUser({ prefs: { platforms: ['inconnue', 'netflix'] } }) === 'netflix');
+  console.log('[self-test] Nouveaux chapitres manga (v126) :');
+  const mangaNow = 1700000000 * 1000;
+  const mangaUser = (over) => Object.assign({
+    prefs: Object.assign({
+      mangaFollowed: [{ id: 'anilist-1', anilistId: 1, mangadexId: 'dex-1', title: 'One Piece', progress: 100 }],
+      mangaNotified: { 'dex-1': 100 },
+    }, over || {}),
+  });
+  const latestRecent = { 'dex-1': { chapter: 101, readableAtMs: mangaNow - 3600000, chapterId: 'ch-101', externalUrl: null } };
+  const decNew = decideMangaNotificationsForUser(mangaUser(), latestRecent, mangaNow);
+  check('manga : nouveau chapitre récent → notifié', decNew.notifications.length === 1 && decNew.notifications[0].chapter === 101);
+  check('manga : état avancé après notification', decNew.notified['dex-1'] === 101 && decNew.changed);
+  const decDup = decideMangaNotificationsForUser(mangaUser({ mangaNotified: { 'dex-1': 101 } }), latestRecent, mangaNow);
+  check('manga : déjà notifié → pas renvoyé', decDup.notifications.length === 0);
+  const decRead = decideMangaNotificationsForUser(
+    mangaUser({ mangaFollowed: [{ id: 'anilist-1', mangadexId: 'dex-1', title: 'One Piece', progress: 105 }] }),
+    latestRecent, mangaNow);
+  check('manga : chapitre déjà lu (≤ progression) → pas notifié', decRead.notifications.length === 0);
+  const decFirst = decideMangaNotificationsForUser(mangaUser({ mangaNotified: {} }), latestRecent, mangaNow);
+  check('manga : premier passage → initialisé sans notifier', decFirst.notifications.length === 0 && decFirst.notified['dex-1'] === 101 && decFirst.changed);
+  const decOld = decideMangaNotificationsForUser(mangaUser(),
+    { 'dex-1': { chapter: 101, readableAtMs: mangaNow - 72 * 3600000, chapterId: 'ch-101' } }, mangaNow);
+  check('manga : chapitre de plus de 48 h → pas notifié, état avancé', decOld.notifications.length === 0 && decOld.notified['dex-1'] === 101);
+  check('manga : notifications coupées → rien', decideMangaNotificationsForUser(mangaUser({ notifs: 'off' }), latestRecent, mangaNow).notifications.length === 0);
+  check('manga : interrupteur manga coupé → rien', decideMangaNotificationsForUser(mangaUser({ mangaNotifs: false }), latestRecent, mangaNow).notifications.length === 0);
+  const decManual = decideMangaNotificationsForUser(
+    mangaUser({ mangaFollowed: [{ id: 'dex-9', title: 'Frieren', progress: 10 }], mangaNotified: { 'dex-9': 10 } }),
+    { 'dex-9': { chapter: 11, readableAtMs: mangaNow - 60000, chapterId: 'ch-11' } }, mangaNow);
+  check('manga : suivi manuel (id MangaDex) → notifié', decManual.notifications.length === 1);
+  const decPrune = decideMangaNotificationsForUser(mangaUser({ mangaNotified: { 'dex-1': 100, 'dex-parti': 42 } }), latestRecent, mangaNow);
+  check('manga : état nettoyé des mangas plus suivis', !('dex-parti' in decPrune.notified));
+  const decNoInfo = decideMangaNotificationsForUser(mangaUser(), {}, mangaNow);
+  check('manga : pas d info fraîche → état gardé, rien envoyé', decNoInfo.notifications.length === 0 && decNoInfo.notified['dex-1'] === 100 && !decNoInfo.changed);
+  const mangaMsg = buildMangaMessageData({ mangadexId: 'dex-1', title: 'One Piece', chapter: 101, chapterId: 'ch-101', externalUrl: null });
+  check('manga : message titre + chapitre + lien MangaDex', mangaMsg.title === 'One Piece' && mangaMsg.body === 'Ch. 101 vient de sortir !' && mangaMsg.url === 'https://mangadex.org/chapter/ch-101');
   console.log('[self-test] ' + pass + ' OK, ' + fail + ' échec(s).');
   return fail === 0;
 }
@@ -512,4 +787,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { slugify, parisParts, parisTimeToEpoch, todayInParis, findReleaseForFollow, decideNotificationsForUser, buildMessageData, pruneLastNotified, platformUrlFor, platformName, platformForUser, frenchTitleFor, selfTest };
+module.exports = { slugify, parisParts, parisTimeToEpoch, todayInParis, findReleaseForFollow, decideNotificationsForUser, buildMessageData, pruneLastNotified, platformUrlFor, platformName, platformForUser, frenchTitleFor, mangaDexIdOfEntry, decideMangaNotificationsForUser, buildMangaMessageData, selfTest };
