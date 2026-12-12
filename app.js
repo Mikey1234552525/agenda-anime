@@ -49,12 +49,12 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v124 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v124 — synchro des mangas depuis AniList : progression lue, badge nouveau chapitre.<br>v123 — génériques intégrés : les openings et endings se lisent directement dans la fiche.<br>v122 — correctifs d'affichage : cartes manga, stats AniList, numéros des génériques et recherche manga.<br>v121 — où regarder en streaming, génériques, reconnaissance d'anime par capture, mangas suivis, actus et stats AniList.<br>v120 — langue affichée sur les cartes de l'agenda (VOSTFR, VF ou Multi).<br>v119 — À propos allégé.<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v125 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v125 — navigation dans la barre du haut sur ordinateur, page gardée au rafraîchissement, images des actus ANN, thèmes blanc et noir lisibles, boutons des génériques en bas et synchro manga plus robuste.<br>v124 — synchro des mangas depuis AniList : progression lue, badge nouveau chapitre.<br>v123 — génériques intégrés : les openings et endings se lisent directement dans la fiche.<br>v122 — correctifs d'affichage : cartes manga, stats AniList, numéros des génériques et recherche manga.<br>v121 — où regarder en streaming, génériques, reconnaissance d'anime par capture, mangas suivis, actus et stats AniList.<br>v120 — langue affichée sur les cartes de l'agenda (VOSTFR, VF ou Multi).<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
     colorOrange: "Orange", colorRed: "Rouge", colorWhite: "Blanc", colorBlack: "Noir",
-    remind15H3: "⏰ Rappel 15 min avant", remind15P: "Une notification en plus, environ 15 min avant la sortie d'un épisode suivi.", muteAnime: "Couper les notifications pour cet anime", unmuteAnime: "Réactiver les notifications pour cet anime", muteAllOff: "🔕 Tout couper", muteAllOn: "🔔 Tout activer", markSeen: "Marquer cet épisode comme vu", markUnseen: "Retirer la marque « vu » de cet épisode", seenBtn: "✓ Vu", seenUntilEp: "Vu jusqu'à l'ép.", progressH: "📺 Ma progression", seasonLabel: "Saison", seenCount: "vus", seasonSeen: "vue", seasonAll: "✓ Toute la saison", seasonClear: "Tout retirer", bottomNavAria: "Navigation principale", navHomeAria: "Agenda", navSuivisAria: "Mes suivis", navCollectionAria: "Ma collection", collectionH2: "📚 Ma collection", collectionSearchPh: "Rechercher un anime à ajouter…", collectionSearchHint: "Tape au moins 2 lettres pour chercher un anime (AniList).", collectionSearching: "Recherche en cours…", collectionNoResult: "Aucun anime trouvé pour cette recherche.", collectionSearchError: "La recherche n'a pas abouti, réessaie.", collectionAlready: "Déjà dans ta collection.", collectionAdded: "ajouté à ta collection", collectionRemoved: "retiré de ta collection", collectionEmpty: "Aucun anime dans ta collection pour l'instant. Marque des épisodes comme vus dans une fiche, ou ajoute un anime avec la recherche ci-dessus.", collectionStatsAnime: "anime", collectionStatsEps: "épisodes vus", collectionStatsSeasons: "saisons terminées", collectionSeason: "saison", collectionSeasons: "saisons", collectionEpisode: "épisode", collectionEpisodes: "épisodes", collectionWatched: "vus", collectionWatchedOne: "vu", collectionRemove: "✕ Retirer", statsH2: "📊 Mes stats", navStatsAria: "Mes stats", statsByGenre: "Par genre", statsByDemo: "Par public", statsOther: "Autres", statsUnclassified: "Non classé", statsDemoOther: "Autre", statsLoading: "Récupération des genres…", statsEmpty: "Aucun anime dans ta collection pour l'instant. Ajoute des anime depuis « Ma collection » pour voir tes stats.",
+    remind15H3: "⏰ Rappel 15 min avant", remind15P: "Une notification en plus, environ 15 min avant la sortie d'un épisode suivi.", muteAnime: "Couper les notifications pour cet anime", unmuteAnime: "Réactiver les notifications pour cet anime", muteAllOff: "🔕 Tout couper", muteAllOn: "🔔 Tout activer", markSeen: "Marquer cet épisode comme vu", markUnseen: "Retirer la marque « vu » de cet épisode", seenBtn: "✓ Vu", seenUntilEp: "Vu jusqu'à l'ép.", progressH: "📺 Ma progression", seasonLabel: "Saison", seenCount: "vus", seasonSeen: "vue", seasonAll: "✓ Toute la saison", seasonClear: "Tout retirer", bottomNavAria: "Navigation principale", navAgendaLabel: "Agenda", navSuivisLabel: "Suivis", navCollectionLabel: "Collection", navMangaLabel: "Mangas", navStatsLabel: "Stats", navHomeAria: "Agenda", navSuivisAria: "Mes suivis", navCollectionAria: "Ma collection", collectionH2: "📚 Ma collection", collectionSearchPh: "Rechercher un anime à ajouter…", collectionSearchHint: "Tape au moins 2 lettres pour chercher un anime (AniList).", collectionSearching: "Recherche en cours…", collectionNoResult: "Aucun anime trouvé pour cette recherche.", collectionSearchError: "La recherche n'a pas abouti, réessaie.", collectionAlready: "Déjà dans ta collection.", collectionAdded: "ajouté à ta collection", collectionRemoved: "retiré de ta collection", collectionEmpty: "Aucun anime dans ta collection pour l'instant. Marque des épisodes comme vus dans une fiche, ou ajoute un anime avec la recherche ci-dessus.", collectionStatsAnime: "anime", collectionStatsEps: "épisodes vus", collectionStatsSeasons: "saisons terminées", collectionSeason: "saison", collectionSeasons: "saisons", collectionEpisode: "épisode", collectionEpisodes: "épisodes", collectionWatched: "vus", collectionWatchedOne: "vu", collectionRemove: "✕ Retirer", statsH2: "📊 Mes stats", navStatsAria: "Mes stats", statsByGenre: "Par genre", statsByDemo: "Par public", statsOther: "Autres", statsUnclassified: "Non classé", statsDemoOther: "Autre", statsLoading: "Récupération des genres…", statsEmpty: "Aucun anime dans ta collection pour l'instant. Ajoute des anime depuis « Ma collection » pour voir tes stats.",
     anilistImportBtn: "📥 Importer depuis AniList", anilistImportAgain: "🔄 Resynchroniser AniList", anilistImportUserPh: "Ton pseudo AniList", anilistImportGo: "Importer", anilistImportEditUser: "✎ Pseudo", anilistImporting: "Import en cours…", anilistImportDone: "Import terminé", anilistImportNew: "nouveaux", anilistImportUpdated: "mis à jour", anilistImportSkipped: "ignorés", anilistImportNotFound: "Pseudo introuvable ou liste privée — vérifie ton pseudo AniList (la liste doit être publique).", anilistImportError: "L'import n'a pas abouti, réessaie.", anilistImportEmpty: "Aucun anime à importer (liste vide, ou que des manga / webtoons / films).",
     topBtnAria: "Remonter en haut",
     todayWord: "Aujourd'hui", untitled: "Sans titre", timeNotGiven: "Heure non indiquée", scoreDash: "Score : —",
@@ -113,8 +113,8 @@ const STRINGS = {
     countdownIn: "⏳ Dans {dur}", countdownAired: "✅ Sorti", followAria: "Suivre ou ne plus suivre",
     streamingH: "▶️ Où regarder", streamingOn: "En streaming", streamingNone: "Aucune plateforme d'abonnement trouvée en France pour cet anime.",
     themesH: "🎵 Génériques", themesLoading: "Génériques en cours de chargement…", themesWatch: "▶ Voir", themesListen: "♪ Écouter", themesPlayError: "Lecture impossible ici.", themesOpenExternal: "Ouvrir sur AnimeThemes ↗",
-    menuIdentify: "🔍 Reconnaître un anime", identifyH2: "🔍 Reconnaître un anime", identifyP: "Choisis une capture d'écran d'un anime : on retrouve l'anime, l'épisode et le moment exact. Ta capture est envoyée à trace.moe pour l'analyse, elle n'est pas conservée.", identifyBtn: "🔍 Identifier", identifySearching: "Recherche en cours…", identifyPick: "Choisis d'abord une image.", identifyNoResult: "Aucun anime reconnu sur cette image. Essaie une autre capture, plus nette.", identifyQuota: "Quota trace.moe du jour épuisé (100 recherches par jour) ou recherche déjà en cours. Réessaie plus tard.", identifyTooBig: "Image trop lourde (25 Mo max).", identifyError: "La recherche n'a pas abouti, réessaie.", identifyUncertain: "Résultat incertain", identifyEpisode: "Épisode", identifyEpisodeUnknown: "Épisode inconnu", identifySimilarity: "Similarité",
-    navMangaAria: "Mes mangas", mangaH2: "📖 Mes mangas", mangaSearchPh: "Rechercher un manga…", mangaSearchHint: "Tape au moins 2 lettres pour chercher un manga (MangaDex).", mangaSearching: "Recherche en cours…", mangaNoResult: "Aucun manga trouvé pour cette recherche.", mangaSearchError: "La recherche n'a pas abouti, réessaie.", mangaEmpty: "Tu ne suis encore aucun manga. Cherche un titre ci-dessus et tape sur « Suivre ».", mangaFollow: "Suivre", mangaAdded: "ajouté à tes mangas suivis", mangaRemoved: "retiré de tes mangas suivis", mangaLatest: "Dernier chapitre", mangaNoChapter: "Aucun chapitre en français ou en anglais sur MangaDex pour le moment.", mangaChaptersLoading: "Chapitres en cours de récupération…", mangaCredit: "Données : MangaDex", mangaRead: "Lire ↗", mangaStatusOngoing: "En cours", mangaStatusCompleted: "Terminé", mangaStatusHiatus: "En pause", mangaStatusCancelled: "Annulé", mangaSyncBtn: "📥 Synchroniser depuis AniList", mangaSyncAgain: "🔄 Resynchroniser AniList", mangaSyncing: "Synchronisation AniList…", mangaSyncDone: "Synchro terminée", mangaSyncMatched: "appariés MangaDex", mangaSyncUnmatched: "non trouvés sur MangaDex", mangaSyncEmpty: "Aucun manga en cours ou en pause sur AniList.", mangaSyncNote: "Synchro AniList → YumeCal uniquement (lecture seule).", mangaReadUpTo: "Lu jusqu'au ch. {n}", mangaNotStarted: "Pas encore commencé", mangaNotOnDex: "Pas trouvé sur MangaDex", mangaNewChapter: "🆕 Nouveau chapitre",
+    menuIdentify: "🔍 Reconnaître un anime", identifyH2: "🔍 Reconnaître un anime", identifyP: "Choisis une capture d'écran d'un anime : on retrouve l'anime, l'épisode et le moment exact. Ta capture est envoyée à trace.moe pour l'analyse, elle n'est pas conservée.", identifyChoose: "Choisir une capture", identifyNoFile: "Aucun fichier choisi", identifyBtn: "🔍 Identifier", identifySearching: "Recherche en cours…", identifyPick: "Choisis d'abord une image.", identifyNoResult: "Aucun anime reconnu sur cette image. Essaie une autre capture, plus nette.", identifyQuota: "Quota trace.moe du jour épuisé (100 recherches par jour) ou recherche déjà en cours. Réessaie plus tard.", identifyTooBig: "Image trop lourde (25 Mo max).", identifyError: "La recherche n'a pas abouti, réessaie.", identifyUncertain: "Résultat incertain", identifyEpisode: "Épisode", identifyEpisodeUnknown: "Épisode inconnu", identifySimilarity: "Similarité",
+    navMangaAria: "Mes mangas", mangaH2: "📖 Mes mangas", mangaSearchPh: "Rechercher un manga…", mangaSearchHint: "Tape au moins 2 lettres pour chercher un manga (MangaDex).", mangaSearching: "Recherche en cours…", mangaNoResult: "Aucun manga trouvé pour cette recherche.", mangaSearchError: "La recherche n'a pas abouti, réessaie.", mangaEmpty: "Tu ne suis encore aucun manga. Cherche un titre ci-dessus et tape sur « Suivre ».", mangaFollow: "Suivre", mangaAdded: "ajouté à tes mangas suivis", mangaRemoved: "retiré de tes mangas suivis", mangaLatest: "Dernier chapitre", mangaNoChapter: "Aucun chapitre en français ou en anglais sur MangaDex pour le moment.", mangaChaptersLoading: "Chapitres en cours de récupération…", mangaCredit: "Données : MangaDex", mangaRead: "Lire ↗", mangaStatusOngoing: "En cours", mangaStatusCompleted: "Terminé", mangaStatusHiatus: "En pause", mangaStatusCancelled: "Annulé", mangaSyncBtn: "📥 Synchroniser depuis AniList", mangaSyncAgain: "🔄 Resynchroniser AniList", mangaSyncing: "Synchronisation AniList…", mangaSyncDone: "Synchro terminée", mangaSyncMatched: "appariés MangaDex", mangaSyncUnmatched: "non trouvés sur MangaDex", mangaSyncEmpty: "Aucun manga en cours ou en pause sur AniList.", mangaSyncFailed: "recherches MangaDex échouées, à réessayer", mangaMatchFailed: "Recherche MangaDex échouée, resynchronise pour réessayer", mangaReadUpTo: "Lu jusqu'au ch. {n}", mangaNotStarted: "Pas encore commencé", mangaNotOnDex: "Pas trouvé sur MangaDex", mangaNewChapter: "🆕 Nouveau chapitre",
     menuNews: "📰 Actus anime", newsH2: "📰 Actus anime", newsLoading: "Actus en cours de chargement…", newsError: "Actus indisponibles pour le moment.", newsFresh: "Actus du {date}", newsCached: "Dernière mise à jour : {date}",
     statsAnilistH: "Tes stats AniList", statsAnilistLoading: "Récupération de tes stats AniList…", statsAnilistUnavailable: "Stats AniList indisponibles pour le moment.", statsAnilistNeedUser: "Ajoute ton pseudo AniList dans « Ma collection » pour voir tes stats AniList.", statsAnilistAnime: "anime au total", statsAnilistEps: "épisodes vus", statsAnilistDays: "jours passés à regarder", statsAnilistMean: "note moyenne", statsStatusWatching: "En cours", statsStatusCompleted: "Terminés", statsStatusPlanning: "À voir", statsStatusPaused: "En pause", statsStatusDropped: "Abandonnés", statsStatusRepeating: "En re-visionnage",
   },
@@ -142,12 +142,12 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v124 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v124 — manga sync from AniList: reading progress, new chapter badge.<br>v123 — embedded themes: openings and endings play right in the detail sheet.<br>v122 — display fixes: manga cards, AniList stats, theme numbers and manga search.<br>v121 — where to watch, themes, screenshot recognition, followed manga, news and AniList stats.<br>v120 — language shown on schedule cards (VOSTFR, VF or Multi).<br>v119 — About page slimmed down.<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v125 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v125 — top navigation on desktop, current page kept on refresh, ANN news images, readable white and black themes, theme buttons at the bottom and a more robust manga sync.<br>v124 — manga sync from AniList: reading progress, new chapter badge.<br>v123 — embedded themes: openings and endings play right in the detail sheet.<br>v122 — display fixes: manga cards, AniList stats, theme numbers and manga search.<br>v121 — where to watch, themes, screenshot recognition, followed manga, news and AniList stats.<br>v120 — language shown on schedule cards (VOSTFR, VF or Multi).<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
     colorOrange: "Orange", colorRed: "Red", colorWhite: "White", colorBlack: "Black",
-    remind15H3: "⏰ Reminder 15 min before", remind15P: "One extra notification, about 15 min before a followed episode airs.", muteAnime: "Mute notifications for this anime", unmuteAnime: "Unmute notifications for this anime", muteAllOff: "🔕 Mute all", muteAllOn: "🔔 Unmute all", markSeen: "Mark this episode as seen", markUnseen: "Unmark this episode as seen", seenBtn: "✓ Seen", seenUntilEp: "Seen up to ep.", progressH: "📺 My progress", seasonLabel: "Season", seenCount: "seen", seasonSeen: "seen", seasonAll: "✓ Whole season", seasonClear: "Clear all", bottomNavAria: "Main navigation", navHomeAria: "Schedule", navSuivisAria: "My follows", navCollectionAria: "My collection", collectionH2: "📚 My collection", collectionSearchPh: "Search for an anime to add…", collectionSearchHint: "Type at least 2 letters to search for an anime (AniList).", collectionSearching: "Searching…", collectionNoResult: "No anime found for this search.", collectionSearchError: "Search failed, please retry.", collectionAlready: "Already in your collection.", collectionAdded: "added to your collection", collectionRemoved: "removed from your collection", collectionEmpty: "No anime in your collection yet. Mark episodes as seen in a detail sheet, or add an anime with the search above.", collectionStatsAnime: "anime", collectionStatsEps: "episodes seen", collectionStatsSeasons: "seasons finished", collectionSeason: "season", collectionSeasons: "seasons", collectionEpisode: "episode", collectionEpisodes: "episodes", collectionWatched: "seen", collectionWatchedOne: "seen", collectionRemove: "✕ Remove", statsH2: "📊 My stats", navStatsAria: "My stats", statsByGenre: "By genre", statsByDemo: "By audience", statsOther: "Other", statsUnclassified: "Unclassified", statsDemoOther: "Other", statsLoading: "Fetching genres…", statsEmpty: "No anime in your collection yet. Add some from “My collection” to see your stats.",
+    remind15H3: "⏰ Reminder 15 min before", remind15P: "One extra notification, about 15 min before a followed episode airs.", muteAnime: "Mute notifications for this anime", unmuteAnime: "Unmute notifications for this anime", muteAllOff: "🔕 Mute all", muteAllOn: "🔔 Unmute all", markSeen: "Mark this episode as seen", markUnseen: "Unmark this episode as seen", seenBtn: "✓ Seen", seenUntilEp: "Seen up to ep.", progressH: "📺 My progress", seasonLabel: "Season", seenCount: "seen", seasonSeen: "seen", seasonAll: "✓ Whole season", seasonClear: "Clear all", bottomNavAria: "Main navigation", navAgendaLabel: "Schedule", navSuivisLabel: "Follows", navCollectionLabel: "Collection", navMangaLabel: "Manga", navStatsLabel: "Stats", navHomeAria: "Schedule", navSuivisAria: "My follows", navCollectionAria: "My collection", collectionH2: "📚 My collection", collectionSearchPh: "Search for an anime to add…", collectionSearchHint: "Type at least 2 letters to search for an anime (AniList).", collectionSearching: "Searching…", collectionNoResult: "No anime found for this search.", collectionSearchError: "Search failed, please retry.", collectionAlready: "Already in your collection.", collectionAdded: "added to your collection", collectionRemoved: "removed from your collection", collectionEmpty: "No anime in your collection yet. Mark episodes as seen in a detail sheet, or add an anime with the search above.", collectionStatsAnime: "anime", collectionStatsEps: "episodes seen", collectionStatsSeasons: "seasons finished", collectionSeason: "season", collectionSeasons: "seasons", collectionEpisode: "episode", collectionEpisodes: "episodes", collectionWatched: "seen", collectionWatchedOne: "seen", collectionRemove: "✕ Remove", statsH2: "📊 My stats", navStatsAria: "My stats", statsByGenre: "By genre", statsByDemo: "By audience", statsOther: "Other", statsUnclassified: "Unclassified", statsDemoOther: "Other", statsLoading: "Fetching genres…", statsEmpty: "No anime in your collection yet. Add some from “My collection” to see your stats.",
     anilistImportBtn: "📥 Import from AniList", anilistImportAgain: "🔄 Sync AniList again", anilistImportUserPh: "Your AniList username", anilistImportGo: "Import", anilistImportEditUser: "✎ Username", anilistImporting: "Importing…", anilistImportDone: "Import done", anilistImportNew: "new", anilistImportUpdated: "updated", anilistImportSkipped: "skipped", anilistImportNotFound: "Username not found or list is private — check your AniList username (the list must be public).", anilistImportError: "Import failed, please retry.", anilistImportEmpty: "No anime to import (empty list, or only manga / webtoons / movies).",
     topBtnAria: "Back to top",
     todayWord: "Today", untitled: "Untitled", timeNotGiven: "Time not given", scoreDash: "Score: —",
@@ -206,8 +206,8 @@ const STRINGS = {
     countdownIn: "⏳ In {dur}", countdownAired: "✅ Aired", followAria: "Follow or unfollow",
     streamingH: "▶️ Where to watch", streamingOn: "Streaming on", streamingNone: "No subscription streaming found in France for this anime.",
     themesH: "🎵 Themes", themesLoading: "Loading themes…", themesWatch: "▶ Watch", themesListen: "♪ Listen", themesPlayError: "Playback failed here.", themesOpenExternal: "Open on AnimeThemes ↗",
-    menuIdentify: "🔍 Identify an anime", identifyH2: "🔍 Identify an anime", identifyP: "Pick a screenshot of an anime: we find the anime, the episode and the exact moment. Your screenshot is sent to trace.moe for analysis and is not kept.", identifyBtn: "🔍 Identify", identifySearching: "Searching…", identifyPick: "Pick an image first.", identifyNoResult: "No anime recognized in this image. Try another, clearer screenshot.", identifyQuota: "Today's trace.moe quota is used up (100 searches a day) or a search is already running. Try again later.", identifyTooBig: "Image too large (25 MB max).", identifyError: "Search failed, please retry.", identifyUncertain: "Uncertain result", identifyEpisode: "Episode", identifyEpisodeUnknown: "Unknown episode", identifySimilarity: "Similarity",
-    navMangaAria: "My manga", mangaH2: "📖 My manga", mangaSearchPh: "Search for a manga…", mangaSearchHint: "Type at least 2 letters to search for a manga (MangaDex).", mangaSearching: "Searching…", mangaNoResult: "No manga found for this search.", mangaSearchError: "Search failed, please retry.", mangaEmpty: "You don't follow any manga yet. Search for a title above and tap “Follow”.", mangaFollow: "Follow", mangaAdded: "added to your followed manga", mangaRemoved: "removed from your followed manga", mangaLatest: "Latest chapter", mangaNoChapter: "No French or English chapter on MangaDex for now.", mangaChaptersLoading: "Fetching chapters…", mangaCredit: "Data: MangaDex", mangaRead: "Read ↗", mangaStatusOngoing: "Ongoing", mangaStatusCompleted: "Completed", mangaStatusHiatus: "On hiatus", mangaStatusCancelled: "Cancelled", mangaSyncBtn: "📥 Sync from AniList", mangaSyncAgain: "🔄 Sync AniList again", mangaSyncing: "Syncing AniList…", mangaSyncDone: "Sync done", mangaSyncMatched: "matched on MangaDex", mangaSyncUnmatched: "not found on MangaDex", mangaSyncEmpty: "No manga in progress or paused on AniList.", mangaSyncNote: "AniList → YumeCal sync only (read-only).", mangaReadUpTo: "Read up to ch. {n}", mangaNotStarted: "Not started yet", mangaNotOnDex: "Not found on MangaDex", mangaNewChapter: "🆕 New chapter",
+    menuIdentify: "🔍 Identify an anime", identifyH2: "🔍 Identify an anime", identifyP: "Pick a screenshot of an anime: we find the anime, the episode and the exact moment. Your screenshot is sent to trace.moe for analysis and is not kept.", identifyChoose: "Choose a screenshot", identifyNoFile: "No file chosen", identifyBtn: "🔍 Identify", identifySearching: "Searching…", identifyPick: "Pick an image first.", identifyNoResult: "No anime recognized in this image. Try another, clearer screenshot.", identifyQuota: "Today's trace.moe quota is used up (100 searches a day) or a search is already running. Try again later.", identifyTooBig: "Image too large (25 MB max).", identifyError: "Search failed, please retry.", identifyUncertain: "Uncertain result", identifyEpisode: "Episode", identifyEpisodeUnknown: "Unknown episode", identifySimilarity: "Similarity",
+    navMangaAria: "My manga", mangaH2: "📖 My manga", mangaSearchPh: "Search for a manga…", mangaSearchHint: "Type at least 2 letters to search for a manga (MangaDex).", mangaSearching: "Searching…", mangaNoResult: "No manga found for this search.", mangaSearchError: "Search failed, please retry.", mangaEmpty: "You don't follow any manga yet. Search for a title above and tap “Follow”.", mangaFollow: "Follow", mangaAdded: "added to your followed manga", mangaRemoved: "removed from your followed manga", mangaLatest: "Latest chapter", mangaNoChapter: "No French or English chapter on MangaDex for now.", mangaChaptersLoading: "Fetching chapters…", mangaCredit: "Data: MangaDex", mangaRead: "Read ↗", mangaStatusOngoing: "Ongoing", mangaStatusCompleted: "Completed", mangaStatusHiatus: "On hiatus", mangaStatusCancelled: "Cancelled", mangaSyncBtn: "📥 Sync from AniList", mangaSyncAgain: "🔄 Sync AniList again", mangaSyncing: "Syncing AniList…", mangaSyncDone: "Sync done", mangaSyncMatched: "matched on MangaDex", mangaSyncUnmatched: "not found on MangaDex", mangaSyncEmpty: "No manga in progress or paused on AniList.", mangaSyncFailed: "MangaDex searches failed, please retry", mangaMatchFailed: "MangaDex search failed, sync again to retry", mangaReadUpTo: "Read up to ch. {n}", mangaNotStarted: "Not started yet", mangaNotOnDex: "Not found on MangaDex", mangaNewChapter: "🆕 New chapter",
     menuNews: "📰 Anime news", newsH2: "📰 Anime news", newsLoading: "Loading news…", newsError: "News unavailable for now.", newsFresh: "News from {date}", newsCached: "Last updated: {date}",
     statsAnilistH: "Your AniList stats", statsAnilistLoading: "Fetching your AniList stats…", statsAnilistUnavailable: "AniList stats unavailable for now.", statsAnilistNeedUser: "Add your AniList username in “My collection” to see your AniList stats.", statsAnilistAnime: "anime in total", statsAnilistEps: "episodes watched", statsAnilistDays: "days spent watching", statsAnilistMean: "mean score", statsStatusWatching: "Watching", statsStatusCompleted: "Completed", statsStatusPlanning: "Planning", statsStatusPaused: "Paused", statsStatusDropped: "Dropped", statsStatusRepeating: "Rewatching",
   },
@@ -365,6 +365,7 @@ const newsView = document.getElementById('newsView');
 const newsContentEl = document.getElementById('newsContent');
 const identifyView = document.getElementById('identifyView');
 const identifyInput = document.getElementById('identifyInput');
+const identifyFileNameEl = document.getElementById('identifyFileName');
 const identifyPreviewEl = document.getElementById('identifyPreview');
 const identifyGoBtn = document.getElementById('identifyGo');
 const identifyStatusEl = document.getElementById('identifyStatus');
@@ -373,9 +374,43 @@ const topBtn = document.getElementById('topBtn');
 
 let currentView = 'agenda'; // 'agenda' | 'today' | 'suivis' | 'collection' | 'stats' | 'settings' | 'profil' | 'custom' | 'about' | 'manga' | 'news' | 'identify'
 
+// --- Page gardée au rafraîchissement (v125) ---
+// Vue courante + jour agenda consulté, mémorisés localement. Le jour
+// n'est restauré que le même jour calendaire : le lendemain, l'agenda
+// repart sur le jour actuel (mais la vue, elle, est gardée).
+const NAV_STATE_KEY = 'agenda-anime-nav-state';
+const NAV_VIEWS = ['agenda', 'today', 'suivis', 'collection', 'stats', 'settings', 'profil', 'custom', 'about', 'manga', 'news', 'identify'];
+function localDateStamp(date) {
+  const d = date || new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function parseNavState(raw, todayStamp, todayDayKey) {
+  let obj = null;
+  try { obj = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch { obj = null; }
+  const view = (obj && NAV_VIEWS.includes(obj.view)) ? obj.view : 'agenda';
+  const dayValid = obj && DAYS.some((d) => d.key === obj.day);
+  const day = (dayValid && obj.date === todayStamp) ? obj.day : todayDayKey;
+  return { view, day };
+}
+function readNavState() {
+  let raw = null;
+  try { raw = localStorage.getItem(NAV_STATE_KEY); } catch { raw = null; }
+  return parseNavState(raw, localDateStamp(), DAYS[JS_DAY_TO_INDEX[new Date().getDay()]].key);
+}
+function saveNavState() {
+  try {
+    localStorage.setItem(NAV_STATE_KEY, JSON.stringify({
+      view: currentView,
+      day: (typeof currentDay !== 'undefined' ? currentDay : DAYS[JS_DAY_TO_INDEX[new Date().getDay()]].key),
+      date: localDateStamp(),
+    }));
+  } catch { /* stockage indisponible */ }
+}
+
 // --- Vues Agenda / Sort aujourd'hui / Suivis ---
-function showView(view) {
-  currentView = view;
+function showView(view, opts) {
+  currentView = NAV_VIEWS.includes(view) ? view : 'agenda';
+  view = currentView;
   closeProfileMenu();
   agendaView.hidden = view !== 'agenda';
   todayView.hidden = view !== 'today';
@@ -401,6 +436,12 @@ function showView(view) {
   if (navCollection) navCollection.classList.toggle('active', view === 'collection');
   if (navStats) navStats.classList.toggle('active', view === 'stats');
   if (navManga) navManga.classList.toggle('active', view === 'manga');
+  document.querySelectorAll('[data-desktop-view]').forEach((b) => {
+    const active = b.dataset.desktopView === view;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-pressed', String(active));
+  });
+  saveNavState();
   if (view === 'today') renderToday();
   if (view === 'collection') renderCollection();
   if (view === 'stats') renderStats();
@@ -409,7 +450,7 @@ function showView(view) {
   if (view === 'suivis') renderFollowedSection();
   if (view === 'settings') renderSettings();
   if (view === 'profil') renderProfile();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (!(opts && opts.restore)) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // --- Compte à rebours ---
@@ -778,6 +819,22 @@ function finalizeAnilistSeasons(acc, slug) {
   if (seasons.length < 2) return { seasons: null, total: seasons[0].eps };
   return { seasons, total: seasons.reduce((a, x) => a + x.eps, 0) };
 }
+// Choix du découpage de saisons (v125) : un découpage détaillé connu
+// (entrée de collection, ex. AniList 28 + 10) passe avant la saison
+// cumulative unique de TMDB (38 d'un bloc), qui masquait les marques de
+// la saison 2 dans la fiche (Frieren : carte « 12 vus », fiche
+// « Saison 1 — 2/38 vus »). À découpages détaillés des deux côtés, TMDB
+// reste la référence sauf si l'entrée connaît plus d'épisodes.
+function chooseSeasonList(tmdbSeasons, entrySeasons) {
+  const valid = (l) => (Array.isArray(l) && l.length && l.every((x) => x && x.n >= 1 && x.eps > 0)) ? l : null;
+  const tmdb = valid(tmdbSeasons);
+  const entry = valid(entrySeasons);
+  if (!entry) return tmdb;
+  if (!tmdb) return entry;
+  const sum = (l) => l.reduce((a, x) => a + x.eps, 0);
+  if (entry.length > 1 && (tmdb.length === 1 || sum(entry) >= sum(tmdb))) return entry;
+  return tmdb;
+}
 // Lecture de la liste AniList, avec une nouvelle tentative (45 s max par
 // essai) : sur téléphone, la première requête peut échouer (réseau,
 // limite de débit) alors que la liste est bien publique (v104).
@@ -822,9 +879,12 @@ async function importAnilistList(userName) {
     const item = buildAnilistImport(e, tmdbSeasonsFor);
     if (!item) continue;
     if (removed.has(item.slug)) { skipped++; continue; }
-    // Saisons cumulées (v104) : seulement quand TMDB ne connaît pas la
-    // série (sinon ce sont les saisons TMDB qui font foi).
-    if (!tmdbSeasonsFor(item.title)) mergeAnilistSeasons(seasonsAcc, item.slug, item.marker, item.totalEps);
+    // Saisons cumulées (v104, élargi v125) : toujours accumulées, pour
+    // garder le découpage AniList détaillé même quand TMDB regroupe la
+    // série en une saison cumulative. L'application ci-dessous ne
+    // remplace un découpage détaillé existant que si le nouveau connaît
+    // au moins autant d'épisodes.
+    mergeAnilistSeasons(seasonsAcc, item.slug, item.marker, item.totalEps);
     const existing = coll[item.slug];
     let entryUpdated = false;
     if (!existing) {
@@ -869,8 +929,12 @@ async function importAnilistList(userName) {
   for (const slug of Object.keys(seasonsAcc)) {
     const fin = finalizeAnilistSeasons(seasonsAcc, slug);
     if (fin && coll[slug]) {
-      if (fin.seasons) { coll[slug].seasons = fin.seasons; coll[slug].totalEps = fin.total; }
-      else if (!coll[slug].seasons && fin.total != null) { coll[slug].totalEps = Math.max(coll[slug].totalEps || 0, fin.total); }
+      const cur = coll[slug].seasons;
+      const curTotal = Array.isArray(cur) ? cur.reduce((a, x) => a + (x.eps || 0), 0) : 0;
+      if (fin.seasons && (!Array.isArray(cur) || cur.length < 2 || fin.total >= curTotal)) {
+        coll[slug].seasons = fin.seasons;
+        coll[slug].totalEps = Math.max(coll[slug].totalEps || 0, fin.total);
+      } else if (!coll[slug].seasons && fin.total != null) { coll[slug].totalEps = Math.max(coll[slug].totalEps || 0, fin.total); }
     }
   }
   saveCollection(coll);
@@ -1297,7 +1361,7 @@ function resolveCollectionProg(slug, entry) {
     }
   }
   if (latestEp == null) latestEp = entry.totalEps != null ? entry.totalEps : (maxSeen || null);
-  const seasons = tmdbSeasonsFor(entry.title) || entry.seasons || null;
+  const seasons = chooseSeasonList(tmdbSeasonsFor(entry.title), entry.seasons);
   const prog = resolveSeasons({ title: entry.title, episodes: latestEp }, seasons);
   return { prog, maxSeen };
 }
@@ -1542,19 +1606,38 @@ function hexToHue(hex) {
   else h = (r - g) / d + 4;
   return Math.round(h * 60);
 }
+// Palette dérivée d'une couleur d'accent (v125) : les fonds actifs, le
+// texte sur fond sombre, les bordures et l'interrupteur restent lisibles
+// pour les 8 couleurs. Le blanc garde un curseur sombre sur piste
+// blanche ; le noir utilise un remplissage clair (un fond #1a1a1a se
+// confondait avec le fond de page) tout en restant monochrome.
+function accentPalette(color) {
+  const c = String(color || DEFAULT_ACCENT).toLowerCase();
+  if (c === '#ffffff') {
+    return { fill: '#ffffff', text: '#f2f2f7', border: '#9a9ab0', header: '#55556e', switchOn: '#ffffff', switchKnob: '#1a1a1a', onAccent: '#1a1a1a' };
+  }
+  if (c === '#1a1a1a') {
+    return { fill: '#e8e8f0', text: '#f2f2f7', border: '#8a8a9e', header: '#333344', switchOn: '#e8e8f0', switchKnob: '#1a1a1a', onAccent: '#1a1a1a' };
+  }
+  return { fill: c, text: c, border: c, header: c, switchOn: c, switchKnob: '#ffffff', onAccent: '#ffffff' };
+}
 function applyAccent(color) {
   const root = document.documentElement;
+  const pal = accentPalette(color);
   root.style.setProperty('--accent', color);
-  // Texte sur la couleur : sombre sur une couleur claire (blanc),
-  // blanc sur une couleur sombre (toutes les autres).
+  root.style.setProperty('--accent-fill', pal.fill);
+  root.style.setProperty('--accent-text', pal.text);
+  root.style.setProperty('--accent-border', pal.border);
+  root.style.setProperty('--header-accent', pal.header);
+  root.style.setProperty('--switch-on', pal.switchOn);
+  root.style.setProperty('--switch-knob', pal.switchKnob);
+  root.style.setProperty('--on-accent', pal.onAccent);
   const n = parseInt(String(color || '').slice(1), 16) || 0;
   const ar = (n >> 16 & 255) / 255, ag = (n >> 8 & 255) / 255, ab = (n & 255) / 255;
-  const lum = 0.2126 * ar + 0.7152 * ag + 0.0722 * ab;
-  root.style.setProperty('--on-accent', lum > 0.7 ? '#1a1a1a' : '#fff');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   if (color === DEFAULT_ACCENT) {
-    // Couleurs d'origine : on retire les surcharges.
-    ['--bg', '--bg-card', '--bg-card2', '--border', '--header-mid', '--header-end', '--glow', '--on-accent'].forEach((v) => root.style.removeProperty(v));
+    // Couleurs d'origine : on retire les surcharges de fond.
+    ['--bg', '--bg-card', '--bg-card2', '--border', '--header-mid', '--header-end', '--glow'].forEach((v) => root.style.removeProperty(v));
     if (themeMeta) themeMeta.setAttribute('content', '#0f0f1a');
   } else {
     const h = hexToHue(color);
@@ -2694,7 +2777,7 @@ if (emailAuthForm) emailAuthForm.addEventListener('submit', (e) => {
 if (emailSignUpBtn) emailSignUpBtn.addEventListener('click', signUpWithEmail);
 if (signOutBtn) signOutBtn.addEventListener('click', signOutAccount);
 
-let currentDay = DAYS[JS_DAY_TO_INDEX[new Date().getDay()]].key;
+let currentDay = readNavState().day; // jour consulté restauré (v125), sinon jour actuel
 let currentItems = [];
 let langFilter = 'all'; // all | VOSTFR | VF | MULTI
 let baseStatus = ''; // Message de fond (total du jour / erreur API) : la ligne
@@ -3260,6 +3343,7 @@ function renderDays() {
     btn.setAttribute('aria-label', dayFull(d.key));
     btn.addEventListener('click', () => {
       currentDay = d.key;
+      saveNavState();
       // Le filtre de langue reste tel quel quand on change de jour : si
       // VF est choisi, il reste sur VF (pareil pour VOSTFR et Multi).
       renderDays();
@@ -4074,10 +4158,18 @@ document.querySelectorAll('.lang-chip').forEach((btn) => {
 function todayKey() {
   return DAYS[JS_DAY_TO_INDEX[new Date().getDay()]].key;
 }
+// Bascule sur le nouveau jour seulement quand la date a vraiment changé
+// depuis l'ouverture (v125) : revenir sur l'appli le même jour ne doit
+// pas écraser le jour consulté restauré/choisi.
+let lastKnownDateStamp = localDateStamp();
 function goToTodayIfChanged() {
+  const stamp = localDateStamp();
+  if (stamp === lastKnownDateStamp) return;
+  lastKnownDateStamp = stamp;
   const today = todayKey();
   if (today !== currentDay) {
     currentDay = today;
+    saveNavState();
     renderDays();
     loadDay();
   }
@@ -4100,8 +4192,14 @@ notifBtn.addEventListener('click', () => {
 // Le nom du site ramène à l'accueil : vue Agenda, jour actuel, haut de page.
 const siteTitle = document.getElementById('siteTitle');
 if (siteTitle) siteTitle.addEventListener('click', () => {
-  goToTodayIfChanged();
-  showView('agenda');
+  lastKnownDateStamp = localDateStamp();
+  const today = todayKey();
+  if (today !== currentDay) {
+    currentDay = today;
+    renderDays();
+    loadDay();
+  }
+  showView('agenda'); // enregistre aussi le jour actuel
 });
 
 tabAgenda.addEventListener('click', () => showView('agenda'));
@@ -4374,7 +4472,7 @@ function progressHtml(anime) {
   // que TMDB, donc une série multi-saisons hors tmdb.json n'affichait
   // qu'une seule saison, avec un compteur incohérent (v105).
   const collEntry = getCollection()[key];
-  const seasons = tmdbSeasonsFor(title) || (collEntry && collEntry.seasons) || null;
+  const seasons = chooseSeasonList(tmdbSeasonsFor(title), collEntry && collEntry.seasons);
   // L'épisode de la semaine d'une entrée de collection est relatif à sa
   // saison (ex. 25 pour la saison 2 d'Ansatsu) : resolveSeasons attend
   // le numéro cumulé (47), sinon la saison 2 n'affiche que 3 pastilles
@@ -4464,7 +4562,14 @@ function bindProgress(anime) {
   const progEl = detailContentEl.querySelector('.detail-progress');
   if (!progEl) return;
   const key = showKeyFor(anime);
-  const prog = resolveSeasons(anime, tmdbSeasonsFor((anime && (anime.title_english || anime.title)) || ''));
+  const collEntry = getCollection()[key];
+  let latestEp = anime.episodes;
+  if (collEntry) {
+    const cprog = resolveCollectionProg(key, collEntry);
+    if (cprog && cprog.prog && cprog.prog.currentEp != null) latestEp = (cprog.prog.currentOffset || 0) + cprog.prog.currentEp;
+  }
+  const prog = resolveSeasons({ ...anime, episodes: latestEp },
+    chooseSeasonList(tmdbSeasonsFor((anime && (anime.title_english || anime.title)) || ''), collEntry && collEntry.seasons));
   progEl.querySelectorAll('.prog-season-head').forEach((b) => {
     b.addEventListener('click', () => {
       const n = Number(b.getAttribute('data-prog-season'));
@@ -4732,8 +4837,10 @@ function themesHtml(anime) {
       '" data-theme-kind="' + kind + '" aria-expanded="' + active + '">' + label + '</button>';
   };
   return '<h3 class="detail-sub-h">' + t('themesH') + '</h3><div class="detail-themes">' +
-    anime.themes.map((th, i) => '<div class="detail-theme-wrap"><div class="detail-theme"><span>' + esc(themeLabel(th)) + '</span>' +
-      btn(i, 'video', th.video, t('themesWatch')) + btn(i, 'audio', th.audio, t('themesListen')) +
+    // Titre sur sa ligne, boutons toujours en dessous, alignés en bas
+    // de chaque générique quelle que soit la longueur du titre (v125).
+    anime.themes.map((th, i) => '<div class="detail-theme-wrap"><div class="detail-theme"><span class="detail-theme-title">' + esc(themeLabel(th)) + '</span>' +
+      '<span class="detail-theme-actions">' + btn(i, 'video', th.video, t('themesWatch')) + btn(i, 'audio', th.audio, t('themesListen')) + '</span>' +
       '</div></div>').join('') + '</div>';
 }
 function updateThemeButtons() {
@@ -5019,7 +5126,10 @@ async function fetchMangaLatest(mangaId) {
   const cached = mangaFeedCacheGet(mangaId);
   if (cached !== undefined) return cached;
   const json = await mangadexFetchJson(mangaFeedUrl(mangaId));
-  const ch = (json && Array.isArray(json.data) && json.data[0]) || null;
+  // Échec réseau/proxy : on ne met rien en cache (v125), sinon un hoquet
+  // du proxy affichait « aucun chapitre » pendant une heure.
+  if (!json || !Array.isArray(json.data)) return null;
+  const ch = json.data[0] || null;
   mangaFeedCacheSet(mangaId, ch);
   return ch;
 }
@@ -5142,6 +5252,7 @@ function mergeMangaSync(existing, synced, removed) {
         cover: s.cover || '',
         progress: s.progress || 0,
         chapters: s.chapters != null ? s.chapters : null,
+        mangaMatchFailed: !!s.matchFailed,
         source: 'anilist',
       });
       added++;
@@ -5155,13 +5266,26 @@ function mergeMangaSync(existing, synced, removed) {
     const prog = Math.max(Number(found.progress) || 0, Number(s.progress) || 0);
     if (found.progress !== prog) { found.progress = prog; changed = true; }
     if (s.chapters != null && found.chapters !== s.chapters) { found.chapters = s.chapters; changed = true; }
+    // État d'appariement (v125) : un échec réseau n'est pas un
+    // « pas trouvé » définitif, la prochaine synchro réessaiera.
+    const failed = !found.mangadexId && !!s.matchFailed;
+    if (!!found.mangaMatchFailed !== failed) { found.mangaMatchFailed = failed; changed = true; }
     if (changed) updated++;
   }
   return { list, added, updated, skipped };
 }
 // Badge « nouveau chapitre » : le dernier chapitre dépasse la lecture.
-function mangaHasNewChapter(progress, chapterNum) {
-  return progress != null && chapterNum != null && Number(chapterNum) > Number(progress);
+// Pour un manga pas commencé (progression 0), seulement si le chapitre
+// est récent (30 jours), sinon tous les vieux titres portaient le badge
+// en permanence (v125).
+function mangaHasNewChapter(progress, chapterNum, chapterDate, nowMs) {
+  if (progress == null || chapterNum == null) return false;
+  if (!(Number(chapterNum) > Number(progress))) return false;
+  if (Number(progress) > 0) return true;
+  const at = chapterDate ? new Date(chapterDate).getTime() : NaN;
+  if (isNaN(at)) return false;
+  const now = nowMs != null ? nowMs : Date.now();
+  return now - at <= 30 * 24 * 60 * 60 * 1000;
 }
 async function fetchAnilistMangaList(name) {
   for (let attempt = 1; attempt <= 3; attempt++) {
@@ -5187,14 +5311,27 @@ async function fetchAnilistMangaList(name) {
 // anglais si le romaji ne donne rien de strict. Rythmé par l'appelant.
 async function matchMangaDexFor(item) {
   const queries = [item.title, item.titleEnglish].filter((q, i, a) => q && a.indexOf(q) === i);
+  let anyFailed = false;
   for (const q of queries) {
-    const json = await mangadexFetchJson(mangaMatchSearchUrl(q));
-    const results = (json && Array.isArray(json.data)) ? json.data : [];
-    const hit = matchMangaDexResult(results, [item.title, item.titleEnglish]);
-    if (hit) return hit.id;
+    let answered = false;
+    // Retry sur échec ou réponse vide (v125) : le proxy MangaDex a des
+    // hoquets transitoires, un seul essai donnait 0 apparié chez Alix.
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      const json = await mangadexFetchJson(mangaMatchSearchUrl(q));
+      const valid = !!(json && Array.isArray(json.data));
+      if (valid && json.data.length) {
+        answered = true;
+        const hit = matchMangaDexResult(json.data, [item.title, item.titleEnglish]);
+        if (hit) return { id: hit.id, status: 'matched' };
+        break;
+      }
+      if (valid && attempt === 3) answered = true; // vide confirmé après retries
+      if (attempt < 3) await new Promise((r) => setTimeout(r, attempt === 1 ? 600 : 1200));
+    }
+    if (!answered) anyFailed = true;
     await new Promise((r) => setTimeout(r, 350));
   }
-  return null;
+  return { id: null, status: anyFailed ? 'failed' : 'not-found' };
 }
 // Synchro complète : liste AniList, appariements manquants seulement
 // (cache dans l'entrée), fusion, un seul enregistrement à la fin.
@@ -5211,21 +5348,25 @@ async function syncMangaFromAnilist(userName, onProgress) {
     if (x.anilistId != null && x.mangadexId) knownDex.set(x.anilistId, x.mangadexId);
     if (x.anilistId == null && x.id && x.id.indexOf('anilist-') !== 0) knownDex.set('title:' + normalizeMangaTitle(x.title), x.id);
   });
-  let matched = 0;
+  let matched = 0, failed = 0;
   for (let i = 0; i < items.length; i++) {
     const item = items[i];
     item.mangadexId = knownDex.get(item.anilistId) || knownDex.get('title:' + normalizeMangaTitle(item.title)) || null;
+    item.matchFailed = false;
     if (!item.mangadexId) {
       if (onProgress) onProgress(i + 1, items.length);
-      item.mangadexId = await matchMangaDexFor(item);
-      await new Promise((r) => setTimeout(r, 350));
+      const r = await matchMangaDexFor(item);
+      item.mangadexId = r.id;
+      item.matchFailed = r.status === 'failed';
+      await new Promise((r2) => setTimeout(r2, 350));
     }
     if (item.mangadexId) matched++;
+    else if (item.matchFailed) failed++;
   }
   const merged = mergeMangaSync(existing, items, getMangaRemoved());
   saveMangaFollowed(merged.list);
   setAnilistUser(name);
-  return { ok: true, total: items.length, matched, unmatched: items.length - matched, added: merged.added, updated: merged.updated, skipped: merged.skipped };
+  return { ok: true, total: items.length, matched, failed, unmatched: items.length - matched - failed, added: merged.added, updated: merged.updated, skipped: merged.skipped };
 }
 // --- Synchro mangas AniList (v124) : fin ---
 
@@ -5237,6 +5378,23 @@ const NEWS_FEEDS = [
   { source: 'ANN', url: 'https://www.animenewsnetwork.com/news/rss.xml' },
 ];
 function newsSourceLabel(source) { return source === 'ANN' ? 'Anime News Network' : source; }
+// Image d'un item RSS quand le flux en expose une (v125) : thumbnail,
+// enclosure, ou première balise img du contenu. Le flux ANN via rss2json
+// n'en expose aucune (vérifié le 12 déc. 2026 : thumbnail vide,
+// enclosure vide, pas d'img) — voir enrichNewsImages plus bas.
+function newsThumbFromItem(item) {
+  if (!item) return '';
+  const direct = String(item.thumbnail || '').trim();
+  if (direct) return direct;
+  const enc = item.enclosure;
+  if (enc && typeof enc === 'object') {
+    const fromEnc = String(enc.thumbnail || enc.link || enc.url || '').trim();
+    if (/^https?:\/\//.test(fromEnc)) return fromEnc;
+  }
+  const html = String(item.content || '') + ' ' + String(item.description || '');
+  const m = /<img[^>]+src=["']([^"']+)["']/i.exec(html);
+  return (m && /^https?:\/\//.test(m[1])) ? m[1] : '';
+}
 function normalizeNewsItem(item, source) {
   if (!item || !item.title || !item.link) return null;
   const raw = String(item.pubDate || '').trim().replace(' ', 'T');
@@ -5245,9 +5403,43 @@ function normalizeNewsItem(item, source) {
     title: String(item.title).trim(),
     link: String(item.link).trim(),
     date: (date && !isNaN(date)) ? date.toISOString() : '',
-    thumb: (item.thumbnail || '').trim(),
+    thumb: newsThumbFromItem(item),
     source,
   };
+}
+// Image de partage (og:image) d'une page d'article (v125).
+function extractOgImage(html) {
+  const text = String(html || '');
+  const m = /<meta[^>]+(?:property|name)=["']og:image["'][^>]+content=["']([^"']+)["']/i.exec(text)
+    || /<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']og:image["']/i.exec(text);
+  const url = m ? m[1].replace(/&amp;/g, '&').trim() : '';
+  return /^https?:\/\//.test(url) ? url : '';
+}
+// Les actus ANN arrivent sans image dans le flux : on récupère la vraie
+// image de l'article (og:image) via le même proxy CORS que MangaDex,
+// après l'affichage, sans bloquer la liste. Aucune image inventée : en
+// cas d'échec, le placeholder reste. Concurrence limitée à 3.
+async function enrichNewsImages(items) {
+  const todo = (items || []).filter((it) => it && !it.thumb && /^https:\/\/(www\.)?animenewsnetwork\.com\//.test(it.link || ''));
+  if (!todo.length) return false;
+  let changed = false;
+  let next = 0;
+  async function worker() {
+    while (next < todo.length) {
+      const it = todo[next++];
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
+      try {
+        const res = await fetch('https://proxy.cors.dev/' + it.link, { signal: controller.signal });
+        if (res.ok) {
+          const img = extractOgImage(await res.text());
+          if (img) { it.thumb = img; changed = true; }
+        }
+      } catch { /* placeholder conservé */ } finally { clearTimeout(timer); }
+    }
+  }
+  await Promise.all([worker(), worker(), worker()]);
+  return changed;
 }
 function mergeNewsItems(lists) {
   const seen = new Set();
@@ -5383,7 +5575,7 @@ function renderManga() {
       ' <span class="manga-new-badge" data-manga-new="' + esc(m.id) + '" hidden>' + esc(t('mangaNewChapter')) + '</span>' +
       (m.status ? '<br><small>' + esc(mangaStatusLabel(m.status)) + (m.year ? ' · ' + esc(String(m.year)) : '') + '</small>' : '') +
       progressLine +
-      '<br><small class="manga-latest" data-manga-latest="' + esc(m.id) + '">' + esc(dexId ? t('mangaChaptersLoading') : t('mangaNotOnDex')) + '</small></div>' +
+      '<br><small class="manga-latest" data-manga-latest="' + esc(m.id) + '">' + esc(dexId ? t('mangaChaptersLoading') : (m.mangaMatchFailed ? t('mangaMatchFailed') : t('mangaNotOnDex'))) + '</small></div>' +
       '<div class="manga-card-actions"><button class="chip manga-read-btn" type="button" data-manga-read="' + esc(m.id) + '" hidden>' + esc(t('mangaRead')) + '</button>' +
       '<button class="chip" type="button" data-manga-unfollow="' + esc(m.id) + '" aria-label="' + esc(t('collectionRemove')) + '">✕</button></div>';
     mangaListEl.appendChild(li);
@@ -5413,7 +5605,7 @@ function renderManga() {
         else {
           el.textContent = t('mangaLatest') + ' : ' + mangaChapterLabel(ch);
           const badge = mangaListEl.querySelector('[data-manga-new="' + CSS.escape(m.id) + '"]');
-          if (badge && mangaHasNewChapter(m.progress, ch.attributes && ch.attributes.chapter != null ? parseFloat(ch.attributes.chapter) : null)) badge.hidden = false;
+          if (badge && mangaHasNewChapter(m.progress, ch.attributes && ch.attributes.chapter != null ? parseFloat(ch.attributes.chapter) : null, ch.attributes && (ch.attributes.publishAt || ch.attributes.readableAt || ch.attributes.createdAt))) badge.hidden = false;
           const readBtn = mangaListEl.querySelector('[data-manga-read="' + CSS.escape(m.id) + '"]');
           if (readBtn) {
             readBtn.hidden = false;
@@ -5516,7 +5708,7 @@ async function runMangaSync(name) {
     return;
   }
   if (mangaSyncForm) mangaSyncForm.hidden = true;
-  if (mangaSyncStatusEl) mangaSyncStatusEl.textContent = '✅ ' + t('mangaSyncDone') + ' : ' + r.total + ' mangas (' + r.matched + ' ' + t('mangaSyncMatched') + (r.unmatched ? ', ' + r.unmatched + ' ' + t('mangaSyncUnmatched') : '') + ')';
+  if (mangaSyncStatusEl) mangaSyncStatusEl.textContent = '✅ ' + t('mangaSyncDone') + ' : ' + r.total + ' mangas (' + r.matched + ' ' + t('mangaSyncMatched') + (r.unmatched ? ', ' + r.unmatched + ' ' + t('mangaSyncUnmatched') : '') + (r.failed ? ', ' + r.failed + ' ' + t('mangaSyncFailed') : '') + ')';
   refreshMangaSyncBtn();
   renderManga();
 }
@@ -5548,20 +5740,33 @@ async function renderNews() {
   newsContentEl.innerHTML = '<p class="empty">' + esc(t('newsLoading')) + '</p>';
   let cached = null;
   try { cached = JSON.parse(localStorage.getItem(NEWS_CACHE_KEY) || 'null'); } catch { /* ignore */ }
+  // Affiche tout de suite, puis complète les images ANN manquantes et
+  // ré-affiche (v125). Le cache est mis à jour sans changer son âge.
+  const show = (items, generatedAt, isCached, cacheAt) => {
+    renderNewsItems(items, generatedAt, isCached);
+    enrichNewsImages(items).then((changed) => {
+      if (!changed || currentView !== 'news') return;
+      if (cacheAt != null) {
+        try { localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify({ at: cacheAt, items, generatedAt })); } catch { /* ignore */ }
+      }
+      renderNewsItems(items, generatedAt, isCached);
+    });
+  };
   if (cached && cached.items && Date.now() - cached.at < NEWS_TTL_MS) {
-    renderNewsItems(cached.items, cached.generatedAt, true);
+    show(cached.items, cached.generatedAt, true, cached.at);
     return;
   }
   const live = await fetchNewsLive();
   if (live) {
     const at = new Date().toISOString();
-    try { localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify({ at: Date.now(), items: live, generatedAt: at })); } catch { /* ignore */ }
-    renderNewsItems(live, at, false);
+    const atMs = Date.now();
+    try { localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify({ at: atMs, items: live, generatedAt: at })); } catch { /* ignore */ }
+    show(live, at, false, atMs);
     return;
   }
   const baked = await fetchNewsBaked();
-  if (baked) { renderNewsItems(baked.items, baked.generatedAt, true); return; }
-  if (cached && cached.items) { renderNewsItems(cached.items, cached.generatedAt, true); return; }
+  if (baked) { show(baked.items, baked.generatedAt, true, null); return; }
+  if (cached && cached.items) { show(cached.items, cached.generatedAt, true, cached.at); return; }
   newsContentEl.innerHTML = '<p class="empty">' + esc(t('newsError')) + '</p>';
 }
 function renderNewsItems(items, generatedAt, isCached) {
@@ -5570,9 +5775,9 @@ function renderNewsItems(items, generatedAt, isCached) {
   newsContentEl.innerHTML =
     (dateLabel ? '<p class="empty">' + esc(t(isCached ? 'newsCached' : 'newsFresh', { date: dateLabel })) + '</p>' : '') +
     '<ul class="news-list">' + items.map((it) => {
-      const firstLetter = String(it.title || 'A').trim().charAt(0).toUpperCase();
+      const fallback = '<div class="news-thumb-fallback" aria-hidden="true"><span class="news-thumb-icon">📰</span><span class="news-thumb-source">' + esc(it.source || '') + '</span></div>';
       return '<li class="news-card"><a href="' + esc(it.link) + '" target="_blank" rel="noopener">' +
-        (it.thumb ? '<img src="' + esc(it.thumb) + '" alt="" loading="lazy">' : '<div class="news-thumb-fallback" aria-hidden="true"><span>' + esc(firstLetter) + '</span></div>') +
+        (it.thumb ? '<img src="' + esc(it.thumb) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.nextElementSibling;if(f){f.style.display=\'flex\';}"><div class="news-thumb-fallback" style="display:none" aria-hidden="true"><span class="news-thumb-icon">📰</span><span class="news-thumb-source">' + esc(it.source || '') + '</span></div>' : fallback) +
         '<span class="news-card-body"><strong>' + esc(it.title) + '</strong>' +
         '<small>' + esc(newsSourceLabel(it.source)) + (it.date ? ' · ' + esc(formatNewsDate(it.date)) : '') + '</small></span></a></li>';
     }).join('') + '</ul>';
@@ -5584,6 +5789,10 @@ function bindIdentify() {
   identifyInput.addEventListener('change', () => {
     const file = identifyInput.files && identifyInput.files[0];
     identifyFile = file || null;
+    if (identifyFileNameEl) {
+      identifyFileNameEl.textContent = file ? file.name : t('identifyNoFile');
+      identifyFileNameEl.title = file ? file.name : '';
+    }
     if (identifyPreviewEl) {
       if (file) {
         const url = URL.createObjectURL(file);
@@ -5675,6 +5884,9 @@ if (topBtn) {
   topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   updateTopBtn();
 }
+document.querySelectorAll('[data-desktop-view]').forEach((b) => {
+  b.addEventListener('click', () => showView(b.dataset.desktopView));
+});
 navHome.addEventListener('click', () => showView('agenda'));
 navSuivis.addEventListener('click', () => showView('suivis'));
 if (navCollection) navCollection.addEventListener('click', () => showView('collection'));
@@ -5718,3 +5930,8 @@ renderFollowedSection();
 applyLang();
 loadDay();
 loadTrending();
+// Restauration de la page consultée avant le rafraîchissement (v125) :
+// showView déclenche le chargement propre à chaque vue (actus, mangas,
+// collection, stats...). L'agenda charge déjà en arrière-plan.
+const restoredView = readNavState().view;
+if (restoredView !== 'agenda') showView(restoredView, { restore: true });
