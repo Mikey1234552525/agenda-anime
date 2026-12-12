@@ -49,7 +49,7 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v127 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v127 — grille de chapitres dans la fiche manga & webtoons (tranches de 100, bornée au total connu), bouton Lire bien visible, descriptions nettoyées et libellés manga & webtoons.<br>v126 — fiche manga complète (chapitre lu réglable, bouton vers l'anime adapté, recommandations), tri et filtre des mangas, stats de lecture, notification quand un nouveau chapitre sort et boutons Suivre alignés dans l'agenda.<br>v125 — navigation dans la barre du haut sur ordinateur, page gardée au rafraîchissement, images des actus ANN, thèmes blanc et noir lisibles, boutons des génériques en bas et synchro manga plus robuste.<br>v124 — synchro des mangas depuis AniList : progression lue, badge nouveau chapitre.<br>v123 — génériques intégrés : les openings et endings se lisent directement dans la fiche.<br>v122 — correctifs d'affichage : cartes manga, stats AniList, numéros des génériques et recherche manga.<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v128 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v128 — stats manga & webtoons enrichies (camembert des genres, manga ou webtoon, séries terminées), grille de chapitres bornée au dernier chapitre réel, fusion cloud par entrée qui ne perd plus les progressions entre appareils, et espacements aérés.<br>v127 — grille de chapitres dans la fiche manga & webtoons (tranches de 100, bornée au total connu), bouton Lire bien visible, descriptions nettoyées et libellés manga & webtoons.<br>v126 — fiche manga complète (chapitre lu réglable, bouton vers l'anime adapté, recommandations), tri et filtre des mangas, stats de lecture, notification quand un nouveau chapitre sort et boutons Suivre alignés dans l'agenda.<br>v125 — navigation dans la barre du haut sur ordinateur, page gardée au rafraîchissement, images des actus ANN, thèmes blanc et noir lisibles, boutons des génériques en bas et synchro manga plus robuste.<br>v124 — synchro des mangas depuis AniList : progression lue, badge nouveau chapitre.<br>v123 — génériques intégrés : les openings et endings se lisent directement dans la fiche.<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
@@ -114,7 +114,7 @@ const STRINGS = {
     streamingH: "▶️ Où regarder", streamingOn: "En streaming", streamingNone: "Aucune plateforme d'abonnement trouvée en France pour cet anime.",
     themesH: "🎵 Génériques", themesLoading: "Génériques en cours de chargement…", themesWatch: "▶ Voir", themesListen: "♪ Écouter", themesPlayError: "Lecture impossible ici.", themesOpenExternal: "Ouvrir sur AnimeThemes ↗",
     menuIdentify: "🔍 Reconnaître un anime", identifyH2: "🔍 Reconnaître un anime", identifyP: "Choisis une capture d'écran d'un anime : on retrouve l'anime, l'épisode et le moment exact. Ta capture est envoyée à trace.moe pour l'analyse, elle n'est pas conservée.", identifyChoose: "Choisir une capture", identifyNoFile: "Aucun fichier choisi", identifyBtn: "🔍 Identifier", identifySearching: "Recherche en cours…", identifyPick: "Choisis d'abord une image.", identifyNoResult: "Aucun anime reconnu sur cette image. Essaie une autre capture, plus nette.", identifyQuota: "Quota trace.moe du jour épuisé (100 recherches par jour) ou recherche déjà en cours. Réessaie plus tard.", identifyTooBig: "Image trop lourde (25 Mo max).", identifyError: "La recherche n'a pas abouti, réessaie.", identifyUncertain: "Résultat incertain", identifyEpisode: "Épisode", identifyEpisodeUnknown: "Épisode inconnu", identifySimilarity: "Similarité",
-    navMangaAria: "Mes mangas", mangaH2: "📖 Mes mangas & webtoons", mangaSearchPh: "Rechercher un manga…", mangaSearchHint: "Tape au moins 2 lettres pour chercher un manga (MangaDex).", mangaSearching: "Recherche en cours…", mangaNoResult: "Aucun manga trouvé pour cette recherche.", mangaSearchError: "La recherche n'a pas abouti, réessaie.", mangaEmpty: "Tu ne suis encore aucun manga. Cherche un titre ci-dessus et tape sur « Suivre ».", mangaFollow: "Suivre", mangaAdded: "ajouté à tes mangas suivis", mangaRemoved: "retiré de tes mangas suivis", mangaLatest: "Dernier chapitre", mangaNoChapter: "Aucun chapitre en français ou en anglais sur MangaDex pour le moment.", mangaChaptersLoading: "Chapitres en cours de récupération…", mangaCredit: "Données : MangaDex", mangaRead: "Lire ↗", mangaStatusOngoing: "En cours", mangaStatusCompleted: "Terminé", mangaStatusHiatus: "En pause", mangaStatusCancelled: "Annulé", mangaSyncBtn: "📥 Synchroniser depuis AniList", mangaSyncAgain: "🔄 Resynchroniser AniList", mangaSyncing: "Synchronisation AniList…", mangaSyncDone: "Synchro terminée", mangaSyncMatched: "appariés MangaDex", mangaSyncUnmatched: "non trouvés sur MangaDex", mangaSyncEmpty: "Aucun manga en cours ou en pause sur AniList.", mangaSyncFailed: "recherches MangaDex échouées, à réessayer", mangaMatchFailed: "Recherche MangaDex échouée, resynchronise pour réessayer", mangaReadUpTo: "Lu jusqu'au ch. {n}", mangaNotStarted: "Pas encore commencé", mangaNotOnDex: "Pas trouvé sur MangaDex", mangaNewChapter: "🆕 Nouveau chapitre", mangaSortAll: "📋 Tout", mangaSortNew: "🆕 Nouveaux chapitres", mangaSortReading: "En cours", mangaSortNotStarted: "Pas commencés", mangaSortName: "🔤 Nom", mangaSortAria: "Trier mes mangas", mangaFilteredEmpty: "Aucun manga dans cette catégorie pour l'instant.", mangaDetailAria: "Fiche du manga", mangaProgressH: "📖 Ma lecture", mangaProgressLabel: "Chapitre lu", mangaChaptersRange: "Chapitres {a}–{b}", mangaRangeRead: "{n}/{total} lus", mangaNoChapterKnown: "Aucun chapitre connu pour l'instant : saisis ton chapitre lu ci-dessous.", mangaChapterAria: "Chapitre {n}", mangaChaptersCount: "{n} chapitres", mangaVolumesCount: "{n} tomes", mangaWatchAnime: "📺 Voir l'anime", mangaFollowBtn: "☆ Suivre ce manga", mangaUnfollowBtn: "✕ Retirer de mes mangas", mangaNoDesc: "Pas de description pour ce manga.", mangaDescEnNote: "Description en anglais — pas de version française trouvée.", mangaNotifH3: "📖 Nouveaux chapitres manga", mangaNotifP: "Une notification quand un nouveau chapitre d'un manga ou webtoon suivi sort sur MangaDex (français ou anglais).", mangaNotifAria: "Nouveaux chapitres manga", statsMangaH: "📖 Lecture manga & webtoons", statsMangaFollowed: "mangas suivis", statsMangaChapters: "chapitres lus", statsMangaReading: "en cours", statsMangaNotStarted: "pas commencés",
+    navMangaAria: "Mes mangas", mangaH2: "📖 Mes mangas & webtoons", mangaSearchPh: "Rechercher un manga…", mangaSearchHint: "Tape au moins 2 lettres pour chercher un manga (MangaDex).", mangaSearching: "Recherche en cours…", mangaNoResult: "Aucun manga trouvé pour cette recherche.", mangaSearchError: "La recherche n'a pas abouti, réessaie.", mangaEmpty: "Tu ne suis encore aucun manga. Cherche un titre ci-dessus et tape sur « Suivre ».", mangaFollow: "Suivre", mangaAdded: "ajouté à tes mangas suivis", mangaRemoved: "retiré de tes mangas suivis", mangaLatest: "Dernier chapitre", mangaNoChapter: "Aucun chapitre en français ou en anglais sur MangaDex pour le moment.", mangaChaptersLoading: "Chapitres en cours de récupération…", mangaCredit: "Données : MangaDex", mangaRead: "Lire ↗", mangaStatusOngoing: "En cours", mangaStatusCompleted: "Terminé", mangaStatusHiatus: "En pause", mangaStatusCancelled: "Annulé", mangaSyncBtn: "📥 Synchroniser depuis AniList", mangaSyncAgain: "🔄 Resynchroniser AniList", mangaSyncing: "Synchronisation AniList…", mangaSyncDone: "Synchro terminée", mangaSyncMatched: "appariés MangaDex", mangaSyncUnmatched: "non trouvés sur MangaDex", mangaSyncEmpty: "Aucun manga en cours ou en pause sur AniList.", mangaSyncFailed: "recherches MangaDex échouées, à réessayer", mangaMatchFailed: "Recherche MangaDex échouée, resynchronise pour réessayer", mangaReadUpTo: "Lu jusqu'au ch. {n}", mangaNotStarted: "Pas encore commencé", mangaNotOnDex: "Pas trouvé sur MangaDex", mangaNewChapter: "🆕 Nouveau chapitre", mangaSortAll: "📋 Tout", mangaSortNew: "🆕 Nouveaux chapitres", mangaSortReading: "En cours", mangaSortNotStarted: "Pas commencés", mangaSortName: "🔤 Nom", mangaSortAria: "Trier mes mangas", mangaFilteredEmpty: "Aucun manga dans cette catégorie pour l'instant.", mangaDetailAria: "Fiche du manga", mangaProgressH: "📖 Ma lecture", mangaProgressLabel: "Chapitre lu", mangaChaptersRange: "Chapitres {a}–{b}", mangaRangeRead: "{n}/{total} lus", mangaNoChapterKnown: "Aucun chapitre connu pour l'instant : saisis ton chapitre lu ci-dessous.", mangaChapterAria: "Chapitre {n}", mangaChaptersCount: "{n} chapitres", mangaVolumesCount: "{n} tomes", mangaWatchAnime: "📺 Voir l'anime", mangaFollowBtn: "☆ Suivre ce manga", mangaUnfollowBtn: "✕ Retirer de mes mangas", mangaNoDesc: "Pas de description pour ce manga.", mangaDescEnNote: "Description en anglais — pas de version française trouvée.", mangaNotifH3: "📖 Nouveaux chapitres manga", mangaNotifP: "Une notification quand un nouveau chapitre d'un manga ou webtoon suivi sort sur MangaDex (français ou anglais).", mangaNotifAria: "Nouveaux chapitres manga", statsMangaH: "📖 Lecture manga & webtoons", statsMangaFollowed: "mangas suivis", statsMangaChapters: "chapitres lus", statsMangaReading: "en cours", statsMangaNotStarted: "pas commencés", statsMangaFinished: "séries terminées", statsMangaFinishedRead: "terminées et lues en entier", statsMangaByGenre: "Genres des mangas & webtoons", statsMangaByFormat: "Manga / webtoon", statsMangaMetaLoading: "Récupération des genres manga…", statsMangaMetaUnavailable: "Genres manga indisponibles pour le moment.",
     menuNews: "📰 Actus anime", newsH2: "📰 Actus anime", newsLoading: "Actus en cours de chargement…", newsError: "Actus indisponibles pour le moment.", newsFresh: "Actus du {date}", newsCached: "Dernière mise à jour : {date}",
     statsAnilistH: "Tes stats AniList", statsAnilistLoading: "Récupération de tes stats AniList…", statsAnilistUnavailable: "Stats AniList indisponibles pour le moment.", statsAnilistNeedUser: "Ajoute ton pseudo AniList dans « Ma collection » pour voir tes stats AniList.", statsAnilistAnime: "anime au total", statsAnilistEps: "épisodes vus", statsAnilistDays: "jours passés à regarder", statsAnilistMean: "note moyenne", statsStatusWatching: "En cours", statsStatusCompleted: "Terminés", statsStatusPlanning: "À voir", statsStatusPaused: "En pause", statsStatusDropped: "Abandonnés", statsStatusRepeating: "En re-visionnage",
   },
@@ -142,7 +142,7 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v127 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v127 — chapter grid in the manga & webtoon sheet (ranges of 100, capped at the known total), prominent Read button, cleaned descriptions and manga & webtoon labels.<br>v126 — full manga detail sheet (adjustable chapter read, button to the anime adaptation, recommendations), manga sorting and filters, reading stats, new chapter notifications and aligned Follow buttons in the schedule.<br>v125 — top navigation on desktop, current page kept on refresh, ANN news images, readable white and black themes, theme buttons at the bottom and a more robust manga sync.<br>v124 — manga sync from AniList: reading progress, new chapter badge.<br>v123 — embedded themes: openings and endings play right in the detail sheet.<br>v122 — display fixes: manga cards, AniList stats, theme numbers and manga search.<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v128 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v128 — richer manga & webtoon stats (genre donut, manga or webtoon, finished series), chapter grid capped at the real last chapter, per-entry cloud merge that no longer loses progress between devices, and airier spacing.<br>v127 — chapter grid in the manga & webtoon sheet (ranges of 100, capped at the known total), prominent Read button, cleaned descriptions and manga & webtoon labels.<br>v126 — full manga detail sheet (adjustable chapter read, button to the anime adaptation, recommendations), manga sorting and filters, reading stats, new chapter notifications and aligned Follow buttons in the schedule.<br>v125 — top navigation on desktop, current page kept on refresh, ANN news images, readable white and black themes, theme buttons at the bottom and a more robust manga sync.<br>v124 — manga sync from AniList: reading progress, new chapter badge.<br>v123 — embedded themes: openings and endings play right in the detail sheet.<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
@@ -207,7 +207,7 @@ const STRINGS = {
     streamingH: "▶️ Where to watch", streamingOn: "Streaming on", streamingNone: "No subscription streaming found in France for this anime.",
     themesH: "🎵 Themes", themesLoading: "Loading themes…", themesWatch: "▶ Watch", themesListen: "♪ Listen", themesPlayError: "Playback failed here.", themesOpenExternal: "Open on AnimeThemes ↗",
     menuIdentify: "🔍 Identify an anime", identifyH2: "🔍 Identify an anime", identifyP: "Pick a screenshot of an anime: we find the anime, the episode and the exact moment. Your screenshot is sent to trace.moe for analysis and is not kept.", identifyChoose: "Choose a screenshot", identifyNoFile: "No file chosen", identifyBtn: "🔍 Identify", identifySearching: "Searching…", identifyPick: "Pick an image first.", identifyNoResult: "No anime recognized in this image. Try another, clearer screenshot.", identifyQuota: "Today's trace.moe quota is used up (100 searches a day) or a search is already running. Try again later.", identifyTooBig: "Image too large (25 MB max).", identifyError: "Search failed, please retry.", identifyUncertain: "Uncertain result", identifyEpisode: "Episode", identifyEpisodeUnknown: "Unknown episode", identifySimilarity: "Similarity",
-    navMangaAria: "My manga", mangaH2: "📖 My manga & webtoons", mangaSearchPh: "Search for a manga…", mangaSearchHint: "Type at least 2 letters to search for a manga (MangaDex).", mangaSearching: "Searching…", mangaNoResult: "No manga found for this search.", mangaSearchError: "Search failed, please retry.", mangaEmpty: "You don't follow any manga yet. Search for a title above and tap “Follow”.", mangaFollow: "Follow", mangaAdded: "added to your followed manga", mangaRemoved: "removed from your followed manga", mangaLatest: "Latest chapter", mangaNoChapter: "No French or English chapter on MangaDex for now.", mangaChaptersLoading: "Fetching chapters…", mangaCredit: "Data: MangaDex", mangaRead: "Read ↗", mangaStatusOngoing: "Ongoing", mangaStatusCompleted: "Completed", mangaStatusHiatus: "On hiatus", mangaStatusCancelled: "Cancelled", mangaSyncBtn: "📥 Sync from AniList", mangaSyncAgain: "🔄 Sync AniList again", mangaSyncing: "Syncing AniList…", mangaSyncDone: "Sync done", mangaSyncMatched: "matched on MangaDex", mangaSyncUnmatched: "not found on MangaDex", mangaSyncEmpty: "No manga in progress or paused on AniList.", mangaSyncFailed: "MangaDex searches failed, please retry", mangaMatchFailed: "MangaDex search failed, sync again to retry", mangaReadUpTo: "Read up to ch. {n}", mangaNotStarted: "Not started yet", mangaNotOnDex: "Not found on MangaDex", mangaNewChapter: "🆕 New chapter", mangaSortAll: "📋 All", mangaSortNew: "🆕 New chapters", mangaSortReading: "Reading", mangaSortNotStarted: "Not started", mangaSortName: "🔤 Name", mangaSortAria: "Sort my manga", mangaFilteredEmpty: "No manga in this category yet.", mangaDetailAria: "Manga details", mangaProgressH: "📖 My reading", mangaProgressLabel: "Chapter read", mangaChaptersRange: "Chapters {a}–{b}", mangaRangeRead: "{n}/{total} read", mangaNoChapterKnown: "No chapter known yet: enter your chapter read below.", mangaChapterAria: "Chapter {n}", mangaChaptersCount: "{n} chapters", mangaVolumesCount: "{n} volumes", mangaWatchAnime: "📺 Watch the anime", mangaFollowBtn: "☆ Follow this manga", mangaUnfollowBtn: "✕ Remove from my manga", mangaNoDesc: "No description for this manga.", mangaDescEnNote: "Description in English — no French version found.", mangaNotifH3: "📖 New manga chapters", mangaNotifP: "A notification when a new chapter of a followed manga or webtoon is released on MangaDex (French or English).", mangaNotifAria: "New manga chapters", statsMangaH: "📖 Manga & webtoon reading", statsMangaFollowed: "followed manga", statsMangaChapters: "chapters read", statsMangaReading: "reading", statsMangaNotStarted: "not started",
+    navMangaAria: "My manga", mangaH2: "📖 My manga & webtoons", mangaSearchPh: "Search for a manga…", mangaSearchHint: "Type at least 2 letters to search for a manga (MangaDex).", mangaSearching: "Searching…", mangaNoResult: "No manga found for this search.", mangaSearchError: "Search failed, please retry.", mangaEmpty: "You don't follow any manga yet. Search for a title above and tap “Follow”.", mangaFollow: "Follow", mangaAdded: "added to your followed manga", mangaRemoved: "removed from your followed manga", mangaLatest: "Latest chapter", mangaNoChapter: "No French or English chapter on MangaDex for now.", mangaChaptersLoading: "Fetching chapters…", mangaCredit: "Data: MangaDex", mangaRead: "Read ↗", mangaStatusOngoing: "Ongoing", mangaStatusCompleted: "Completed", mangaStatusHiatus: "On hiatus", mangaStatusCancelled: "Cancelled", mangaSyncBtn: "📥 Sync from AniList", mangaSyncAgain: "🔄 Sync AniList again", mangaSyncing: "Syncing AniList…", mangaSyncDone: "Sync done", mangaSyncMatched: "matched on MangaDex", mangaSyncUnmatched: "not found on MangaDex", mangaSyncEmpty: "No manga in progress or paused on AniList.", mangaSyncFailed: "MangaDex searches failed, please retry", mangaMatchFailed: "MangaDex search failed, sync again to retry", mangaReadUpTo: "Read up to ch. {n}", mangaNotStarted: "Not started yet", mangaNotOnDex: "Not found on MangaDex", mangaNewChapter: "🆕 New chapter", mangaSortAll: "📋 All", mangaSortNew: "🆕 New chapters", mangaSortReading: "Reading", mangaSortNotStarted: "Not started", mangaSortName: "🔤 Name", mangaSortAria: "Sort my manga", mangaFilteredEmpty: "No manga in this category yet.", mangaDetailAria: "Manga details", mangaProgressH: "📖 My reading", mangaProgressLabel: "Chapter read", mangaChaptersRange: "Chapters {a}–{b}", mangaRangeRead: "{n}/{total} read", mangaNoChapterKnown: "No chapter known yet: enter your chapter read below.", mangaChapterAria: "Chapter {n}", mangaChaptersCount: "{n} chapters", mangaVolumesCount: "{n} volumes", mangaWatchAnime: "📺 Watch the anime", mangaFollowBtn: "☆ Follow this manga", mangaUnfollowBtn: "✕ Remove from my manga", mangaNoDesc: "No description for this manga.", mangaDescEnNote: "Description in English — no French version found.", mangaNotifH3: "📖 New manga chapters", mangaNotifP: "A notification when a new chapter of a followed manga or webtoon is released on MangaDex (French or English).", mangaNotifAria: "New manga chapters", statsMangaH: "📖 Manga & webtoon reading", statsMangaFollowed: "followed manga", statsMangaChapters: "chapters read", statsMangaReading: "reading", statsMangaNotStarted: "not started", statsMangaFinished: "finished series", statsMangaFinishedRead: "finished and fully read", statsMangaByGenre: "Manga & webtoon genres", statsMangaByFormat: "Manga / webtoon", statsMangaMetaLoading: "Fetching manga genres…", statsMangaMetaUnavailable: "Manga genres unavailable for now.",
     menuNews: "📰 Anime news", newsH2: "📰 Anime news", newsLoading: "Loading news…", newsError: "News unavailable for now.", newsFresh: "News from {date}", newsCached: "Last updated: {date}",
     statsAnilistH: "Your AniList stats", statsAnilistLoading: "Fetching your AniList stats…", statsAnilistUnavailable: "AniList stats unavailable for now.", statsAnilistNeedUser: "Add your AniList username in “My collection” to see your AniList stats.", statsAnilistAnime: "anime in total", statsAnilistEps: "episodes watched", statsAnilistDays: "days spent watching", statsAnilistMean: "mean score", statsStatusWatching: "Watching", statsStatusCompleted: "Completed", statsStatusPlanning: "Planning", statsStatusPaused: "Paused", statsStatusDropped: "Dropped", statsStatusRepeating: "Rewatching",
   },
@@ -1504,6 +1504,53 @@ function applyGenreBackfill(coll, fetched) {
   }
   return changed;
 }
+// --- Stats manga & webtoons (v128) ---
+// Metadonnees AniList par anilistId : { genres, format, status,
+// chapters }. Les suivis manuels sans anilistId comptent en
+// « Non classe » (camembert et repartition), comme les anime sans genre.
+function mangaMetaOf(entry, metaById) {
+  if (!entry || entry.anilistId == null) return null;
+  return (metaById || {})[entry.anilistId] || null;
+}
+function computeMangaGenreStats(list, metaById) {
+  const entries = (Array.isArray(list) ? list : []).map((m) => ({
+    genres: (mangaMetaOf(m, metaById) || {}).genres || [],
+  }));
+  return computeGenreStats(entries);
+}
+const MANGA_FORMAT_LABELS = { MANGA: 'Manga', MANHWA: 'Webtoon', MANHUA: 'Manhua' };
+function computeMangaFormatStats(list, metaById) {
+  const counts = { Manga: 0, Webtoon: 0, Manhua: 0, __non_classe__: 0 };
+  let total = 0;
+  for (const m of Array.isArray(list) ? list : []) {
+    total++;
+    const meta = mangaMetaOf(m, metaById);
+    const label = meta ? MANGA_FORMAT_LABELS[meta.format] : null;
+    if (label) counts[label]++; else counts.__non_classe__++;
+  }
+  const rows = ['Manga', 'Webtoon', 'Manhua']
+    .map((label) => ({ label, count: counts[label] }))
+    .filter((r) => r.count > 0)
+    .sort((a, b) => b.count - a.count);
+  if (counts.__non_classe__ > 0) rows.push({ label: '__non_classe__', count: counts.__non_classe__ });
+  return { total, rows };
+}
+// Series terminees (statut AniList FINISHED/CANCELLED) et terminees
+// lues en entier (progression >= total de chapitres connu).
+function computeMangaFinishedStats(list, metaById) {
+  let finished = 0, finishedRead = 0, known = 0;
+  for (const m of Array.isArray(list) ? list : []) {
+    const meta = mangaMetaOf(m, metaById);
+    if (!meta || !meta.status) continue;
+    known++;
+    if (meta.status !== 'FINISHED' && meta.status !== 'CANCELLED') continue;
+    finished++;
+    const total = Math.floor(Number(meta.chapters));
+    const progress = Math.max(0, Math.floor(Number(m && m.progress) || 0));
+    if (isFinite(total) && total > 0 && progress >= total) finishedRead++;
+  }
+  return { finished, finishedRead, known };
+}
 // --- Stats (v112) : fin ---
 
 // --- Titres français (v114) : début ---
@@ -2558,6 +2605,131 @@ async function saveProfileName() {
   showToast(t('profileSaved'));
 }
 
+// --- Fusion cloud par entree (v128) : debut ---
+// Avant : a la connexion, le cloud remplacait en bloc mangas suivis,
+// collection et episodes vus locaux, et chaque sauvegarde reecrivait
+// tout le tableau local (dernier ecrivain gagne) : un appareil pouvait
+// ecraser les progressions de l'autre (ecart constate chez Alix :
+// 87 mangas / 4 454 chapitres sur le telephone contre 86 / 13 202
+// dans un autre navigateur). Desormais fusion par entree : union,
+// progression = max, metadonnees conservees, retires respectes.
+function mergeRemovedLists(a, b) {
+  const out = [];
+  for (const k of [...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])]) {
+    if (typeof k === 'string' && k && !out.includes(k)) out.push(k);
+  }
+  return out;
+}
+function mangaEntryMergeKeys(m) {
+  const keys = [];
+  if (!m) return keys;
+  if (typeof m.id === 'string' && m.id) keys.push(m.id);
+  if (m.anilistId != null) keys.push('anilist-' + m.anilistId);
+  if (m.mangadexId) keys.push(String(m.mangadexId));
+  const t1 = normalizeMangaTitle(m.title);
+  if (t1) keys.push('title:' + t1);
+  const t2 = normalizeMangaTitle(m.titleEnglish);
+  if (t2 && t2 !== t1) keys.push('title:' + t2);
+  return keys;
+}
+function mergeTwoMangaEntries(a, b) {
+  const pick = (x, y) => (x != null && x !== '' ? x : (y != null && y !== '' ? y : x));
+  const chapters = [a.chapters, b.chapters].filter((n) => n != null && isFinite(Number(n))).map(Number);
+  const merged = {
+    ...b, ...a,
+    id: a.id || b.id,
+    anilistId: a.anilistId != null ? a.anilistId : (b.anilistId != null ? b.anilistId : null),
+    mangadexId: a.mangadexId || b.mangadexId || null,
+    title: pick(a.title, b.title) || '',
+    titleEnglish: pick(a.titleEnglish, b.titleEnglish) || '',
+    cover: pick(a.cover, b.cover) || '',
+    progress: Math.max(clampMangaProgress(a.progress), clampMangaProgress(b.progress)),
+    chapters: chapters.length ? Math.max(...chapters) : null,
+    year: pick(a.year, b.year) || null,
+    status: pick(a.status, b.status) || '',
+    source: pick(a.source, b.source) || '',
+  };
+  merged.mangaMatchFailed = !merged.mangadexId && !!a.mangaMatchFailed && !!b.mangaMatchFailed;
+  return merged;
+}
+function mergeMangaFollowedLists(localList, cloudList, removedKeys) {
+  const removed = new Set(Array.isArray(removedKeys) ? removedKeys : []);
+  const out = [];
+  const byKey = new Map();
+  const add = (entry) => {
+    if (!entry || typeof entry.id !== 'string' || !entry.id) return;
+    const keys = mangaEntryMergeKeys(entry);
+    if (keys.some((k) => removed.has(k))) return;
+    const found = keys.map((k) => byKey.get(k)).find(Boolean);
+    if (found) {
+      const merged = mergeTwoMangaEntries(found, entry);
+      out[out.indexOf(found)] = merged;
+      mangaEntryMergeKeys(merged).forEach((k) => byKey.set(k, merged));
+    } else {
+      const copy = { ...entry, progress: clampMangaProgress(entry.progress) };
+      out.push(copy);
+      keys.forEach((k) => byKey.set(k, copy));
+    }
+  };
+  (Array.isArray(localList) ? localList : []).forEach(add);
+  (Array.isArray(cloudList) ? cloudList : []).forEach(add);
+  return out;
+}
+// Episodes vus : union par serie et par saison (aucune marque perdue).
+function mergeWatchedMaps(localMap, cloudMap) {
+  const out = {};
+  for (const src of [cloudMap, localMap]) {
+    if (!src || typeof src !== 'object' || Array.isArray(src)) continue;
+    for (const [slug, seasons] of Object.entries(src)) {
+      if (!seasons || typeof seasons !== 'object' || Array.isArray(seasons)) continue;
+      const target = out[slug] || (out[slug] = {});
+      for (const [season, eps] of Object.entries(seasons)) {
+        if (!Array.isArray(eps)) continue;
+        const set = new Set([...(target[season] || []), ...eps.filter((n) => isFinite(Number(n))).map(Number)]);
+        target[season] = Array.from(set).sort((x, y) => x - y);
+      }
+    }
+  }
+  return out;
+}
+// Collection anime : union par cle, champs non vides conserves,
+// genres/tags en union, decoupage de saisons le plus detaille.
+function mergeTwoCollectionEntries(a, b) {
+  const pick = (x, y) => (x != null && x !== '' ? x : (y != null && y !== '' ? y : x));
+  const unionList = (x, y) => Array.from(new Set([
+    ...(Array.isArray(x) ? x : []), ...(Array.isArray(y) ? y : []),
+  ].filter((v) => typeof v === 'string' && v)));
+  const seasonsOf = (e) => (Array.isArray(e.seasons) && e.seasons.length) ? e.seasons : null;
+  const sa = seasonsOf(a), sb = seasonsOf(b);
+  const sumEps = (l) => (l || []).reduce((acc, s) => acc + (Number(s && s.eps) || 0), 0);
+  const seasons = !sa ? sb : !sb ? sa
+    : (sb.length > sa.length || (sb.length === sa.length && sumEps(sb) > sumEps(sa)) ? sb : sa);
+  const totals = [a.totalEps, b.totalEps].filter((n) => n != null && isFinite(Number(n))).map(Number);
+  return {
+    ...b, ...a,
+    title: pick(a.title, b.title) || '',
+    cover: pick(a.cover, b.cover) || '',
+    anilistId: a.anilistId != null ? a.anilistId : (b.anilistId != null ? b.anilistId : null),
+    totalEps: totals.length ? Math.max(...totals) : null,
+    seasons: seasons || null,
+    genres: unionList(a.genres, b.genres),
+    tags: unionList(a.tags, b.tags),
+  };
+}
+function mergeCollectionMaps(localMap, cloudMap, removedKeys) {
+  const removed = new Set(Array.isArray(removedKeys) ? removedKeys : []);
+  const out = {};
+  for (const src of [cloudMap, localMap]) {
+    if (!src || typeof src !== 'object' || Array.isArray(src)) continue;
+    for (const [slug, entry] of Object.entries(src)) {
+      if (!entry || typeof entry !== 'object' || removed.has(slug)) continue;
+      out[slug] = out[slug] ? mergeTwoCollectionEntries(entry, out[slug]) : { ...entry };
+    }
+  }
+  return out;
+}
+// --- Fusion cloud par entree (v128) : fin ---
+
 // Données locales complètes, telles qu'on les enregistre dans le cloud.
 function collectLocalData() {
   return {
@@ -2595,11 +2767,52 @@ function scheduleCloudSave() {
   cloudSyncTimer = setTimeout(() => { saveToCloud(); }, 800);
 }
 
+let cloudSaveInFlight = false;
+let cloudSavePending = false;
 async function saveToCloud() {
   if (!firebaseReady() || !cloudUser) return;
+  if (cloudSaveInFlight) { cloudSavePending = true; return; }
+  cloudSaveInFlight = true;
   try {
-    await firebaseDb.collection('users').doc(cloudUser.uid).set(collectLocalData(), { merge: true });
+    // Lecture-fusion-ecriture (v128) : on fusionne d'abord ce que le
+    // cloud contient (autre appareil) avec le local, par entree, pour
+    // ne jamais ecraser les progressions de l'autre appareil.
+    const ref = firebaseDb.collection('users').doc(cloudUser.uid);
+    const data = collectLocalData();
+    try {
+      const snap = await ref.get();
+      if (snap.exists) {
+        const cloud = snap.data() || {};
+        const cp = cloud.prefs || {};
+        data.followed = Array.from(new Set([
+          ...data.followed,
+          ...(Array.isArray(cloud.followed) ? cloud.followed : []),
+        ]));
+        data.snapshots = Object.assign({}, cloud.snapshots || {}, data.snapshots || {});
+        data.prefs.mangaRemoved = mergeRemovedLists(data.prefs.mangaRemoved, cp.mangaRemoved);
+        data.prefs.mangaFollowed = mergeMangaFollowedLists(data.prefs.mangaFollowed, cp.mangaFollowed, data.prefs.mangaRemoved);
+        data.prefs.collectionRemoved = mergeRemovedLists(data.prefs.collectionRemoved, cp.collectionRemoved);
+        data.prefs.collection = mergeCollectionMaps(data.prefs.collection, cp.collection, data.prefs.collectionRemoved);
+        data.prefs.watched = mergeWatchedMaps(data.prefs.watched, cp.watched);
+        // Convergence locale : l'appareil recupere aussi l'union.
+        try {
+          localStorage.setItem(MANGA_FOLLOWED_KEY, JSON.stringify(data.prefs.mangaFollowed));
+          localStorage.setItem(MANGA_REMOVED_KEY, JSON.stringify(data.prefs.mangaRemoved));
+          localStorage.setItem(COLLECTION_KEY, JSON.stringify(data.prefs.collection));
+          localStorage.setItem(COLLECTION_REMOVED_KEY, JSON.stringify(data.prefs.collectionRemoved));
+          localStorage.setItem(WATCHED_KEY, JSON.stringify(data.prefs.watched));
+        } catch { /* stockage indisponible */ }
+        if (currentView === 'stats') renderStats();
+        if (currentView === 'manga') renderManga();
+        if (currentView === 'collection') renderCollection();
+      }
+    } catch { /* lecture cloud impossible : on ecrit le local tel quel */ }
+    await ref.set(data, { merge: true });
   } catch { /* hors ligne : on reste en local, on réessaiera au prochain changement */ }
+  finally {
+    cloudSaveInFlight = false;
+    if (cloudSavePending) { cloudSavePending = false; scheduleCloudSave(); }
+  }
 }
 
 // À la connexion : si le document cloud n'existe pas, on l'envoie depuis
@@ -2664,21 +2877,18 @@ async function syncFromCloud(user) {
     if (prefs.lastSeen && typeof prefs.lastSeen === 'object' && !Array.isArray(prefs.lastSeen)) {
       try { localStorage.setItem(LAST_SEEN_KEY, JSON.stringify(prefs.lastSeen)); } catch { /* stockage indisponible */ }
     }
-    if (prefs.watched && typeof prefs.watched === 'object' && !Array.isArray(prefs.watched)) {
-      try { localStorage.setItem(WATCHED_KEY, JSON.stringify(prefs.watched)); } catch { /* stockage indisponible */ }
-    }
-    if (prefs.collection && typeof prefs.collection === 'object' && !Array.isArray(prefs.collection)) {
-      try { localStorage.setItem(COLLECTION_KEY, JSON.stringify(prefs.collection)); } catch { /* stockage indisponible */ }
-    }
-    if (Array.isArray(prefs.collectionRemoved)) {
-      try { localStorage.setItem(COLLECTION_REMOVED_KEY, JSON.stringify(prefs.collectionRemoved)); } catch { /* stockage indisponible */ }
-    }
-    if (Array.isArray(prefs.mangaFollowed)) {
-      try { localStorage.setItem(MANGA_FOLLOWED_KEY, JSON.stringify(prefs.mangaFollowed.filter((x) => x && typeof x.id === 'string'))); } catch { /* stockage indisponible */ }
-    }
-    if (Array.isArray(prefs.mangaRemoved)) {
-      try { localStorage.setItem(MANGA_REMOVED_KEY, JSON.stringify(prefs.mangaRemoved.filter((x) => typeof x === 'string'))); } catch { /* stockage indisponible */ }
-    }
+    // Fusion par entree (v128) : union local + cloud, progression max,
+    // retires respectes. Avant, le cloud remplacait tout en bloc.
+    const mergedWatched = mergeWatchedMaps(local.prefs.watched, prefs.watched);
+    try { localStorage.setItem(WATCHED_KEY, JSON.stringify(mergedWatched)); } catch { /* stockage indisponible */ }
+    const mergedCollectionRemoved = mergeRemovedLists(local.prefs.collectionRemoved, prefs.collectionRemoved);
+    try { localStorage.setItem(COLLECTION_REMOVED_KEY, JSON.stringify(mergedCollectionRemoved)); } catch { /* stockage indisponible */ }
+    const mergedCollection = mergeCollectionMaps(local.prefs.collection, prefs.collection, mergedCollectionRemoved);
+    try { localStorage.setItem(COLLECTION_KEY, JSON.stringify(mergedCollection)); } catch { /* stockage indisponible */ }
+    const mergedMangaRemoved = mergeRemovedLists(local.prefs.mangaRemoved, prefs.mangaRemoved);
+    try { localStorage.setItem(MANGA_REMOVED_KEY, JSON.stringify(mergedMangaRemoved)); } catch { /* stockage indisponible */ }
+    const mergedManga = mergeMangaFollowedLists(local.prefs.mangaFollowed, prefs.mangaFollowed, mergedMangaRemoved);
+    try { localStorage.setItem(MANGA_FOLLOWED_KEY, JSON.stringify(mergedManga)); } catch { /* stockage indisponible */ }
     if (typeof prefs.lang === 'string' && (prefs.lang === 'fr' || prefs.lang === 'en')) {
       try { localStorage.setItem(LANG_KEY, prefs.lang); } catch { /* stockage indisponible */ }
     } else if (typeof prefs.summaryLang === 'string' && (prefs.summaryLang === 'fr' || prefs.summaryLang === 'en')) {
@@ -3841,7 +4051,7 @@ function renderCollection() {
       ' <small>· ' + prog.seasons.length + ' ' + (prog.seasons.length === 1 ? t('collectionSeason') : t('collectionSeasons')) + ' · ' + (totalKnown > 0 ? totalKnown + ' ' + (totalKnown === 1 ? t('collectionEpisode') : t('collectionEpisodes')) : '—') + '</small>' +
       '<br><small>' + seenCount + ' ' + (seenCount === 1 ? t('collectionWatchedOne') : t('collectionWatched')) + '</small>' +
       (totalKnown > 0 ? '<span class="collection-bar"><span style="width:' + pct + '%"></span></span>' : '') +
-      ' · <button class="unfollow-btn" type="button">' + t('collectionRemove') + '</button></span>';
+      '<span class="collection-card-actions"><button class="unfollow-btn" type="button">' + t('collectionRemove') + '</button></span></span>';
     li.addEventListener('click', (e) => {
       if (e.target.closest('button')) return;
       openDetail(collectionPseudo(slug, entry));
@@ -3907,17 +4117,140 @@ function statsGenreLabel(key) {
   if (key === '__non-classe__') return t('statsUnclassified');
   return translateGenre(key, getLang());
 }
-// Section lecture manga des Stats (v126) : données locales seulement.
+// Camembert + legende (genres anime et manga, meme presentation).
+function statsDonutHtml(genre, totalLabel, ariaLabel) {
+  const radius = 52, C = 2 * Math.PI * radius;
+  const segs = donutSegments(genre.slices.map((s) => s.count), radius);
+  const donut = '<svg class="stats-donut" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="' + esc(ariaLabel) + '">' +
+    '<circle cx="75" cy="75" r="52" fill="none" class="stats-donut-bg" stroke-width="24"/>' +
+    genre.slices.map((s, i) => {
+      const seg = segs[i];
+      if (!seg || seg.len <= 0) return '';
+      return '<circle cx="75" cy="75" r="52" fill="none" stroke="' + statsSliceColor(s.key, i) + '" stroke-width="24" stroke-dasharray="' + seg.len.toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="' + seg.offset.toFixed(1) + '" transform="rotate(-90 75 75)"/>';
+    }).join('') +
+    '<text x="75" y="72" text-anchor="middle" class="stats-donut-total">' + genre.total + '</text>' +
+    '<text x="75" y="92" text-anchor="middle" class="stats-donut-label">' + esc(totalLabel) + '</text></svg>';
+  const legend = '<ul class="stats-legend">' + genre.slices.map((s, i) =>
+    '<li><span class="stats-dot" style="background:' + statsSliceColor(s.key, i) + '"></span>' + esc(statsGenreLabel(s.key)) + ' · <b>' + s.count + '</b></li>'
+  ).join('') + '</ul>';
+  return '<div class="stats-donut-wrap">' + donut + legend + '</div>';
+}
+// Metadonnees AniList des mangas suivis (genres, format, statut,
+// chapitres) pour les Stats (v128) : cache local, lots de 50 comme
+// les genres anime, rafraichi apres 7 jours (statut/termine).
+const MANGA_STATS_META_KEY = 'agenda-anime-manga-stats-meta';
+const MANGA_STATS_META_TTL = 7 * 24 * 60 * 60 * 1000;
+let mangaStatsMetaLoading = false;
+let mangaStatsMetaFailed = false;
+function getMangaStatsMeta() {
+  try {
+    const obj = JSON.parse(localStorage.getItem(MANGA_STATS_META_KEY) || '{}');
+    return (obj && typeof obj === 'object' && !Array.isArray(obj)) ? obj : {};
+  } catch { return {}; }
+}
+function mangaStatsMetaMissingIds(list, meta, nowMs) {
+  const now = nowMs != null ? nowMs : Date.now();
+  const ids = [];
+  for (const m of Array.isArray(list) ? list : []) {
+    if (!m || m.anilistId == null || ids.includes(m.anilistId)) continue;
+    const cached = (meta || {})[m.anilistId];
+    if (!cached || !cached.fetchedAt || now - cached.fetchedAt > MANGA_STATS_META_TTL) ids.push(m.anilistId);
+  }
+  return ids;
+}
+async function fetchAnilistMangaMeta(ids) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    const res = await fetch(ANILIST_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ query: 'query ($ids: [Int]) { Page(page: 1, perPage: 50) { media(id_in: $ids, type: MANGA) { id genres format status chapters } } }', variables: { ids } }),
+      signal: controller.signal,
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
+    const list = (json.data && json.data.Page && json.data.Page.media) || [];
+    return list.map((m) => ({
+      anilistId: m.id,
+      genres: Array.isArray(m.genres) ? m.genres.filter((g) => typeof g === 'string' && g) : [],
+      format: m.format || '',
+      status: m.status || '',
+      chapters: m.chapters != null ? Number(m.chapters) : null,
+    }));
+  } catch { return null; }
+  finally { clearTimeout(timer); }
+}
+async function ensureMangaStatsMeta() {
+  if (mangaStatsMetaLoading || mangaStatsMetaFailed) return;
+  const ids = mangaStatsMetaMissingIds(getMangaFollowed(), getMangaStatsMeta());
+  if (!ids.length) return;
+  mangaStatsMetaLoading = true;
+  let anyOk = false;
+  try {
+    const fetched = [];
+    for (let i = 0; i < ids.length; i += 50) {
+      const batch = await fetchAnilistMangaMeta(ids.slice(i, i + 50));
+      if (batch) { anyOk = true; fetched.push(...batch); }
+    }
+    if (fetched.length) {
+      const meta = getMangaStatsMeta();
+      const now = Date.now();
+      for (const f of fetched) {
+        meta[f.anilistId] = { genres: f.genres, format: f.format, status: f.status, chapters: f.chapters, fetchedAt: now };
+      }
+      try { localStorage.setItem(MANGA_STATS_META_KEY, JSON.stringify(meta)); } catch { /* stockage indisponible */ }
+    }
+    if (!anyOk) mangaStatsMetaFailed = true;
+  } finally { mangaStatsMetaLoading = false; }
+  if (currentView === 'stats') renderStats();
+}
+// Section lecture manga des Stats (v126 compteurs locaux, v128
+// camembert genres, repartition manga/webtoon, series terminees).
+// Compteurs immediats ; le reste se remplit a l'arrivee des donnees
+// AniList, sans bloquer la vue. AniList injoignable : compteurs seuls.
 function mangaStatsHtml() {
-  const stats = mangaReadingStats(getMangaFollowed());
+  const list = getMangaFollowed();
+  const stats = mangaReadingStats(list);
   if (!stats.total) return '';
-  return '<h3 class="stats-sub">' + esc(t('statsMangaH')) + '</h3>' +
+  const meta = getMangaStatsMeta();
+  const missing = mangaStatsMetaMissingIds(list, meta).length;
+  const hasMeta = list.some((m) => mangaMetaOf(m, meta));
+  if (missing > 0 && !mangaStatsMetaFailed) ensureMangaStatsMeta();
+  let html = '<h3 class="stats-sub">' + esc(t('statsMangaH')) + '</h3>' +
     '<div class="collection-stats-row anilist-stats-row">' +
       '<div class="collection-stat"><b>' + stats.total + '</b><span>' + esc(t('statsMangaFollowed')) + '</span></div>' +
       '<div class="collection-stat"><b>' + stats.chaptersRead + '</b><span>' + esc(t('statsMangaChapters')) + '</span></div>' +
       '<div class="collection-stat"><b>' + stats.reading + '</b><span>' + esc(t('statsMangaReading')) + '</span></div>' +
-      '<div class="collection-stat"><b>' + stats.notStarted + '</b><span>' + esc(t('statsMangaNotStarted')) + '</span></div>' +
-    '</div>';
+      '<div class="collection-stat"><b>' + stats.notStarted + '</b><span>' + esc(t('statsMangaNotStarted')) + '</span></div>';
+  if (hasMeta) {
+    const fin = computeMangaFinishedStats(list, meta);
+    html +=
+      '<div class="collection-stat"><b>' + fin.finished + '</b><span>' + esc(t('statsMangaFinished')) + '</span></div>' +
+      '<div class="collection-stat"><b>' + fin.finishedRead + '</b><span>' + esc(t('statsMangaFinishedRead')) + '</span></div>';
+  }
+  html += '</div>';
+  if (hasMeta) {
+    const genre = computeMangaGenreStats(list, meta);
+    html += '<h3 class="stats-sub">' + esc(t('statsMangaByGenre')) + '</h3>' +
+      statsDonutHtml(genre, t('statsMangaFollowed'), t('statsMangaByGenre'));
+    const formats = computeMangaFormatStats(list, meta);
+    if (formats.rows.length) {
+      const maxFmt = Math.max.apply(null, formats.rows.map((r) => r.count).concat([1]));
+      html += '<h3 class="stats-sub">' + esc(t('statsMangaByFormat')) + '</h3>' +
+        '<ul class="stats-bars">' + formats.rows.map((r, i) =>
+          '<li><span class="stats-bar-label">' + esc(r.label === '__non_classe__' ? t('statsUnclassified') : r.label) + '</span>' +
+          '<span class="stats-bar-track"><span class="stats-bar-fill" style="width:' + Math.round(r.count / maxFmt * 100) + '%;background:' + (r.label === '__non_classe__' ? STATS_UNCLASSIFIED_COLOR : STATS_COLORS[i % STATS_COLORS.length]) + '"></span></span>' +
+          '<b>' + r.count + '</b></li>'
+        ).join('') + '</ul>';
+    }
+  }
+  if (missing > 0 && !mangaStatsMetaFailed) {
+    html += '<p class="empty">' + esc(t('statsMangaMetaLoading')) + '</p>';
+  } else if (!hasMeta && mangaStatsMetaFailed) {
+    html += '<p class="empty">' + esc(t('statsMangaMetaUnavailable')) + '</p>';
+  }
+  return html;
 }
 function renderStats() {
   const statsEl = document.getElementById('statsContent');
@@ -3934,20 +4267,7 @@ function renderStats() {
   const genre = computeGenreStats(entries);
   const demo = computeDemoStats(entries);
   const missing = Object.values(entries).filter((e) => e && e.anilistId != null && !(Array.isArray(e.genres) && e.genres.length)).length;
-  const radius = 52, C = 2 * Math.PI * radius;
-  const segs = donutSegments(genre.slices.map((s) => s.count), radius);
-  const donut = '<svg class="stats-donut" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="' + esc(t('statsByGenre')) + '">' +
-    '<circle cx="75" cy="75" r="52" fill="none" class="stats-donut-bg" stroke-width="24"/>' +
-    genre.slices.map((s, i) => {
-      const seg = segs[i];
-      if (!seg || seg.len <= 0) return '';
-      return '<circle cx="75" cy="75" r="52" fill="none" stroke="' + statsSliceColor(s.key, i) + '" stroke-width="24" stroke-dasharray="' + seg.len.toFixed(1) + ' ' + C.toFixed(1) + '" stroke-dashoffset="' + seg.offset.toFixed(1) + '" transform="rotate(-90 75 75)"/>';
-    }).join('') +
-    '<text x="75" y="72" text-anchor="middle" class="stats-donut-total">' + genre.total + '</text>' +
-    '<text x="75" y="92" text-anchor="middle" class="stats-donut-label">' + esc(t('collectionStatsAnime')) + '</text></svg>';
-  const legend = '<ul class="stats-legend">' + genre.slices.map((s, i) =>
-    '<li><span class="stats-dot" style="background:' + statsSliceColor(s.key, i) + '"></span>' + esc(statsGenreLabel(s.key)) + ' · <b>' + s.count + '</b></li>'
-  ).join('') + '</ul>';
+  const donutWrap = statsDonutHtml(genre, t('collectionStatsAnime'), t('statsByGenre'));
   const maxDemo = Math.max.apply(null, demo.rows.map((r) => r.count).concat([1]));
   const bars = '<ul class="stats-bars">' + demo.rows.map((r, i) =>
     '<li><span class="stats-bar-label">' + esc(r.demo === 'Autre' ? t('statsDemoOther') : r.demo) + '</span>' +
@@ -3961,7 +4281,7 @@ function renderStats() {
       '<div class="collection-stat"><b>' + totals.seasonsDone + '</b><span>' + esc(t('collectionStatsSeasons')) + '</span></div>' +
     '</div>' +
     '<h3 class="stats-sub">' + esc(t('statsByGenre')) + '</h3>' +
-    '<div class="stats-donut-wrap">' + donut + legend + '</div>' +
+    donutWrap +
     '<h3 class="stats-sub">' + esc(t('statsByDemo')) + '</h3>' + bars +
     (missing > 0 ? '<p class="empty">' + esc(t('statsLoading')) + '</p>' : '') +
     mangaStatsHtml() +
@@ -5434,23 +5754,38 @@ function clampMangaProgress(v) {
 // pastilles par chapitre, tranches de 100 depliables, comme les
 // episodes des anime. Borne dure seulement si le total officiel est
 // connu (manga termine, total AniList/MangaDex) : Jujutsu Kaisen
-// s'arrete a 271. Total inconnu (en cours) : grille jusqu'au dernier
+// s'arrete a 271 (borne corrigee v128, voir mangaChapterBoundTotal). Total inconnu (en cours) : grille jusqu'au dernier
 // chapitre connu ou a la progression, saisie libre au-dela, car Alix
 // lit parfois en avance sur MangaDex (Blue Lock lu 309, dernier 177).
-function mangaChapterHardCap(officialTotal, progress) {
+// Borne dure corrigee (v128) : le total AniList compte parfois un
+// chapitre extra (Jujutsu Kaisen : 272 chez AniList, dernier chapitre
+// reel 271 sur MangaDex). Quand le dernier chapitre MangaDex FR/EN
+// connu est proche du total (>= 90 %, traduction complete, simple
+// ecart de comptage), la borne devient min(total, dernier MangaDex).
+// Traduction en retard (dernier loin sous le total) : borne = total.
+function mangaChapterBoundTotal(officialTotal, dexLatest) {
   const total = Math.floor(Number(officialTotal));
   if (!isFinite(total) || total <= 0) return null;
-  return Math.max(total, clampMangaProgress(progress));
+  const dex = Math.floor(Number(dexLatest));
+  if (isFinite(dex) && dex > 0 && dex >= total * 0.9) return Math.min(total, dex);
+  return total;
 }
-function mangaChapterGridMax(officialTotal, latestKnown, progress) {
-  const cap = mangaChapterHardCap(officialTotal, progress);
+function mangaChapterHardCap(officialTotal, progress, dexLatest) {
+  const bound = mangaChapterBoundTotal(officialTotal, dexLatest);
+  if (bound == null) return null;
+  // Une progression deja au-dela de la borne n'est jamais reduite.
+  return Math.max(bound, clampMangaProgress(progress));
+}
+function mangaChapterGridMax(officialTotal, latestKnown, progress, dexLatestForCap) {
+  const cap = mangaChapterHardCap(officialTotal, progress,
+    dexLatestForCap != null ? dexLatestForCap : latestKnown);
   if (cap != null) return cap;
   const latest = Math.floor(Number(latestKnown));
   return Math.max(isFinite(latest) && latest > 0 ? latest : 0, clampMangaProgress(progress));
 }
-function clampMangaChapterInput(value, officialTotal, progress) {
+function clampMangaChapterInput(value, officialTotal, progress, dexLatest) {
   const n = clampMangaProgress(value);
-  const cap = mangaChapterHardCap(officialTotal, progress);
+  const cap = mangaChapterHardCap(officialTotal, progress, dexLatest);
   return cap != null ? Math.min(n, cap) : n;
 }
 function mangaChapterRanges(gridMax) {
@@ -5820,8 +6155,15 @@ function renderMangaDetail() {
   const dexKnown = Math.max(
     isFinite(latestNum) && latestNum > 0 ? latestNum : 0,
     detail && detail.dexLastChapter != null ? detail.dexLastChapter : 0) || null;
-  const chapterCap = mangaChapterHardCap(officialTotal, progress);
-  const gridMax = mangaChapterGridMax(officialTotal, dexKnown, progress);
+  // Dernier chapitre FR/EN pour la borne corrigee (v128) ; a defaut,
+  // le dernier chapitre MangaDex declare. La grille, elle, va jusqu'au
+  // plus grand des deux connus (dexKnown) quand il n'y a pas de borne.
+  const dexLatestForCap = (isFinite(latestNum) && latestNum > 0)
+    ? latestNum
+    : (detail && detail.dexLastChapter != null ? detail.dexLastChapter : null);
+  const chapterBound = mangaChapterBoundTotal(officialTotal, dexLatestForCap);
+  const chapterCap = mangaChapterHardCap(officialTotal, progress, dexLatestForCap);
+  const gridMax = mangaChapterGridMax(officialTotal, dexKnown, progress, dexLatestForCap);
   const ranges = mangaChapterRanges(gridMax);
   const openRangeStart = mangaDetailCurrent.openRange === undefined
     ? mangaChapterRangeStart(progress, gridMax)
@@ -5874,7 +6216,7 @@ function renderMangaDetail() {
           '<label>' + esc(t('mangaProgressLabel')) +
             ' <input type="number" inputmode="numeric" min="0" max="' + (chapterCap != null ? chapterCap : 99999) + '" step="1" value="' + progress + '" data-manga-progress-input aria-label="' + esc(t('mangaProgressLabel')) + '">' +
           '</label>' +
-          (chapterCap != null ? '<span class="manga-progress-cap">/ ' + chapterCap + '</span>' : '') +
+          (chapterBound != null ? '<span class="manga-progress-cap">/ ' + chapterBound + '</span>' : '') +
         '</div></div>'
       : '') +
     (detail && detail.adaptation
@@ -5924,9 +6266,9 @@ function renderMangaDetail() {
   const saveProgress = (value, openTargetRange) => {
     const current = findFollowedManga(entry, detail);
     if (!current) return;
-    const next = clampMangaChapterInput(value, officialTotal, progress);
+    const next = clampMangaChapterInput(value, officialTotal, progress, dexLatestForCap);
     if (openTargetRange && mangaDetailCurrent) {
-      mangaDetailCurrent.openRange = mangaChapterRangeStart(next, mangaChapterGridMax(officialTotal, dexKnown, next));
+      mangaDetailCurrent.openRange = mangaChapterRangeStart(next, mangaChapterGridMax(officialTotal, dexKnown, next, dexLatestForCap));
     }
     const list = getMangaFollowed();
     const target = list.find((x) => x.id === current.id);
