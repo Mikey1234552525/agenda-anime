@@ -21,7 +21,7 @@
 <title>YumeCal</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=123">
+<link rel="stylesheet" href="styles.css?v=124">
 </head>
 <body>
 <header class="header">
@@ -144,6 +144,16 @@
   <div id="mangaView" hidden>
   <section class="collection-section">
     <h2 data-i18n="mangaH2">📖 Mes mangas</h2>
+    <div class="collection-import">
+      <button id="mangaSyncBtn" class="chip" type="button">📥 Synchroniser depuis AniList</button>
+      <button id="mangaSyncEditBtn" class="chip" type="button" hidden data-i18n="anilistImportEditUser">✎ Pseudo</button>
+      <div id="mangaSyncForm" class="collection-import-form" hidden>
+        <input id="mangaSyncUser" class="collection-search-input" type="text" autocomplete="off" data-i18n-placeholder="anilistImportUserPh" placeholder="Ton pseudo AniList">
+        <button id="mangaSyncGo" class="chip" type="button" data-i18n="anilistImportGo">Importer</button>
+      </div>
+      <p id="mangaSyncStatus" class="empty collection-import-status" hidden></p>
+      <p class="empty collection-import-status" data-i18n="mangaSyncNote">Synchro AniList → YumeCal uniquement (lecture seule).</p>
+    </div>
     <div class="collection-search">
       <input id="mangaSearchInput" class="collection-search-input" type="search" autocomplete="off" data-i18n-placeholder="mangaSearchPh" placeholder="Rechercher un manga…">
       <p id="mangaSearchStatus" class="empty" hidden></p>
@@ -268,7 +278,7 @@
   <section class="settings-section">
     <h2 data-i18n="aboutH2">ℹ️ À propos</h2>
     <div class="setting-row">
-      <div class="setting-text"><h3 data-i18n="aboutH3">ℹ️ À propos</h3><p data-i18n-html="aboutP">YumeCal v123 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v123 — génériques intégrés : les openings et endings se lisent directement dans la fiche.<br>v122 — correctifs d'affichage : cartes manga, stats AniList, numéros des génériques et recherche manga.<br>v121 — où regarder en streaming, génériques, reconnaissance d'anime par capture, mangas suivis, actus et stats AniList.<br>v120 — langue affichée sur les cartes de l'agenda (VOSTFR, VF ou Multi).<br>v119 — À propos allégé.<br>v118 — titres français corrigés pour les titres avec « S3 ».<br><br>L'historique complet est sur <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+      <div class="setting-text"><h3 data-i18n="aboutH3">ℹ️ À propos</h3><p data-i18n-html="aboutP">YumeCal v124 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v124 — synchro des mangas depuis AniList : progression lue, badge nouveau chapitre.<br>v123 — génériques intégrés : les openings et endings se lisent directement dans la fiche.<br>v122 — correctifs d'affichage : cartes manga, stats AniList, numéros des génériques et recherche manga.<br>v121 — où regarder en streaming, génériques, reconnaissance d'anime par capture, mangas suivis, actus et stats AniList.<br>v120 — langue affichée sur les cartes de l'agenda (VOSTFR, VF ou Multi).<br>v119 — À propos allégé.<br><br>L'historique complet est sur <a href="https://github.com/Mikey1234552525/agenda-anime" target="_blank" rel="noopener">GitHub ↗</a></p></div>
     </div>
   </section>
   </div>
@@ -289,6 +299,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
-<script src="app.js?v=123"></script>
+<script src="app.js?v=124"></script>
 </body>
 </html>

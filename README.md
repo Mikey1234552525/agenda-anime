@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://mikey1234552525.github.io/agenda-anime/"><img alt="Ouvrir l'appli" src="https://img.shields.io/badge/Ouvrir_l%27appli-YumeCal-ef8fa3?style=for-the-badge" /></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-v123-ef8fa3" />
+  <img alt="Version" src="https://img.shields.io/badge/version-v124-ef8fa3" />
   <img alt="PWA" src="https://img.shields.io/badge/PWA-installable-3fbf7f" />
 </p>
 
@@ -58,6 +58,7 @@ HTML / CSS / JS (aucun framework), PWA avec service worker, Firebase (Auth + Fir
 
 ## 🆕 Nouveautés
 
+- **v124 (12 déc. 2026)** — synchro des mangas depuis AniList : bouton dans Mes mangas, progression lue affichée, badge « 🆕 Nouveau chapitre » quand un chapitre dépasse la lecture, appariement MangaDex par titre exact (sens unique AniList → YumeCal).
 - **v123 (12 déc. 2026)** — génériques intégrés : les openings et endings se lisent directement dans la fiche (lecteur vidéo/audio intégré, un seul à la fois), plus besoin d'ouvrir AnimeThemes.
 - **v122 (12 déc. 2026)** — correctifs d'affichage : cartes manga lisibles (fin du texte coupé mot par mot), stats AniList sur 2 colonnes avec libellés entiers, 2e ending numéroté ED2, recherche manga sans doujinshi ni anthologies, note moyenne affichée « — » quand elle est à zéro.
 - **v121 (11 déc. 2026)** — où regarder en streaming, génériques (openings/endings), reconnaissance d'un anime par capture, mangas suivis (MangaDex), actus anime et stats AniList.
@@ -69,7 +70,6 @@ HTML / CSS / JS (aucun framework), PWA avec service worker, Firebase (Auth + Fir
 
 - **v115 (11 déc. 2026)** — diagnostic des notifications push : la ligne d'état affiche la vraie raison quand le jeton n'est pas créé (erreur du SDK affichée) et un bouton « 🔄 Réessayer l'inscription push » permet de relancer l'inscription.
 
-- **v114 (11 déc. 2026)** — titres français : les anime connus en France sous un autre nom portent leur bon nom français (titre original en petit en dessous), partout dans l’appli et dans les notifications.
 
 
 Historique complet dans les commits.
