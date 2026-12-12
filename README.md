@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://mikey1234552525.github.io/agenda-anime/"><img alt="Ouvrir l'appli" src="https://img.shields.io/badge/Ouvrir_l%27appli-YumeCal-ef8fa3?style=for-the-badge" /></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-v128-ef8fa3" />
+  <img alt="Version" src="https://img.shields.io/badge/version-v129-ef8fa3" />
   <img alt="PWA" src="https://img.shields.io/badge/PWA-installable-3fbf7f" />
 </p>
 
@@ -58,6 +58,7 @@ HTML / CSS / JS (aucun framework), PWA avec service worker, Firebase (Auth + Fir
 
 ## 🆕 Nouveautés
 
+- **v129 (12 déc. 2026)** — correctifs stats manga & webtoons : camembert des genres comptant tous les genres (fini « Action 83/86 », anime alignés), répartition manga/webtoon/manhua via le pays d'origine AniList (le format AniList vaut MANGA pour tout), total de chapitres corrigé aussi dans l'en-tête de la fiche et les « terminées lues en entier » (Jujutsu Kaisen 271 partout), texte central du camembert dans l'anneau, fusion cloud durcie (clés d'appariement périmées) et dernier chapitre MangaDex conservé par entrée.
 - **v128 (12 déc. 2026)** — stats manga & webtoons au niveau des stats anime (camembert des genres, répartition manga/webtoon/manhua, séries terminées et lues en entier, métadonnées AniList en cache local), grille de chapitres bornée au dernier chapitre réel quand AniList compte un chapitre extra (Jujutsu Kaisen 271, pas 272), fusion cloud par entrée des mangas suivis, de la collection et des épisodes vus (union, progression max, retirés respectés, à la connexion et à chaque sauvegarde), espacements aérés dans Stats et les cartes de liste.
 - **v127 (12 déc. 2026)** — grille de chapitres dans la fiche manga & webtoons (pastilles par chapitre en tranches de 100 dépliables, bornée au total officiel connu, saisie conservée et libre pour les séries en cours), bouton « Lire ↗ » pleine largeur, descriptions MangaDex/AniList nettoyées du markdown, emoji sur « Tu aimeras aussi » et libellés « manga & webtoons » (vue, stats, notifications).
 - **v126 (12 déc. 2026)** — fiche manga complète au tap sur une carte (description, genres, statut, chapitres/tomes, dernier chapitre, Lire), chapitre lu réglable au stepper, bouton « 📺 Voir l'anime » vers la fiche de l'adaptation, recommandations manga, tri/filtre de la liste (nouveaux chapitres, en cours, pas commencés, nom), stats de lecture dans Stats, notification push quand un nouveau chapitre FR/EN sort sur MangaDex (interrupteur dans Paramètres) et boutons Suivre alignés en bas des cartes agenda.
