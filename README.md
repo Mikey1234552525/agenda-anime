@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://mikey1234552525.github.io/agenda-anime/"><img alt="Ouvrir l'appli" src="https://img.shields.io/badge/Ouvrir_l%27appli-YumeCal-ef8fa3?style=for-the-badge" /></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-v127-ef8fa3" />
+  <img alt="Version" src="https://img.shields.io/badge/version-v128-ef8fa3" />
   <img alt="PWA" src="https://img.shields.io/badge/PWA-installable-3fbf7f" />
 </p>
 
@@ -58,6 +58,7 @@ HTML / CSS / JS (aucun framework), PWA avec service worker, Firebase (Auth + Fir
 
 ## 🆕 Nouveautés
 
+- **v128 (12 déc. 2026)** — stats manga & webtoons au niveau des stats anime (camembert des genres, répartition manga/webtoon/manhua, séries terminées et lues en entier, métadonnées AniList en cache local), grille de chapitres bornée au dernier chapitre réel quand AniList compte un chapitre extra (Jujutsu Kaisen 271, pas 272), fusion cloud par entrée des mangas suivis, de la collection et des épisodes vus (union, progression max, retirés respectés, à la connexion et à chaque sauvegarde), espacements aérés dans Stats et les cartes de liste.
 - **v127 (12 déc. 2026)** — grille de chapitres dans la fiche manga & webtoons (pastilles par chapitre en tranches de 100 dépliables, bornée au total officiel connu, saisie conservée et libre pour les séries en cours), bouton « Lire ↗ » pleine largeur, descriptions MangaDex/AniList nettoyées du markdown, emoji sur « Tu aimeras aussi » et libellés « manga & webtoons » (vue, stats, notifications).
 - **v126 (12 déc. 2026)** — fiche manga complète au tap sur une carte (description, genres, statut, chapitres/tomes, dernier chapitre, Lire), chapitre lu réglable au stepper, bouton « 📺 Voir l'anime » vers la fiche de l'adaptation, recommandations manga, tri/filtre de la liste (nouveaux chapitres, en cours, pas commencés, nom), stats de lecture dans Stats, notification push quand un nouveau chapitre FR/EN sort sur MangaDex (interrupteur dans Paramètres) et boutons Suivre alignés en bas des cartes agenda.
 - **v125 (12 déc. 2026)** — navigation dans la barre du haut sur ordinateur (barre du bas masquée), page gardée au rafraîchissement, images des actus ANN récupérées depuis l'article, thèmes blanc et noir lisibles (interrupteurs compris), boutons des génériques toujours en bas, synchro manga avec retries et échecs distingués des « pas trouvé », bouton fichier aux couleurs du site, favicon d'onglet, pseudo du menu profil aligné à gauche et moins de défilement vide en bas de page.
@@ -67,7 +68,6 @@ HTML / CSS / JS (aucun framework), PWA avec service worker, Firebase (Auth + Fir
 - **v121 (11 déc. 2026)** — où regarder en streaming, génériques (openings/endings), reconnaissance d'un anime par capture, mangas suivis (MangaDex), actus anime et stats AniList.
 - **v120 (11 déc. 2026)** — langue affichée sur les cartes de l'agenda : chaque épisode indique VOSTFR, VF ou Multi.
 - **v119 (11 déc. 2026)** — À propos allégé : fini le pavé, seules les dernières nouveautés sont listées (historique complet sur GitHub).
-- **v118 (11 déc. 2026)** — titres français corrigés pour les titres avec « S3 » : « Les Carnets de l'apothicaire » s'affiche désormais au lieu de « Kusuriya no Hitorigoto S3 » (pareil pour les notifications).
 
 
 
