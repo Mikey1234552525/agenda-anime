@@ -1015,9 +1015,17 @@ audio.detail-theme-media { background: transparent; }
 .manga-sort { margin-top: 12px; }
 .manga-sort[hidden] { display: none; }
 .manga-anime-btn { margin-top: 10px; }
-.manga-stepper { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 6px 0 2px; }
-.manga-stepper button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-card2); color: var(--text); font-size: 1.2rem; font-weight: 800; cursor: pointer; flex-shrink: 0; }
-.manga-stepper button:active { transform: scale(.95); }
-.manga-stepper label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
-.manga-stepper input { width: 84px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-card2); color: var(--text); font: inherit; font-weight: 700; text-align: center; }
 .manga-progress-wrap .detail-loading { text-align: center; }
+.manga-progress-state { margin: 0 0 8px; font-weight: 700; color: var(--text); }
+/* Grille de chapitres (v127) : memes pastilles que les episodes, en
+   plus compactes (numero seul), chapitre courant cerne d'accent. */
+.manga-chapters { padding-bottom: 10px; }
+.manga-chapter { min-width: 48px; padding: 6px 8px; font-variant-numeric: tabular-nums; }
+.manga-chapter.current { outline: 2px solid var(--accent2); outline-offset: 1px; font-weight: 800; }
+.manga-progress-input-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 0 2px; }
+.manga-progress-input-row label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+.manga-progress-input-row input { width: 84px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-card2); color: var(--text); font: inherit; font-weight: 700; text-align: center; }
+.manga-progress-cap { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+/* Bouton Lire de la fiche manga (v127) : pleine largeur, bien visible. */
+.manga-read-btn { display: block; margin-top: 14px; padding: 12px; border-radius: 999px; background: var(--accent2); color: #1a1a1a; font-weight: 800; font-size: 1rem; text-align: center; text-decoration: none; }
+.manga-read-btn:active { transform: scale(.98); }

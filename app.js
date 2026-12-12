@@ -49,7 +49,7 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v126 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v126 — fiche manga complète (chapitre lu réglable, bouton vers l'anime adapté, recommandations), tri et filtre des mangas, stats de lecture, notification quand un nouveau chapitre sort et boutons Suivre alignés dans l'agenda.<br>v125 — navigation dans la barre du haut sur ordinateur, page gardée au rafraîchissement, images des actus ANN, thèmes blanc et noir lisibles, boutons des génériques en bas et synchro manga plus robuste.<br>v124 — synchro des mangas depuis AniList : progression lue, badge nouveau chapitre.<br>v123 — génériques intégrés : les openings et endings se lisent directement dans la fiche.<br>v122 — correctifs d'affichage : cartes manga, stats AniList, numéros des génériques et recherche manga.<br>v121 — où regarder en streaming, génériques, reconnaissance d'anime par capture, mangas suivis, actus et stats AniList.<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v127 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v127 — grille de chapitres dans la fiche manga & webtoons (tranches de 100, bornée au total connu), bouton Lire bien visible, descriptions nettoyées et libellés manga & webtoons.<br>v126 — fiche manga complète (chapitre lu réglable, bouton vers l'anime adapté, recommandations), tri et filtre des mangas, stats de lecture, notification quand un nouveau chapitre sort et boutons Suivre alignés dans l'agenda.<br>v125 — navigation dans la barre du haut sur ordinateur, page gardée au rafraîchissement, images des actus ANN, thèmes blanc et noir lisibles, boutons des génériques en bas et synchro manga plus robuste.<br>v124 — synchro des mangas depuis AniList : progression lue, badge nouveau chapitre.<br>v123 — génériques intégrés : les openings et endings se lisent directement dans la fiche.<br>v122 — correctifs d'affichage : cartes manga, stats AniList, numéros des génériques et recherche manga.<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
@@ -59,7 +59,7 @@ const STRINGS = {
     topBtnAria: "Remonter en haut",
     todayWord: "Aujourd'hui", untitled: "Sans titre", timeNotGiven: "Heure non indiquée", scoreDash: "Score : —",
     episodesDash: "Épisodes : —", episodesCount: "{n} ép.", followBtn: "☆ Suivre", followingBtn: "★ Suivi",
-    trendingH2: "🔥 Tendances de la semaine", trendingLoading: "Chargement des tendances…", recsH2: "✨ Pour toi", recsLoading: "Recommandations en cours…", detailTrailer: "▶ Bande-annonce", detailCharacters: "Personnages", detailSimilar: "Tu aimeras aussi",
+    trendingH2: "🔥 Tendances de la semaine", trendingLoading: "Chargement des tendances…", recsH2: "✨ Pour toi", recsLoading: "Recommandations en cours…", detailTrailer: "▶ Bande-annonce", detailCharacters: "Personnages", detailSimilar: "✨ Tu aimeras aussi",
     addedManually: "· ajouté manuellement", manualSynopsis: "Ajouté manuellement à tes suivis.", airingToday: "🔔 Sort aujourd'hui", episodeAired: "✅ Épisode sorti", removeBtn: "✕ Retirer",
     shownPlural: "{n} anime affichés sur {total} ce jour-là", shownSingular: "{n} anime affiché sur {total} ce jour-là",
     statusDayCount: "{n} anime ce jour-là", statusDayCached: " (données en cache, moins de 6 h)", statusDayMal: " (données du jour, via MyAnimeList)",
@@ -114,7 +114,7 @@ const STRINGS = {
     streamingH: "▶️ Où regarder", streamingOn: "En streaming", streamingNone: "Aucune plateforme d'abonnement trouvée en France pour cet anime.",
     themesH: "🎵 Génériques", themesLoading: "Génériques en cours de chargement…", themesWatch: "▶ Voir", themesListen: "♪ Écouter", themesPlayError: "Lecture impossible ici.", themesOpenExternal: "Ouvrir sur AnimeThemes ↗",
     menuIdentify: "🔍 Reconnaître un anime", identifyH2: "🔍 Reconnaître un anime", identifyP: "Choisis une capture d'écran d'un anime : on retrouve l'anime, l'épisode et le moment exact. Ta capture est envoyée à trace.moe pour l'analyse, elle n'est pas conservée.", identifyChoose: "Choisir une capture", identifyNoFile: "Aucun fichier choisi", identifyBtn: "🔍 Identifier", identifySearching: "Recherche en cours…", identifyPick: "Choisis d'abord une image.", identifyNoResult: "Aucun anime reconnu sur cette image. Essaie une autre capture, plus nette.", identifyQuota: "Quota trace.moe du jour épuisé (100 recherches par jour) ou recherche déjà en cours. Réessaie plus tard.", identifyTooBig: "Image trop lourde (25 Mo max).", identifyError: "La recherche n'a pas abouti, réessaie.", identifyUncertain: "Résultat incertain", identifyEpisode: "Épisode", identifyEpisodeUnknown: "Épisode inconnu", identifySimilarity: "Similarité",
-    navMangaAria: "Mes mangas", mangaH2: "📖 Mes mangas", mangaSearchPh: "Rechercher un manga…", mangaSearchHint: "Tape au moins 2 lettres pour chercher un manga (MangaDex).", mangaSearching: "Recherche en cours…", mangaNoResult: "Aucun manga trouvé pour cette recherche.", mangaSearchError: "La recherche n'a pas abouti, réessaie.", mangaEmpty: "Tu ne suis encore aucun manga. Cherche un titre ci-dessus et tape sur « Suivre ».", mangaFollow: "Suivre", mangaAdded: "ajouté à tes mangas suivis", mangaRemoved: "retiré de tes mangas suivis", mangaLatest: "Dernier chapitre", mangaNoChapter: "Aucun chapitre en français ou en anglais sur MangaDex pour le moment.", mangaChaptersLoading: "Chapitres en cours de récupération…", mangaCredit: "Données : MangaDex", mangaRead: "Lire ↗", mangaStatusOngoing: "En cours", mangaStatusCompleted: "Terminé", mangaStatusHiatus: "En pause", mangaStatusCancelled: "Annulé", mangaSyncBtn: "📥 Synchroniser depuis AniList", mangaSyncAgain: "🔄 Resynchroniser AniList", mangaSyncing: "Synchronisation AniList…", mangaSyncDone: "Synchro terminée", mangaSyncMatched: "appariés MangaDex", mangaSyncUnmatched: "non trouvés sur MangaDex", mangaSyncEmpty: "Aucun manga en cours ou en pause sur AniList.", mangaSyncFailed: "recherches MangaDex échouées, à réessayer", mangaMatchFailed: "Recherche MangaDex échouée, resynchronise pour réessayer", mangaReadUpTo: "Lu jusqu'au ch. {n}", mangaNotStarted: "Pas encore commencé", mangaNotOnDex: "Pas trouvé sur MangaDex", mangaNewChapter: "🆕 Nouveau chapitre", mangaSortAll: "📋 Tout", mangaSortNew: "🆕 Nouveaux chapitres", mangaSortReading: "En cours", mangaSortNotStarted: "Pas commencés", mangaSortName: "🔤 Nom", mangaSortAria: "Trier mes mangas", mangaFilteredEmpty: "Aucun manga dans cette catégorie pour l'instant.", mangaDetailAria: "Fiche du manga", mangaProgressH: "📖 Ma lecture", mangaProgressLabel: "Chapitre lu", mangaChaptersCount: "{n} chapitres", mangaVolumesCount: "{n} tomes", mangaWatchAnime: "📺 Voir l'anime", mangaFollowBtn: "☆ Suivre ce manga", mangaUnfollowBtn: "✕ Retirer de mes mangas", mangaNoDesc: "Pas de description pour ce manga.", mangaDescEnNote: "Description en anglais — pas de version française trouvée.", mangaNotifH3: "📖 Nouveaux chapitres manga", mangaNotifP: "Une notification quand un nouveau chapitre d'un manga suivi sort sur MangaDex (français ou anglais).", mangaNotifAria: "Nouveaux chapitres manga", statsMangaH: "📖 Lecture manga", statsMangaFollowed: "mangas suivis", statsMangaChapters: "chapitres lus", statsMangaReading: "en cours", statsMangaNotStarted: "pas commencés",
+    navMangaAria: "Mes mangas", mangaH2: "📖 Mes mangas & webtoons", mangaSearchPh: "Rechercher un manga…", mangaSearchHint: "Tape au moins 2 lettres pour chercher un manga (MangaDex).", mangaSearching: "Recherche en cours…", mangaNoResult: "Aucun manga trouvé pour cette recherche.", mangaSearchError: "La recherche n'a pas abouti, réessaie.", mangaEmpty: "Tu ne suis encore aucun manga. Cherche un titre ci-dessus et tape sur « Suivre ».", mangaFollow: "Suivre", mangaAdded: "ajouté à tes mangas suivis", mangaRemoved: "retiré de tes mangas suivis", mangaLatest: "Dernier chapitre", mangaNoChapter: "Aucun chapitre en français ou en anglais sur MangaDex pour le moment.", mangaChaptersLoading: "Chapitres en cours de récupération…", mangaCredit: "Données : MangaDex", mangaRead: "Lire ↗", mangaStatusOngoing: "En cours", mangaStatusCompleted: "Terminé", mangaStatusHiatus: "En pause", mangaStatusCancelled: "Annulé", mangaSyncBtn: "📥 Synchroniser depuis AniList", mangaSyncAgain: "🔄 Resynchroniser AniList", mangaSyncing: "Synchronisation AniList…", mangaSyncDone: "Synchro terminée", mangaSyncMatched: "appariés MangaDex", mangaSyncUnmatched: "non trouvés sur MangaDex", mangaSyncEmpty: "Aucun manga en cours ou en pause sur AniList.", mangaSyncFailed: "recherches MangaDex échouées, à réessayer", mangaMatchFailed: "Recherche MangaDex échouée, resynchronise pour réessayer", mangaReadUpTo: "Lu jusqu'au ch. {n}", mangaNotStarted: "Pas encore commencé", mangaNotOnDex: "Pas trouvé sur MangaDex", mangaNewChapter: "🆕 Nouveau chapitre", mangaSortAll: "📋 Tout", mangaSortNew: "🆕 Nouveaux chapitres", mangaSortReading: "En cours", mangaSortNotStarted: "Pas commencés", mangaSortName: "🔤 Nom", mangaSortAria: "Trier mes mangas", mangaFilteredEmpty: "Aucun manga dans cette catégorie pour l'instant.", mangaDetailAria: "Fiche du manga", mangaProgressH: "📖 Ma lecture", mangaProgressLabel: "Chapitre lu", mangaChaptersRange: "Chapitres {a}–{b}", mangaRangeRead: "{n}/{total} lus", mangaNoChapterKnown: "Aucun chapitre connu pour l'instant : saisis ton chapitre lu ci-dessous.", mangaChapterAria: "Chapitre {n}", mangaChaptersCount: "{n} chapitres", mangaVolumesCount: "{n} tomes", mangaWatchAnime: "📺 Voir l'anime", mangaFollowBtn: "☆ Suivre ce manga", mangaUnfollowBtn: "✕ Retirer de mes mangas", mangaNoDesc: "Pas de description pour ce manga.", mangaDescEnNote: "Description en anglais — pas de version française trouvée.", mangaNotifH3: "📖 Nouveaux chapitres manga", mangaNotifP: "Une notification quand un nouveau chapitre d'un manga ou webtoon suivi sort sur MangaDex (français ou anglais).", mangaNotifAria: "Nouveaux chapitres manga", statsMangaH: "📖 Lecture manga & webtoons", statsMangaFollowed: "mangas suivis", statsMangaChapters: "chapitres lus", statsMangaReading: "en cours", statsMangaNotStarted: "pas commencés",
     menuNews: "📰 Actus anime", newsH2: "📰 Actus anime", newsLoading: "Actus en cours de chargement…", newsError: "Actus indisponibles pour le moment.", newsFresh: "Actus du {date}", newsCached: "Dernière mise à jour : {date}",
     statsAnilistH: "Tes stats AniList", statsAnilistLoading: "Récupération de tes stats AniList…", statsAnilistUnavailable: "Stats AniList indisponibles pour le moment.", statsAnilistNeedUser: "Ajoute ton pseudo AniList dans « Ma collection » pour voir tes stats AniList.", statsAnilistAnime: "anime au total", statsAnilistEps: "épisodes vus", statsAnilistDays: "jours passés à regarder", statsAnilistMean: "note moyenne", statsStatusWatching: "En cours", statsStatusCompleted: "Terminés", statsStatusPlanning: "À voir", statsStatusPaused: "En pause", statsStatusDropped: "Abandonnés", statsStatusRepeating: "En re-visionnage",
   },
@@ -142,7 +142,7 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v126 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v126 — full manga detail sheet (adjustable chapter read, button to the anime adaptation, recommendations), manga sorting and filters, reading stats, new chapter notifications and aligned Follow buttons in the schedule.<br>v125 — top navigation on desktop, current page kept on refresh, ANN news images, readable white and black themes, theme buttons at the bottom and a more robust manga sync.<br>v124 — manga sync from AniList: reading progress, new chapter badge.<br>v123 — embedded themes: openings and endings play right in the detail sheet.<br>v122 — display fixes: manga cards, AniList stats, theme numbers and manga search.<br>v121 — where to watch, themes, screenshot recognition, followed manga, news and AniList stats.<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v127 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v127 — chapter grid in the manga & webtoon sheet (ranges of 100, capped at the known total), prominent Read button, cleaned descriptions and manga & webtoon labels.<br>v126 — full manga detail sheet (adjustable chapter read, button to the anime adaptation, recommendations), manga sorting and filters, reading stats, new chapter notifications and aligned Follow buttons in the schedule.<br>v125 — top navigation on desktop, current page kept on refresh, ANN news images, readable white and black themes, theme buttons at the bottom and a more robust manga sync.<br>v124 — manga sync from AniList: reading progress, new chapter badge.<br>v123 — embedded themes: openings and endings play right in the detail sheet.<br>v122 — display fixes: manga cards, AniList stats, theme numbers and manga search.<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
@@ -152,7 +152,7 @@ const STRINGS = {
     topBtnAria: "Back to top",
     todayWord: "Today", untitled: "Untitled", timeNotGiven: "Time not given", scoreDash: "Score: —",
     episodesDash: "Episodes: —", episodesCount: "{n} ep.", followBtn: "☆ Follow", followingBtn: "★ Following",
-    trendingH2: "🔥 Trending this week", trendingLoading: "Loading trending…", recsH2: "✨ For you", recsLoading: "Loading recommendations…", detailTrailer: "▶ Trailer", detailCharacters: "Characters", detailSimilar: "You may also like",
+    trendingH2: "🔥 Trending this week", trendingLoading: "Loading trending…", recsH2: "✨ For you", recsLoading: "Loading recommendations…", detailTrailer: "▶ Trailer", detailCharacters: "Characters", detailSimilar: "✨ You may also like",
     addedManually: "· added manually", manualSynopsis: "Added manually to your follows.", airingToday: "🔔 Airing today", episodeAired: "✅ Episode out", removeBtn: "✕ Remove",
     shownPlural: "{n} anime shown out of {total} today", shownSingular: "{n} anime shown out of {total} today",
     statusDayCount: "{n} anime today", statusDayCached: " (cached data, less than 6 h old)", statusDayMal: " (today's data, via MyAnimeList)",
@@ -207,7 +207,7 @@ const STRINGS = {
     streamingH: "▶️ Where to watch", streamingOn: "Streaming on", streamingNone: "No subscription streaming found in France for this anime.",
     themesH: "🎵 Themes", themesLoading: "Loading themes…", themesWatch: "▶ Watch", themesListen: "♪ Listen", themesPlayError: "Playback failed here.", themesOpenExternal: "Open on AnimeThemes ↗",
     menuIdentify: "🔍 Identify an anime", identifyH2: "🔍 Identify an anime", identifyP: "Pick a screenshot of an anime: we find the anime, the episode and the exact moment. Your screenshot is sent to trace.moe for analysis and is not kept.", identifyChoose: "Choose a screenshot", identifyNoFile: "No file chosen", identifyBtn: "🔍 Identify", identifySearching: "Searching…", identifyPick: "Pick an image first.", identifyNoResult: "No anime recognized in this image. Try another, clearer screenshot.", identifyQuota: "Today's trace.moe quota is used up (100 searches a day) or a search is already running. Try again later.", identifyTooBig: "Image too large (25 MB max).", identifyError: "Search failed, please retry.", identifyUncertain: "Uncertain result", identifyEpisode: "Episode", identifyEpisodeUnknown: "Unknown episode", identifySimilarity: "Similarity",
-    navMangaAria: "My manga", mangaH2: "📖 My manga", mangaSearchPh: "Search for a manga…", mangaSearchHint: "Type at least 2 letters to search for a manga (MangaDex).", mangaSearching: "Searching…", mangaNoResult: "No manga found for this search.", mangaSearchError: "Search failed, please retry.", mangaEmpty: "You don't follow any manga yet. Search for a title above and tap “Follow”.", mangaFollow: "Follow", mangaAdded: "added to your followed manga", mangaRemoved: "removed from your followed manga", mangaLatest: "Latest chapter", mangaNoChapter: "No French or English chapter on MangaDex for now.", mangaChaptersLoading: "Fetching chapters…", mangaCredit: "Data: MangaDex", mangaRead: "Read ↗", mangaStatusOngoing: "Ongoing", mangaStatusCompleted: "Completed", mangaStatusHiatus: "On hiatus", mangaStatusCancelled: "Cancelled", mangaSyncBtn: "📥 Sync from AniList", mangaSyncAgain: "🔄 Sync AniList again", mangaSyncing: "Syncing AniList…", mangaSyncDone: "Sync done", mangaSyncMatched: "matched on MangaDex", mangaSyncUnmatched: "not found on MangaDex", mangaSyncEmpty: "No manga in progress or paused on AniList.", mangaSyncFailed: "MangaDex searches failed, please retry", mangaMatchFailed: "MangaDex search failed, sync again to retry", mangaReadUpTo: "Read up to ch. {n}", mangaNotStarted: "Not started yet", mangaNotOnDex: "Not found on MangaDex", mangaNewChapter: "🆕 New chapter", mangaSortAll: "📋 All", mangaSortNew: "🆕 New chapters", mangaSortReading: "Reading", mangaSortNotStarted: "Not started", mangaSortName: "🔤 Name", mangaSortAria: "Sort my manga", mangaFilteredEmpty: "No manga in this category yet.", mangaDetailAria: "Manga details", mangaProgressH: "📖 My reading", mangaProgressLabel: "Chapter read", mangaChaptersCount: "{n} chapters", mangaVolumesCount: "{n} volumes", mangaWatchAnime: "📺 Watch the anime", mangaFollowBtn: "☆ Follow this manga", mangaUnfollowBtn: "✕ Remove from my manga", mangaNoDesc: "No description for this manga.", mangaDescEnNote: "Description in English — no French version found.", mangaNotifH3: "📖 New manga chapters", mangaNotifP: "A notification when a new chapter of a followed manga is released on MangaDex (French or English).", mangaNotifAria: "New manga chapters", statsMangaH: "📖 Manga reading", statsMangaFollowed: "followed manga", statsMangaChapters: "chapters read", statsMangaReading: "reading", statsMangaNotStarted: "not started",
+    navMangaAria: "My manga", mangaH2: "📖 My manga & webtoons", mangaSearchPh: "Search for a manga…", mangaSearchHint: "Type at least 2 letters to search for a manga (MangaDex).", mangaSearching: "Searching…", mangaNoResult: "No manga found for this search.", mangaSearchError: "Search failed, please retry.", mangaEmpty: "You don't follow any manga yet. Search for a title above and tap “Follow”.", mangaFollow: "Follow", mangaAdded: "added to your followed manga", mangaRemoved: "removed from your followed manga", mangaLatest: "Latest chapter", mangaNoChapter: "No French or English chapter on MangaDex for now.", mangaChaptersLoading: "Fetching chapters…", mangaCredit: "Data: MangaDex", mangaRead: "Read ↗", mangaStatusOngoing: "Ongoing", mangaStatusCompleted: "Completed", mangaStatusHiatus: "On hiatus", mangaStatusCancelled: "Cancelled", mangaSyncBtn: "📥 Sync from AniList", mangaSyncAgain: "🔄 Sync AniList again", mangaSyncing: "Syncing AniList…", mangaSyncDone: "Sync done", mangaSyncMatched: "matched on MangaDex", mangaSyncUnmatched: "not found on MangaDex", mangaSyncEmpty: "No manga in progress or paused on AniList.", mangaSyncFailed: "MangaDex searches failed, please retry", mangaMatchFailed: "MangaDex search failed, sync again to retry", mangaReadUpTo: "Read up to ch. {n}", mangaNotStarted: "Not started yet", mangaNotOnDex: "Not found on MangaDex", mangaNewChapter: "🆕 New chapter", mangaSortAll: "📋 All", mangaSortNew: "🆕 New chapters", mangaSortReading: "Reading", mangaSortNotStarted: "Not started", mangaSortName: "🔤 Name", mangaSortAria: "Sort my manga", mangaFilteredEmpty: "No manga in this category yet.", mangaDetailAria: "Manga details", mangaProgressH: "📖 My reading", mangaProgressLabel: "Chapter read", mangaChaptersRange: "Chapters {a}–{b}", mangaRangeRead: "{n}/{total} read", mangaNoChapterKnown: "No chapter known yet: enter your chapter read below.", mangaChapterAria: "Chapter {n}", mangaChaptersCount: "{n} chapters", mangaVolumesCount: "{n} volumes", mangaWatchAnime: "📺 Watch the anime", mangaFollowBtn: "☆ Follow this manga", mangaUnfollowBtn: "✕ Remove from my manga", mangaNoDesc: "No description for this manga.", mangaDescEnNote: "Description in English — no French version found.", mangaNotifH3: "📖 New manga chapters", mangaNotifP: "A notification when a new chapter of a followed manga or webtoon is released on MangaDex (French or English).", mangaNotifAria: "New manga chapters", statsMangaH: "📖 Manga & webtoon reading", statsMangaFollowed: "followed manga", statsMangaChapters: "chapters read", statsMangaReading: "reading", statsMangaNotStarted: "not started",
     menuNews: "📰 Anime news", newsH2: "📰 Anime news", newsLoading: "Loading news…", newsError: "News unavailable for now.", newsFresh: "News from {date}", newsCached: "Last updated: {date}",
     statsAnilistH: "Your AniList stats", statsAnilistLoading: "Fetching your AniList stats…", statsAnilistUnavailable: "AniList stats unavailable for now.", statsAnilistNeedUser: "Add your AniList username in “My collection” to see your AniList stats.", statsAnilistAnime: "anime in total", statsAnilistEps: "episodes watched", statsAnilistDays: "days spent watching", statsAnilistMean: "mean score", statsStatusWatching: "Watching", statsStatusCompleted: "Completed", statsStatusPlanning: "Planning", statsStatusPaused: "Paused", statsStatusDropped: "Dropped", statsStatusRepeating: "Rewatching",
   },
@@ -3074,7 +3074,7 @@ function anilistMediaToDetail(m) {
   const sd = m.startDate || {};
   return {
     id: m.id || null,
-    description: stripHtml(m.description || ''),
+    description: stripMarkdown(stripHtml(m.description || '')),
     studio: main ? main.name : '',
     startDate: sd.year ? { year: sd.year, month: sd.month || null, day: sd.day || null } : null,
     genres: Array.isArray(m.genres) ? m.genres : [],
@@ -5430,6 +5430,68 @@ function clampMangaProgress(v) {
   if (!isFinite(n) || n < 0) return 0;
   return Math.min(n, 99999);
 }
+// Grille de chapitres de la fiche manga (v127, manga et webtoons) :
+// pastilles par chapitre, tranches de 100 depliables, comme les
+// episodes des anime. Borne dure seulement si le total officiel est
+// connu (manga termine, total AniList/MangaDex) : Jujutsu Kaisen
+// s'arrete a 271. Total inconnu (en cours) : grille jusqu'au dernier
+// chapitre connu ou a la progression, saisie libre au-dela, car Alix
+// lit parfois en avance sur MangaDex (Blue Lock lu 309, dernier 177).
+function mangaChapterHardCap(officialTotal, progress) {
+  const total = Math.floor(Number(officialTotal));
+  if (!isFinite(total) || total <= 0) return null;
+  return Math.max(total, clampMangaProgress(progress));
+}
+function mangaChapterGridMax(officialTotal, latestKnown, progress) {
+  const cap = mangaChapterHardCap(officialTotal, progress);
+  if (cap != null) return cap;
+  const latest = Math.floor(Number(latestKnown));
+  return Math.max(isFinite(latest) && latest > 0 ? latest : 0, clampMangaProgress(progress));
+}
+function clampMangaChapterInput(value, officialTotal, progress) {
+  const n = clampMangaProgress(value);
+  const cap = mangaChapterHardCap(officialTotal, progress);
+  return cap != null ? Math.min(n, cap) : n;
+}
+function mangaChapterRanges(gridMax) {
+  const max = Math.floor(Number(gridMax));
+  const ranges = [];
+  if (!isFinite(max) || max <= 0) return ranges;
+  for (let start = 1; start <= max; start += 100) {
+    ranges.push({ start, end: Math.min(start + 99, max) });
+  }
+  return ranges;
+}
+function mangaChapterRangeStart(chapter, gridMax) {
+  const ranges = mangaChapterRanges(gridMax);
+  if (!ranges.length) return null;
+  const n = clampMangaProgress(chapter);
+  if (n <= 0) return ranges[0].start;
+  const found = ranges.find((r) => n >= r.start && n <= r.end);
+  return found ? found.start : ranges[ranges.length - 1].start;
+}
+// Tap sur une pastille : progression reglee a ce chapitre. Retap sur le
+// chapitre courant : on redescend d'un cran, comme decocher un episode.
+function mangaChapterTapTarget(chapter, progress) {
+  const n = clampMangaProgress(chapter);
+  const p = clampMangaProgress(progress);
+  return n === p ? Math.max(0, p - 1) : n;
+}
+// Descriptions MangaDex/AniList : le markdown brut (**gras**, ---,
+// [texte](url)) ne doit pas s'afficher tel quel dans la fiche.
+function stripMarkdown(text) {
+  return String(text || '')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/(\*\*|__)(.+?)\1/g, '$2')
+    .replace(/~~(.+?)~~/g, '$1')
+    .replace(/(^|\s)\*([^\*\n]+)\*/g, '$1$2')
+    .replace(/(^|\s)_([^_\n]+)_/g, '$1$2')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/(^|\s)#{1,6}\s+/g, '$1')
+    .replace(/\s+---\s+/g, ' — ')
+    .replace(/\s+/g, ' ').trim();
+}
 // Stats de lecture locales (onglet Stats) : aucun appel réseau.
 function mangaReadingStats(list) {
   const items = Array.isArray(list) ? list : [];
@@ -5532,8 +5594,8 @@ function normalizeMangaDexDetail(json) {
   return {
     mangadexId: m.id,
     title: mangaDisplayTitle(m),
-    descriptionFr: desc.fr ? stripHtml(desc.fr) : '',
-    descriptionEn: desc.en ? stripHtml(desc.en) : '',
+    descriptionFr: desc.fr ? stripMarkdown(stripHtml(desc.fr)) : '',
+    descriptionEn: desc.en ? stripMarkdown(stripHtml(desc.en)) : '',
     genres: tags,
     status: a.status || '',
     chapters: (lastChapter != null && isFinite(lastChapter)) ? lastChapter : null,
@@ -5627,6 +5689,13 @@ async function resolveMangaDetail(entry) {
     genres: (ani && ani.genres.length) ? ani.genres : ((dex && dex.genres) || []),
     status: (ani && ani.status) || (dex && dex.status) || entry.status || '',
     chapters: (ani && ani.chapters != null) ? ani.chapters : ((dex && dex.chapters != null) ? dex.chapters : (entry.chapters != null ? entry.chapters : null)),
+    // Total officiel (borne dure de la grille, v127) : seulement un
+    // manga termine/annule dont le total est connu. En cours : null,
+    // aucune borne, la lecture en avance reste possible.
+    chaptersTotal: (ani && ani.chapters != null && (ani.status === 'FINISHED' || ani.status === 'CANCELLED'))
+      ? ani.chapters
+      : ((dex && dex.chapters != null && (dex.status === 'completed' || dex.status === 'cancelled')) ? dex.chapters : null),
+    dexLastChapter: dex && dex.chapters != null ? dex.chapters : null,
     volumes: (ani && ani.volumes != null) ? ani.volumes : ((dex && dex.volumes != null) ? dex.volumes : null),
     score: ani ? ani.score : null,
     year: (ani && ani.year) || entry.year || (dex && dex.year) || null,
@@ -5743,6 +5812,40 @@ function renderMangaDetail() {
     latest.attributes && (latest.attributes.publishAt || latest.attributes.readableAt || latest.attributes.createdAt)));
   const readUrl = latest ? mangaChapterUrl(latest) : (dexId ? 'https://mangadex.org/title/' + dexId : '');
   const recos = detail && detail.recommendations.length ? detail.recommendations : [];
+  // Grille de chapitres (v127) : borne dure si total officiel connu,
+  // sinon jusqu'au dernier chapitre MangaDex connu ou a la progression.
+  const latestNum = latest && latest.attributes && latest.attributes.chapter != null
+    ? parseFloat(latest.attributes.chapter) : null;
+  const officialTotal = detail && detail.chaptersTotal != null ? detail.chaptersTotal : null;
+  const dexKnown = Math.max(
+    isFinite(latestNum) && latestNum > 0 ? latestNum : 0,
+    detail && detail.dexLastChapter != null ? detail.dexLastChapter : 0) || null;
+  const chapterCap = mangaChapterHardCap(officialTotal, progress);
+  const gridMax = mangaChapterGridMax(officialTotal, dexKnown, progress);
+  const ranges = mangaChapterRanges(gridMax);
+  const openRangeStart = mangaDetailCurrent.openRange === undefined
+    ? mangaChapterRangeStart(progress, gridMax)
+    : mangaDetailCurrent.openRange;
+  const rangesHtml = ranges.map((r) => {
+    const open = openRangeStart === r.start;
+    const readInRange = Math.max(0, Math.min(progress, r.end) - r.start + 1);
+    let pills = '';
+    if (open) {
+      for (let n = r.start; n <= r.end; n++) {
+        pills += '<button class="prog-ep manga-chapter' + (n <= progress ? ' seen' : '') + (n === progress ? ' current' : '') +
+          '" type="button" data-manga-chapter="' + n + '" aria-label="' + esc(t('mangaChapterAria', { n })) +
+          '" aria-pressed="' + (n <= progress) + '">' + n + '</button>';
+      }
+    }
+    return '<div class="prog-season">' +
+      '<button class="prog-season-head' + (open ? ' open' : '') + '" type="button" data-manga-range="' + r.start + '">' +
+        '<span>' + esc(t('mangaChaptersRange', { a: r.start, b: r.end })) + '</span>' +
+        '<span class="prog-count">' + esc(t('mangaRangeRead', { n: progress >= r.start ? readInRange : 0, total: r.end - r.start + 1 })) + '</span>' +
+        '<span class="prog-chev">' + (open ? '▾' : '▸') + '</span>' +
+      '</button>' +
+      (open ? '<div class="prog-eps manga-chapters">' + pills + '</div>' : '') +
+    '</div>';
+  }).join('');
   mangaDetailContentEl.innerHTML =
     '<div class="detail-head">' + coverHtml +
       '<div class="detail-head-text">' +
@@ -5763,20 +5866,27 @@ function renderMangaDetail() {
     '</button>' +
     (followed
       ? '<div class="manga-progress-wrap"><h3 class="detail-sub-h">' + t('mangaProgressH') + '</h3>' +
-        '<div class="manga-stepper">' +
-          '<button type="button" data-manga-step="-1" aria-label="-1">−</button>' +
-          '<label>' + esc(t('mangaProgressLabel')) + ' <input type="number" inputmode="numeric" min="0" max="99999" step="1" value="' + progress + '" data-manga-progress-input aria-label="' + esc(t('mangaProgressLabel')) + '"></label>' +
-          '<button type="button" data-manga-step="1" aria-label="+1">+</button>' +
-        '</div>' +
-        '<p class="detail-loading">' + esc(progress > 0 ? t('mangaReadUpTo', { n: progress }) : t('mangaNotStarted')) + '</p></div>'
+        '<p class="detail-loading manga-progress-state">' + esc(progress > 0 ? t('mangaReadUpTo', { n: progress }) : t('mangaNotStarted')) + '</p>' +
+        (ranges.length
+          ? '<div class="detail-progress manga-ranges">' + rangesHtml + '</div>'
+          : '<p class="detail-loading">' + esc(loading ? t('detailLoading') : t('mangaNoChapterKnown')) + '</p>') +
+        '<div class="manga-progress-input-row">' +
+          '<label>' + esc(t('mangaProgressLabel')) +
+            ' <input type="number" inputmode="numeric" min="0" max="' + (chapterCap != null ? chapterCap : 99999) + '" step="1" value="' + progress + '" data-manga-progress-input aria-label="' + esc(t('mangaProgressLabel')) + '">' +
+          '</label>' +
+          (chapterCap != null ? '<span class="manga-progress-cap">/ ' + chapterCap + '</span>' : '') +
+        '</div></div>'
       : '') +
     (detail && detail.adaptation
       ? '<button class="detail-follow following manga-anime-btn" type="button" data-manga-watch-anime>' + t('mangaWatchAnime') + '</button>'
       : '') +
-    (readUrl ? '<div class="detail-links"><a href="' + esc(readUrl) + '" target="_blank" rel="noopener">' + t('mangaRead') + '</a>' +
-      (dexId ? '<a href="https://mangadex.org/title/' + esc(dexId) + '" target="_blank" rel="noopener">MangaDex ↗</a>' : '') +
-      (detail && detail.siteUrl ? '<a href="' + esc(detail.siteUrl) + '" target="_blank" rel="noopener">AniList ↗</a>' : '') +
-      '</div>' : '') +
+    (readUrl ? '<a class="manga-read-btn" href="' + esc(readUrl) + '" target="_blank" rel="noopener">' + t('mangaRead') + '</a>' : '') +
+    ((dexId || (detail && detail.siteUrl))
+      ? '<div class="detail-links">' +
+        (dexId ? '<a href="https://mangadex.org/title/' + esc(dexId) + '" target="_blank" rel="noopener">MangaDex ↗</a>' : '') +
+        (detail && detail.siteUrl ? '<a href="' + esc(detail.siteUrl) + '" target="_blank" rel="noopener">AniList ↗</a>' : '') +
+        '</div>'
+      : '') +
     (recos.length ? '<h3 class="detail-sub-h">' + t('detailSimilar') + '</h3><div class="trend-row manga-reco-row">' + recos.map(mangaRecoHtml).join('') + '</div>' : '');
   const followBtn = mangaDetailContentEl.querySelector('[data-manga-detail-follow]');
   if (followBtn) followBtn.addEventListener('click', () => {
@@ -5811,10 +5921,13 @@ function renderMangaDetail() {
     renderManga();
     renderMangaDetail();
   });
-  const saveProgress = (value) => {
+  const saveProgress = (value, openTargetRange) => {
     const current = findFollowedManga(entry, detail);
     if (!current) return;
-    const next = clampMangaProgress(value);
+    const next = clampMangaChapterInput(value, officialTotal, progress);
+    if (openTargetRange && mangaDetailCurrent) {
+      mangaDetailCurrent.openRange = mangaChapterRangeStart(next, mangaChapterGridMax(officialTotal, dexKnown, next));
+    }
     const list = getMangaFollowed();
     const target = list.find((x) => x.id === current.id);
     if (!target) return;
@@ -5823,11 +5936,18 @@ function renderMangaDetail() {
     renderManga();
     renderMangaDetail();
   };
-  mangaDetailContentEl.querySelectorAll('[data-manga-step]').forEach((b) => {
-    b.addEventListener('click', () => saveProgress(progress + Number(b.getAttribute('data-manga-step'))));
+  mangaDetailContentEl.querySelectorAll('[data-manga-range]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const start = Number(b.getAttribute('data-manga-range'));
+      if (mangaDetailCurrent) mangaDetailCurrent.openRange = (openRangeStart === start) ? null : start;
+      renderMangaDetail();
+    });
+  });
+  mangaDetailContentEl.querySelectorAll('[data-manga-chapter]').forEach((b) => {
+    b.addEventListener('click', () => saveProgress(mangaChapterTapTarget(Number(b.getAttribute('data-manga-chapter')), progress)));
   });
   const progressInput = mangaDetailContentEl.querySelector('[data-manga-progress-input]');
-  if (progressInput) progressInput.addEventListener('change', () => saveProgress(progressInput.value));
+  if (progressInput) progressInput.addEventListener('change', () => saveProgress(progressInput.value, true));
   const watchBtn = mangaDetailContentEl.querySelector('[data-manga-watch-anime]');
   if (watchBtn && detail && detail.adaptation) watchBtn.addEventListener('click', () => {
     const adaptation = detail.adaptation;
