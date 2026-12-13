@@ -49,7 +49,7 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v133 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v133 — heures de diffusion encore plus justes : les anime dont Adkami compte les épisodes en cumulatif (ex. Ranma 1/2 S3 ép. 35) retrouvent aussi leur vraie heure AniList (16:55), comme Seitokai.<br>v132 — heures alignées sur la vraie diffusion : l'appli récupère les heures AniList en arrière-plan et les applique à l'agenda, aux suivis et au compte à rebours, comme les notifications (fini le décalage avec l'agenda Adkami, par exemple Seitokai à 16:30 et non 18:00).<br>v131 — historique des notifications dans le menu profil : épisodes sortis et nouveaux chapitres des 7 derniers jours, pastille de nouveautés et filtres par type (anime, manga, webtoon) dans les Paramètres.<br>v130 — zoom bloqué sur le site : plus de pincement ni de double-tap qui zoome, et plus de zoom automatique quand tu tapes dans une recherche.<br>v129 — stats manga corrigées : genres comptés en entier, vrais comptes manga/webtoon/manhua, total de chapitres cohérent dans la fiche (Jujutsu Kaisen 271 partout).<br>v128 — stats manga & webtoons enrichies (camembert des genres, manga ou webtoon, séries terminées), grille de chapitres bornée au dernier chapitre réel, fusion cloud par entrée qui ne perd plus les progressions entre appareils, et espacements aérés.<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v134 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v134 — sauvegarde cloud allégée : ta collection, tes épisodes vus et tes mangas suivis sont stockés sous une forme compacte, pour que la synchronisation entre appareils ne bute plus sur la limite Firebase. Rien ne change à l'écran, et tes données sont conservées telles quelles.<br>v133 — heures de diffusion encore plus justes : les anime dont Adkami compte les épisodes en cumulatif (ex. Ranma 1/2 S3 ép. 35) retrouvent aussi leur vraie heure AniList (16:55), comme Seitokai.<br>v132 — heures alignées sur la vraie diffusion : l'appli récupère les heures AniList en arrière-plan et les applique à l'agenda, aux suivis et au compte à rebours, comme les notifications (fini le décalage avec l'agenda Adkami, par exemple Seitokai à 16:30 et non 18:00).<br>v131 — historique des notifications dans le menu profil : épisodes sortis et nouveaux chapitres des 7 derniers jours, pastille de nouveautés et filtres par type (anime, manga, webtoon) dans les Paramètres.<br>v130 — zoom bloqué sur le site : plus de pincement ni de double-tap qui zoome, et plus de zoom automatique quand tu tapes dans une recherche.<br>v129 — stats manga corrigées : genres comptés en entier, vrais comptes manga/webtoon/manhua, total de chapitres cohérent dans la fiche (Jujutsu Kaisen 271 partout).<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
@@ -143,7 +143,7 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v133 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v133 — even more accurate airing times: shows whose episodes Adkami counts cumulatively (e.g. Ranma 1/2 S3 ep. 35) now also get their real AniList time (16:55), just like Seitokai.<br>v132 — times aligned with the real broadcast: the app fetches AniList airing times in the background and applies them to the schedule, your follows and the countdown, just like the notifications (no more Adkami schedule offset, e.g. Seitokai at 16:30 instead of 18:00).<br>v131 — notification history in the profile menu: released episodes and new chapters from the last 7 days, a new-items badge and per-type filters (anime, manga, webtoon) in Settings.<br>v130 — zoom locked on the site: no more pinch or double-tap zoom, and no auto-zoom when you tap into a search field.<br>v129 — fixed manga stats: all genres counted, real manga/webtoon/manhua counts, consistent chapter total in the sheet (Jujutsu Kaisen 271 everywhere).<br>v128 — richer manga & webtoon stats (genre donut, manga or webtoon, finished series), chapter grid capped at the real last chapter, per-entry cloud merge that no longer loses progress between devices, and airier spacing.<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v134 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v134 — lighter cloud save: your collection, watched episodes and followed manga are stored in a compact form, so syncing between devices no longer hits the Firebase limit. Nothing changes on screen, and your data is kept as is.<br>v133 — even more accurate airing times: shows whose episodes Adkami counts cumulatively (e.g. Ranma 1/2 S3 ep. 35) now also get their real AniList time (16:55), just like Seitokai.<br>v132 — times aligned with the real broadcast: the app fetches AniList airing times in the background and applies them to the schedule, your follows and the countdown, just like the notifications (no more Adkami schedule offset, e.g. Seitokai at 16:30 instead of 18:00).<br>v131 — notification history in the profile menu: released episodes and new chapters from the last 7 days, a new-items badge and per-type filters (anime, manga, webtoon) in Settings.<br>v130 — zoom locked on the site: no more pinch or double-tap zoom, and no auto-zoom when you tap into a search field.<br>v129 — fixed manga stats: all genres counted, real manga/webtoon/manhua counts, consistent chapter total in the sheet (Jujutsu Kaisen 271 everywhere).<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
@@ -3176,6 +3176,84 @@ function mergeCollectionMaps(localMap, cloudMap, removedKeys) {
 }
 // --- Fusion cloud par entree (v128) : fin ---
 
+// --- Compaction cloud (v134) : début ---
+// Le document users/{uid} a dépassé la limite Firestore de 40 000
+// entrées d'index (12 déc. 2026) : Firestore indexe chaque valeur
+// feuille des maps/tableaux imbriqués (collection, épisodes vus,
+// mangas suivis…). Les gros blocs sont donc écrits en chaînes JSON
+// (1 entrée d'index chacun) et les anciens champs imbriqués sont
+// supprimés à chaque sauvegarde. Lecture double format : le JSON
+// fait foi, l'ancien champ sert de repli (document pas encore migré)
+// et d'union de sécurité si un vieil appareil l'a réécrit.
+function parseCloudJson(json, fallback) {
+  if (typeof json !== 'string' || !json) return fallback;
+  try {
+    const v = JSON.parse(json);
+    return (v && typeof v === 'object') ? v : fallback;
+  } catch { return fallback; }
+}
+function normalizeCloudData(cloud) {
+  const c = (cloud && typeof cloud === 'object') ? cloud : {};
+  const prefs = Object.assign({}, c.prefs || {});
+  const watchedJson = parseCloudJson(prefs.watchedJson, null);
+  prefs.watched = watchedJson
+    ? mergeWatchedMaps(watchedJson, prefs.watched)
+    : prefs.watched;
+  const collectionJson = parseCloudJson(prefs.collectionJson, null);
+  prefs.collection = collectionJson
+    ? mergeCollectionMaps(collectionJson, prefs.collection, prefs.collectionRemoved)
+    : prefs.collection;
+  const mangaJson = parseCloudJson(prefs.mangaFollowedJson, null);
+  prefs.mangaFollowed = mangaJson
+    ? mergeMangaFollowedLists(mangaJson, prefs.mangaFollowed, prefs.mangaRemoved)
+    : prefs.mangaFollowed;
+  const lastSeenJson = parseCloudJson(prefs.lastSeenJson, null);
+  if (lastSeenJson) {
+    const merged = Object.assign({}, prefs.lastSeen || {});
+    for (const [k, v] of Object.entries(lastSeenJson)) {
+      merged[k] = Math.max(Number(merged[k]) || 0, Number(v) || 0);
+    }
+    prefs.lastSeen = merged;
+  }
+  const seenJson = parseCloudJson(prefs.seenEpisodesJson, null);
+  if (Array.isArray(seenJson)) {
+    prefs.seenEpisodes = Array.from(new Set([
+      ...seenJson,
+      ...(Array.isArray(prefs.seenEpisodes) ? prefs.seenEpisodes : []),
+    ]));
+  }
+  const snapshotsJson = parseCloudJson(c.snapshotsJson, null);
+  const snapshots = snapshotsJson
+    ? Object.assign({}, c.snapshots || {}, snapshotsJson)
+    : c.snapshots;
+  return Object.assign({}, c, { snapshots, prefs });
+}
+// Payload d'écriture : gros blocs en chaînes JSON, anciens champs
+// imbriqués supprimés (deleteField = FieldValue.delete()). Re-supprimés
+// à chaque sauvegarde, au cas où un vieil appareil les réécrirait.
+function buildCloudPayload(data, deleteField) {
+  const d = (data && typeof data === 'object') ? data : {};
+  const prefs = Object.assign({}, d.prefs || {});
+  const payloadPrefs = Object.assign({}, prefs, {
+    watchedJson: JSON.stringify(prefs.watched || {}),
+    watched: deleteField,
+    collectionJson: JSON.stringify(prefs.collection || {}),
+    collection: deleteField,
+    mangaFollowedJson: JSON.stringify(prefs.mangaFollowed || []),
+    mangaFollowed: deleteField,
+    lastSeenJson: JSON.stringify(prefs.lastSeen || {}),
+    lastSeen: deleteField,
+    seenEpisodesJson: JSON.stringify(prefs.seenEpisodes || []),
+    seenEpisodes: deleteField,
+  });
+  return Object.assign({}, d, {
+    snapshotsJson: JSON.stringify(d.snapshots || {}),
+    snapshots: deleteField,
+    prefs: payloadPrefs,
+  });
+}
+// --- Compaction cloud (v134) : fin ---
+
 // Données locales complètes, telles qu'on les enregistre dans le cloud.
 function collectLocalData() {
   return {
@@ -3229,7 +3307,7 @@ async function saveToCloud() {
     try {
       const snap = await ref.get();
       if (snap.exists) {
-        const cloud = snap.data() || {};
+        const cloud = normalizeCloudData(snap.data() || {});
         const cp = cloud.prefs || {};
         data.followed = Array.from(new Set([
           ...data.followed,
@@ -3253,9 +3331,16 @@ async function saveToCloud() {
         if (currentView === 'manga') renderManga();
         if (currentView === 'collection') renderCollection();
       }
-    } catch { /* lecture cloud impossible : on ecrit le local tel quel */ }
-    await ref.set(data, { merge: true });
-  } catch { /* hors ligne : on reste en local, on réessaiera au prochain changement */ }
+    } catch (e) {
+      console.warn('[yumecal] lecture cloud impossible, écriture du local tel quel :', e && e.message);
+    }
+    await ref.set(buildCloudPayload(data, firebase.firestore.FieldValue.delete()), { merge: true });
+  } catch (e) {
+    // Pas d'alerte visible, mais plus d'échec silencieux invisible :
+    // la sauvegarde cloud a échoué, on reste en local et on
+    // réessaiera au prochain changement.
+    console.warn('[yumecal] sauvegarde cloud échouée (données gardées en local) :', e && e.message);
+  }
   finally {
     cloudSaveInFlight = false;
     if (cloudSavePending) { cloudSavePending = false; scheduleCloudSave(); }
@@ -3271,10 +3356,10 @@ async function syncFromCloud(user) {
     const ref = firebaseDb.collection('users').doc(user.uid);
     const snap = await ref.get();
     if (!snap.exists) {
-      await ref.set(collectLocalData());
+      await ref.set(buildCloudPayload(collectLocalData(), firebase.firestore.FieldValue.delete()), { merge: true });
       return;
     }
-    const cloud = snap.data() || {};
+    const cloud = normalizeCloudData(snap.data() || {});
     const local = collectLocalData();
     const mergedIds = Array.from(new Set([
       ...local.followed,
@@ -3355,8 +3440,10 @@ async function syncFromCloud(user) {
     updateHistoryBadge();
     if (currentView === 'history') renderHistory({ noFetch: true });
     if (currentView === 'settings') renderSettings();
-    await ref.set(collectLocalData(), { merge: true });
-  } catch { /* cloud indisponible : on reste en local */ }
+    await ref.set(buildCloudPayload(collectLocalData(), firebase.firestore.FieldValue.delete()), { merge: true });
+  } catch (e) {
+    console.warn('[yumecal] synchronisation cloud échouée (données gardées en local) :', e && e.message);
+  }
 }
 
 async function signInWithGoogle() {

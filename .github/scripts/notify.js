@@ -152,6 +152,32 @@ function findReleaseForFollow(followTitle, releases) {
   return releases.find((r) => slugsOf(r).some((s) => s.includes(slug) || slug.includes(s))) || null;
 }
 
+// Compaction cloud (v134) : les gros blocs du document utilisateur
+// sont écrits en chaînes JSON par l'appli (limite Firestore de
+// 40 000 entrées d'index). Lecture double format : JSON prioritaire,
+// ancien champ imbriqué en repli (document pas encore migré).
+function parseCloudJson(json, fallback) {
+  if (typeof json !== 'string' || !json) return fallback;
+  try {
+    const v = JSON.parse(json);
+    return (v && typeof v === 'object') ? v : fallback;
+  } catch { return fallback; }
+}
+function snapshotsOf(user) {
+  const u = (user && typeof user === 'object') ? user : {};
+  const fromJson = parseCloudJson(u.snapshotsJson, null);
+  if (fromJson && !Array.isArray(fromJson)) {
+    return Object.assign({}, (u.snapshots && typeof u.snapshots === 'object') ? u.snapshots : {}, fromJson);
+  }
+  return (u.snapshots && typeof u.snapshots === 'object') ? u.snapshots : {};
+}
+function mangaFollowedOf(prefs) {
+  const p = (prefs && typeof prefs === 'object') ? prefs : {};
+  const fromJson = parseCloudJson(p.mangaFollowedJson, null);
+  if (Array.isArray(fromJson)) return fromJson;
+  return Array.isArray(p.mangaFollowed) ? p.mangaFollowed : [];
+}
+
 // Pour un utilisateur : les sorties à notifier maintenant (fenêtre de
 // 16 min avant → 2 min après l'heure de sortie, jamais deux fois).
 // Rappel 15 min avant la sortie : fenêtre 13 à 30 min avant la diffusion
@@ -163,7 +189,7 @@ const REMIND_MAX_BEFORE_MS = 30 * 60 * 1000;
 function decideNotificationsForUser(user, releases, nowMs) {
   const out = [];
   const followed = Array.isArray(user.followed) ? user.followed : [];
-  const snapshots = (user.snapshots && typeof user.snapshots === 'object') ? user.snapshots : {};
+  const snapshots = snapshotsOf(user);
   const lastNotified = (user.lastNotified && typeof user.lastNotified === 'object') ? user.lastNotified : {};
   const prefs = (user.prefs && typeof user.prefs === 'object') ? user.prefs : {};
   const muted = new Set(Array.isArray(prefs.mutedNotifs) ? prefs.mutedNotifs.map(String) : []);
@@ -340,7 +366,7 @@ function mangaDexIdOfEntry(entry) {
 // { chapter, readableAtMs, chapterId, externalUrl } }.
 function decideMangaNotificationsForUser(user, latestByDexId, nowMs) {
   const prefs = (user && user.prefs && typeof user.prefs === 'object') ? user.prefs : {};
-  const followed = (prefs && Array.isArray(prefs.mangaFollowed)) ? prefs.mangaFollowed : [];
+  const followed = mangaFollowedOf(prefs);
   const previous = (prefs.mangaNotified && typeof prefs.mangaNotified === 'object' && !Array.isArray(prefs.mangaNotified))
     ? prefs.mangaNotified : {};
   const notifications = [];
@@ -591,7 +617,7 @@ async function main() {
       const prefs = u.prefs || {};
       if (prefs.notifs === 'off' || prefs.mangaNotifs === false) continue;
       if (!Array.isArray(u.fcmTokens) || !u.fcmTokens.filter(Boolean).length) continue;
-      for (const entry of (Array.isArray(prefs.mangaFollowed) ? prefs.mangaFollowed : [])) {
+      for (const entry of mangaFollowedOf(prefs)) {
         const dexId = mangaDexIdOfEntry(entry);
         if (dexId) dexIds.add(dexId);
       }
@@ -896,6 +922,27 @@ function selfTest() {
   check('état : rien des deux côtés = cartes vides', Object.keys(stEmpty.lastNotified).length === 0 && Object.keys(stEmpty.mangaNotified).length === 0);
   const stBad = mergeRobotState({ lastNotified: 'pas une carte', prefs: { mangaNotified: [1, 2] } }, { lastNotified: 42 });
   check('état : valeurs invalides ignorées', Object.keys(stBad.lastNotified).length === 0 && Object.keys(stBad.mangaNotified).length === 0);
+  console.log('[self-test] Compaction cloud v134 (chaînes JSON) :');
+  const mangaJsonUser = mangaUser({
+    mangaFollowed: [{ id: 'anilist-9', mangadexId: 'dex-vieux', title: 'Vieux format', progress: 1 }],
+    mangaFollowedJson: JSON.stringify([{ id: 'anilist-1', anilistId: 1, mangadexId: 'dex-1', title: 'One Piece', progress: 100 }]),
+    mangaNotified: { 'dex-1': 100 },
+  });
+  check('compaction : mangaFollowedJson prioritaire sur l ancien champ',
+    mangaFollowedOf(mangaJsonUser.prefs).length === 1 && mangaFollowedOf(mangaJsonUser.prefs)[0].mangadexId === 'dex-1');
+  check('compaction : décision manga via mangaFollowedJson',
+    decideMangaNotificationsForUser(mangaJsonUser, latestRecent, mangaNow).notifications.length === 1);
+  check('compaction : JSON illisible = repli ancien champ',
+    mangaFollowedOf({ mangaFollowedJson: '{pas du json', mangaFollowed: [{ mangadexId: 'dex-1' }] })[0].mangadexId === 'dex-1');
+  check('compaction : aucun champ = liste vide', mangaFollowedOf({}).length === 0 && mangaFollowedOf(null).length === 0);
+  const snapJsonUser = {
+    snapshots: { 'anilist-1': { title: 'Ancien titre' } },
+    snapshotsJson: JSON.stringify({ 'anilist-1': { title: 'Juuou Mujin Dandivine' }, 'anilist-2': { title: 'Autre' } }),
+  };
+  check('compaction : snapshotsJson prioritaire, union avec l ancien',
+    snapshotsOf(snapJsonUser)['anilist-1'].title === 'Juuou Mujin Dandivine' && !!snapshotsOf(snapJsonUser)['anilist-2']);
+  check('compaction : snapshots ancien format seul conservé',
+    snapshotsOf({ snapshots: { a: { title: 'X' } } }).a.title === 'X');
   console.log('[self-test] ' + pass + ' OK, ' + fail + ' échec(s).');
   return fail === 0;
 }
@@ -911,4 +958,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { slugify, parisParts, parisTimeToEpoch, todayInParis, findReleaseForFollow, decideNotificationsForUser, buildMessageData, pruneLastNotified, mergeRobotState, platformUrlFor, platformName, platformForUser, frenchTitleFor, mangaDexIdOfEntry, decideMangaNotificationsForUser, buildMangaMessageData, selfTest };
+module.exports = { parseCloudJson, snapshotsOf, mangaFollowedOf, slugify, parisParts, parisTimeToEpoch, todayInParis, findReleaseForFollow, decideNotificationsForUser, buildMessageData, pruneLastNotified, mergeRobotState, platformUrlFor, platformName, platformForUser, frenchTitleFor, mangaDexIdOfEntry, decideMangaNotificationsForUser, buildMangaMessageData, selfTest };
