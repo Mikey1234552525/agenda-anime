@@ -65,7 +65,7 @@ if (typeof importScripts === 'function') {
 }
 
 const CACHE_NAME = 'agenda-anime-v135';
-const APP_SHELL = ['.', 'index.html', 'styles.css?v=134', 'app.js?v=134', 'manifest.json', 'data.json', 'tmdb.json', 'news.json', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/badge-192.png'];
+const APP_SHELL = ['.', 'index.html', 'styles.css?v=135', 'app.js?v=135', 'manifest.json', 'data.json', 'tmdb.json', 'news.json', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/badge-192.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
