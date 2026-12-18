@@ -49,7 +49,7 @@ const STRINGS = {
     profileNamePh: "Ton nom…", profileSaveBtn: "Enregistrer", profileSaved: "Profil enregistré.", menuProfile: "👤 Mon profil", menuSettings: "⚙️ Paramètres", menuCustom: "🎨 Personnalisation", menuAbout: "ℹ️ À propos", customH2: "🎨 Personnalisation",
     resetH3: "🗑️ Réinitialiser mes suivis", resetP: "Retirer tous les anime suivis d'un coup.", resetBtn: "Tout retirer",
     aboutH3: "ℹ️ À propos",
-    aboutP: "YumeCal v135 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v135 — affiches officielles : les mini-anime chibi (ex. Maomao no Hitorigoto, Hotaru no Yomeiri: Choitashi) affichent automatiquement l'affiche de leur série principale au lieu de l'image chibi.<br>v134 — sauvegarde cloud allégée : ta collection, tes épisodes vus et tes mangas suivis sont stockés sous une forme compacte, pour que la synchronisation entre appareils ne bute plus sur la limite Firebase. Rien ne change à l'écran, et tes données sont conservées telles quelles.<br>v133 — heures de diffusion encore plus justes : les anime dont Adkami compte les épisodes en cumulatif (ex. Ranma 1/2 S3 ép. 35) retrouvent aussi leur vraie heure AniList (16:55), comme Seitokai.<br>v132 — heures alignées sur la vraie diffusion : l'appli récupère les heures AniList en arrière-plan et les applique à l'agenda, aux suivis et au compte à rebours, comme les notifications (fini le décalage avec l'agenda Adkami, par exemple Seitokai à 16:30 et non 18:00).<br>v131 — historique des notifications dans le menu profil : épisodes sortis et nouveaux chapitres des 7 derniers jours, pastille de nouveautés et filtres par type (anime, manga, webtoon) dans les Paramètres.<br>v130 — zoom bloqué sur le site : plus de pincement ni de double-tap qui zoome, et plus de zoom automatique quand tu tapes dans une recherche.<br>v129 — stats manga corrigées : genres comptés en entier, vrais comptes manga/webtoon/manhua, total de chapitres cohérent dans la fiche (Jujutsu Kaisen 271 partout).<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v136 — ton agenda anime : les sorties du jour, tes suivis, ta collection et tes stats.<br><br>Nouveautés récentes :<br>v136 — affiches d'origine remises : les mini-anime chibi (ex. Maomao no Hitorigoto, Hotaru no Yomeiri: Choitashi) retrouvent leur propre affiche AniList.<br>v135 — affiches officielles : les mini-anime chibi (ex. Maomao no Hitorigoto, Hotaru no Yomeiri: Choitashi) affichent automatiquement l'affiche de leur série principale au lieu de l'image chibi.<br>v134 — sauvegarde cloud allégée : ta collection, tes épisodes vus et tes mangas suivis sont stockés sous une forme compacte, pour que la synchronisation entre appareils ne bute plus sur la limite Firebase. Rien ne change à l'écran, et tes données sont conservées telles quelles.<br>v133 — heures de diffusion encore plus justes : les anime dont Adkami compte les épisodes en cumulatif (ex. Ranma 1/2 S3 ép. 35) retrouvent aussi leur vraie heure AniList (16:55), comme Seitokai.<br>v132 — heures alignées sur la vraie diffusion : l'appli récupère les heures AniList en arrière-plan et les applique à l'agenda, aux suivis et au compte à rebours, comme les notifications (fini le décalage avec l'agenda Adkami, par exemple Seitokai à 16:30 et non 18:00).<br>v131 — historique des notifications dans le menu profil : épisodes sortis et nouveaux chapitres des 7 derniers jours, pastille de nouveautés et filtres par type (anime, manga, webtoon) dans les Paramètres.<br>v130 — zoom bloqué sur le site : plus de pincement ni de double-tap qui zoome, et plus de zoom automatique quand tu tapes dans une recherche.<br><br>L'historique complet est sur <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Retour à l'accueil", settingsAria: "Paramètres", notifAria: "Activer ou couper les notifications",
     viewsAria: "Vues de l'appli", daysAria: "Jours de la semaine", filterLangAria: "Filtrer par langue", sortAria: "Trier mes suivis",
     countdownAria: "Compte à rebours dans Suivis", colorPink: "Rose", colorPurple: "Violet", colorBlue: "Bleu", colorGreen: "Vert",
@@ -143,7 +143,7 @@ const STRINGS = {
     profileNamePh: "Your name…", profileSaveBtn: "Save", profileSaved: "Profile saved.", menuProfile: "👤 My profile", menuSettings: "⚙️ Settings", menuCustom: "🎨 Personalization", menuAbout: "ℹ️ About", customH2: "🎨 Personalization",
     resetH3: "🗑️ Reset my follows", resetP: "Remove all followed anime at once.", resetBtn: "Remove all",
     aboutH3: "ℹ️ About",
-    aboutP: "YumeCal v135 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v135 — official posters: chibi mini-anime (e.g. Maomao no Hitorigoto, Hotaru no Yomeiri: Choitashi) now automatically show their main series poster instead of the chibi image.<br>v134 — lighter cloud save: your collection, watched episodes and followed manga are stored in a compact form, so syncing between devices no longer hits the Firebase limit. Nothing changes on screen, and your data is kept as is.<br>v133 — even more accurate airing times: shows whose episodes Adkami counts cumulatively (e.g. Ranma 1/2 S3 ep. 35) now also get their real AniList time (16:55), just like Seitokai.<br>v132 — times aligned with the real broadcast: the app fetches AniList airing times in the background and applies them to the schedule, your follows and the countdown, just like the notifications (no more Adkami schedule offset, e.g. Seitokai at 16:30 instead of 18:00).<br>v131 — notification history in the profile menu: released episodes and new chapters from the last 7 days, a new-items badge and per-type filters (anime, manga, webtoon) in Settings.<br>v130 — zoom locked on the site: no more pinch or double-tap zoom, and no auto-zoom when you tap into a search field.<br>v129 — fixed manga stats: all genres counted, real manga/webtoon/manhua counts, consistent chapter total in the sheet (Jujutsu Kaisen 271 everywhere).<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
+    aboutP: "YumeCal v136 — your anime schedule: today's releases, your follows, your collection and your stats.<br><br>Recent updates:<br>v136 — original posters restored: chibi mini-anime (e.g. Maomao no Hitorigoto, Hotaru no Yomeiri: Choitashi) show their own AniList poster again.<br>v135 — official posters: chibi mini-anime (e.g. Maomao no Hitorigoto, Hotaru no Yomeiri: Choitashi) now automatically show their main series poster instead of the chibi image.<br>v134 — lighter cloud save: your collection, watched episodes and followed manga are stored in a compact form, so syncing between devices no longer hits the Firebase limit. Nothing changes on screen, and your data is kept as is.<br>v133 — even more accurate airing times: shows whose episodes Adkami counts cumulatively (e.g. Ranma 1/2 S3 ep. 35) now also get their real AniList time (16:55), just like Seitokai.<br>v132 — times aligned with the real broadcast: the app fetches AniList airing times in the background and applies them to the schedule, your follows and the countdown, just like the notifications (no more Adkami schedule offset, e.g. Seitokai at 16:30 instead of 18:00).<br>v131 — notification history in the profile menu: released episodes and new chapters from the last 7 days, a new-items badge and per-type filters (anime, manga, webtoon) in Settings.<br>v130 — zoom locked on the site: no more pinch or double-tap zoom, and no auto-zoom when you tap into a search field.<br><br>Full history on <a href=\"https://github.com/Mikey1234552525/agenda-anime\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>",
     siteTitleTitle: "Back to home", settingsAria: "Settings", notifAria: "Turn notifications on or off",
     viewsAria: "App views", daysAria: "Days of the week", filterLangAria: "Filter by language", sortAria: "Sort my follows",
     countdownAria: "Countdown in Following", colorPink: "Pink", colorPurple: "Purple", colorBlue: "Blue", colorGreen: "Green",
@@ -3782,42 +3782,9 @@ async function fetchFromJikan(dayKey) {
 // ceux d'AniList (romaji) : pas de langue VF/VOSTFR/Multi — le filtre de
 // langue ne s'applique qu'aux données de data.json (voir itemLang).
 
-// --- Affiches officielles (v135) : début ---
-// Certains mini-anime chibi (ONA de 1-2 min, ex. « Maomao no Hitorigoto
-// 3rd Season », « Hotaru no Yomeiri: Choitashi ») ont leur propre fiche
-// AniList avec une cover chibi. L'utilisateur préfère l'affiche officielle
-// de la série principale : on détecte ces mini-anime (format ONA très
-// court, ou mention chibi/mini dans le titre ou la description) et on
-// prend la cover de la relation parente AniList (série TV principale).
-// Overrides vérifiés à la main (slug du mini-anime → affiche officielle
-// de la série principale, source Kitsu) en repli si la relation manque.
-const COVER_OVERRIDES = {
-  'hotaru-no-yomeiri-choitashi': 'https://media.kitsu.app/anime/50471/poster_image/large-9a05f244f74b31ac1d41074ec61d4f38.jpeg',
-};
-function isMiniChibi(m) {
-  if (!m) return false;
-  const title = ((m.title && (m.title.romaji || m.title.english)) || '').toLowerCase();
-  const desc = String(m.description || '').toLowerCase();
-  const shortOna = m.format === 'ONA' && m.duration && m.duration <= 6;
-  const labelled = /chibi|mini anime|choitashi/.test(title + ' ' + desc);
-  return !!(shortOna || (m.format === 'ONA' && labelled));
-}
-function preferredCover(m) {
-  const own = (m && m.coverImage && (m.coverImage.extraLarge || m.coverImage.large)) || '';
-  if (!isMiniChibi(m)) return own;
-  const edges = (m.relations && m.relations.edges) || [];
-  const parent = edges.find((e) => e.relationType === 'PARENT' && e.node && e.node.coverImage)
-    || edges.find((e) => e.node && e.node.format === 'TV' && (!e.node.duration || e.node.duration > 10) && e.node.coverImage);
-  const parentCover = parent && parent.node.coverImage && (parent.node.coverImage.extraLarge || parent.node.coverImage.large);
-  if (parentCover) return parentCover;
-  const slug = slugify((m.title && (m.title.romaji || m.title.english)) || '');
-  return COVER_OVERRIDES[slug] || own;
-}
-// --- Affiches officielles (v135) : fin ---
-
 const ANILIST_URL = 'https://graphql.anilist.co';
 const ANILIST_CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 h, comme Jikan
-const ANILIST_QUERY = 'query ($start: Int, $end: Int, $page: Int) { Page(page: $page, perPage: 50) { pageInfo { hasNextPage } airingSchedules(airingAt_greater: $start, airingAt_lesser: $end, sort: TIME) { airingAt episode media { id idMal isAdult title { romaji english native } coverImage { large extraLarge } duration relations { edges { relationType node { id format duration coverImage { large extraLarge } } } } averageScore description siteUrl startDate { year month day } studios { nodes { name isAnimationStudio } } genres episodes status format } } } }';
+const ANILIST_QUERY = 'query ($start: Int, $end: Int, $page: Int) { Page(page: $page, perPage: 50) { pageInfo { hasNextPage } airingSchedules(airingAt_greater: $start, airingAt_lesser: $end, sort: TIME) { airingAt episode media { id idMal isAdult title { romaji english native } coverImage { large extraLarge } averageScore description siteUrl startDate { year month day } studios { nodes { name isAnimationStudio } } genres episodes status format } } } }';
 
 function currentWeekBounds() {
   const now = new Date();
@@ -3884,7 +3851,7 @@ function anilistItemToAppItem(s) {
   const title = titles.romaji || titles.english || titles.native || t('untitled');
   const d = new Date(s.airingAt * 1000);
   const time = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-  const img = preferredCover(m);
+  const img = (m.coverImage && (m.coverImage.extraLarge || m.coverImage.large)) || '';
   return {
     mal_id: 'anilist-' + m.id,
     title,
@@ -4074,7 +4041,7 @@ let anilistWeekMem = null; // { key, days } : semaine déjà récupérée en mé
 async function fetchAnilistWeek() {
   const bounds = currentWeekBounds();
   if (anilistWeekMem && anilistWeekMem.key === bounds.mondayKey) return { days: anilistWeekMem.days };
-  const cacheKey = 'agenda-anime-anilist-week-v135-' + bounds.mondayKey;
+  const cacheKey = 'agenda-anime-anilist-week-v136-' + bounds.mondayKey;
   try {
     const raw = localStorage.getItem(cacheKey);
     if (raw) {
